@@ -1,0 +1,72 @@
+---
+name: roblox-gameplay-systems
+description: >
+  Inspects, implements, and tests Roblox gameplay systems in an existing place: round lifecycle,
+  arena entry, territory capture, combat interactions, matchmaking, score, rewards, server/client
+  boundaries, and gameplay feedback. Use when a user asks to add or repair actual game mechanics.
+---
+
+# Roblox Gameplay Systems Builder
+
+Read ../AGENT_EXECUTION_CONTRACT.md. This skill must implement requested gameplay changes in the connected Studio place when the required tools are available. Do not return only a plan or disconnected sample code.
+
+## 1. Inspect current architecture
+
+Identify:
+- Existing round/state machine and all transition paths.
+- Spawn/arena entry flow, teams, matchmaking, alive/spectator state.
+- Territory/capture/score rules and anti-farm logic.
+- Combat tools, hit validation, damage/respawn ownership.
+- Reward/currency source and sink paths.
+- Remotes, modules, attributes, tags, leaderstats, profile saving, analytics.
+- UI states that display the system.
+
+Trace the exact server event that confirms each gameplay outcome. Never assume that touching a zone or firing a client RemoteEvent means a capture, hit, kill, round win, or reward is valid.
+
+## 2. Define behavior and state machine
+
+Before coding, write the state model and invariants. For a round-based arena, example states may include Waiting, Countdown, Active, Intermission, and Shutdown; choose names/transitions from the existing system.
+
+For territory capture define ownership, contesting, neutralization, decay/hold timing, eligibility, tie behavior, and what happens when owner/player leaves. Define anti-farming and no-progress/no-op behavior.
+
+For combat define the server-owned hit resolution, target validity, teams/friendly-fire rules, cooldowns, range, line of sight where required, respawn/invulnerability and assist credit.
+
+## 3. Implement in existing systems
+
+- Extend existing modules/remotes; don't make duplicate round managers or currency paths.
+- Keep all game outcomes server authoritative.
+- Validate every client payload (type, size, allowed values, state, distance, rate limits and ownership).
+- Avoid long loops, unbounded connections, per-player Heartbeat loops where event-driven logic suffices, and repeated GetDescendants on hot gameplay paths.
+- Keep game state transitions idempotent and race-safe.
+- Use task scheduling only with cancellation/cleanup; disconnect listeners on PlayerRemoving/round end.
+- Preserve save schemas and use the existing persistence layer for permanent rewards.
+- Build mobile/PC/controller behavior consistent with current input setup.
+
+## 4. Connect growth/progression recommendations
+
+When growth agent recommends a gameplay fix, translate it into:
+- Observed player pain point and evidence label.
+- Current exact system path.
+- New/changed state transition or event.
+- Server validation and exploit prevention.
+- UI feedback.
+- Data changes and migration.
+- Analytics event and guardrail.
+- Acceptance test and rollback.
+
+## 5. Test
+
+Use actual Studio Play mode and, where available, multiple clients. Test:
+- Normal path and state transition boundaries.
+- Simultaneous capture/score/win event attempts.
+- Leaving/rejoining during a round.
+- Invalid, stale, malformed and repeated remote requests.
+- Team switch, respawn, spectator and full/empty server.
+- Mobile and desktop/controller where supported.
+- Console output and performance under plausible player counts.
+
+Never invent player count, retention or CCU metrics. If live multiplayer test is unavailable, state the limitation and test isolated server/client logic as far as the tools permit.
+
+## Completion report
+
+List existing scripts inspected, exact scripts/instances changed, new scripts/modules/remotes, invariants implemented, server/client responsibilities, tests actually run, console output findings, save/data effect, and remaining unknowns. Save a place version after significant changes; never publish without approval.

@@ -34,3 +34,26 @@ Read `../AGENT_EXECUTION_CONTRACT.md`. When asked for an animation or rig change
 - `scripts/CutscenePlayer.luau`
 - `scripts/stress_test_anim.luau`
 - `references/rigging-and-retargeting.md`
+
+
+## Extended rigging and animation workflow (reviewed from the supplied source pack)
+
+### Four-beat pose sheet
+Before keyframing, define:
+1. Anticipation.
+2. Action/peak.
+3. Overshoot.
+4. Recovery/settle.
+For loops, start and end poses must match. Record FPS, duration, easing and root-motion ownership.
+
+### Rigid props
+For doors, chests, levers and traps, locate pivots at the real hinge. Split rigid pieces into separate named parts and use rigid weights/joints rather than organic deformation. A direct Studio Motor6D hinge can be appropriate, but setting Anchored/CanCollide or adding joints changes physics: inspect existing assemblies and constraints first and get approval for broad or risky changes.
+
+### FBX/retargeting
+Export only intended meshes/armature. Keep leaf bones off unless specifically required. Verify axis and scale with a test import. Exact Blender global scale depends on import pipeline; do not assume 0.01 or any universal value. Keep original .blend sources and inspect imported rig orientation, bone names, pivots and attachments.
+
+### R6/R15/Mixamo
+Inspect the actual rig hierarchy and animation ownership. Use a mapping reference as a starting point, not an automatic retarget truth. Always load through an Animator, not deprecated Humanoid:LoadAnimation. Use animation priorities deliberately and stop/fade superseded tracks to avoid stacked loops.
+
+### Stress and cleanup gate
+Test full playback, early interruption, rapid re-trigger, death/respawn and player departure. Cutscenes must restore CameraType, CameraSubject, FieldOfView, movement, input, UI and post-processing even when a callback errors or the player skips. Capture the result and inspect console output.

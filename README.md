@@ -22,6 +22,7 @@ Read `AGENT_EXECUTION_CONTRACT.md` before running any skill. It defines safe edi
 |---|---|
 | `roblox-game-builder` | Main action orchestrator: inspect → plan → edit → playtest → verify |
 | `roblox-progression-builder` | First-session activation, core loops, upgrades, quests, mastery, economy, progression implementation |
+| `roblox-gameplay-systems` | Round lifecycle, territory capture, combat, scoring, rewards, server/client gameplay systems |
 | `roblox-detailed-modeling` | 3D props, weapons, skins, buildings, pets, vehicles, Blender/Studio workflow |
 | `roblox-cartoon-ui` | HUDs, shops, inventory, quest panels, responsive UI, gamepad/accessibility |
 | `roblox-custom-vfx` | Server-triggered/client-rendered VFX, telegraphs, impacts, auras, cleanup/performance |
@@ -52,6 +53,7 @@ Keep each skill folder intact in your agent's configured skills directory. Examp
 skills/
   roblox-game-builder/SKILL.md
   roblox-progression-builder/SKILL.md
+  roblox-gameplay-systems/SKILL.md
   roblox-detailed-modeling/SKILL.md
   roblox-cartoon-ui/SKILL.md
   roblox-custom-vfx/SKILL.md

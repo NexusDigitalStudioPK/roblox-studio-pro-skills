@@ -33,3 +33,23 @@ Read `../AGENT_EXECUTION_CONTRACT.md`. This skill improves the actual place, but
 - `scripts/elevate_environment.luau` (opt-in lighting/ambient-life template).
 - `scripts/InteractiveGuide.luau`.
 - `references/audit-playbooks.md`.
+
+
+## Extended environment-quality workflow (reviewed from the supplied source pack)
+
+### Category-based batches
+Use separate review batches:
+1. Geometry/physics: z-fighting candidates, assemblies, collision, decorative vs gameplay parts, moving platforms, doors, vehicles and constraints.
+2. Materials/environment: default-material overuse, inconsistent roughness, flat lighting, missing architectural depth and excessive fake neon.
+3. UI/onboarding: emoji placeholders, clipped text, tiny controls, slideshow tutorials and unclear first objective.
+
+Do not enforce arbitrary zero-count goals from heuristics. A scanner can flag intentional overlapping geometry, unanchored moving assemblies, invisible collision volumes, or stylized material choices. Report false-positive risk and use the actual gameplay context.
+
+### Visual elevation
+Where appropriate, use depth layers (plinths, recessed panels, roof/corner trim), restrained accent lighting, color temperature, Atmosphere and subtle environmental effects. Preserve the original art direction; do not impose a generic AAA/neon preset on every experience. Compare the same camera locations before/after, and test visibility, collision, low-end performance and readability.
+
+### Interactive onboarding
+Prefer a contextual guide tied to the actual next action. The guide must be dismissible, cleanup-safe, and removed on completion, respawn or leaving the tutorial. Do not replace a working tutorial without inspecting its state/progress logic.
+
+### Apply gate
+A user request to polish the map authorizes only small, reversible and clearly scoped fixes after inspection. Broad anchoring/collision changes, Lighting presets, mass material changes, terrain/map redesign or disabling existing UI require explicit approval. The audit script must remain read-only; apply logic must be separate and target-path allowlisted.

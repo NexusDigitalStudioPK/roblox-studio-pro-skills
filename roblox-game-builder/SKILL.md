@@ -27,9 +27,10 @@ Load only the skills required by the inspected task; combine them when the imple
 | Combat telegraphs, impacts, auras, hatch effects, trails, reward VFX | `../roblox-custom-vfx/SKILL.md` |
 | Character/prop rigging, animation, retargeting, scripted cutscenes | `../roblox-animation-rig/SKILL.md` |
 | Core loop, onboarding, rewards, economy, upgrades, quests, mastery, rebirth | `../roblox-progression-builder/SKILL.md` |
+| Rounds, territory capture, combat, matchmaking, score, reward events | `../roblox-gameplay-systems/SKILL.md` |
 | Game concept, discovery, retention, analytics, monetization diagnosis | Growth companion: `https://github.com/NexusDigitalStudioPK/roblox-growth-intelligence-agent` |
 
-Do not load every skill for every request. If a change spans multiple domains, identify dependencies and execute in order (for example: design progression → implement server state/reward logic → build UI → add optional VFX → playtest).
+Do not load every skill for every request. If a change spans multiple domains, identify dependencies and execute in order (for example: audit round/territory state → implement server-authoritative gameplay and rewards → extend progression state → build UI → add optional VFX → playtest).
 
 ## Mandatory workflow
 

@@ -31,3 +31,16 @@ Run scripts/verify_model.luau after setting a unique, observed TARGET_NAME. The 
 
 ## Acceptance
 A model is not complete until it imports correctly, looks correct from representative angles, has expected collision and pivot, and works in the actual gameplay context. Store the .blend, export file, version and rights/provenance notes.
+
+
+## Detailed hero-asset construction notes
+
+For a blade, a four-point ridge profile extruded along a controlled curve can create a readable central ridge and tapered tip. Separate guard, grip, collar, pommel and wrap geometry into named logical components. Apply bevels and weighted normals in a way that preserves the silhouette.
+
+For architecture/props, use visual tiers (base, recessed body, crown/cap) and add trim, brackets or seams only when they improve readability and do not create floating/intersecting geometry.
+
+The source archive includes a detailed katana blockout example at scripts/blender_katana_generator.py. The revised version creates a new collection, retains the curved blade/guard/grip/collar/wrap detail, and deliberately does not clear the user's scene or export automatically.
+
+## Rigged prop example
+
+scripts/blender_chest_rig_anim.py provides a separate collection-based Base/Lid/Lock chest with a hinge pose sheet. It is a starting example: inspect bone orientation, parenting, hinge axis, actual dimensions and exported animation in Blender/Studio before adapting it to production.

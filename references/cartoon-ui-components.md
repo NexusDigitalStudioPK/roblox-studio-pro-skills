@@ -29,3 +29,16 @@ Audit the current StarterGui/PlayerGui, screen order, shared theme, scaling, exi
 - scripts/HUDController.client.luau: separate client controller template.
 - scripts/build_shop_ui_template.luau: opt-in empty shop shell; not a catalogue or purchase system.
 - scripts/audit_ui.luau: read-only UI audit.
+
+
+## Rich window and tactile button composition
+
+The supplied source pack's factory demonstrates a card/window made from a shadow backing, framed panel, recessed content well, ribbon header, close badge, and cap-style button. The revised scripts/CartoonUIFactory.luau keeps these components while adding reduced-motion handling and safer preview ownership.
+
+## ViewportFrame ownership
+
+Refresh only the WorldModel and Camera created by the UI factory. Do not clear all descendants of a ViewportFrame; a user interface may contain other owned components or annotations. The current factory tags its own preview objects and removes only those on refresh.
+
+## Interaction and accessibility
+
+Use Activated for actual action, preserve/restore GuiService.SelectedObject when a modal opens/closes, and provide a visible focus style for gamepad. Reduced-motion users should not be forced through spring-scale/shake animations.

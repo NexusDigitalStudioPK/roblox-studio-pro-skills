@@ -49,6 +49,7 @@ class SkillPackTests(unittest.TestCase):
             "scripts/VFXController.luau",
             "scripts/VFXClient.client.luau",
             "scripts/CutscenePlayer.luau",
+            "scripts/blender_chest_rig_anim.py",
             "scripts/stress_test_anim.luau",
             "scripts/build_keyframe_sequence.luau",
             "scripts/blender_katana_generator.py",
@@ -97,6 +98,21 @@ class SkillPackTests(unittest.TestCase):
         self.assertIn("previousJumpHeight", text)
         self.assertIn("xpcall", text)
         self.assertIn("local function cleanup()", text)
+
+    def test_blender_generators_are_non_destructive_by_default(self):
+        katana = (ROOT / "scripts/blender_katana_generator.py").read_text(encoding="utf-8")
+        chest = (ROOT / "scripts/blender_chest_rig_anim.py").read_text(encoding="utf-8")
+        for source in (katana, chest):
+            self.assertNotIn("bpy.ops.object.delete", source)
+            self.assertNotIn("clear_scene", source.lower())
+            self.assertNotIn("bpy.ops.export_scene.fbx", source)
+
+    def test_viewport_preview_does_not_clear_user_content(self):
+        source = (ROOT / "scripts/CartoonUIFactory.luau").read_text(encoding="utf-8")
+        self.assertNotIn("ClearAllChildren", source)
+        self.assertIn("CreatedByRobloxSkillUIFactory", source)
+        self.assertIn("function Factory.createWindow", source)
+        self.assertIn("function Factory.createCapButton", source)
 
 
 if __name__ == "__main__":

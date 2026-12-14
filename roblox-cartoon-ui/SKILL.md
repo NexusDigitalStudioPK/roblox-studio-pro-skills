@@ -38,3 +38,33 @@ Read `../AGENT_EXECUTION_CONTRACT.md`. When asked to build UI, inspect the exist
 - `references/cartoon-ui-components.md`
 
 Treat builders as templates; inspect their changes and adapt them before running.
+
+
+## Extended UI craft and verification standards (reviewed from the supplied source pack)
+
+### Seven interaction states
+Every interactive control must have clear:
+1. Default.
+2. Hover (where pointer input exists).
+3. Pressed.
+4. Selected/equipped/focused.
+5. Disabled/locked with an explanation.
+6. Empty/no-content.
+7. Loading/pending (and error feedback where data fails).
+
+Use GuiButton.Activated for touch/mouse/gamepad activation. Do not rely on color alone for state. Maintain readable contrast; a 4.5:1 text/background contrast target is a useful accessibility guideline, with outlines or typography adjustments where needed. Verify with the actual game palette rather than assuming one preset.
+
+### Stylized UI craft
+A reusable UI factory may create a card/window, shadow backing, header ribbon, tactile cap button, close badge, progress bar and model preview. Keep hierarchy, padding, type scale and component states consistent. Do not require cartoon styling if the game's established visual language is different.
+
+### ViewportFrame safety
+For a 3D preview, clone only the intended model into a dedicated WorldModel owned by that preview. When refreshing, remove only the previous preview container created by the skill; never call ClearAllChildren on a user-owned ViewportFrame unless its entire content is known to be disposable.
+
+### Gamepad focus
+When opening a modal, remember GuiService.SelectedObject, move focus to its first meaningful CTA/item when gamepad is enabled, and restore previous focus on close. Ensure Close/Back behavior works and focus does not get lost when the selected item becomes hidden or removed.
+
+### Multi-device verification matrix
+- Small phone around 375×667: no clipped headers, buttons clear of movement/jump controls, scrolling and safe-area handling work.
+- Desktop around 1920×1080: panels respect UISizeConstraint/MaxSize and do not stretch awkwardly.
+- Gamepad: D-pad/stick can reach every control, selection is visible, and Back/Close restores focus.
+Treat these as representative test cases, not a claim that all devices or viewports have been tested.

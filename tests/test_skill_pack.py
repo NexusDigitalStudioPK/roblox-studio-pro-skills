@@ -45,6 +45,7 @@ class SkillPackTests(unittest.TestCase):
             "scripts/HUDController.client.luau",
             "scripts/build_shop_ui_template.luau",
             "scripts/VFXService.luau",
+            "scripts/VFXServerBootstrap.server.luau",
             "scripts/VFXController.luau",
             "scripts/VFXClient.client.luau",
             "scripts/CutscenePlayer.luau",
@@ -87,6 +88,8 @@ class SkillPackTests(unittest.TestCase):
         self.assertIn("ALLOWED[effectId] == true", service)
         self.assertIn("local allowed", bridge)
         self.assertNotIn("FireServer", bridge)
+        self.assertIn("VFXService.Init()", (ROOT / "scripts/VFXServerBootstrap.server.luau").read_text(encoding="utf-8"))
+        self.assertIn("GuiService.ReducedMotionEnabled", (ROOT / "scripts/VFXController.luau").read_text(encoding="utf-8"))
 
     def test_cutscene_has_restore_and_cleanup_guards(self):
         text = (ROOT / "scripts/CutscenePlayer.luau").read_text(encoding="utf-8")

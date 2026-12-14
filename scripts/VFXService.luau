@@ -35,13 +35,17 @@ local function getRemote(): RemoteEvent
 	return remote
 end
 
+function VFXService.Init(): RemoteEvent
+	return getRemote()
+end
+
 function VFXService.Broadcast(effectId: string, position: Vector3, color: Color3?)
 	assert(ALLOWED[effectId] == true, "Effect ID is not allowlisted")
 	assert(finiteVector3(position), "Position must be a finite, bounded Vector3")
 	if color ~= nil then
 		assert(typeof(color) == "Color3", "Color must be a Color3")
 	end
-	getRemote():FireAllClients(effectId, position, color)
+	VFXService.Init():FireAllClients(effectId, position, color)
 end
 
 return VFXService

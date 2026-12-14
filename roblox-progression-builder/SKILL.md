@@ -1,0 +1,102 @@
+---
+name: roblox-progression-builder
+description: >
+  Designs and implements progression systems in an existing Roblox game: first-session activation,
+  core/session loops, upgrades, quests, achievements, mastery, collections, skill ranks, economy
+  pacing, unlocks, and prestige. Use whenever the user asks to improve retention or progression
+  or asks an agent to add meaningful long-term goals. Works with the growth-intelligence companion
+  and Roblox Studio Builder workflow.
+---
+
+# Roblox Progression Builder
+
+## Mandatory action rule
+
+This is an implementation skill. When the user asks to add or improve progression, inspect the live Studio project, design the best-fit loops, implement the server/data/UI changes in small phases, and playtest them. Do not stop after producing generic ideas.
+
+Read:
+- `../AGENT_EXECUTION_CONTRACT.md`
+- `https://github.com/NexusDigitalStudioPK/roblox-growth-intelligence-agent/blob/feat/roblox-concept-differentiation/docs/PROGRESSION-LOOP-PLAYBOOK.md`
+- The current game's own save/economy/round/quest scripts.
+
+## Phase 1 — Inspect the actual game
+
+Use the available Studio MCP read tools to inspect:
+- Core gameplay loop and first-session onboarding.
+- Existing currencies, earning sources, sinks, XP, levels/ranks, upgrades, loadouts, cosmetics, inventory, quests, achievements, badges, collections, rebirth/prestige, shops, and events.
+- Server scripts, modules, RemoteEvents/RemoteFunctions, player attributes/leaderstats, profile/DataStore implementation, client UI, and analytics.
+- Save schema, session locks, retry logic, and any existing product receipt handling.
+
+Create an Existing / Missing / Risk matrix. Do not assume the project is a simulator, clicker, or RPG. Do not add duplicate currencies, quest frameworks, remotes, UIs, or save systems.
+
+## Phase 2 — Design the connected player journey
+
+Choose the fewest loops that create a complete experience:
+
+1. **First-minute activation:** understand the fantasy → perform the real core action → receive clear feedback and first payoff → see the next goal.
+2. **Core loop:** player action → meaningful decision/challenge → readable feedback → earned progress/reward → new choice or variation.
+3. **Session loop:** clear start goal → a few optional milestones → meaningful round/session result → natural stopping point.
+4. **Short-term goals:** one-session achievements or small unlocks.
+5. **Medium-term goals:** multi-session projects, collection sets, specialization, quest chains, areas, or rank tiers.
+6. **Long-term goals:** mastery, difficult fair challenges, full collections, advanced content, or optional prestige.
+7. **Identity/social loops:** titles, cosmetics, personal records, teams, cooperative goals, or rivalry only where genre-fit.
+8. **Live content:** rotating challenges/events only when maintainable and never punitive for absence.
+
+Every proposed loop must create skill expression, strategy, discovery, player choice, or identity. Reject repetitive chores and stat inflation that merely extend time.
+
+## Phase 3 — Define exact progression data
+
+For every goal/objective define:
+- Stable ID and display name.
+- Triggering server-validated event.
+- Quantity/threshold and progress persistence.
+- Prerequisites and alternate paths.
+- Reward and why it is proportionate.
+- Repeat/reset/expiry policy (including UTC/timezone behavior if timed).
+- Idempotency/claim key and duplicate-request behavior.
+- UI copy, progress state, and completion feedback.
+- Analytics milestone and guardrail.
+
+Prefer data-driven definitions if the current architecture supports them. Keep configuration separate from per-player runtime state. Extend the existing profile system instead of making a parallel one.
+
+## Phase 4 — Economy and balance
+
+Map all sources/sinks and model the time-to-earn from actual reward rates. Compare casual, typical, and highly engaged player scenarios only when the game provides evidence. If data is missing, mark HYPOTHESIS/UNKNOWN; never invent a universal target.
+
+Use the companion's optional simulator if Python is actually available:
+`python -m tools.progression_intelligence.cli <actual-config.json> --output reports/progression-simulation.json`
+
+Do not use the synthetic example values as recommendations. Simulator warnings are diagnostic prompts, not automatic price-change instructions.
+
+Every upgrade must have a clear, noticeable effect and a meaningful trade-off. Preserve a viable non-paying path and a satisfying game without Robux.
+
+## Phase 5 — Implement the server-authoritative pipeline
+
+Use the existing architecture and this conceptual event flow:
+
+Validated gameplay outcome → typed server domain event → prerequisite/progress evaluation → idempotent reward transaction → existing profile save queue → client presentation update → analytics event.
+
+Server owns currency, XP, quest completion, claims, unlocks, purchases, inventory ownership, and prestige. Clients only display progress and request actions. Validate type, size, permission, distance, timing, state, cooldown, ownership, and rate limits. Never trust client-supplied reward amounts or progression claims.
+
+Do not yield inside a DataStore UpdateAsync transform. Follow the existing persistence library's locking and retry contract. Version schema changes and maintain backwards compatibility. Test retries, rejoin, concurrent claims, player leave, server shutdown, and save failure. Never test destructive migrations against production data.
+
+## Phase 6 — Build the player-facing layer
+
+Use `roblox-cartoon-ui` for quest panels, upgrade cards, progress indicators, reward reveals, and responsive HUD work. Use `roblox-custom-vfx` only for optional feedback effects. The UI may request purchases or claims but must never grant rewards or determine eligibility.
+
+## Phase 7 — Validate and prove
+
+Playtest:
+- Fresh profile and returning/legacy profile.
+- First-time and repeated milestone claim.
+- Rapid duplicate remote requests and simultaneous claims.
+- Player leaves or reconnects during a reward.
+- Invalid/oversized client payload and unmet prerequisites.
+- Mobile and desktop layouts (plus gamepad if supported).
+- DataStore failure in a safe test environment.
+
+Record source checks, playtest screenshots, console output, and remaining unknowns. Limit repair loops to three focused passes per issue. Do not claim retention or CCU improvement without measured cohorts.
+
+## Required output
+
+Show the current architecture map, selected progression loops and rationale, milestone/reward table, economy sources/sinks, implementation paths changed, save/schema impact, security checks, analytics, playtest results, and rollback path. Then give the user a clear summary of actual completed changes, not a generic roadmap.

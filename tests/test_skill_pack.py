@@ -1,0 +1,119 @@
+from __future__ import annotations
+
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class SkillPackTests(unittest.TestCase):
+    def test_every_skill_has_valid_basic_frontmatter(self):
+        skill_files = sorted(ROOT.glob("roblox-*/SKILL.md"))
+        self.assertGreaterEqual(len(skill_files), 8)
+        names = []
+        for path in skill_files:
+            text = path.read_text(encoding="utf-8")
+            self.assertTrue(text.startswith("---\n"), path)
+            match = re.search(r"^name:\s*([a-z0-9-]+)\s*$", text, re.MULTILINE)
+            desc = re.search(r"^description:\s*>", text, re.MULTILINE)
+            self.assertIsNotNone(match, path)
+            self.assertIsNotNone(desc, path)
+            names.append(match.group(1))
+            self.assertIn("AGENT_EXECUTION_CONTRACT.md", text, path)
+        self.assertEqual(len(names), len(set(names)))
+
+    def test_referenced_skill_files_exist(self):
+        required = [
+            "roblox-game-builder/SKILL.md",
+            "roblox-progression-builder/SKILL.md",
+            "roblox-gameplay-systems/SKILL.md",
+            "roblox-detailed-modeling/SKILL.md",
+            "roblox-cartoon-ui/SKILL.md",
+            "roblox-custom-vfx/SKILL.md",
+            "roblox-quality-fiver/SKILL.md",
+            "roblox-animation-rig/SKILL.md",
+            "AGENT_EXECUTION_CONTRACT.md",
+            "references/ROBLOX-GROWTH-INTEGRATION.md",
+            "scripts/verify_model.luau",
+            "scripts/audit_and_fix.luau",
+            "scripts/elevate_environment.luau",
+            "scripts/InteractiveGuide.luau",
+            "scripts/audit_ui.luau",
+            "scripts/CartoonUIFactory.luau",
+            "scripts/build_aaa_player_hud.luau",
+            "scripts/HUDController.client.luau",
+            "scripts/build_shop_ui_template.luau",
+            "scripts/VFXService.luau",
+            "scripts/VFXServerBootstrap.server.luau",
+            "scripts/VFXController.luau",
+            "scripts/VFXClient.client.luau",
+            "scripts/CutscenePlayer.luau",
+            "scripts/blender_chest_rig_anim.py",
+            "scripts/stress_test_anim.luau",
+            "scripts/build_keyframe_sequence.luau",
+            "scripts/blender_katana_generator.py",
+            "scripts/blender_export_fbx.py",
+            "scripts/blender_rig_export.py",
+            "references/blender-and-studio-pipeline.md",
+            "references/cartoon-ui-components.md",
+            "references/vfx-recipes-and-budgets.md",
+            "references/audit-playbooks.md",
+            "references/rigging-and-retargeting.md",
+        ]
+        for relative in required:
+            with self.subTest(path=relative):
+                self.assertTrue((ROOT / relative).is_file(), relative)
+
+    def test_mutating_templates_default_to_safe_mode(self):
+        environment = (ROOT / "scripts/elevate_environment.luau").read_text(encoding="utf-8")
+        hud = (ROOT / "scripts/build_aaa_player_hud.luau").read_text(encoding="utf-8")
+        shop = (ROOT / "scripts/build_shop_ui_template.luau").read_text(encoding="utf-8")
+        audit = (ROOT / "scripts/audit_and_fix.luau").read_text(encoding="utf-8")
+        self.assertIn("local APPLY_PRESET = false", environment)
+        self.assertIn("local CONFIRM_GLOBAL_LIGHTING_CHANGE = false", environment)
+        self.assertIn("local APPLY_CHANGES = false", hud)
+        self.assertIn("local APPLY_CHANGES = false", shop)
+        self.assertNotIn(".Anchored =", audit)
+        self.assertNotIn(":Destroy()", audit)
+
+    def test_builder_does_not_assign_localscript_source_at_runtime(self):
+        for path in (ROOT / "scripts").glob("*.luau"):
+            text = path.read_text(encoding="utf-8")
+            self.assertNotRegex(text, r"\bLocalScript\s*\.\s*Source\s*=")
+
+    def test_vfx_is_allowlisted_and_client_is_not_authoritative(self):
+        service = (ROOT / "scripts/VFXService.luau").read_text(encoding="utf-8")
+        bridge = (ROOT / "scripts/VFXClient.client.luau").read_text(encoding="utf-8")
+        self.assertIn("local ALLOWED", service)
+        self.assertIn("ALLOWED[effectId] == true", service)
+        self.assertIn("local allowed", bridge)
+        self.assertNotIn("FireServer", bridge)
+        self.assertIn("VFXService.Init()", (ROOT / "scripts/VFXServerBootstrap.server.luau").read_text(encoding="utf-8"))
+        self.assertIn("GuiService.ReducedMotionEnabled", (ROOT / "scripts/VFXController.luau").read_text(encoding="utf-8"))
+
+    def test_cutscene_has_restore_and_cleanup_guards(self):
+        text = (ROOT / "scripts/CutscenePlayer.luau").read_text(encoding="utf-8")
+        self.assertIn("previousSubject", text)
+        self.assertIn("previousJumpHeight", text)
+        self.assertIn("xpcall", text)
+        self.assertIn("local function cleanup()", text)
+
+    def test_blender_generators_are_non_destructive_by_default(self):
+        katana = (ROOT / "scripts/blender_katana_generator.py").read_text(encoding="utf-8")
+        chest = (ROOT / "scripts/blender_chest_rig_anim.py").read_text(encoding="utf-8")
+        for source in (katana, chest):
+            self.assertNotIn("bpy.ops.object.delete", source)
+            self.assertNotIn("clear_scene", source.lower())
+            self.assertNotIn("bpy.ops.export_scene.fbx", source)
+
+    def test_viewport_preview_does_not_clear_user_content(self):
+        source = (ROOT / "scripts/CartoonUIFactory.luau").read_text(encoding="utf-8")
+        self.assertNotIn("ClearAllChildren", source)
+        self.assertIn("CreatedByRobloxSkillUIFactory", source)
+        self.assertIn("function Factory.createWindow", source)
+        self.assertIn("function Factory.createCapButton", source)
+
+
+if __name__ == "__main__":
+    unittest.main()

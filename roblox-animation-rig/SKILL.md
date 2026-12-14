@@ -29,7 +29,6 @@ Read `../AGENT_EXECUTION_CONTRACT.md`. When asked for an animation or rig change
 
 ## Templates
 
-- `scripts/blender_chest_rig_anim.py`
 - `scripts/blender_rig_export.py`
 - `scripts/build_keyframe_sequence.luau`
 - `scripts/CutscenePlayer.luau`

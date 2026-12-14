@@ -2,6 +2,7 @@
 -- All output is local, temporary presentation. Never use this module to award gameplay outcomes.
 local TweenService = game:GetService("TweenService")
 local Debris = game:GetService("Debris")
+local GuiService = game:GetService("GuiService")
 local VFXController = {}
 
 local function impactRing(position: Vector3, color: Color3)
@@ -49,6 +50,7 @@ local function levelUpPulse(position: Vector3, color: Color3)
 end
 
 function VFXController.Play(effectId: string, position: Vector3, color: Color3?)
+	if GuiService.ReducedMotionEnabled then return end
 	if typeof(position) ~= "Vector3" then return end
 	local tint = if typeof(color) == "Color3" then color else Color3.fromRGB(255, 220, 120)
 	if effectId == "ImpactRing" or effectId == "TerritoryCaptured" then

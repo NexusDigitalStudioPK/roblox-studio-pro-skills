@@ -1,0 +1,1 @@
+The default entry point for action-oriented Studio implementation.

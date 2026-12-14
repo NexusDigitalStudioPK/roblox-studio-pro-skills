@@ -87,6 +87,10 @@ If Studio is not connected or a required tool is missing, the agent must not pre
 - Save checkpoints before substantial edits. Never publish without explicit approval.
 - Do not run global Lighting, anchoring, UI replacement, or data migration changes without inspecting their impact.
 
+## Source archive review
+
+The owner-supplied 27-file builder archive was reviewed and its useful modeling, UI, VFX, environment and animation techniques were incorporated. Unsafe global scene/GUI/physics operations were replaced with scoped, dry-run, or read-only variants. See [docs/SUPPLIED-SOURCE-PACK-REVIEW.md](docs/SUPPLIED-SOURCE-PACK-REVIEW.md) for the exact decisions.
+
 ## Source and licensing
 
 This repository includes a skill pack based on the source archive supplied by the repository owner, with safety and execution instructions revised for action-oriented use. No open-source license has been declared. Unless a license is added, default copyright applies; do not assume unrestricted redistribution outside this repository.

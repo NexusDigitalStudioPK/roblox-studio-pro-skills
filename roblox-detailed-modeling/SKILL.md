@@ -38,3 +38,35 @@ Read `../AGENT_EXECUTION_CONTRACT.md` before edits. For a user request to build 
 - `references/blender-and-studio-pipeline.md`
 
 The scripts are reference templates. Replace target names and paths from observed project data; use read-only verification first.
+
+
+## Extended modeling craft standards (reviewed from the supplied source pack)
+
+### Blueprint and silhouette
+Before creating geometry, record:
+- Intended use (Tool, Accessory, environment prop, building, vehicle, pet, or skin).
+- Observed target dimensions, rig type, attachment/grip positions, pivot, collision and expected interaction.
+- Silhouette at thumbnail/gameplay distance, secondary forms, material zones, and performance budget.
+- For a skin, the original asset's extents, pivot/PivotOffset, Tool grip, and named attachment frames.
+
+Do not assume an R15 dummy size or universal stud-to-metre conversion. Measure the actual reference in Studio and validate a low-detail import before detailing.
+
+### Shape language
+- Hero weapons should have a readable profile, taper and controlled cross-section. For a katana-like blade, a four-point ridge/diamond profile, gentle curvature (sori), tip taper, guard, collar, grip and wrap elements can create a more convincing result than a flat blade.
+- Architectural props can use layered construction: base/plinth, recessed body/panels, crown/cap, brackets, seams and fasteners. Avoid floating trim and intersections that create z-fighting.
+- Curves, bevels and smooth shading should support the intended style. Never add detail merely to increase polygon count.
+- Keep collision geometry simpler than the visible hero mesh when appropriate.
+
+### UV and surface appearance
+Use clean UV islands with suitable margins, consistent texel density, correct normal orientation, and no unintended overlaps when texture baking. Apply PBR maps through a SurfaceAppearance only when the target mesh and import pipeline support them. Verify color map color space and normal/roughness/metalness map assignments in Studio. Use material contrast intentionally (metal vs cloth/wood) rather than a single glossy material for everything.
+
+### Skin parity verification
+Compare the new asset against its original:
+- GetExtentsSize and pivot/PivotOffset.
+- Tool.Grip and attachment names/CFrames.
+- Hand alignment in actual equip animation.
+- Collision, weight/mass, and interaction behavior.
+Do not auto-weld or alter anchored/collision settings across every descendant. Inspect each assembly and use a deliberate, reversible joint plan.
+
+### Model visual gate
+Inspect at least three views where relevant: full silhouette beside the real rig/reference, three-quarter view, and grip/attachment/detail close-up. Test import, equip, collision and interaction in Play mode. Fix observed defects; do not claim quality solely from a generated mesh or source code.

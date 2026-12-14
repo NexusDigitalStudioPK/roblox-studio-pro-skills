@@ -35,3 +35,26 @@ Read `../AGENT_EXECUTION_CONTRACT.md`. Build effects in the actual place when St
 - `scripts/VFXController.luau` — client-side ModuleScript.
 - `scripts/VFXClient.client.luau` — safe allowlisted remote-to-controller bridge (to be integrated with the game's actual event IDs).
 - `references/vfx-recipes-and-budgets.md`.
+
+
+## Extended VFX design standards (reviewed from the supplied source pack)
+
+### Three-beat timing
+Every combat or reward effect should define:
+- **Wind-up / telegraph:** readable warning that matches the server's actual timing and area.
+- **Impact / peak:** short, high-contrast payoff after the server has validated the result.
+- **Fade / cleanup:** controlled fade and guaranteed destruction/return-to-pool.
+
+### Common archetypes
+Choose only the archetype that fits the feature:
+- Weapon swing: Trail between named attachments during the active swing window; brief impact sparks/shock ring.
+- Area effect: boundary telegraph using the same radius as the authoritative server attack; then impact and aftermath.
+- Reward reveal: readable anticipation, reveal burst, and optional short-lived idle effect.
+- Level-up/buff: brief pillar/aura or radial accent, never a permanent screen-obscuring effect.
+- Dash/movement: short trail with cooldown and cleanup.
+
+### Performance and accessibility
+Use temporary client-local cosmetic parts, non-colliding/non-querying objects, Debris cleanup or a bounded pool, and no live replicated gameplay-model mutation for cosmetic motion. The supplied recipes' particle counts and rates are starting heuristics only—profile the actual scene and low-end devices before adopting them. Reduce particle count/light/shadow/camera movement for constrained quality tiers. Respect GuiService.ReducedMotionEnabled and avoid white full-screen flashes or prolonged camera shake.
+
+### Cleanup proof
+Track active VFX under a dedicated folder or collection; after the longest effect lifetime plus a small buffer, verify that the effect's own instances have been removed. Do not use an unconditional workspace.VFX child-count assertion if other game systems legitimately own effects in that folder; tag or namespace the instances created by the tested feature.

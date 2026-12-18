@@ -10,7 +10,7 @@ A read-only Python CLI that collects a small, reproducible snapshot of publicly 
 
 ## Run
 
-From the repository root:
+From the `roblox-growth-intelligence-agent/` skill folder:
 
 ```bash
 python -m tools.game_intelligence.cli "https://www.roblox.com/games/PLACE_ID/slug" --output reports/game.json

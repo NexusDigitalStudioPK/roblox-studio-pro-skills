@@ -1,6 +1,6 @@
 # Roblox Studio Pro Skills
 
-A unified, action-oriented skill collection for researching, building, modifying, testing, and growing real Roblox Studio experiences. Growth intelligence and game building are maintained together in this repository; you do not need to install or synchronize a second repository.
+A unified, action-oriented skill collection for researching, building, modifying, testing, and growing real Roblox Studio experiences. This is the single repository for growth intelligence and game building; you do not need to install or synchronize a second repository.
 
 ## Start here
 

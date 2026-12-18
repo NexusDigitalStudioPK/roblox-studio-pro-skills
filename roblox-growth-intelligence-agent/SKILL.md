@@ -120,11 +120,11 @@ When the user is building a game over multiple sessions, maintain a project-spec
 
 ## Build implementation handoff — mandatory when user asks for changes
 
-This repository diagnoses and designs growth changes. The companion builder repository performs the actual Roblox Studio implementation:
+This repository diagnoses and designs growth changes. The integrated Roblox Studio Builder skill performs the actual Roblox Studio implementation:
 
 https://github.com/NexusDigitalStudioPK/roblox-studio-pro-skills
 
-Install both repositories' skill folders in the same agent skill environment. Read docs/BUILD-IMPLEMENTATION-HANDOFF.md for responsibility split, routing, required implementation packet, safety boundaries and reporting.
+Install the growth and builder skill folders from this same repository in the active agent skill environment. Read docs/BUILD-IMPLEMENTATION-HANDOFF.md for responsibility split, routing, required implementation packet, safety boundaries and reporting.
 
 **Intent routing:**
 - Research/audit/strategy request: use this growth skill and do not edit the place unless asked.
@@ -142,7 +142,7 @@ The builder must inspect the real Studio place and scripts, use the current tool
 If the active agent cannot access Studio or the relevant specialist skill, state the exact blocker and do not claim an in-game edit. Continue with a code/repository deliverable only where it is useful and label the live Studio change as BLOCKED.
 
 ### Specialist-skill discovery rule
-The builder repo is separate from this repository. Do not assume a path such as ./roblox-game-builder/SKILL.md exists relative to the growth skill's own folder. When the task is routed to a builder skill, search the active agent's installed skill registry/catalog for the exact skill name (roblox-game-builder, roblox-gameplay-systems, roblox-progression-builder, etc.) and load that skill using the environment's documented skill mechanism. If the active agent has no skill loader, inspect its configured skill roots or use the companion repository's documented skill file only if repository access is actually available. Never claim a skill was loaded when it was not. If it cannot be accessed, state the blocker and still provide the concrete implementation handoff packet; do not ask the user to repeat the same request.
+All builder and growth skills are maintained in this same repository. Do not assume a path such as ./roblox-game-builder/SKILL.md exists relative to the growth skill's own folder. When the task is routed to a builder skill, search the active agent's installed skill registry/catalog for the exact skill name (roblox-game-builder, roblox-gameplay-systems, roblox-progression-builder, etc.) and load that skill using the environment's documented skill mechanism. If the active agent has no skill loader, inspect its configured skill roots or use the companion repository's documented skill file only if repository access is actually available. Never claim a skill was loaded when it was not. If it cannot be accessed, state the blocker and still provide the concrete implementation handoff packet; do not ask the user to repeat the same request.
 
 ## Mandatory execution runbook
 For any substantive game audit, growth strategy, or analytics task, follow `workflows/GROWTH-OPERATOR-RUNBOOK.md` in order. Do not skip directly to recommendations. The report must distinguish what was directly observed from what is inferred.

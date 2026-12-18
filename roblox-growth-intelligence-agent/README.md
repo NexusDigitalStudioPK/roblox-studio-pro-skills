@@ -1,74 +1,47 @@
-# Roblox Growth Intelligence Agent
+# Roblox Growth Intelligence (Integrated Skill)
 
-A research-driven Agent Skill for analyzing Roblox discovery, player behavior, retention, monetization, and growth. This is an operating procedure, not an algorithm hack.
+This skill is part of the single **Roblox Studio Pro Skills** repository. It handles evidence-led game research, concept differentiation, public experience audits, Creator Analytics interpretation, onboarding/retention diagnosis, progression architecture, economy pacing and experiment design.
 
-## What it does
-- Research current Roblox Creator Hub docs and staff announcements.
-- Separate facts, research, observations, hypotheses and unknowns.
-- Audit game pages, competitors, packaging, onboarding and progression.
-- Validate original game concepts, memorable identity, authentic creative assets, and organic launch proof.
-- Design and implement genre-fit progression loops, reward pacing, mastery, quests, and safe progression analytics.
-- Diagnose Creator Analytics by acquisition source and cohort.
-- Prioritize fixes and create measurable experiments.
-- Evaluate results and update the backlog.
+## Load the skill
 
-## BloxBot setup
+Install this folder as the `roblox-growth-intelligence-agent` skill. For actual Studio implementation, also install the sibling skill folders from this same repository:
 
-BloxBot uses a persistent **Instructions** feature and the official Roblox Studio MCP. It does not automatically execute a generic repository `SKILL.md` or the Python collector. For BloxBot, open `BLOXBOT-INSTRUCTIONS.md` and paste its full contents into BloxBot's Instructions setting. The instructions deliberately use only tools available in the active BloxBot session and explain when to stop if a capability is unavailable.
+- `roblox-game-builder` — inspect, plan, implement, playtest, repair and report.
+- `roblox-gameplay-systems` — rounds, territory, combat, score, matchmaking and reward flow.
+- `roblox-progression-builder` — first-session activation, progression, quests, upgrades and economy.
+- `roblox-cartoon-ui`, `roblox-custom-vfx`, `roblox-detailed-modeling`, `roblox-animation-rig`, `roblox-quality-fiver` — specialist presentation and QA skills.
 
-## Install
-Copy this repository's skill files into your agent's configured skills directory. For actual in-game implementation, also install the companion builder repository https://github.com/NexusDigitalStudioPK/roblox-studio-pro-skills beside it in the same skill environment. The growth agent handles research, diagnosis and experiment design; roblox-game-builder plus the relevant specialist skill handles the real Studio edits and tests. Do not overwrite one repo with the other. Example growth path: .claude/skills/roblox-growth-intelligence-agent/ . Use your agent's configured skills directory.
+When implementation is requested, do not stop at advice: produce the evidence-to-build handoff, load local builder/specialist skills, inspect the actual Studio place, implement the scoped change and playtest it. Follow `../AGENT_EXECUTION_CONTRACT.md`.
 
-## Invoke
-- Audit this experience: [URL].
-- Analyze these Creator Analytics screenshots.
-- Research competitors and identify a differentiated game concept.
-- Diagnose first-play bounce and D1 retention.
-- Create a 30-day experiment backlog.
-- Implement this recommendation in my open Roblox Studio game using the companion builder skills.
+## Core references
 
-## Files
-- SKILL.md: mandatory operating instructions
-- docs/ROBLOX-DISCOVERY-MODEL.md: dated platform model
-- docs/ORIGINAL-GAME-CONCEPT.md: differentiation, identity, authentic creative, and organic launch validation
-- docs/PROGRESSION-LOOP-PLAYBOOK.md: layered progression architecture and practical agent implementation directive
-- docs/BUILD-IMPLEMENTATION-HANDOFF.md: required handoff from growth diagnosis to live Studio builder
-- docs/RESEARCH-BASIS.md: paper bibliography and synthesis
-- docs/SOURCE-QUALITY.md: evidence hierarchy
-- workflows/: audit, analytics and experiments
-- templates/: audit and experiment templates
-- tools/game_intelligence/: read-only public experience snapshot CLI
-- tools/progression_intelligence/: zero-dependency progression-economy pacing simulator (assumptions only, not player analytics)
-- templates/progression-economy.example.json: clearly labelled synthetic input example
-- docs/GAME-INTELLIGENCE-MODULE.md: collector contract, limitations and agent procedure
-- tests/: parser tests
+- `SKILL.md` — mandatory growth operator process and routing.
+- `workflows/GROWTH-OPERATOR-RUNBOOK.md` — full audit/research/diagnosis sequence.
+- `docs/ROBLOX-DISCOVERY-MODEL.md` — Roblox discovery and metric definitions.
+- `docs/SOURCE-QUALITY.md` and `docs/RESEARCH-BASIS.md` — evidence hierarchy and research transfer limits.
+- `docs/PROGRESSION-LOOP-PLAYBOOK.md` — progression architecture and implementation guidance.
+- `docs/BUILD-IMPLEMENTATION-HANDOFF.md` — required growth-to-Studio handoff.
+- `workflows/` — audit, analytics and experimentation procedures.
+- `templates/` — audit, experiment and economy input templates.
+- `tools/game_intelligence/` — read-only public experience metadata collector.
+- `tools/progression_intelligence/` — zero-dependency economy pacing simulator.
 
-## Progression economy simulator
+## Python tools
 
-Use only after inspecting the game's actual reward rates, recurring currency sinks, session durations, and milestone costs. The example template contains synthetic placeholders and is not a balance recommendation.
+Python 3.10+ is required. Both tools have no third-party runtime dependencies. Run from this folder:
 
-    python -m tools.progression_intelligence.cli templates/progression-economy.example.json --output reports/progression-simulation.json
+```bash
+python -m unittest discover -s tests -v
+python -m tools.game_intelligence.cli "https://www.roblox.com/games/PLACE_ID/slug" --output reports/game.json
+python -m tools.progression_intelligence.cli templates/progression-economy.example.json --output reports/progression-simulation.json
+```
 
-Run the tests with:
+The economy template contains synthetic placeholders. Replace them with observed game inputs before interpreting results. Public metadata is not private Creator Analytics.
 
-    python -m unittest discover -s tests -v
+## BloxBot
 
-The simulator is a planning aid that calculates time-to-afford estimates from supplied assumptions. It supports an optional starting balance. It does not predict retention, fun, player behavior, monetization, or discovery.
+For BloxBot's persistent Instructions setting, use `BLOXBOT-INSTRUCTIONS.md`. It directs BloxBot to inspect the connected Studio project, use only tools exposed in its session and report blockers honestly.
 
-## Limits
-Roblox's private ranking implementation is not public. Public game pages do not expose private analytics. Academic studies from mobile games, MMOs and other platforms are hypotheses, not Roblox-specific causal proof. Verify official docs on every task.
+## Budget and safety
 
-## Key sources
-- https://create.roblox.com/docs/discovery
-- https://create.roblox.com/docs/discovery-faq
-- https://create.roblox.com/docs/production/analytics
-- https://create.roblox.com/docs/production/analytics/acquisition
-- https://about.roblox.com/publications/solving-content-gap-roblox-game-recommendations-llm-based-profile-generation-reranking
-
-MIT License.
-
-## Operating runbook
-For substantive work, the agent must execute `workflows/GROWTH-OPERATOR-RUNBOOK.md` rather than jumping to generic advice. It covers source validation, player promise, packaging, first-session observation, core loop, progression, social systems, monetization, cohort attribution, bottleneck selection, experiments and post-test learning.
-
-## Current research notes
-The discovery reference is dated and includes current RFY attribution clarifications. The research basis distinguishes Roblox-specific evidence from peer-reviewed studies on other game contexts. Research outside Roblox is used to generate hypotheses, never to claim access to Roblox's private ranking formula.
+Use the repository's $0 / 0 Robux default. No bots, fake visits, click farms, paid assets, plugins, advertisements or services. No publishing, destructive replacements, live data migrations or live monetization changes without explicit approval.

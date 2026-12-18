@@ -1,15 +1,8 @@
 # Growth Agent → Roblox Studio Builder Handoff
 
-## Two agents, one workflow
+## One repository, integrated workflow
 
-Install both repositories' skill folders in the same agent skills directory:
-
-- Growth, discovery, analytics, monetization and progression design:
-  https://github.com/NexusDigitalStudioPK/roblox-growth-intelligence-agent
-- Live Roblox Studio building, gameplay systems, UI, VFX, models, animation and QA:
-  https://github.com/NexusDigitalStudioPK/roblox-studio-pro-skills
-
-Do not overwrite one repository with the other. They are complementary.
+All growth, discovery, analytics, progression design, Studio implementation, gameplay, UI, VFX, modeling, animation and QA skills now live in this single `roblox-studio-pro-skills` repository. Install the relevant skill folders from this repository into the active agent skill environment. There is no second repository to install or synchronize.
 
 ## Responsibility split
 

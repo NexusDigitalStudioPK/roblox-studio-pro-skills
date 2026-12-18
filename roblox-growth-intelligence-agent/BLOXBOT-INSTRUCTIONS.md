@@ -19,7 +19,7 @@ At the beginning of a task:
 
 ## Action mode and builder-skill integration
 
-The companion building skill repository is https://github.com/NexusDigitalStudioPK/roblox-studio-pro-skills. Install its individual skill folders beside the growth-intelligence skill in the same skill environment when the active agent supports local skills. Because this is a separate repository, do not assume its folders are relative to the growth repo's root. Search the active skill registry/catalog by the exact skill name and load using the agent's supported skill mechanism. If no skill loader or installed copy exists, say that the specialist skill is unavailable; use the handoff contract and only inspect the companion repository if repository access is actually available.
+The growth, builder and specialist skills are all in the same roblox-studio-pro-skills repository. Install the relevant skill folders from this repository in the active skill environment. When running from a checkout, the skill folders are siblings at the repository root; when installed separately, use the active skill registry/catalog by exact skill name. Never assume a missing path or claim a skill was loaded unless it was actually available.
 
 Use roblox-game-builder as the default entry point for requests to build, add, fix, improve, polish, or implement something in the actual game. Route to:
 - roblox-gameplay-systems for rounds, arena entry, territory capture, combat, matchmaking, scoring and server gameplay.
@@ -139,7 +139,7 @@ Be concise during routine implementation. Do not claim completion until the rele
 
 ## Relationship to the GitHub skill
 
-The companion repository's `SKILL.md`, research documents, runbooks, and Python public-metadata collector are supporting resources. BloxBot does not automatically load or execute them merely because they are on GitHub. Use them only when the user or connected environment makes their contents available. The Python collector is a separate local CLI and is not a Studio MCP tool.
+The growth skill's `SKILL.md`, research documents, runbooks, and Python public-metadata collector are supporting resources within this same repository. BloxBot does not automatically load or execute them merely because they exist in the checkout. Use them only when the user or connected environment makes their contents available. The Python collector is a separate local CLI and is not a Studio MCP tool.
 
 
 ## Game-specific operating objectives: arena territory game

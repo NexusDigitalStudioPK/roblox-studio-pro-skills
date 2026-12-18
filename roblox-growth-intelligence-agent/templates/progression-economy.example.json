@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "game_name": "ILLUSTRATIVE ONLY - replace with your actual experience",
+  "currency_name": "Coins",
+  "starting_balance": 0,
+  "evidence": {
+    "type": "HYPOTHESIS",
+    "description": "Synthetic placeholder values to demonstrate the input format. Do not use these values as recommended prices, rates, or target pacing."
+  },
+  "scenarios": [
+    {
+      "name": "casual-placeholder",
+      "currency_earned_per_hour": 100,
+      "recurring_currency_spent_per_hour": 10,
+      "average_session_minutes": 20,
+      "sessions_per_week": 3
+    },
+    {
+      "name": "regular-placeholder",
+      "currency_earned_per_hour": 250,
+      "recurring_currency_spent_per_hour": 15,
+      "average_session_minutes": 35,
+      "sessions_per_week": 6
+    }
+  ],
+  "milestones": [
+    {"id": "first_upgrade", "name": "First upgrade - replace with an actual game milestone", "track": "main", "cost": 60},
+    {"id": "first_specialization", "name": "First specialization - replace with an actual game milestone", "track": "main", "cost": 180},
+    {"id": "cosmetic_collection", "name": "Cosmetic collection target - replace with an actual game milestone", "track": "collection", "cost": 400}
+  ],
+  "guardrails": {
+    "first_milestone_max_sessions": 1,
+    "max_stage_time_multiple": 3
+  }
+}

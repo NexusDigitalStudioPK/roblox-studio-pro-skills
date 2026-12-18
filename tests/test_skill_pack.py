@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class SkillPackTests(unittest.TestCase):
     def test_every_skill_has_valid_basic_frontmatter(self):
         skill_files = sorted(ROOT.glob("roblox-*/SKILL.md"))
-        self.assertGreaterEqual(len(skill_files), 8)
+        self.assertGreaterEqual(len(skill_files), 9)
         names = []
         for path in skill_files:
             text = path.read_text(encoding="utf-8")
@@ -26,6 +26,14 @@ class SkillPackTests(unittest.TestCase):
     def test_referenced_skill_files_exist(self):
         required = [
             "roblox-game-builder/SKILL.md",
+            "roblox-growth-intelligence-agent/SKILL.md",
+            "roblox-growth-intelligence-agent/docs/BUILD-IMPLEMENTATION-HANDOFF.md",
+            "roblox-growth-intelligence-agent/docs/PROGRESSION-LOOP-PLAYBOOK.md",
+            "roblox-growth-intelligence-agent/workflows/GROWTH-OPERATOR-RUNBOOK.md",
+            "roblox-growth-intelligence-agent/tools/game_intelligence/collector.py",
+            "roblox-growth-intelligence-agent/tools/progression_intelligence/economy.py",
+            "roblox-growth-intelligence-agent/templates/game-audit.md",
+            "roblox-growth-intelligence-agent/templates/experiment-log.csv",
             "roblox-progression-builder/SKILL.md",
             "roblox-gameplay-systems/SKILL.md",
             "roblox-detailed-modeling/SKILL.md",
@@ -64,6 +72,13 @@ class SkillPackTests(unittest.TestCase):
         for relative in required:
             with self.subTest(path=relative):
                 self.assertTrue((ROOT / relative).is_file(), relative)
+
+    def test_growth_skill_routes_to_local_builder(self):
+        growth = (ROOT / "roblox-growth-intelligence-agent/SKILL.md").read_text(encoding="utf-8")
+        builder = (ROOT / "roblox-game-builder/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("../roblox-game-builder/SKILL.md", growth)
+        self.assertIn("../roblox-growth-intelligence-agent/SKILL.md", builder)
+        self.assertNotIn("github.com/NexusDigitalStudioPK/roblox-growth-intelligence-agent", growth)
 
     def test_mutating_templates_default_to_safe_mode(self):
         environment = (ROOT / "scripts/elevate_environment.luau").read_text(encoding="utf-8")

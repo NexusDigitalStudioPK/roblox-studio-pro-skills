@@ -1,57 +1,53 @@
 # Roblox Studio Pro Skills
 
-A practical, action-oriented skill collection for building, modifying, testing, and polishing real Roblox Studio experiences. It combines the uploaded modeling/UI/VFX/quality/animation skill pack with a game-builder orchestrator and a progression implementation skill.
+A unified, action-oriented skill collection for researching, building, modifying, testing, and growing real Roblox Studio experiences. This is the single repository for growth intelligence and game building; you do not need to install or synchronize a second repository.
 
 ## Start here
 
-**Use `roblox-game-builder/SKILL.md` as the default entry point whenever the user asks to build, add, fix, improve, or implement something in an existing Roblox game.**
+**For requests to build, add, fix, improve, or implement an existing Roblox game, start with `roblox-game-builder/SKILL.md`.**
 
-The orchestrator:
-- Inspects the actual open Studio place before editing.
-- Discovers the tool surface and uses the correct `studio_id`.
-- Routes the work to the right domain skill.
-- Makes real Studio edits when tools are available.
-- Tests the change in Play mode, inspects screenshots/console output, and repairs observed defects.
-- Saves a place version but never publishes without explicit approval.
+For growth research (concept, discovery, competitor analysis, analytics, retention, economy, and experiments), start with `roblox-growth-intelligence-agent/SKILL.md`. When implementation is requested, the growth skill hands its prioritized recommendation to the builder and specialist skills.
 
-Read `AGENT_EXECUTION_CONTRACT.md` before running any skill. It defines safe edits, approvals, persistence, tool discovery, and completion reporting.
+Read `AGENT_EXECUTION_CONTRACT.md` before Studio edits. It defines tool discovery, `studio_id` use, safe edits, approval boundaries, persistence, playtesting, and completion reporting.
 
 ## Skills included
 
 | Skill | Focus |
 |---|---|
-| `roblox-game-builder` | Main action orchestrator: inspect → plan → edit → playtest → verify |
-| `roblox-progression-builder` | First-session activation, core loops, upgrades, quests, mastery, economy, progression implementation |
-| `roblox-gameplay-systems` | Round lifecycle, territory capture, combat, scoring, rewards and server/client gameplay systems |
-| `roblox-gameplay-systems` | Round lifecycle, territory capture, combat, scoring, rewards, server/client gameplay systems |
-| `roblox-detailed-modeling` | 3D props, weapons, skins, buildings, pets, vehicles, Blender/Studio workflow |
-| `roblox-cartoon-ui` | HUDs, shops, inventory, quest panels, responsive UI, gamepad/accessibility |
-| `roblox-custom-vfx` | Server-triggered/client-rendered VFX, telegraphs, impacts, auras, cleanup/performance |
+| `roblox-growth-intelligence-agent` | Concept research, discovery, competitor audits, Creator Analytics, retention, experiments and growth prioritization |
+| `roblox-game-builder` | Main Studio implementation orchestrator: inspect → plan → edit → playtest → verify |
+| `roblox-progression-builder` | First-session activation, core loops, upgrades, quests, mastery, collections, economy and progression |
+| `roblox-gameplay-systems` | Round lifecycle, territory capture, combat, matchmaking, scoring, rewards and server/client gameplay |
+| `roblox-detailed-modeling` | 3D props, weapons, skins, buildings, pets, vehicles and Blender/Studio workflow |
+| `roblox-cartoon-ui` | HUDs, shops, inventory, quest panels, responsive UI and accessibility |
+| `roblox-custom-vfx` | Server-triggered/client-rendered VFX, telegraphs, impacts, auras, cleanup and performance |
 | `roblox-quality-fiver` | Read-only audit, environment polish, geometry/material/lighting verification |
-| `roblox-animation-rig` | R6/R15/prop rigging, animation, retargeting, cutscenes, stress tests |
+| `roblox-animation-rig` | R6/R15/prop rigging, animation, retargeting, cutscenes and stress tests |
 
-## Companion growth agent
+## One integrated workflow
 
-For strategy and analytics, install the companion repository in the same skill environment:
+1. **Understand the game and player problem.** Use the growth skill's runbook, current Roblox Creator Hub sources, public game evidence and owner-provided analytics. Label facts, observations, research, hypotheses and unknowns.
+2. **Prioritize a measurable change.** State the player friction, intended behavior, evidence, expected outcome, primary metric, guardrail, effort, risk and rollback.
+3. **Inspect the live Studio place.** The builder verifies the actual DataModel, scripts, persistence, UI, remotes, current behavior and target `studio_id`.
+4. **Implement the change.** Route to gameplay, progression, UI, VFX, modeling, animation or QA specialists. Make the smallest reversible change that addresses the bottleneck.
+5. **Playtest and repair.** Exercise the actual feature, inspect screenshots and console output, repair observed defects and report what was verified.
+6. **Measure and learn.** Compare valid cohorts and guardrails. Never claim a retention, CCU, discovery, revenue or conversion lift without measured evidence.
 
-**[NexusDigitalStudioPK/roblox-growth-intelligence-agent](https://github.com/NexusDigitalStudioPK/roblox-growth-intelligence-agent)**
+A growth recommendation is not an implementation. When the user explicitly requests a build/change and Studio tools are connected, the agent must act rather than stop at generic advice. When Studio is unavailable, report the exact blocker and do not claim the live game changed.
 
-The growth agent diagnoses concept, discovery, onboarding, retention, monetization, progression, and experiments. This builder repository turns those findings into actual changes in the open Studio place.
+## Integrated growth tools and references
 
-Recommended combined workflow:
-1. Growth agent identifies the player problem and prioritized changes.
-2. `roblox-game-builder` converts the chosen change into an exact Studio implementation.
-3. `roblox-progression-builder` or a specialist skill creates the server/client/data/UI changes.
-4. Studio playtests verify the behavior; measured analytics later determine whether the change helped.
+The integrated growth skill includes a read-only public experience collector in `roblox-growth-intelligence-agent/tools/game_intelligence/`, a zero-dependency progression economy simulator in `roblox-growth-intelligence-agent/tools/progression_intelligence/`, discovery/research references, audit/analytics/experiment workflows, templates, and BloxBot persistent instructions.
 
-Do not stop at a growth report when the user has asked for implementation and Studio tools are connected.
+Run Python utilities from the growth skill folder, not the repository root. They require Python 3.10+ and no third-party runtime packages. Public metadata is not private Creator Analytics; simulation results depend entirely on supplied assumptions.
 
 ## Install
 
-Keep each skill folder intact in your agent's configured skills directory. Example layout:
+Keep the skill folders intact in your agent's configured skills directory:
 
 ```text
 skills/
+  roblox-growth-intelligence-agent/SKILL.md
   roblox-game-builder/SKILL.md
   roblox-progression-builder/SKILL.md
   roblox-gameplay-systems/SKILL.md
@@ -62,46 +58,40 @@ skills/
   roblox-animation-rig/SKILL.md
 ```
 
-Install the growth agent from its own repository beside these folders. The user can invoke the orchestrator with requests such as:
-- "Inspect my open game and fix the broken round-start flow."
-- "Add the best genre-fit progression loops to this game and implement them."
-- "Improve the shop UI, wire it to the real inventory, and test mobile."
-- "Add a combat telegraph VFX that only plays after the server validates the attack."
-- "Audit my map, fix the top three safe environment issues, and show before/after proof."
+An agent that supports a skill registry should load skills from its configured skill roots. Do not assume a sibling path exists after skill folders have been installed separately.
 
 ## Studio MCP connection
 
-The skills use the official Roblox Studio MCP when it is available. Enable it in Studio under Assistant → … → Manage MCP Servers → Enable Studio as MCP server. Each Studio tool call must target the correct studio instance.
+Enable the official Roblox Studio MCP in Studio under Assistant → … → Manage MCP Servers → Enable Studio as MCP server. Each Studio operation must target the correct returned Studio instance.
 
-Official setup and tool reference: https://create.roblox.com/docs/studio/mcp
+Official setup: https://create.roblox.com/docs/studio/mcp
 
-If Studio is not connected or a required tool is missing, the agent must not pretend to have changed the game. It should still provide exact repository code/paths and state the live-game blocker.
+If Studio is not connected or a required tool is missing, do not pretend to have changed the game. Provide exact repository code/paths and state the live-game blocker.
 
-## Safety and budget
+## Safety and $0 budget
 
 - Default development/asset/marketing budget: **$0 / 0 Robux**.
-- No fake visits, bots, click farms, paid assets, paid plugins, or advertising spend.
+- No fake visits, bots, click farms, paid assets/plugins, ads or services.
 - Preserve the current game's architecture and player data.
-- Server owns rewards, damage, inventory, purchases, and progression; clients only request/display.
+- Server owns rewards, damage, inventory, purchases and progression; clients only request/display.
 - Scripts under `scripts/` are reviewed starter templates, not blind commands.
 - Save checkpoints before substantial edits. Never publish without explicit approval.
-- Do not run global Lighting, anchoring, UI replacement, or data migration changes without inspecting their impact.
+- Do not run global Lighting, anchoring, UI replacement or data migration changes without inspecting impact.
+- No guaranteed growth, virality, CCU, retention, Home placement or revenue claims.
 
-## Source archive review
+## Source archive review and license scope
 
-The owner-supplied 27-file builder archive was reviewed and its useful modeling, UI, VFX, environment and animation techniques were incorporated. Unsafe global scene/GUI/physics operations were replaced with scoped, dry-run, or read-only variants. See [docs/SUPPLIED-SOURCE-PACK-REVIEW.md](docs/SUPPLIED-SOURCE-PACK-REVIEW.md) for the exact decisions.
+The owner-supplied 27-file builder archive was reviewed; useful modeling, UI, VFX, environment and animation techniques were incorporated. Unsafe global scene/GUI/physics operations were replaced with scoped, dry-run or read-only variants. See `docs/SUPPLIED-SOURCE-PACK-REVIEW.md`.
 
-## Source and licensing
-
-This repository includes a skill pack based on the source archive supplied by the repository owner, with safety and execution instructions revised for action-oriented use. No open-source license has been declared. Unless a license is added, default copyright applies; do not assume unrestricted redistribution outside this repository.
+The original growth toolkit is included under `roblox-growth-intelligence-agent/`. Its nested `LICENSE` applies to files in that growth skill folder. No blanket open-source license is declared for the rest of this repository.
 
 ## Quality checks
 
-Run the repository checks with:
+Run from the repository root:
 
 ```bash
 python -m unittest discover -s tests -v
-python -m compileall -q .
+python -m compileall -q scripts roblox-growth-intelligence-agent/tools
 ```
 
-Luau scripts must still be validated in Roblox Studio. Python compilation is not a substitute for Blender or Studio runtime tests.
+Luau scripts still require Roblox Studio validation. Blender scripts still require Blender execution; Python compilation alone does not validate Blender runtime behavior.

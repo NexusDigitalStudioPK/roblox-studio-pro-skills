@@ -16,7 +16,7 @@ This is an implementation skill. When the user asks to add or improve progressio
 
 Read:
 - `../AGENT_EXECUTION_CONTRACT.md`
-- `https://github.com/NexusDigitalStudioPK/roblox-growth-intelligence-agent/blob/feat/roblox-concept-differentiation/docs/PROGRESSION-LOOP-PLAYBOOK.md`
+- `../roblox-growth-intelligence-agent/docs/PROGRESSION-LOOP-PLAYBOOK.md`
 - The current game's own save/economy/round/quest scripts.
 
 ## Phase 1 — Inspect the actual game
@@ -63,8 +63,8 @@ Prefer data-driven definitions if the current architecture supports them. Keep c
 
 Map all sources/sinks and model the time-to-earn from actual reward rates. Compare casual, typical, and highly engaged player scenarios only when the game provides evidence. If data is missing, mark HYPOTHESIS/UNKNOWN; never invent a universal target.
 
-Use the companion's optional simulator if Python is actually available:
-`python -m tools.progression_intelligence.cli <actual-config.json> --output reports/progression-simulation.json`
+Use the integrated growth skill's optional simulator if Python is actually available (run it from the growth skill folder):
+`cd roblox-growth-intelligence-agent && python -m tools.progression_intelligence.cli <actual-config.json> --output reports/progression-simulation.json`
 
 Do not use the synthetic example values as recommendations. Simulator warnings are diagnostic prompts, not automatic price-change instructions.
 

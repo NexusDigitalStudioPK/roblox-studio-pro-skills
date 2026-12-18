@@ -1,6 +1,7 @@
 ---
 name: roblox-growth-intelligence-agent
-description: Research, audit, diagnose, and systematically improve Roblox experiences for discovery, retention, analytics, experiments, and sustainable growth.
+description: >
+  Research, audit, diagnose, and systematically improve Roblox experiences for discovery, retention, analytics, experiments, and sustainable growth.
 ---
 
 # Roblox Growth Intelligence Agent

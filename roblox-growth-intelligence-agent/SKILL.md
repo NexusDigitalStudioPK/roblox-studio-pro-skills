@@ -118,31 +118,30 @@ Do not merely mention these files; use their procedures and populate their templ
 When the user is building a game over multiple sessions, maintain a project-specific evidence ledger, current baseline, experiment backlog, decisions, and update history in the user's chosen project files/repository. Never overwrite existing work without inspecting it. Preserve historical baselines and annotate platform metric-definition changes. If no persistence destination is authorized, provide copyable artifacts and state that they are not saved.
 
 
-## Build implementation handoff — mandatory when user asks for changes
+## Build implementation handoff — mandatory when the user asks for changes
 
-This repository diagnoses and designs growth changes. The integrated Roblox Studio Builder skill performs the actual Roblox Studio implementation:
+This repository contains both the Growth Intelligence skill and the Roblox Studio Builder/specialist skills. There is no companion-repository dependency.
 
-https://github.com/NexusDigitalStudioPK/roblox-studio-pro-skills
-
-Install the growth and builder skill folders from this same repository in the active agent skill environment. Read docs/BUILD-IMPLEMENTATION-HANDOFF.md for responsibility split, routing, required implementation packet, safety boundaries and reporting.
+Read `../AGENT_EXECUTION_CONTRACT.md` before Studio edits. Read `docs/BUILD-IMPLEMENTATION-HANDOFF.md` for the responsibility split, routing, required implementation packet, safety boundaries and reporting.
 
 **Intent routing:**
-- Research/audit/strategy request: use this growth skill and do not edit the place unless asked.
-- Explicit request to build, add, fix, improve or implement a feature: do not stop at recommendations. Route to roblox-game-builder/SKILL.md, then load the relevant specialist:
-  - roblox-gameplay-systems for rounds, territory capture, combat, matchmaking, score and game mechanics.
-  - roblox-progression-builder for onboarding, upgrades, quests, economy, mastery, unlocks and prestige.
-  - roblox-cartoon-ui for HUD, shop, inventory and quest presentation.
-  - roblox-custom-vfx for cosmetic feedback after server validation.
-  - roblox-detailed-modeling for 3D assets and skins.
-  - roblox-animation-rig for rigs, animation and cutscenes.
-  - roblox-quality-fiver for map/environment audit and polish.
+- Research, audit, concept, analytics or growth-strategy request: use this skill and its runbook; do not edit the place unless asked.
+- Explicit request to build, add, fix, improve or implement: load `../roblox-game-builder/SKILL.md`, then the relevant local specialist skills:
+  - `../roblox-gameplay-systems/SKILL.md` for rounds, territory capture, combat, matchmaking, score and game mechanics.
+  - `../roblox-progression-builder/SKILL.md` for onboarding, upgrades, quests, economy, mastery, unlocks and prestige.
+  - `../roblox-cartoon-ui/SKILL.md` for HUD, shop, inventory and quest presentation.
+  - `../roblox-custom-vfx/SKILL.md` for cosmetic feedback after server validation.
+  - `../roblox-detailed-modeling/SKILL.md` for 3D assets and skins.
+  - `../roblox-animation-rig/SKILL.md` for rigs, animation and cutscenes.
+  - `../roblox-quality-fiver/SKILL.md` for map/environment audit and polish.
 
-The builder must inspect the real Studio place and scripts, use the current tool schemas and correct studio_id, implement the requested scoped change, playtest it, inspect output/screenshots, repair observed defects and report exact paths changed. The explicit user request authorizes small reversible in-scope changes after inspection. It does not authorize publishing, destructive mass edits, live data resets/migrations, live monetization changes, paid actions or broad replacements; seek approval for those.
+The builder must inspect the real Studio place and scripts, use current tool schemas and the correct `studio_id`, implement the requested scoped change, playtest it, inspect output/screenshots, repair observed defects and report exact paths changed. The explicit user request authorizes small reversible in-scope changes after inspection. It does not authorize publishing, destructive mass edits, live data resets/migrations, live monetization changes or paid actions; seek approval for those.
 
-If the active agent cannot access Studio or the relevant specialist skill, state the exact blocker and do not claim an in-game edit. Continue with a code/repository deliverable only where it is useful and label the live Studio change as BLOCKED.
+If the active agent cannot access Studio or a required specialist skill, state the exact blocker and do not claim an in-game edit. Continue with a concrete code/repository deliverable where useful and label the live Studio change as BLOCKED.
 
 ### Specialist-skill discovery rule
-All builder and growth skills are maintained in this same repository. Do not assume a path such as ./roblox-game-builder/SKILL.md exists relative to the growth skill's own folder. When the task is routed to a builder skill, search the active agent's installed skill registry/catalog for the exact skill name (roblox-game-builder, roblox-gameplay-systems, roblox-progression-builder, etc.) and load that skill using the environment's documented skill mechanism. If the active agent has no skill loader, inspect its configured skill roots or use the companion repository's documented skill file only if repository access is actually available. Never claim a skill was loaded when it was not. If it cannot be accessed, state the blocker and still provide the concrete implementation handoff packet; do not ask the user to repeat the same request.
+
+All growth and builder skills are maintained in this repository. When operating from an installed skill environment, use its skill registry/catalog to load the exact skill by name. When operating directly from a checkout, the skill folders are siblings at the repository root. Never claim a skill was loaded when it was not.
 
 ## Mandatory execution runbook
 For any substantive game audit, growth strategy, or analytics task, follow `workflows/GROWTH-OPERATOR-RUNBOOK.md` in order. Do not skip directly to recommendations. The report must distinguish what was directly observed from what is inferred.

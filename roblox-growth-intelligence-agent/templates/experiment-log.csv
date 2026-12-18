@@ -1,0 +1,2 @@
+id,priority,date,owner,experience_version,problem,evidence,hypothesis,cohort,acquisition_source,control,treatment,primary_metric,baseline,guardrail_metric,decision_rule,duration_or_sample_rationale,result,effect_size,uncertainty,guardrail_result,decision,next_action,status
+EXP-001,P1,,,,,,,,,,,,,,,,,,,,,Not started

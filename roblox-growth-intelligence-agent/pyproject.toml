@@ -1,0 +1,14 @@
+[project]
+name = "roblox-game-intelligence"
+version = "1.0.0"
+description = "Research and decision-support toolkit for Roblox game growth, progression, and monetization"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+roblox-game-intel = "tools.game_intelligence.cli:main"
+roblox-progression-sim = "tools.progression_intelligence.cli:main"
+
+[tool.setuptools]
+packages = ["tools", "tools.game_intelligence", "tools.progression_intelligence"]

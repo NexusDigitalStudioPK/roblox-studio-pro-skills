@@ -36,6 +36,10 @@ Load only the skills required by the inspected task; combine them when the imple
 
 Do not load every skill for every request. If a change spans multiple domains, identify dependencies and execute in order (for example: inspect combat/character state → implement server-authoritative ability and hit resolution → add animation → add client-only VFX → wire input/UI → playtest).
 
+## Template-first planning
+
+For every substantive implementation, copy and complete `../templates/FEATURE-IMPLEMENTATION-PLAN.md` using inspected paths and evidence before editing. Use `../templates/REMOTE-CONTRACT.md` for new or changed client/server requests, `../templates/DATA-SCHEMA-MIGRATION.md` for profile changes, and `../templates/QA-TEST-MATRIX.csv` for regression tests. Finish with `../templates/CHANGE-REPORT.md`. Do not fill templates with guesses; mark unknowns and blocked checks explicitly.
+
 ## Mandatory workflow
 
 1. Read the user's requested outcome and constraints. Preserve existing names, game fantasy, architecture, budget, and style unless asked to change them.

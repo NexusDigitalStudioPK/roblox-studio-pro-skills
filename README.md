@@ -101,3 +101,44 @@ python -m compileall -q scripts roblox-growth-intelligence-agent/tools
 ```
 
 Luau scripts still require Roblox Studio validation. Blender scripts still require Blender execution; Python compilation alone does not validate Blender runtime behavior.
+
+
+---
+
+## Roblox Studio Pro v2 control plane
+
+The v2 architecture adds a central orchestrator and specialist coverage while preserving the original skills. Start with [AGENTS.md](AGENTS.md), then use [SKILL_ROUTER.md](SKILL_ROUTER.md) or load [the central orchestrator](core/orchestrator/SKILL.md) for multi-step tasks.
+
+### New specialist skills
+- [Security engineer](roblox-security-engineer/SKILL.md)
+- [Automated QA](roblox-automated-qa/SKILL.md)
+- [Player analytics](roblox-player-analytics/SKILL.md)
+- [Monetization engineer](roblox-monetization-engineer/SKILL.md)
+- [World architect](roblox-world-architect/SKILL.md)
+- [Performance engineer](roblox-performance-engineer/SKILL.md)
+- [LiveOps manager](roblox-liveops-manager/SKILL.md)
+- [Audio/cinematic director](roblox-audio-cinematic-director/SKILL.md)
+
+### v2 operating files
+| File | Purpose |
+|---|---|
+| [AGENTS.md](AGENTS.md) | Universal agent rules and startup sequence |
+| [PROJECT_STATE.md](PROJECT_STATE.md) | Verified memory template for one active experience |
+| [TASK_QUEUE.md](TASK_QUEUE.md) | Ready, active, blocked and completed tasks |
+| [SECURITY_CHECKLIST.md](SECURITY_CHECKLIST.md) | Security review checklist |
+| [TEST_MATRIX.md](TEST_MATRIX.md) | Cross-system test matrix |
+| [DEPARTMENTS.md](DEPARTMENTS.md) | Responsibility model |
+| [docs/V2-IMPLEMENTATION-GUIDE.md](docs/V2-IMPLEMENTATION-GUIDE.md) | Setup, validation and usage |
+| [docs/V2-RELEASE-CHECKLIST.md](docs/V2-RELEASE-CHECKLIST.md) | Repository and runtime release gates |
+
+### Validate v2
+
+Run the following from the repository root:
+
+    python -m unittest discover -s tests -v
+    python scripts/validate_skills.py
+    python scripts/check_links.py
+    python scripts/audit_project.py
+    python -m compileall -q scripts roblox-growth-intelligence-agent/tools
+
+GitHub Actions runs repository checks. They do not replace a real Studio playtest. The $0 / 0 Robux default, approval-before-publishing rule, data safeguards and evidence-based reporting remain in force.

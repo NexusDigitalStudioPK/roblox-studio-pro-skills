@@ -11,6 +11,10 @@ Read `SKILL.md` first. It routes tasks to the detailed playbooks and to the exis
 - `playbooks/PRE-ROLL-READINESS.md` — prepare join flow for Roblox pre-roll ad playback using current official Player.Presence guidance; never assume rollout dates or availability without checking.
 - `playbooks/DISCOVERY-CTR.md` — improve truthful experience-page creative and diagnose impressions-to-play conversion without algorithm myths or paid traffic.
 - `playbooks/BLENDER-HINGED-CHEST.md` — model a separate lid/base, align a hinge pivot, and implement a robust Roblox HingeConstraint interaction.
+- `playbooks/RECOMMENDATION-SIGNALS.md` — understand all eight current published RFY signals, correct attribution and cohort-specific diagnosis.
+- `playbooks/BEFORE-YOU-BUILD.md` — five pre-production decisions: audience, core loop, differentiator, scope and measurement.
+- `playbooks/FREE-FIRST-GAME-WORKFLOW.md` — beginner-friendly end-to-end first game workflow using Studio and free resources only.
+- `playbooks/FREE-UI-TOOLKIT.md` — responsive UI workflow and cautious evaluation of free plugins; excludes paid UI Generator and Icon Library PRO.
 - Character abilities, rigging, VFX, UI and gameplay implementation route to the existing `roblox-character-abilities`, `roblox-animation-rig`, `roblox-custom-vfx`, `roblox-gameplay-systems` and `roblox-game-builder` skills.
 
 ## Budget

@@ -16,7 +16,7 @@ Specialists provide focused execution:
 - `roblox-custom-vfx`: validated event feedback and transient effects.
 - `roblox-detailed-modeling`: props, skins, structures and models.
 - `roblox-animation-rig`: rigs, animation and cutscenes.
-- `roblox-quality-fiver`: environment and quality audits.
+- `roblox-quality-audit`: environment and quality audits.
 
 ## Required end-to-end loop
 

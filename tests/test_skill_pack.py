@@ -19,9 +19,17 @@ class SkillPackTests(unittest.TestCase):
             desc = re.search(r"^description:\s*>", text, re.MULTILINE)
             self.assertIsNotNone(match, path)
             self.assertIsNotNone(desc, path)
+            self.assertEqual(match.group(1), path.parent.name, "skill folder must match frontmatter name")
             names.append(match.group(1))
             self.assertIn("AGENT_EXECUTION_CONTRACT.md", text, path)
         self.assertEqual(len(names), len(set(names)))
+
+    def test_readme_skill_table_has_no_duplicate_rows(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        section = readme.split("## Skills included", 1)[1].split("## One integrated workflow", 1)[0]
+        names = re.findall(r"^\\|\\s*`(roblox-[a-z0-9-]+)`\\s*\\|", section, re.MULTILINE)
+        self.assertEqual(len(names), len(set(names)))
+        self.assertEqual(names.count("roblox-gameplay-systems"), 1)
 
     def test_referenced_skill_files_exist(self):
         required = [

@@ -8,6 +8,8 @@ Use `core/orchestrator/SKILL.md` for multi-step or cross-domain requests. Direct
 | Game builder | `roblox-game-builder/SKILL.md` | Any actual game build, edit, bug fix or implementation |
 | Game polish | `roblox-game-polish/SKILL.md` | Full experience critique, presentation, game feel and finishing passes |
 | Blender creature | `roblox-blender-creature/SKILL.md` | Reference-image creature/pet modeling and optional local Hunyuan3D pipeline |
+| Game polish | `roblox-game-polish/SKILL.md` | Full experience critique, presentation, game feel and finishing passes |
+| Blender creature | `roblox-blender-creature/SKILL.md` | Reference-image creature/pet modeling and optional local Hunyuan3D pipeline |
 | Growth intelligence | `roblox-growth-intelligence-agent/SKILL.md` | Concept, discovery, competitor research, retention, analytics and growth |
 | Progression builder | `roblox-progression-builder/SKILL.md` | First-session journey, upgrades, quests, mastery, economy and rebirth |
 | Gameplay systems | `roblox-gameplay-systems/SKILL.md` | Rounds, territory, combat, matchmaking, scoring and rewards |

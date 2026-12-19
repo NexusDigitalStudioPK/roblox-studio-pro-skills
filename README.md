@@ -125,7 +125,7 @@ python scripts/validate_skills.py
 python scripts/validate_evals.py
 python scripts/check_links.py
 python scripts/check_blender_scripts.py
-python -m compileall -q scripts roblox-blender-creature/scripts roblox-growth-intelligence-agent/tools
+python -m compileall -q scripts roblox-blender-creature/scripts roblox-detailed-modeling/scripts roblox-detailed-modeling/assets roblox-growth-intelligence-agent/tools
 ```
 
 CI also runs pinned StyLua formatting, Selene Luau lint, a `luau-analyze` strict type-check fixture, and a Rojo build of the territory demo into an `.rbxlx` artifact. A separate Blender headless job imports the Blender scripts inside Blender. These are static/toolchain checks, not a replacement for Studio playtests. Python `compileall` checks Python syntax only; it does not import `bpy` or validate Blender runtime behavior.
@@ -167,7 +167,7 @@ Run the following from the repository root:
     python scripts/validate_skills.py
     python scripts/check_links.py
     python scripts/audit_project.py
-    python -m compileall -q scripts roblox-blender-creature/scripts roblox-growth-intelligence-agent/tools
+    python -m compileall -q scripts roblox-blender-creature/scripts roblox-detailed-modeling/scripts roblox-detailed-modeling/assets roblox-growth-intelligence-agent/tools
 
 GitHub Actions runs repository checks. They do not replace a real Studio playtest. The $0 / 0 Robux default, approval-before-publishing rule, data safeguards and evidence-based reporting remain in force.
 

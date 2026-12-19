@@ -31,3 +31,10 @@ This release changes the skill repository. It does not edit a live Roblox experi
 
 ### Release status
 - This branch is a draft pull request; no v2 release tag or GitHub Release has been created. Follow docs/RELEASE-PROCESS.md after merge.
+
+
+### Latest mainline integration
+- Retained the VFX + SFX specialist and bundled server/client starter scripts and reference recipes.
+- Added Blender modeling/export and read-only verification helpers to the modeling specialist.
+- Added growth playbooks for discovery packaging, first-session activation, retention/progression and fair monetization, plus launch readiness, retention/session quality, monetization/economy health and social/cooperation references.
+- Relocated quality-audit diagnostics, environment and interactive-guide assets under `roblox-quality-audit/`; the obsolete `roblox-quality-fiver` folder is not part of the skill pack.

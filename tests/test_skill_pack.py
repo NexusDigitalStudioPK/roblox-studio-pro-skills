@@ -31,6 +31,13 @@ class SkillPackTests(unittest.TestCase):
         self.assertEqual(len(names), len(set(names)))
         self.assertEqual(names.count("roblox-gameplay-systems"), 1)
 
+    def test_renamed_quality_skill_has_no_old_install_path(self):
+        new_path = ROOT / "roblox-quality-audit/SKILL.md"
+        self.assertTrue(new_path.is_file())
+        self.assertFalse((ROOT / "roblox-quality-fiver/SKILL.md").exists())
+        for path in (ROOT / "README.md", ROOT / "SKILL_ROUTER.md", ROOT / "roblox-game-builder/SKILL.md"):
+            self.assertNotIn("roblox-quality-fiver", path.read_text(encoding="utf-8"))
+
     def test_referenced_skill_files_exist(self):
         required = [
             "roblox-game-builder/SKILL.md",

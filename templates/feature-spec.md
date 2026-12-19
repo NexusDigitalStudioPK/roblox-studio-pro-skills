@@ -1,0 +1,22 @@
+# Feature Specification
+
+- Feature:
+- Target experience/place:
+- Player problem:
+- Evidence type/source/date:
+- Intended player outcome:
+- In scope:
+- Out of scope:
+- Existing systems to reuse:
+- Required specialist skills:
+- Server-owned state:
+- Client presentation/input:
+- Persistence/data impact:
+- Remote interfaces:
+- UI/UX states:
+- Analytics event and primary metric:
+- Guardrails:
+- Acceptance criteria:
+- Test matrix:
+- Approval required:
+- Rollback:

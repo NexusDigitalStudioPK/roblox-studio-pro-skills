@@ -64,3 +64,14 @@ Prefer a contextual guide tied to the actual next action. The guide must be dism
 
 ### Apply gate
 A user request to polish the map authorizes only small, reversible and clearly scoped fixes after inspection. Broad anchoring/collision changes, Lighting presets, mass material changes, terrain/map redesign or disabling existing UI require explicit approval. The audit script must remain read-only; apply logic must be separate and target-path allowlisted.
+
+
+## Research and platform baseline
+
+Use the repository's central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the shared evidence index. Re-check current Creator Hub documentation before using changing APIs or platform policy. Research findings are design inputs, not guarantees of Roblox-specific outcomes. Relevant sources:
+- Performance optimization: https://create.roblox.com/docs/performance-optimization
+- MicroProfiler: https://create.roblox.com/docs/performance-optimization/microprofiler
+- onboarding: https://create.roblox.com/docs/production/game-design/onboarding
+- cross-platform input: https://create.roblox.com/docs/input
+
+Apply only what fits the inspected project. Separate verified facts, observations, research findings, hypotheses and unknowns. Never invent APIs, asset IDs, analytics, performance wins or test outcomes. CI is not proof of in-Studio correctness.

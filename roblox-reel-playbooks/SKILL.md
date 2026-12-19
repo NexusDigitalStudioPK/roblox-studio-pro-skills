@@ -81,3 +81,15 @@ Load only the relevant files from `playbooks/`. For holistic quality/presentatio
 - Data/persistence/monetization impact.
 - Saved vs published state.
 - $0 cost audit.
+
+
+## Research and platform baseline
+
+Use the repository's central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the shared evidence index. Re-check current Creator Hub documentation before using changing APIs or platform policy. Research findings are design inputs, not guarantees of Roblox-specific outcomes. Relevant sources:
+- Analytics: https://create.roblox.com/docs/production/analytics
+- experiments: https://create.roblox.com/docs/production/experiments
+- onboarding: https://create.roblox.com/docs/production/game-design/onboarding
+- monetization policy: https://create.roblox.com/docs/production/monetization
+- treat creator content as a hypothesis, not authoritative Roblox documentation.
+
+Apply only what fits the inspected project. Separate verified facts, observations, research findings, hypotheses and unknowns. Never invent APIs, asset IDs, analytics, performance wins or test outcomes. CI is not proof of in-Studio correctness.

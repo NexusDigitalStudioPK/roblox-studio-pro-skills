@@ -76,3 +76,14 @@ Never invent player count, retention or CCU metrics. If live multiplayer test is
 ## Completion report
 
 List existing scripts inspected, exact scripts/instances changed, new scripts/modules/remotes, invariants implemented, server/client responsibilities, tests actually run, console output findings, save/data effect, and remaining unknowns. Save a place version after significant changes; never publish without approval.
+
+
+## Research and platform baseline
+
+Use the repository's central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the shared evidence index. Re-check current Creator Hub documentation before using changing APIs or platform policy. Research findings are design inputs, not guarantees of Roblox-specific outcomes. Relevant sources:
+- Security tactics: https://create.roblox.com/docs/scripting/security/security-tactics
+- client-server boundary: https://create.roblox.com/docs/scripting/security/client-server-boundary
+- server authority: https://create.roblox.com/docs/projects/server-authority
+- DataStore best practices: https://create.roblox.com/docs/cloud-services/data-stores/best-practices
+
+Apply only what fits the inspected project. Separate verified facts, observations, research findings, hypotheses and unknowns. Never invent APIs, asset IDs, analytics, performance wins or test outcomes. CI is not proof of in-Studio correctness.

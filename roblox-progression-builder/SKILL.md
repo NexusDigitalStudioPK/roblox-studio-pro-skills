@@ -108,3 +108,14 @@ Use `../templates/CHANGE-REPORT.md` for the final evidence report and `../templa
 
 
 Show the current architecture map, selected progression loops and rationale, milestone/reward table, economy sources/sinks, implementation paths changed, save/schema impact, security checks, analytics, playtest results, and rollback path. Then give the user a clear summary of actual completed changes, not a generic roadmap.
+
+
+## Research and platform baseline
+
+Use the repository's central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the shared evidence index. Re-check current Creator Hub documentation before using changing APIs or platform policy. Research findings are design inputs, not guarantees of Roblox-specific outcomes. Relevant sources:
+- Onboarding: https://create.roblox.com/docs/production/game-design/onboarding
+- funnel events: https://create.roblox.com/docs/production/analytics/funnel-events
+- DataStore best practices: https://create.roblox.com/docs/cloud-services/data-stores/best-practices
+- SDT/game motivation literature is summarized with limitations in ../research/GAME-DESIGN-RESEARCH.md
+
+Apply only what fits the inspected project. Separate verified facts, observations, research findings, hypotheses and unknowns. Never invent APIs, asset IDs, analytics, performance wins or test outcomes. CI is not proof of in-Studio correctness.

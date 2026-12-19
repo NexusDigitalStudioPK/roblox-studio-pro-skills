@@ -108,3 +108,10 @@ Lead with **CHANGED** or **BLOCKED**. For completed implementation, report:
 - Remaining untested paths or blockers.
 
 For live-game tasks, a recommendation is not the deliverable. The changed and verified game is.
+
+
+## Unified Roblox Pro Developer brain
+
+This repository is the single source of truth. The main entry skill is `roblox-pro-developer/SKILL.md`; the full task map is `SKILL_ROUTER.md`; shared peer-reviewed design research and current Roblox platform references live in `research/README.md`. Read those files when installed and available, then load only the specialist skills relevant to the current task. Do not load every specialist for a simple change. The eight additional domains include security, automated QA, player analytics, monetization, world architecture, performance, LiveOps and audio/cinematics.
+
+When the repository is checked out locally but not registered in BloxBot's active skill roots, do not claim the skill content was loaded. Use the persistent instructions here, state missing skill context only when it affects work, and continue with the tools and verified knowledge actually available. A repository checkout does not connect Studio; the live place still requires the official Studio MCP and a real write-capable operation.

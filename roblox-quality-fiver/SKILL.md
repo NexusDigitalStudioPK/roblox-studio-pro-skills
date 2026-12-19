@@ -35,6 +35,10 @@ Read `../AGENT_EXECUTION_CONTRACT.md`. This skill improves the actual place, but
 - `references/audit-playbooks.md`.
 
 
+## Included diagnostic assets
+
+The three starter scripts are under `scripts/`. `audit_and_fix.luau` is read-only and intentionally does not apply generic repairs. `elevate_environment.luau` prints a baseline and has an explicit `APPLY_CHANGES=false` gate; the example values are not a universal art preset. `InteractiveGuide.luau` is a local visual marker helper, not a replacement for accessible tutorial text or game-specific onboarding. Inspect the place, scope the target, checkpoint, and test before adapting any template. Validate scripts in Roblox Studio.
+
 ## Extended environment-quality workflow (reviewed from the supplied source pack)
 
 ### Category-based batches

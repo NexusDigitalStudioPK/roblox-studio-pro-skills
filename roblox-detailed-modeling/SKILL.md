@@ -40,6 +40,10 @@ Read `../AGENT_EXECUTION_CONTRACT.md` before edits. For a user request to build 
 The scripts are reference templates. Replace target names and paths from observed project data; use read-only verification first.
 
 
+## Specialist delegation
+
+For a reference-image-driven creature, pet, mascot, or organic prop, delegate the initial image-to-3D and Blender cleanup pipeline to `../roblox-blender-creature/SKILL.md`. Continue using this skill for target-specific dimensions, pivots, attachments, materials, collision, Studio staging, and final gameplay verification. The Hunyuan3D stage is optional and must pass the specialist's hardware, licensing, download-approval, and $0-budget checks.
+
 ## Extended modeling craft standards (reviewed from the supplied source pack)
 
 ### Blueprint and silhouette

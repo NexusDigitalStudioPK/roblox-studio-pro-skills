@@ -1,4 +1,4 @@
-"""Run inside Blender: import Blender utility scripts without invoking builders."""
+"""Run inside Blender: import known-safe Blender helper modules without running builders."""
 from __future__ import annotations
 
 import runpy
@@ -7,17 +7,20 @@ from pathlib import Path
 import bpy
 
 ROOT = Path(__file__).resolve().parents[1]
-BLENDER_SCRIPTS = sorted((ROOT / "scripts").glob("blender_*.py"))
+SAFE_SCRIPTS = sorted((ROOT / "scripts").glob("blender_*.py"))
+SAFE_SCRIPTS.append(ROOT / "roblox-blender-creature" / "scripts" / "export_roblox_fbx.py")
 
-if not BLENDER_SCRIPTS:
+for script_path in SAFE_SCRIPTS:
+    if not script_path.is_file():
+        raise RuntimeError(f"Expected Blender helper missing: {script_path}")
+if not SAFE_SCRIPTS:
     raise RuntimeError("No Blender scripts found for smoke test")
 
 print(f"[BLENDER SMOKE] Blender {bpy.app.version_string}")
-for script_path in BLENDER_SCRIPTS:
-    # A custom __name__ prevents if __name__ == "__main__" builder/export blocks from running.
+for script_path in SAFE_SCRIPTS:
     namespace = runpy.run_path(str(script_path), run_name=f"ci_import_{script_path.stem}")
     if not isinstance(namespace, dict):
         raise RuntimeError(f"Could not import {script_path.name}")
-    print(f"[BLENDER SMOKE] Imported {script_path.name}")
+    print(f"[BLENDER SMOKE] Imported {script_path.relative_to(ROOT)}")
 
-print(f"[BLENDER SMOKE] Imported {len(BLENDER_SCRIPTS)} Blender scripts without running scene mutations.")
+print(f"[BLENDER SMOKE] Imported {len(SAFE_SCRIPTS)} safe helper modules without running scene mutations.")

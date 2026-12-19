@@ -44,3 +44,15 @@ The source archive includes a detailed katana blockout example at scripts/blende
 ## Rigged prop example
 
 scripts/blender_chest_rig_anim.py provides a separate collection-based Base/Lid/Lock chest with a hinge pose sheet. It is a starting example: inspect bone orientation, parenting, hinge axis, actual dimensions and exported animation in Blender/Studio before adapting it to production.
+
+
+## Reference-image creature and pet workflow
+
+Use ../roblox-blender-creature/SKILL.md for the optional Hunyuan3D-to-Blender creature/pet pipeline. It complements this document's blueprint, staging, pivot, collision, and parity checks; it does not bypass them.
+
+- Select one clear subject view for image-to-3D generation and reserve other angles for visual review.
+- Hunyuan3D is optional and hardware-intensive. Confirm the installed model, NVIDIA GPU, VRAM, disk space, and license before attempting it.
+- Do not download large model weights or install a runtime without explicit user approval. If prerequisites are unavailable, continue with existing free Blender/Studio modelling tools where practical.
+- Preserve the Blender scene and work in a dedicated task collection. Never clear or silently replace user content.
+- Calibrate export scale against a measured reference block in the actual target Studio place. Do not treat the upstream script's original FBX scale factor as universal.
+- Import to a staging location; inspect silhouette, dimensions, pivot, parts, materials, collision, and in-game behavior before replacing or publishing anything.

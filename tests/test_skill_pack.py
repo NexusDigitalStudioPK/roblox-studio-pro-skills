@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class SkillPackTests(unittest.TestCase):
     def test_every_skill_has_valid_basic_frontmatter(self):
         skill_files = sorted(ROOT.glob("roblox-*/SKILL.md"))
-        self.assertGreaterEqual(len(skill_files), 9)
+        self.assertGreaterEqual(len(skill_files), 21)
         names = []
         for path in skill_files:
             text = path.read_text(encoding="utf-8")
@@ -41,6 +41,15 @@ class SkillPackTests(unittest.TestCase):
     def test_referenced_skill_files_exist(self):
         required = [
             "roblox-game-builder/SKILL.md",
+            "roblox-game-polish/SKILL.md",
+            "roblox-blender-creature/SKILL.md",
+            "roblox-blender-creature/README.md",
+            "roblox-blender-creature/LICENSE",
+            "roblox-blender-creature/scripts/hy3d_shape.py",
+            "roblox-blender-creature/scripts/blender_cleanup.py",
+            "roblox-blender-creature/scripts/export_roblox_fbx.py",
+            "roblox-blender-creature/scripts/roblox_studs.luau",
+            "roblox-blender-creature/assets/studs_overlay.png",
             "roblox-growth-intelligence-agent/SKILL.md",
             "roblox-growth-intelligence-agent/docs/BUILD-IMPLEMENTATION-HANDOFF.md",
             "roblox-growth-intelligence-agent/docs/PROGRESSION-LOOP-PLAYBOOK.md",
@@ -94,6 +103,29 @@ class SkillPackTests(unittest.TestCase):
         self.assertIn("../roblox-game-builder/SKILL.md", growth)
         self.assertIn("../roblox-growth-intelligence-agent/SKILL.md", builder)
         self.assertNotIn("github.com/NexusDigitalStudioPK/roblox-growth-intelligence-agent", growth)
+
+    def test_game_polish_is_routed_from_builder_and_reel_skill(self):
+        builder = (ROOT / "roblox-game-builder/SKILL.md").read_text(encoding="utf-8")
+        reel = (ROOT / "roblox-reel-playbooks/SKILL.md").read_text(encoding="utf-8")
+        polish = (ROOT / "roblox-game-polish/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("../roblox-game-polish/SKILL.md", builder)
+        self.assertIn("../roblox-game-polish/SKILL.md", reel)
+        self.assertIn("Evidence boundary for the source Reel", polish)
+        self.assertIn("AGENT_EXECUTION_CONTRACT.md", polish)
+
+    def test_blender_creature_pipeline_is_optional_and_safe(self):
+        skill = (ROOT / "roblox-blender-creature/SKILL.md").read_text(encoding="utf-8")
+        builder = (ROOT / "roblox-game-builder/SKILL.md").read_text(encoding="utf-8")
+        shape = (ROOT / "roblox-blender-creature/scripts/hy3d_shape.py").read_text(encoding="utf-8")
+        export = (ROOT / "roblox-blender-creature/scripts/export_roblox_fbx.py").read_text(encoding="utf-8")
+        studs = (ROOT / "roblox-blender-creature/scripts/roblox_studs.luau").read_text(encoding="utf-8")
+        self.assertIn("../AGENT_EXECUTION_CONTRACT.md", skill)
+        self.assertIn("OPTIONAL, not a requirement", skill)
+        self.assertIn("8 GB", skill)
+        self.assertIn("../roblox-blender-creature/SKILL.md", builder)
+        self.assertIn("local_files_only", shape)
+        self.assertIn("ALLOW_OVERWRITE", export)
+        self.assertIn("local APPLY_CHANGES = false", studs)
 
     def test_mutating_templates_default_to_safe_mode(self):
         environment = (ROOT / "scripts/elevate_environment.luau").read_text(encoding="utf-8")

@@ -4,7 +4,7 @@
 
 This repository does **not** currently grant a blanket open-source license. Unless a file has a license that clearly applies to it, all rights are reserved by its respective rights holder. Public visibility is not permission to copy, modify, redistribute or commercially reuse the material.
 
-The nested license under `roblox-growth-intelligence-agent/LICENSE` applies only to the files and scope described by that license. It must not be treated as a license for the entire repository.
+The nested license under `roblox-growth-intelligence-agent/LICENSE` applies only to the files and scope described by that license. The `roblox-blender-creature/LICENSE` file applies only to the adapted helper files in that folder and carries upstream attribution to UIverse. Neither nested license should be treated as a license for the entire repository. Hunyuan3D model weights and third-party dependencies remain subject to their own terms.
 
 ## Imported source-pack provenance
 

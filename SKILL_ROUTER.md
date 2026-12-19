@@ -6,6 +6,8 @@ Use `core/orchestrator/SKILL.md` for multi-step or cross-domain requests. Direct
 | Skill | Path | Route when |
 |---|---|---|
 | Game builder | `roblox-game-builder/SKILL.md` | Any actual game build, edit, bug fix or implementation |
+| Game polish | `roblox-game-polish/SKILL.md` | Full experience critique, presentation, game feel and finishing passes |
+| Blender creature | `roblox-blender-creature/SKILL.md` | Reference-image creature/pet modeling and optional local Hunyuan3D pipeline |
 | Growth intelligence | `roblox-growth-intelligence-agent/SKILL.md` | Concept, discovery, competitor research, retention, analytics and growth |
 | Progression builder | `roblox-progression-builder/SKILL.md` | First-session journey, upgrades, quests, mastery, economy and rebirth |
 | Gameplay systems | `roblox-gameplay-systems/SKILL.md` | Rounds, territory, combat, matchmaking, scoring and rewards |
@@ -14,7 +16,7 @@ Use `core/orchestrator/SKILL.md` for multi-step or cross-domain requests. Direct
 | Custom VFX | `roblox-custom-vfx/SKILL.md` | Telegraphs, trails, impacts, auras and reward effects |
 | Detailed modeling | `roblox-detailed-modeling/SKILL.md` | Props, weapons, buildings, pets, vehicles and models |
 | Animation rig | `roblox-animation-rig/SKILL.md` | Rigs, animations, retargeting and cutscenes |
-| Quality fiver | `roblox-quality-audit/SKILL.md` | Environment, lighting, materials and visual audits |
+| Quality audit | `roblox-quality-audit/SKILL.md` | Environment, lighting, materials and visual audits |
 | Reel playbooks | `roblox-reel-playbooks/SKILL.md` | Convert supplied Reel ideas into safe, testable game improvements |
 
 ## New v2 specialist skills
@@ -34,8 +36,8 @@ Use `core/orchestrator/SKILL.md` for multi-step or cross-domain requests. Direct
 - **Retention problem:** growth intelligence + analytics + progression; builder implements after inspection.
 - **Shop/purchase:** builder + monetization + security + QA + UI; inspect IDs and receipt handling first.
 - **Lag/mobile issue:** performance + QA + relevant gameplay/UI/modeling skills.
-- **Map redesign:** world architect + builder + quality fiver + performance + QA. Broad replacement requires approval.
+- **Map redesign:** world architect + builder + quality audit + performance + QA. Broad replacement requires approval.
 - **Seasonal event:** LiveOps + gameplay + progression + analytics + QA.
-- **Full audit:** builder + quality fiver + security + QA + performance.
+- **Full audit:** builder + quality audit + game polish + security + QA + performance.
 
 Select the minimum sufficient set. The orchestrator remains accountable; delegation never transfers approval authority.

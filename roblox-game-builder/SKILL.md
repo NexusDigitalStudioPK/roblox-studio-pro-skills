@@ -36,9 +36,11 @@ Load only the skills required by the inspected task; combine them when the imple
 
 Do not load every skill for every request. If a change spans multiple domains, identify dependencies and execute in order (for example: inspect combat/character state → implement server-authoritative ability and hit resolution → add animation → add client-only VFX → wire input/UI → playtest).
 
-## Template-first planning
+## Templates are optional — execution comes first
 
-For every substantive implementation, copy and complete `../templates/FEATURE-IMPLEMENTATION-PLAN.md` using inspected paths and evidence before editing. Use `../templates/REMOTE-CONTRACT.md` for new or changed client/server requests, `../templates/DATA-SCHEMA-MIGRATION.md` for profile changes, and `../templates/QA-TEST-MATRIX.csv` for regression tests. Finish with `../templates/CHANGE-REPORT.md`. Do not fill templates with guesses; mark unknowns and blocked checks explicitly.
+The files under `../templates/` are optional working aids, not a mandatory pre-edit gate. Do not create or fill planning documents for routine fixes. For a small scoped request, use a short internal plan and proceed directly from inspection to the actual Studio edit. For multi-system work, use only the relevant template when it materially improves safety or the user asked for a written artifact.
+
+**Never substitute a template, plan, proposal, code snippet or repository-only documentation for the requested in-game change.** Templates must not delay or block implementation.
 
 ## Mandatory workflow
 
@@ -46,8 +48,8 @@ For every substantive implementation, copy and complete `../templates/FEATURE-IM
 2. Use the official Studio MCP to discover the live place and correct `studio_id`. Verify that the target place is correct.
 3. Inspect the actual DataModel, existing scripts, remote interfaces, attributes, tags, UI, saving, and relevant runtime behavior. Do not assume a model's or script's name.
 4. Capture a baseline and create a save/version checkpoint for substantial edits.
-5. Produce an implementation map with exact instance paths and a small ordered change list. For normal scoped implementation requests, continue into edits; do not stop at the plan.
-6. Apply the change through existing architecture. Read and adapt the template scripts; do not execute example code blindly.
+5. Make a brief internal implementation map with exact instance paths and dependencies. Do not write a planning file unless requested or genuinely required. For normal scoped implementation requests, continue into edits immediately; a plan-only response is a failure.
+6. Apply the change through existing architecture using an actual write-capable Studio tool discovered in the live session. Read and adapt template scripts; do not execute example code blindly. If no write-capable tool exists, report the exact blocker and provide an exact source patch rather than pretending to edit.
 7. Create required ModuleScripts/LocalScripts through the correct script-editing API. Never write to `Script.Source` from ordinary runtime Luau; use the Studio script editor/MCP editing tool.
 8. Run source validation and inspect the resulting hierarchy for duplicates and broken `WaitForChild`/require paths.
 9. Playtest the actual feature. Check normal, failure, rejoin, mobile, and exploit-related cases where relevant. Capture evidence and inspect console output.
@@ -78,5 +80,7 @@ Then return to Studio and implement the authorized changes. Growth recommendatio
 For the territory/arena game, inspect the existing JOIN ARENA → first territory action → reward → first upgrade/skin journey. Do not assume the code matches the design brief. Build on existing economy, remotes, DataStore/profile system, shop, and round loop. Route progression changes through `roblox-progression-builder`; use UI/VFX skills only for the presentation layer.
 
 ## Completion rule
+
+For an explicit implementation request, do not stop at inspection, a design, or generated code while a write-capable Studio tool is available. Perform the edit, read the changed source/instances back, and test the result. If no write-capable Studio tool exists, report the exact missing capability as BLOCKED and provide exact paths plus a ready-to-apply patch.
 
 Report what was actually changed and tested. A code edit is not a successful implementation until the feature runs in Studio and the intended behavior is observed. If Studio cannot be accessed, state that the repository skill/code work is complete but live-game implementation remains blocked.

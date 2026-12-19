@@ -35,6 +35,7 @@ Convert Roblox creator techniques into practical work inside the user's existing
 - **Beginner making a first game for free:** read `playbooks/FREE-FIRST-GAME-WORKFLOW.md`; use Studio-native tools, secure server logic and careful publish gates.
 - **UI plugins / responsive interface / free alternatives:** read `playbooks/FREE-UI-TOOLKIT.md`; verify current Creator Store price and inspect plugin effects. Paid tools are prohibited under the $0 rule.
 - **Character ability from a Reel:** use `../roblox-character-abilities/SKILL.md` plus animation/VFX/gameplay specialists. The Reel is a visual brief only; do not invent exact creator code, damage or cooldown values.
+- **Creative ability use / ability flipping / Zentho Flipping inspiration:** read `playbooks/ABILITY-EXPRESSION-FLIPPING.md` and `../roblox-character-abilities/SKILL.md`; build one original contextual transformation, not an unverified copy of the creator's proprietary mechanic.
 
 ## Universal execution protocol
 1. Identify the user's intended game/place and target Studio instance.

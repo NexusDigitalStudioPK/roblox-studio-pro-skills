@@ -31,6 +31,9 @@ Create an Existing / Missing / Risk matrix. Do not assume the project is a simul
 
 ## Phase 2 — Design the connected player journey
 
+Use `../templates/PROGRESSION-DESIGN.md` to record first-session, session, short-, medium- and long-term goals, exact triggers, rewards and pacing. Use `../templates/MONETIZATION-CATALOG.csv` only when the game already has products or paid entitlements; do not create a shop just because a template exists.
+
+
 Choose the fewest loops that create a complete experience:
 
 1. **First-minute activation:** understand the fantasy → perform the real core action → receive clear feedback and first payoff → see the next goal.
@@ -70,6 +73,8 @@ Do not use the synthetic example values as recommendations. Simulator warnings a
 
 Every upgrade must have a clear, noticeable effect and a meaningful trade-off. Preserve a viable non-paying path and a satisfying game without Robux.
 
+Before adding or changing remotes, record the request schema and validation in `../templates/REMOTE-CONTRACT.md`. If a save field or profile shape changes, complete `../templates/DATA-SCHEMA-MIGRATION.md` first and reuse the existing profile library.
+
 ## Phase 5 — Implement the server-authoritative pipeline
 
 Use the existing architecture and this conceptual event flow:
@@ -98,5 +103,8 @@ Playtest:
 Record source checks, playtest screenshots, console output, and remaining unknowns. Limit repair loops to three focused passes per issue. Do not claim retention or CCU improvement without measured cohorts.
 
 ## Required output
+
+Use `../templates/CHANGE-REPORT.md` for the final evidence report and `../templates/QA-TEST-MATRIX.csv` for test results. A filled design is not proof that the live system was implemented.
+
 
 Show the current architecture map, selected progression loops and rationale, milestone/reward table, economy sources/sinks, implementation paths changed, save/schema impact, security checks, analytics, playtest results, and rollback path. Then give the user a clear summary of actual completed changes, not a generic roadmap.

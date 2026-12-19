@@ -1,3 +1,7 @@
+## Anime attack impact frames
+
+Use [`anime-attack-impact-frame.md`](anime-attack-impact-frame.md) for a staged strike effect with a white target read, orange afterimage, directional burst lines, a readable impact peak, cleanup and reduced-motion checks.
+
 # Reusable Production Templates
 
 Copy these files for each effect; keep the originals unchanged.

@@ -25,6 +25,9 @@ Trace the exact server event that confirms each gameplay outcome. Never assume t
 
 ## 2. Define behavior and state machine
 
+Before implementation, use `../templates/FEATURE-IMPLEMENTATION-PLAN.md` to scope exact paths and invariants. Record every client request in `../templates/REMOTE-CONTRACT.md`; use `../templates/DATA-SCHEMA-MIGRATION.md` if permanent player data changes. Keep the current server/profile architecture—these templates are specifications, not a reason to install duplicate frameworks.
+
+
 Before coding, write the state model and invariants. For a round-based arena, example states may include Waiting, Countdown, Active, Intermission, and Shutdown; choose names/transitions from the existing system.
 
 For territory capture define ownership, contesting, neutralization, decay/hold timing, eligibility, tie behavior, and what happens when owner/player leaves. Define anti-farming and no-progress/no-op behavior.
@@ -55,6 +58,9 @@ When growth agent recommends a gameplay fix, translate it into:
 - Acceptance test and rollback.
 
 ## 5. Test
+
+Record applicable scenarios in `../templates/QA-TEST-MATRIX.csv` and summarize verified changes with `../templates/CHANGE-REPORT.md`.
+
 
 Use actual Studio Play mode and, where available, multiple clients. Test:
 - Normal path and state transition boundaries.

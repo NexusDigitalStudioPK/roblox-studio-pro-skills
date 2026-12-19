@@ -14,7 +14,7 @@ Use `core/orchestrator/SKILL.md` for multi-step or cross-domain requests. Direct
 | Custom VFX | `roblox-custom-vfx/SKILL.md` | Telegraphs, trails, impacts, auras and reward effects |
 | Detailed modeling | `roblox-detailed-modeling/SKILL.md` | Props, weapons, buildings, pets, vehicles and models |
 | Animation rig | `roblox-animation-rig/SKILL.md` | Rigs, animations, retargeting and cutscenes |
-| Quality fiver | `roblox-quality-fiver/SKILL.md` | Environment, lighting, materials and visual audits |
+| Quality fiver | `roblox-quality-audit/SKILL.md` | Environment, lighting, materials and visual audits |
 | Reel playbooks | `roblox-reel-playbooks/SKILL.md` | Convert supplied Reel ideas into safe, testable game improvements |
 
 ## New v2 specialist skills

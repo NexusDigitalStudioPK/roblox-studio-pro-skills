@@ -40,6 +40,10 @@ Read `../AGENT_EXECUTION_CONTRACT.md` before edits. For a user request to build 
 The scripts are reference templates. Replace target names and paths from observed project data; use read-only verification first.
 
 
+## Included asset usage and validation
+
+The three starter scripts are under `scripts/`. `blender_katana_generator.py` creates a placeholder blockout only; measure the actual target and tune dimensions/pivot before export. `blender_export_fbx.py` exports only the selected objects and writes to a local Blender-relative path; inspect the result in Studio before replacing anything. `verify_model.luau` is read-only and requires `TARGET_PATH` to be changed to an observed hierarchy. Run Blender scripts inside Blender's Python environment, then validate Luau in Studio. These scripts do not upload assets or make a finished production-ready model by themselves.
+
 ## Specialist delegation
 
 For a reference-image-driven creature, pet, mascot, or organic prop, delegate the initial image-to-3D and Blender cleanup pipeline to `../roblox-blender-creature/SKILL.md`. Continue using this skill for target-specific dimensions, pivots, attachments, materials, collision, Studio staging, and final gameplay verification. The Hunyuan3D stage is optional and must pass the specialist's hardware, licensing, download-approval, and $0-budget checks.

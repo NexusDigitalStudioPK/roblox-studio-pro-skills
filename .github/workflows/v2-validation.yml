@@ -1,0 +1,77 @@
+name: Roblox Studio Pro v2 validation
+
+on:
+  pull_request:
+  push:
+    branches: [main, v2-upgrade]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install pinned Luau toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/toolchain"
+
+          curl -fsSL "https://github.com/JohnnyMorganz/StyLua/releases/download/v2.7.0/stylua-linux-x86_64.zip" -o "$RUNNER_TEMP/stylua.zip"
+          unzip -q "$RUNNER_TEMP/stylua.zip" -d "$RUNNER_TEMP/stylua"
+          sudo install -m 0755 "$(find "$RUNNER_TEMP/stylua" -type f -name stylua | head -n 1)" /usr/local/bin/stylua
+
+          curl -fsSL "https://github.com/Kampfkarren/selene/releases/download/0.33.0/selene-0.33.0-linux.zip" -o "$RUNNER_TEMP/selene.zip"
+          unzip -q "$RUNNER_TEMP/selene.zip" -d "$RUNNER_TEMP/selene"
+          sudo install -m 0755 "$(find "$RUNNER_TEMP/selene" -type f -name selene | head -n 1)" /usr/local/bin/selene
+
+          curl -fsSL "https://github.com/luau-lang/luau/releases/download/0.751/luau-ubuntu.zip" -o "$RUNNER_TEMP/luau.zip"
+          unzip -q "$RUNNER_TEMP/luau.zip" -d "$RUNNER_TEMP/luau"
+          sudo install -m 0755 "$(find "$RUNNER_TEMP/luau" -type f -name luau-analyze | head -n 1)" /usr/local/bin/luau-analyze
+
+          curl -fsSL "https://github.com/rojo-rbx/rojo/releases/download/v7.8.1/rojo-7.8.1-linux-x86_64.zip" -o "$RUNNER_TEMP/rojo.zip"
+          unzip -q "$RUNNER_TEMP/rojo.zip" -d "$RUNNER_TEMP/rojo"
+          sudo install -m 0755 "$(find "$RUNNER_TEMP/rojo" -type f -name rojo | head -n 1)" /usr/local/bin/rojo
+
+          stylua --version
+          selene --version
+          luau-analyze --help >/dev/null
+          rojo --version
+
+      - name: Check Luau formatting
+        run: stylua --check examples/territory-demo/src tests/typecheck roblox-blender-creature/scripts/roblox_studs.luau
+      - name: Lint Luau scripts
+        run: selene scripts examples/territory-demo/src roblox-blender-creature/scripts/roblox_studs.luau roblox-custom-vfx/scripts roblox-custom-vfx/assets roblox-detailed-modeling/scripts roblox-detailed-modeling/assets roblox-quality-audit/scripts roblox-quality-audit/assets
+      - name: Strict type-check pure Luau contracts
+        run: luau-analyze tests/typecheck/strict-contracts.luau examples/territory-demo/src/ReplicatedStorage/Shared/CaptureValidation.luau
+      - name: Build demo place file
+        run: rojo build examples/territory-demo/default.project.json --output "$RUNNER_TEMP/territory-demo.rbxlx"
+      - name: Upload demo place artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: roblox-studio-pro-v2-territory-demo
+          path: ${{ runner.temp }}/territory-demo.rbxlx
+          if-no-files-found: error
+
+      - name: Run existing and v2 unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate skill manifests, folder names and configuration
+        run: python scripts/validate_skills.py
+      - name: Validate skill-routing evaluations
+        run: python scripts/validate_evals.py
+      - name: Validate README local links
+        run: python scripts/check_links.py
+      - name: Audit repository scaffold
+        run: python scripts/audit_project.py
+      - name: Check Blender Python syntax and scope
+        run: python scripts/check_blender_scripts.py
+      - name: Compile Python source (syntax only)
+        run: python -m compileall -q scripts roblox-blender-creature/scripts roblox-detailed-modeling/scripts roblox-detailed-modeling/assets roblox-growth-intelligence-agent/tools

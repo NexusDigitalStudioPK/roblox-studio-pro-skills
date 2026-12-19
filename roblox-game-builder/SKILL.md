@@ -21,9 +21,9 @@ Load only the skills required by the inspected task; combine them when the imple
 
 | User request / discovered need | Required skill |
 |---|---|
-| Full-experience presentation, game-feel polish, or structured player-facing critique | `../roblox-game-polish/SKILL.md` |
-| Full-place audit, map polish, lighting, geometry/material cleanup | `../roblox-quality-fiver/SKILL.md` |
-| Turn a reference image into a creature, pet, mascot, or organic prop using the local Blender pipeline | `../roblox-blender-creature/SKILL.md` (combine with detailed modeling for Studio integration) |
+| Full-experience presentation, game-feel polish or structured player-facing critique | `../roblox-game-polish/SKILL.md` |
+| Turn a reference image into a creature, pet, mascot or organic prop using the local Blender pipeline | `../roblox-blender-creature/SKILL.md` (combine with detailed modeling for Studio integration) |
+| Full-place audit, map polish, lighting, geometry/material cleanup | `../roblox-quality-audit/SKILL.md` |
 | Build a weapon, prop, building, pet, vehicle, skin, or detailed mesh | `../roblox-detailed-modeling/SKILL.md` |
 | HUD, shop, inventory, quest panel, settings, menus, interaction UI | `../roblox-cartoon-ui/SKILL.md` |
 | Combat telegraphs, impacts, auras, hatch effects, trails, reward VFX | `../roblox-custom-vfx/SKILL.md` |
@@ -55,9 +55,13 @@ For edits to script contents, prefer `multi_edit` or the active Studio script-ed
 
 For asset/model/UI edits, create a named container/folder if appropriate and reuse current patterns. Never delete a whole existing screen, folder, model, or script merely to make room for the new feature. Use additive or reversible changes and request approval for broad replacements.
 
-## Working with the Growth Intelligence Agent
+## Optional Growth Intelligence dependency
 
-When the task requires growth research or a strategy decision, consult the integrated `../roblox-growth-intelligence-agent/SKILL.md`, mandatory runbook, and relevant progression/concept playbook. Convert every recommendation into an implementation handoff:
+The game builder works standalone for inspecting, building, fixing and testing a Roblox experience. The growth-intelligence skill is an optional companion for deeper discovery research, competitor analysis, retention analytics and experiment design. This repository includes that companion, so no second GitHub repository is required when installing the complete pack.
+
+When the growth skill is installed and the task needs research or a strategy decision, consult `../roblox-growth-intelligence-agent/SKILL.md`, its runbook and the relevant playbook. If it is not installed, do not block ordinary implementation: use verified in-game evidence, owner-provided analytics and current official Roblox documentation, and label unavailable research UNKNOWN. Do not pretend the growth companion ran.
+
+Convert every available growth recommendation into an implementation handoff:
 
 - Player problem and evidence label.
 - Exact feature and target instance/script paths.

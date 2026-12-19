@@ -4,8 +4,8 @@ description: >
   Designs and implements progression systems in an existing Roblox game: first-session activation,
   core/session loops, upgrades, quests, achievements, mastery, collections, skill ranks, economy
   pacing, unlocks, and prestige. Use whenever the user asks to improve retention or progression
-  or asks an agent to add meaningful long-term goals. Works with the growth-intelligence companion
-  and Roblox Studio Builder workflow.
+  or asks an agent to add meaningful long-term goals. Works standalone and can optionally use
+  the growth-intelligence companion and Roblox Studio Builder workflow.
 ---
 
 # Roblox Progression Builder
@@ -14,10 +14,7 @@ description: >
 
 This is an implementation skill. When the user asks to add or improve progression, inspect the live Studio project, design the best-fit loops, implement the server/data/UI changes in small phases, and playtest them. Do not stop after producing generic ideas.
 
-Read:
-- `../AGENT_EXECUTION_CONTRACT.md`
-- `../roblox-growth-intelligence-agent/docs/PROGRESSION-LOOP-PLAYBOOK.md`
-- The current game's own save/economy/round/quest scripts.
+Read the shared `AGENT_EXECUTION_CONTRACT.md` and the current game's save/economy/round/quest scripts. The growth skill's `docs/PROGRESSION-LOOP-PLAYBOOK.md` is an optional research companion when it is installed; its absence must not block inspecting or implementing a requested progression feature. When unavailable, use inspected game evidence and state any research gap as UNKNOWN.
 
 ## Phase 1 — Inspect the actual game
 
@@ -63,12 +60,12 @@ Prefer data-driven definitions if the current architecture supports them. Keep c
 
 Map all sources/sinks and model the time-to-earn from actual reward rates. Compare casual, typical, and highly engaged player scenarios only when the game provides evidence. If data is missing, mark HYPOTHESIS/UNKNOWN; never invent a universal target.
 
-Use the integrated growth skill's optional simulator if Python is actually available (run it from the growth skill folder):
+Use the integrated growth skill's optional simulator only when the companion folder and Python are actually available (run it from that folder):
 `cd roblox-growth-intelligence-agent && python -m tools.progression_intelligence.cli <actual-config.json> --output reports/progression-simulation.json`
 
 Do not use the synthetic example values as recommendations. Simulator warnings are diagnostic prompts, not automatic price-change instructions.
 
-Every upgrade must have a clear, noticeable effect and a meaningful trade-off. Preserve a viable non-paying path and a satisfying game without Robux.
+Every upgrade must have a clear, noticeable effect and a meaningful trade-off. Preserve a viable non-paying path and a satisfying game without Robux. Keep optional monetization separate from earned progression and apply `roblox-monetization-engineer/SKILL.md` whenever a purchase, paid random reward or paid entitlement is involved.
 
 ## Phase 5 — Implement the server-authoritative pipeline
 
@@ -76,7 +73,7 @@ Use the existing architecture and this conceptual event flow:
 
 Validated gameplay outcome → typed server domain event → prerequisite/progress evaluation → idempotent reward transaction → existing profile save queue → client presentation update → analytics event.
 
-Server owns currency, XP, quest completion, claims, unlocks, purchases, inventory ownership, and prestige. Clients only display progress and request actions. Validate type, size, permission, distance, timing, state, cooldown, ownership, and rate limits. Never trust client-supplied reward amounts or progression claims.
+Server owns currency, XP, quest completion, claims, unlocks, purchases, inventory ownership, and prestige. Validate every RemoteEvent/RemoteFunction argument server-side; clients cannot provide reward amount, currency, ownership, cooldown completion or trusted position. Use the existing profile/session-lock layer. Prefer UpdateAsync for state-dependent concurrent writes, wrap DataStore operations in pcall with bounded retries, preserve per-key write order, and save on PlayerRemoving and BindToClose. Clients only display progress and request actions. Validate type, size, permission, distance, timing, state, cooldown, ownership, and rate limits. Never trust client-supplied reward amounts or progression claims.
 
 Do not yield inside a DataStore UpdateAsync transform. Follow the existing persistence library's locking and retry contract. Version schema changes and maintain backwards compatibility. Test retries, rejoin, concurrent claims, player leave, server shutdown, and save failure. Never test destructive migrations against production data.
 

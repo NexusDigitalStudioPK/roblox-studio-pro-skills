@@ -1,0 +1,38 @@
+name: Feature request
+description: Propose a new agent capability, workflow or validation improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Player/developer problem
+      description: What problem should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List observable checks that would prove the feature works.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Orchestrator and routing
+        - Gameplay and progression
+        - Growth and analytics
+        - Security and QA
+        - Performance and platform
+        - Monetization and LiveOps
+        - UI, VFX, modeling, animation or audio
+        - CI and documentation

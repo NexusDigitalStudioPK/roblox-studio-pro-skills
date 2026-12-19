@@ -148,7 +148,7 @@ Read `../AGENT_EXECUTION_CONTRACT.md` before Studio edits. Read `docs/BUILD-IMPL
   - `../roblox-custom-vfx/SKILL.md` for cosmetic feedback after server validation.
   - `../roblox-detailed-modeling/SKILL.md` for 3D assets and skins.
   - `../roblox-animation-rig/SKILL.md` for rigs, animation and cutscenes.
-  - `../roblox-quality-fiver/SKILL.md` for map/environment audit and polish.
+  - `../roblox-quality-audit/SKILL.md` for map/environment audit and polish.
 
 The builder must inspect the real Studio place and scripts, use current tool schemas and the correct `studio_id`, implement the requested scoped change, playtest it, inspect output/screenshots, repair observed defects and report exact paths changed. The explicit user request authorizes small reversible in-scope changes after inspection. It does not authorize publishing, destructive mass edits, live data resets/migrations, live monetization changes or paid actions; seek approval for those.
 

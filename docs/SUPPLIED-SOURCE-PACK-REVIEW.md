@@ -1,6 +1,6 @@
-# Supplied Source Pack Review and Safety Decisions
+# Builder Source-Pack Technical Review
 
-The owner supplied a ZIP containing 27 source files across detailed modeling, cartoon UI, custom VFX, environment polish, and animation/rigging. The builder repository carries reviewed skill guidance and safe replacements, not blind execution of every original template.
+This technical review covers a 27-file source pack spanning detailed modeling, cartoon UI, custom VFX, environment polish, and animation/rigging. The repository retains selected design patterns and safer replacements rather than blindly executing every template. The pack's authorship and redistribution rights are not established here; see LICENSING.md.
 
 ## Reusable design material retained
 
@@ -40,3 +40,8 @@ The owner supplied a ZIP containing 27 source files across detailed modeling, ca
 - Studio API/tool schemas can change; use the current connected tool surface and correct studio_id.
 - No script should be run blindly. Inspect target paths and preserve existing architecture, UI, physics and data.
 - No paid asset generator, upload, ads, plugin or external service is required or assumed. Maintain the $0 / 0 Robux constraint.
+
+
+## Provenance and redistribution limitation
+
+This document records technical review findings only. It does not establish the source pack's authorship, original license or the right to redistribute or relicense archive-derived material. The existence of the pack in this repository is not proof of copyright ownership. See `LICENSING.md`; do not add a root MIT/Apache license or claim all archive-derived material as original work until provenance and permissions are confirmed.

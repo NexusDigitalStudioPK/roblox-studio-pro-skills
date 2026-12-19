@@ -1,0 +1,43 @@
+# Contributing to Roblox Studio Pro Skills
+
+Thanks for helping improve this skill pack. Contributions should make the agent safer, more reliable and easier to validate.
+
+## Before opening a pull request
+- Check existing skills and the router before adding a new skill.
+- Preserve folder/name alignment: each top-level `roblox-*/SKILL.md` frontmatter `name` must exactly equal its folder name.
+- Keep skills focused. Add to an existing specialist instead of duplicating responsibilities.
+- Read AGENTS.md and AGENT_EXECUTION_CONTRACT.md.
+- Treat source-pack provenance and license scope according to LICENSING.md.
+- Never commit credentials, private player data, copyrighted assets or unlicensed audio/models.
+
+## Required for a new skill
+- Folder named with lowercase kebab-case.
+- SKILL.md frontmatter with a unique `name` and a useful `description`.
+- `name` exactly matches the folder name.
+- Clear activation conditions, mission, workflow, safety boundaries and concrete deliverables.
+- Link to AGENT_EXECUTION_CONTRACT.md.
+- Add the skill to SKILL_ROUTER.md and README.md exactly once.
+- Add routing/format tests where useful.
+
+## Code and content checks
+Run locally:
+```bash
+python -m unittest discover -s tests -v
+python scripts/validate_skills.py
+python scripts/check_links.py
+python scripts/check_blender_scripts.py
+python -m compileall -q scripts roblox-blender-creature/scripts roblox-detailed-modeling/scripts roblox-detailed-modeling/assets roblox-growth-intelligence-agent/tools
+```
+
+For Luau changes, use the pinned StyLua, Selene and Luau toolchain declared in configs/toolchain.json. CI checks formatting/linting and strict type-check fixtures. New standalone Luau examples should start with `--!strict`.
+
+For Blender scripts, Python compile checks only validate syntax. Runtime behavior must be smoke-tested inside Blender; see scripts/blender_smoke.py and the Blender CI job.
+
+## Pull request checklist
+- [ ] Change is scoped and backwards-compatible.
+- [ ] All skill references and documentation are updated.
+- [ ] Security and data/purchase implications are considered.
+- [ ] Tests were run; NOT RUN/BLOCKED is stated honestly.
+- [ ] Before/after sample or evaluation prompt added for meaningful behavior changes.
+- [ ] Changelog updated.
+- [ ] No live game was changed/published by repository-only tests.

@@ -1,12 +1,12 @@
 ---
-name: roblox-quality-fiver
+name: roblox-quality-audit
 description: >
   Audits and polishes an existing Roblox map, environment, lighting, geometry, materials, physics,
   onboarding, and UI. Uses read-only diagnostics first, then targeted reversible fixes and
   before/after playtest proof.
 ---
 
-# Roblox Quality Fiver
+# Roblox Quality Audit
 
 Read `../AGENT_EXECUTION_CONTRACT.md`. This skill improves the actual place, but it must not apply generic global presets or mass property changes without inspecting the game's design and dependencies.
 

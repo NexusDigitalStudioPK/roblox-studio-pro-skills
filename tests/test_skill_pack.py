@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class SkillPackTests(unittest.TestCase):
     def test_every_skill_has_valid_basic_frontmatter(self):
         skill_files = sorted(ROOT.glob("roblox-*/SKILL.md"))
-        self.assertGreaterEqual(len(skill_files), 10)
+        self.assertGreaterEqual(len(skill_files), 21)
         names = []
         for path in skill_files:
             text = path.read_text(encoding="utf-8")
@@ -19,6 +19,7 @@ class SkillPackTests(unittest.TestCase):
             desc = re.search(r"^description:\s*>", text, re.MULTILINE)
             self.assertIsNotNone(match, path)
             self.assertIsNotNone(desc, path)
+            self.assertEqual(match.group(1), path.parent.name, "skill folder must match frontmatter name")
             names.append(match.group(1))
             self.assertIn("AGENT_EXECUTION_CONTRACT.md", text, path)
         self.assertEqual(len(names), len(set(names)))
@@ -57,15 +58,15 @@ class SkillPackTests(unittest.TestCase):
             "roblox-detailed-modeling/assets/blender_katana_generator.py",
             "roblox-detailed-modeling/assets/blender_export_fbx.py",
             "roblox-detailed-modeling/assets/verify_model.luau",
-            "roblox-quality-fiver/assets/README.md",
-            "roblox-quality-fiver/assets/audit_and_fix.luau",
-            "roblox-quality-fiver/assets/elevate_environment.luau",
-            "roblox-quality-fiver/assets/InteractiveGuide.luau",
+            "roblox-quality-audit/assets/README.md",
+            "roblox-quality-audit/assets/audit_and_fix.luau",
+            "roblox-quality-audit/assets/elevate_environment.luau",
+            "roblox-quality-audit/assets/InteractiveGuide.luau",
             "roblox-growth-intelligence-agent/playbooks/DISCOVERY-PACKAGING-PLAYBOOK.md",
             "roblox-growth-intelligence-agent/playbooks/FIRST-SESSION-ACTIVATION-PLAYBOOK.md",
             "roblox-growth-intelligence-agent/playbooks/RETENTION-PROGRESSION-PLAYBOOK.md",
             "roblox-growth-intelligence-agent/playbooks/FAIR-MONETIZATION-PLAYBOOK.md",
-            "roblox-quality-fiver/SKILL.md",
+            "roblox-quality-audit/SKILL.md",
             "roblox-animation-rig/SKILL.md",
             "AGENT_EXECUTION_CONTRACT.md",
             "references/ROBLOX-GROWTH-INTEGRATION.md",
@@ -109,9 +110,9 @@ class SkillPackTests(unittest.TestCase):
             ("roblox-detailed-modeling/assets/blender_katana_generator.py", "scripts/blender_katana_generator.py"),
             ("roblox-detailed-modeling/assets/blender_export_fbx.py", "scripts/blender_export_fbx.py"),
             ("roblox-detailed-modeling/assets/verify_model.luau", "scripts/verify_model.luau"),
-            ("roblox-quality-fiver/assets/audit_and_fix.luau", "scripts/audit_and_fix.luau"),
-            ("roblox-quality-fiver/assets/elevate_environment.luau", "scripts/elevate_environment.luau"),
-            ("roblox-quality-fiver/assets/InteractiveGuide.luau", "scripts/InteractiveGuide.luau"),
+            ("roblox-quality-audit/assets/audit_and_fix.luau", "scripts/audit_and_fix.luau"),
+            ("roblox-quality-audit/assets/elevate_environment.luau", "scripts/elevate_environment.luau"),
+            ("roblox-quality-audit/assets/InteractiveGuide.luau", "scripts/InteractiveGuide.luau"),
         ]
         for bundled, canonical in pairs:
             with self.subTest(asset=bundled):
@@ -209,6 +210,20 @@ class SkillPackTests(unittest.TestCase):
         self.assertIn("function Factory.createWindow", source)
         self.assertIn("function Factory.createCapButton", source)
 
+
+    def test_readme_skill_table_has_no_duplicate_rows(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        section = readme.split("## Skills included", 1)[1].split("## One integrated workflow", 1)[0]
+        names = re.findall(r"^[ \t]*\|[ \t]*\`(roblox-[a-z0-9-]+)\`[ \t]*\|", section, re.MULTILINE)
+        self.assertEqual(len(names), len(set(names)))
+        self.assertEqual(names.count("roblox-gameplay-systems"), 1)
+
+    def test_renamed_quality_skill_has_no_old_install_path(self):
+        new_path = ROOT / "roblox-quality-audit/SKILL.md"
+        self.assertTrue(new_path.is_file())
+        self.assertFalse((ROOT / "roblox-quality-fiver/SKILL.md").exists())
+        for path in (ROOT / "README.md", ROOT / "SKILL_ROUTER.md", ROOT / "roblox-game-builder/SKILL.md"):
+            self.assertNotIn("roblox-quality-fiver", path.read_text(encoding="utf-8"))
 
 if __name__ == "__main__":
     unittest.main()

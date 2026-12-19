@@ -20,6 +20,13 @@ When implementation is requested, do not stop at advice: produce the evidence-to
 - `docs/ROBLOX-DISCOVERY-MODEL.md` — Roblox discovery and metric definitions.
 - `docs/SOURCE-QUALITY.md` and `docs/RESEARCH-BASIS.md` — evidence hierarchy and research transfer limits.
 - `docs/PROGRESSION-LOOP-PLAYBOOK.md` — progression architecture and implementation guidance.
+
+## Focused playbooks
+
+- `playbooks/DISCOVERY-PACKAGING-PLAYBOOK.md` — experience-page promise, metadata, creative and source-aware packaging.
+- `playbooks/FIRST-SESSION-ACTIVATION-PLAYBOOK.md` — join, orientation, first meaningful action, payoff and next goal.
+- `playbooks/RETENTION-PROGRESSION-PLAYBOOK.md` — cohort-based return diagnosis, progression ladder, economy and healthy reasons to return.
+- `playbooks/FAIR-MONETIZATION-PLAYBOOK.md` — optional offer integrity, nonpayer fairness, receipt security and measurement.
 - `docs/LAUNCH-READINESS-PLAYBOOK.md` — pre-launch readiness and staged release decisions.
 - `docs/RETENTION-AND-SESSION-QUALITY-PLAYBOOK.md` — cohort-aware retention and session quality diagnosis.
 - `docs/MONETIZATION-AND-ECONOMY-HEALTH-PLAYBOOK.md` — fair monetization, economy pacing and purchase integrity.

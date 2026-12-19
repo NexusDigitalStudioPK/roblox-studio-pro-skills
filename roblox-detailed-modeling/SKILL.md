@@ -30,14 +30,16 @@ Read `../AGENT_EXECUTION_CONTRACT.md` before edits. For a user request to build 
 - Split meshes to comply with current Roblox limits; check the latest official asset/import docs instead of relying on stale triangle budgets.
 - Do not upload copyrighted designs or unlicensed reference assets.
 
-## Included templates
+## Bundled skill assets
 
-- `scripts/blender_katana_generator.py`
-- `scripts/blender_export_fbx.py`
-- `scripts/verify_model.luau`
-- `references/blender-and-studio-pipeline.md`
+The three portable helpers are in `assets/`:
+- `assets/blender_katana_generator.py` — non-destructive, collection-scoped katana blockout.
+- `assets/blender_export_fbx.py` — selected-object-only FBX export helper.
+- `assets/verify_model.luau` — read-only model/Tool structure and parity verifier.
+- `assets/README.md` — usage and canonical-source notes.
+- `../references/blender-and-studio-pipeline.md` — blueprint, scale, pivot, import and parity workflow.
 
-The scripts are reference templates. Replace target names and paths from observed project data; use read-only verification first.
+These skill-local files are synchronized copies of the repository-root `scripts/` templates; CI verifies they remain identical. Inspect every script and replace example target names/paths using observed project data. The verifier is read-only; export remains a deliberate separate step.
 
 
 ## Included asset usage and validation

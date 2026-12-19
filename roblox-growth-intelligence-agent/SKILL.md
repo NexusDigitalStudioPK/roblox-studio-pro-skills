@@ -101,6 +101,16 @@ Use browser research for current official docs and public market research. For C
 
 ## Final self-check
 Did I use current official docs? Did I isolate RFY cohorts? Are metric names/windows current? Did I identify the actual bottleneck? Does each fix have a measurement and guardrail? Did I avoid unsupported claims and dark patterns? Can a developer act without guessing?
+## Growth playbook routing
+
+Load the focused playbook that matches the task; these complement rather than replace the audit, analytics, experiment, and growth-operator workflows:
+- Discovery metadata, thumbnails, experience promise, or RFY packaging: `playbooks/DISCOVERY-PACKAGING-PLAYBOOK.md`.
+- Join-to-first-action, onboarding, first payoff, or tutorial friction: `playbooks/FIRST-SESSION-ACTIVATION-PLAYBOOK.md`.
+- D1, D2–7, D8–28 return behavior, core-loop depth, economy pacing, or progression walls: `playbooks/RETENTION-PROGRESSION-PLAYBOOK.md`.
+- Passes, products, shop offers, purchase integrity, or nonpayer fairness: `playbooks/FAIR-MONETIZATION-PLAYBOOK.md`.
+
+Each playbook requires current official Roblox documentation, owner-provided private analytics where necessary, evidence labels, measurable guardrails, and the repository's $0 / 0 Robux policy.
+
 ## Supporting-file loading protocol
 Before a full audit or growth strategy, read these repository files:
 - docs/ROBLOX-DISCOVERY-MODEL.md — current Roblox-specific discovery and metric definitions.

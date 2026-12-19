@@ -3,7 +3,7 @@ name: roblox-reel-playbooks
 description: >
   Zero-cost Roblox Studio agent skill for turning creator Reel techniques into verified
   analytics, onboarding, discovery, content-maturity, pre-roll, Blender props, beginner
-  development, responsive UI, and game-polish workflows.
+  development, responsive UI, AI-assisted game production, and game-polish workflows.
 ---
 
 # Roblox Reel Playbooks — Unified Agent Skill
@@ -27,6 +27,7 @@ Convert Roblox creator techniques into practical work inside the user's existing
 
 ## Task router
 - **Full-game polish, player-facing critique, visual coherence, game feel, feedback and finishing passes:** use `../roblox-game-polish/SKILL.md`; combine with the actual UI, environment, VFX, animation, modeling, gameplay or progression specialists selected from the audit.
+- **12-stage AI-assisted game creation from first prompt to release:** use `../roblox-ai-game-development/SKILL.md`; it expands the YorusDevs tutorial workflow into project context, planning, organization, concept, safe integrations, greybox-first implementation, continuous QA, checkpoints and release gates. Actual Studio edits route through `../roblox-game-builder/SKILL.md`.
 - **Funnel charts, tutorial abandonment, console drop-off, onboarding measurement:** read `playbooks/FUNNEL-ANALYTICS.md`; route code edits through builder + progression/UI specialists.
 - **Unexpected 16+ or other maturity rating:** read `playbooks/CONTENT-MATURITY.md`; audit actual accessible content and questionnaire accuracy. Never evade review.
 - **Pre-roll video ads / Player.Presence / join flow:** read `playbooks/PRE-ROLL-READINESS.md`; re-check current rollout and API docs before acting.

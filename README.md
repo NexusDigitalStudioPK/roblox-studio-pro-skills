@@ -6,6 +6,8 @@ A unified, action-oriented skill collection for researching, building, modifying
 
 **For requests to build, add, fix, improve, or implement an existing Roblox game, start with `roblox-game-builder/SKILL.md`.**
 
+For reference-image-to-creature/pet modelling with Blender, use `roblox-blender-creature/SKILL.md`; it is an optional local pipeline and checks GPU/model prerequisites before generation.
+
 For growth research (concept, discovery, competitor analysis, analytics, retention, economy, and experiments), start with `roblox-growth-intelligence-agent/SKILL.md`. When implementation is requested, the growth skill hands its prioritized recommendation to the builder and specialist skills.
 
 For techniques collected from creator Reels (funnel analytics, content maturity, pre-roll readiness, discovery CTR, Blender hinged props), load `roblox-reel-playbooks/SKILL.md`. It routes into the existing builder/specialists and keeps all Reel playbooks in this same repository.
@@ -21,6 +23,7 @@ Read `AGENT_EXECUTION_CONTRACT.md` before Studio edits. It defines tool discover
 | `roblox-progression-builder` | First-session activation, core loops, upgrades, quests, mastery, collections, economy and progression |
 | `roblox-gameplay-systems` | Round lifecycle, territory capture, combat, matchmaking, scoring, rewards and server/client gameplay |
 | `roblox-detailed-modeling` | 3D props, weapons, skins, buildings, pets, vehicles and Blender/Studio workflow |
+| `roblox-blender-creature` | Reference-image-to-3D creature, pet and organic prop pipeline with optional local Hunyuan3D, Blender cleanup and calibrated Studio export |
 | `roblox-cartoon-ui` | HUDs, shops, inventory, quest panels, responsive UI and accessibility |
 | `roblox-custom-vfx` | Server-triggered/client-rendered VFX, telegraphs, impacts, auras, cleanup and performance |
 | `roblox-quality-fiver` | Read-only audit, environment polish, geometry/material/lighting verification |
@@ -56,6 +59,7 @@ skills/
   roblox-progression-builder/SKILL.md
   roblox-gameplay-systems/SKILL.md
   roblox-detailed-modeling/SKILL.md
+  roblox-blender-creature/SKILL.md
   roblox-cartoon-ui/SKILL.md
   roblox-custom-vfx/SKILL.md
   roblox-quality-fiver/SKILL.md
@@ -89,7 +93,7 @@ If Studio is not connected or a required tool is missing, do not pretend to have
 
 The owner-supplied 27-file builder archive was reviewed; useful modeling, UI, VFX, environment and animation techniques were incorporated. Unsafe global scene/GUI/physics operations were replaced with scoped, dry-run or read-only variants. See `docs/SUPPLIED-SOURCE-PACK-REVIEW.md`.
 
-The original growth toolkit is included under `roblox-growth-intelligence-agent/`. Its nested `LICENSE` applies to files in that growth skill folder. No blanket open-source license is declared for the rest of this repository.
+The original growth toolkit is included under `roblox-growth-intelligence-agent/`. Its nested `LICENSE` applies to files in that growth skill folder. The nested MIT license in `roblox-blender-creature/` applies only to its adapted Blender/Hunyuan3D helper files. Hunyuan3D weights and third-party dependencies remain under their own licenses. No blanket open-source license is declared for the rest of this repository.
 
 ## Quality checks
 

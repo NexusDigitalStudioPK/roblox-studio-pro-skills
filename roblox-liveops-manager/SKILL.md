@@ -32,3 +32,6 @@ Keep an experience fresh and dependable through a realistic update cadence and r
 
 ## Deliverable
 Content calendar proposal, event state machine, reward rules, UI copy, dependencies, test matrix, rollback, approval points and measurement plan.
+
+## Required context
+Before any Roblox Studio edit, read the repository's AGENT_EXECUTION_CONTRACT.md and follow its tool-discovery, baseline, approval, save, test and reporting rules.

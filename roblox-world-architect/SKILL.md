@@ -35,3 +35,6 @@ Do not clear/replace terrain, delete major regions, globally change Lighting or 
 
 ## Deliverable
 Current-map observations, route diagram/annotated description, target paths, gameplay rationale, implementation order, test scenarios, performance implications, screenshots and rollback.
+
+## Required context
+Before any Roblox Studio edit, read the repository's AGENT_EXECUTION_CONTRACT.md and follow its tool-discovery, baseline, approval, save, test and reporting rules.

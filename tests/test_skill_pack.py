@@ -27,7 +27,7 @@ class SkillPackTests(unittest.TestCase):
     def test_readme_skill_table_has_no_duplicate_rows(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         section = readme.split("## Skills included", 1)[1].split("## One integrated workflow", 1)[0]
-        names = re.findall(r"^\\|\\s*`(roblox-[a-z0-9-]+)`\\s*\\|", section, re.MULTILINE)
+        names = re.findall(r"^[ \t]*\|[ \t]*\`(roblox-[a-z0-9-]+)\`[ \t]*\|", section, re.MULTILINE)
         self.assertEqual(len(names), len(set(names)))
         self.assertEqual(names.count("roblox-gameplay-systems"), 1)
 

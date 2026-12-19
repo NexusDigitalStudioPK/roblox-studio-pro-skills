@@ -37,3 +37,6 @@ Tests must be repeatable. Never test destructive migrations against production d
 
 ## Deliverable
 Test ID, place/build, environment, preconditions, actual/expected result, logs/screenshots, PASS/FAIL/BLOCKED/NOT RUN status, defects and retest status. Distinguish code coverage from behavior coverage.
+
+## Required context
+Before any Roblox Studio edit, read the repository's AGENT_EXECUTION_CONTRACT.md and follow its tool-discovery, baseline, approval, save, test and reporting rules.

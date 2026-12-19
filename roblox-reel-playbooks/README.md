@@ -15,6 +15,7 @@ Read `SKILL.md` first. It routes tasks to the detailed playbooks and to the exis
 - `playbooks/BEFORE-YOU-BUILD.md` — five pre-production decisions: audience, core loop, differentiator, scope and measurement.
 - `playbooks/FREE-FIRST-GAME-WORKFLOW.md` — beginner-friendly end-to-end first game workflow using Studio and free resources only.
 - `playbooks/FREE-UI-TOOLKIT.md` — responsive UI workflow and cautious evaluation of free plugins; excludes paid UI Generator and Icon Library PRO.
+- `playbooks/ABILITY-EXPRESSION-FLIPPING.md` — original contextual ability transformations inspired by the Zentho Flipping Reel; exact Reel mechanics are marked unknown, with secure implementation and testing guidance.
 - Character abilities, rigging, VFX, UI and gameplay implementation route to the existing `roblox-character-abilities`, `roblox-animation-rig`, `roblox-custom-vfx`, `roblox-gameplay-systems` and `roblox-game-builder` skills.
 
 ## Budget

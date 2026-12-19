@@ -6,7 +6,6 @@ description: >
   edits the actual place, playtests, repairs defects, and reports evidence. Use whenever the
   user asks to build, add, fix, modify, polish, or implement a Roblox game feature.
 ---
-
 # Roblox Game Builder — Action-Oriented Orchestrator
 
 ## Primary directive
@@ -21,6 +20,7 @@ Load only the skills required by the inspected task; combine them when the imple
 
 | User request / discovered need | Required skill |
 |---|---|
+| Start a new game from an idea using a complete AI-assisted production pipeline; establish project context, brief, greybox milestones, QA and release gates | `../roblox-ai-game-development/SKILL.md` (then continue implementation through this builder) |
 | Full-experience presentation, game-feel polish, or structured player-facing critique | `../roblox-game-polish/SKILL.md` |
 | Full-place audit, map polish, lighting, geometry/material cleanup | `../roblox-quality-fiver/SKILL.md` |
 | Turn a reference image into a creature, pet, mascot, or organic prop using the local Blender pipeline | `../roblox-blender-creature/SKILL.md` (combine with detailed modeling for Studio integration) |

@@ -1,6 +1,6 @@
 # Roblox Studio Pro — Unified Developer Brain
 
-One repository for an AI-assisted Roblox development team: game design, Studio implementation, gameplay systems, progression, security, analytics, optimization, art, animation, VFX/SFX, monetization, QA and live operations.
+This pack is maintained as a single repository for an AI-assisted Roblox development team: game design, Studio implementation, gameplay systems, progression, security, analytics, optimization, art, animation, VFX/SFX, monetization, QA and live operations.
 
 **Start with `roblox-pro-developer/SKILL.md`.** It is the single entry skill and coordinates the shared execution contract, research library and specialist skills. Existing projects are built on in place; do not replace working architecture or player data.
 

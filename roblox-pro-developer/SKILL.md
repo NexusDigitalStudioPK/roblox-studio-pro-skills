@@ -58,3 +58,8 @@ For material recommendations, state evidence type (VERIFIED, OBSERVED, OWNER-PRO
 A task is complete only when acceptance criteria are met in the intended environment and the result is verified. Report exact place and paths, actual edits, read-back, tests, console findings, save/publish state, cost and limitations. If Studio write access is absent, separate completed repository work from blocked live-game implementation.
 
 See root `SKILL_ROUTER.md` for specialist selection. Load the minimum sufficient set; the orchestrator remains accountable for integration.
+
+
+## Research and platform baseline
+
+Use the shared [research library](../research/README.md), [peer-reviewed game-design research](../research/GAME-DESIGN-RESEARCH.md), [official Roblox platform guide](../research/ROBLOX-PLATFORM-KNOWLEDGE.md) and [specialist evidence matrix](../research/SKILL-RESEARCH-MATRIX.md). Re-check current Creator Hub documentation for changing APIs and policy. Apply research as a testable hypothesis, not a guaranteed Roblox result; cite source/date and limitations.

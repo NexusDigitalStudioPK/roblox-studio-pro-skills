@@ -34,7 +34,7 @@
 ## Additional v2 hardening gates
 - [ ] Top-level skill folder equals frontmatter name; names are unique.
 - [ ] README Skills included table has no duplicate skill IDs.
-- [ ] No obsolete roblox-quality-fiver path remains.
+- [ ] No stale quality-skill name or duplicate quality-audit folder is referenced.
 - [ ] Growth companion is documented as optional for core builder implementation.
 - [ ] Roblox remotes, DataStore and BindToClose hard rules are present.
 - [ ] Monetization policy checks use PolicyService and odds disclosures where relevant.

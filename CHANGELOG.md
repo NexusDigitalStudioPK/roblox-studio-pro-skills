@@ -20,7 +20,7 @@ This release changes the skill repository. It does not edit a live Roblox experi
 
 
 ### Hardening pass
-- Renamed `roblox-quality-fiver` to `roblox-quality-audit` before merge and updated routes/tests.
+- Preserved the existing `roblox-quality-fiver` skill identity and routed the expanded QA specialist separately as `roblox-automated-qa`.
 - Added folder/frontmatter alignment and duplicate README skill-row validation.
 - Added explicit MCP prompt-injection/untrusted-place-data rules and concrete place version rollback steps.
 - Added RemoteEvent validation, server-owned movement/rewards, DataStore retries/session-locking and BindToClose requirements.
@@ -37,4 +37,4 @@ This release changes the skill repository. It does not edit a live Roblox experi
 - Retained the VFX + SFX specialist and bundled server/client starter scripts and reference recipes.
 - Added Blender modeling/export and read-only verification helpers to the modeling specialist.
 - Added growth playbooks for discovery packaging, first-session activation, retention/progression and fair monetization, plus launch readiness, retention/session quality, monetization/economy health and social/cooperation references.
-- Relocated quality-audit diagnostics, environment and interactive-guide assets under `roblox-quality-audit/`; the obsolete `roblox-quality-fiver` folder is not part of the skill pack.
+- Retained quality environment diagnostics and reversible polish assets under `roblox-quality-fiver/`; no duplicate quality-audit skill folder is included.

@@ -96,6 +96,17 @@ Official setup: https://create.roblox.com/docs/studio/mcp
 
 If Studio is not connected or a required tool is missing, do not pretend to have changed the game. Provide exact repository code/paths and state the live-game blocker.
 
+## Activate the skills in BloxBot
+
+A skill repository is not itself a Studio connection. **Skills provide instructions; Studio MCP provides the ability to edit the live place.** Both must be configured.
+
+1. Install the relevant skill folders from this repository into BloxBot's active skill directory or skill registry. Merely cloning the repository does not mean BloxBot has loaded the skills.
+2. Replace BloxBot's persistent Instructions with the compact [BLOXBOT-INSTRUCTIONS.md](roblox-growth-intelligence-agent/BLOXBOT-INSTRUCTIONS.md). BloxBot does not automatically reload this file from GitHub.
+3. In Roblox Studio, enable the official Studio MCP and connect it in BloxBot. Verify the current session exposes both read tools and a **write-capable** script/instance editing operation. A connection that can only inspect or read cannot change the game.
+4. Start with a small, reversible implementation request. The expected behavior is inspect → edit the actual place → read the changed source back → playtest → save a checkpoint. If no write operation is available, BloxBot must report the exact blocker rather than returning a plan.
+
+Official Studio MCP setup: https://create.roblox.com/docs/studio/mcp
+
 ## Safety and $0 budget
 
 - Default development/asset/marketing budget: **$0 / 0 Robux**.

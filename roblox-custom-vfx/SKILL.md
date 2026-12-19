@@ -100,3 +100,8 @@ Adapt to inspected conventions: `ReplicatedStorage/Assets/VFX/<EffectId>`, `Repl
 
 ### Mandatory playtests and report
 Test start/release/hit/miss/cancel/interruption; telegraph vs hitbox timing; cooldown rejection, malformed payload, out-of-range and spam; multiplayer replication/simultaneous effects; R6/R15 and missing attachments; all quality tiers/reduced motion; mobile/low-end where available; audio at multiple distances, music on/off and volume changes; cleanup after max lifetime, respawn and leave. Inspect screenshots, console, owned-instance counts and profiler evidence; repair defects. Report target place/studio_id, inspected/changed paths, verified asset provenance/IDs, beat sheet, SFX layers, replication/authority, accessibility, test evidence, performance, save/publish status and blockers. Repository edits are not live Studio edits; never claim built/saved/published/optimized/tested without evidence.
+
+
+## AI-generated anime 2D / 2.5D artwork integration
+
+For original AI-assisted hand-drawn slashes, impact frames, aura sheets, elemental bursts, lightning, energy waves or other frame-based anime art, load `../roblox-ai-anime-vfx/SKILL.md`. That specialist owns the artwork brief, transparent source generation, sprite-sheet validation, flipbook/GUI representation and art-to-Roblox assembly. This skill remains canonical for gameplay authority, allowlisted effect broadcasts, sound architecture, accessibility, performance budgets and cleanup. Do not duplicate the VFX remote/controller architecture; inspect and extend the existing system.

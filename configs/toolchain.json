@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "stylua": {
+    "version": "2.7.0",
+    "release": "https://github.com/JohnnyMorganz/StyLua/releases/tag/v2.7.0"
+  },
+  "selene": {
+    "version": "0.33.0",
+    "release": "https://github.com/Kampfkarren/selene/releases/tag/0.33.0"
+  },
+  "luau": {
+    "version": "0.751",
+    "release": "https://github.com/luau-lang/luau/releases/tag/0.751"
+  },
+  "rojo": {
+    "version": "7.8.1",
+    "release": "https://github.com/rojo-rbx/rojo/releases/tag/v7.8.1"
+  },
+  "blender": {
+    "runtime_validation": "requires Blender installation",
+    "ci_runtime_validation": "separate Blender headless job"
+  }
+}

@@ -49,6 +49,8 @@ A growth recommendation is not an implementation. When the user explicitly reque
 
 The integrated growth skill includes a read-only public experience collector in `roblox-growth-intelligence-agent/tools/game_intelligence/`, a zero-dependency progression economy simulator in `roblox-growth-intelligence-agent/tools/progression_intelligence/`, discovery/research references, audit/analytics/experiment workflows, templates, and BloxBot persistent instructions.
 
+Four focused growth playbooks now cover discovery packaging, first-session activation, retention/progression health, and fair monetization under `roblox-growth-intelligence-agent/playbooks/`.
+
 Run Python utilities from the growth skill folder, not the repository root. They require Python 3.10+ and no third-party runtime packages. Public metadata is not private Creator Analytics; simulation results depend entirely on supplied assumptions.
 
 ## Install

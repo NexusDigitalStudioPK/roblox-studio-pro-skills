@@ -20,16 +20,16 @@ Read `AGENT_EXECUTION_CONTRACT.md` before Studio edits. It defines tool discover
 
 | Skill | Focus |
 |---|---|
-| `roblox-growth-intelligence-agent` | Concept research, discovery, competitor audits, Creator Analytics, retention, experiments and growth prioritization |
+| `roblox-growth-intelligence-agent` | Concept research, discovery, competitor audits, launch readiness, retention, economy/monetization health, social/co-op design, Creator Analytics and experiments |
 | `roblox-game-builder` | Main Studio implementation orchestrator: inspect → plan → edit → playtest → verify |
 | `roblox-game-polish` | Full-game polish and critique across presentation, game feel, UI/UX, environment, VFX/audio, accessibility and performance |
 | `roblox-progression-builder` | First-session activation, core loops, upgrades, quests, mastery, collections, economy and progression |
 | `roblox-gameplay-systems` | Round lifecycle, territory capture, combat, matchmaking, scoring, rewards and server/client gameplay |
-| `roblox-detailed-modeling` | 3D props, weapons, skins, buildings, pets, vehicles and Blender/Studio workflow |
+| `roblox-detailed-modeling` | 3D props, weapons, skins, buildings, pets, vehicles; includes Blender blockout/export and read-only Studio verification templates |
 | `roblox-blender-creature` | Reference-image-to-3D creature, pet and organic prop pipeline with optional local Hunyuan3D, Blender cleanup and calibrated Studio export |
 | `roblox-cartoon-ui` | HUDs, shops, inventory, quest panels, responsive UI and accessibility |
-| `roblox-custom-vfx` | Master VFX + SFX production: anime abilities, Sakura/nature magic, layered sound, animation sync, spatial audio, performance and accessibility |
-| `roblox-quality-fiver` | Read-only audit, environment polish, geometry/material/lighting verification |
+| `roblox-custom-vfx` | Master VFX + SFX production with server/client starter scripts, effect recipes, audio stacks, animation sync, performance and accessibility |
+| `roblox-quality-fiver` | Read-only audit, opt-in environment polish, local guide marker and geometry/material/lighting verification |
 | `roblox-animation-rig` | R6/R15/prop rigging, animation, retargeting, cutscenes and stress tests |
 | `roblox-character-abilities` | Character skills, melee combos, server-validated hitboxes, cooldowns, ability UI, animation and combat VFX |
 | `roblox-reel-playbooks` | Unified zero-cost creator-Reel workflows: eight RFY signals, funnel analytics, pre-build planning, free first-game workflow, free responsive UI toolkit, maturity audit, pre-roll readiness, discovery CTR, Blender hinged props, and game-polish routing |

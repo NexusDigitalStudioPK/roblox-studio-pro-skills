@@ -40,3 +40,6 @@ Never invent Creator Analytics values, player counts, conversion or retention. P
 
 ## Deliverable
 Metric dictionary, funnel/cohort analysis, sample/time window, evidence labels, prioritized bottleneck, experiment plan, guardrails, implementation handoff and unknowns.
+
+## Required context
+Before any Roblox Studio edit, read the repository's AGENT_EXECUTION_CONTRACT.md and follow its tool-discovery, baseline, approval, save, test and reporting rules.

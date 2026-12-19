@@ -48,6 +48,23 @@ class SkillPackTests(unittest.TestCase):
             "roblox-blender-creature/assets/studs_overlay.png",
             "roblox-cartoon-ui/SKILL.md",
             "roblox-custom-vfx/SKILL.md",
+            "roblox-custom-vfx/assets/README.md",
+            "roblox-custom-vfx/assets/VFXService.luau",
+            "roblox-custom-vfx/assets/VFXServerBootstrap.server.luau",
+            "roblox-custom-vfx/assets/VFXController.luau",
+            "roblox-custom-vfx/assets/VFXClient.client.luau",
+            "roblox-detailed-modeling/assets/README.md",
+            "roblox-detailed-modeling/assets/blender_katana_generator.py",
+            "roblox-detailed-modeling/assets/blender_export_fbx.py",
+            "roblox-detailed-modeling/assets/verify_model.luau",
+            "roblox-quality-fiver/assets/README.md",
+            "roblox-quality-fiver/assets/audit_and_fix.luau",
+            "roblox-quality-fiver/assets/elevate_environment.luau",
+            "roblox-quality-fiver/assets/InteractiveGuide.luau",
+            "roblox-growth-intelligence-agent/playbooks/DISCOVERY-PACKAGING-PLAYBOOK.md",
+            "roblox-growth-intelligence-agent/playbooks/FIRST-SESSION-ACTIVATION-PLAYBOOK.md",
+            "roblox-growth-intelligence-agent/playbooks/RETENTION-PROGRESSION-PLAYBOOK.md",
+            "roblox-growth-intelligence-agent/playbooks/FAIR-MONETIZATION-PLAYBOOK.md",
             "roblox-quality-fiver/SKILL.md",
             "roblox-animation-rig/SKILL.md",
             "AGENT_EXECUTION_CONTRACT.md",
@@ -81,6 +98,37 @@ class SkillPackTests(unittest.TestCase):
         for relative in required:
             with self.subTest(path=relative):
                 self.assertTrue((ROOT / relative).is_file(), relative)
+
+
+    def test_skill_local_assets_match_canonical_shared_templates(self):
+        pairs = [
+            ("roblox-custom-vfx/assets/VFXService.luau", "scripts/VFXService.luau"),
+            ("roblox-custom-vfx/assets/VFXServerBootstrap.server.luau", "scripts/VFXServerBootstrap.server.luau"),
+            ("roblox-custom-vfx/assets/VFXController.luau", "scripts/VFXController.luau"),
+            ("roblox-custom-vfx/assets/VFXClient.client.luau", "scripts/VFXClient.client.luau"),
+            ("roblox-detailed-modeling/assets/blender_katana_generator.py", "scripts/blender_katana_generator.py"),
+            ("roblox-detailed-modeling/assets/blender_export_fbx.py", "scripts/blender_export_fbx.py"),
+            ("roblox-detailed-modeling/assets/verify_model.luau", "scripts/verify_model.luau"),
+            ("roblox-quality-fiver/assets/audit_and_fix.luau", "scripts/audit_and_fix.luau"),
+            ("roblox-quality-fiver/assets/elevate_environment.luau", "scripts/elevate_environment.luau"),
+            ("roblox-quality-fiver/assets/InteractiveGuide.luau", "scripts/InteractiveGuide.luau"),
+        ]
+        for bundled, canonical in pairs:
+            with self.subTest(asset=bundled):
+                self.assertEqual((ROOT / bundled).read_bytes(), (ROOT / canonical).read_bytes())
+
+    def test_growth_agent_registers_all_four_focused_playbooks(self):
+        growth = (ROOT / "roblox-growth-intelligence-agent/SKILL.md").read_text(encoding="utf-8")
+        names = [
+            "DISCOVERY-PACKAGING-PLAYBOOK.md",
+            "FIRST-SESSION-ACTIVATION-PLAYBOOK.md",
+            "RETENTION-PROGRESSION-PLAYBOOK.md",
+            "FAIR-MONETIZATION-PLAYBOOK.md",
+        ]
+        for name in names:
+            with self.subTest(playbook=name):
+                self.assertIn(f"playbooks/{name}", growth)
+                self.assertTrue((ROOT / "roblox-growth-intelligence-agent/playbooks" / name).is_file())
 
     def test_growth_skill_routes_to_local_builder(self):
         growth = (ROOT / "roblox-growth-intelligence-agent/SKILL.md").read_text(encoding="utf-8")

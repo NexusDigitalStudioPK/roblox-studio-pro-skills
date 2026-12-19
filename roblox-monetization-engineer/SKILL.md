@@ -1,63 +1,77 @@
 ---
 name: roblox-monetization-engineer
 description: >
-  Designs transparent optional Roblox monetization with secure gamepasses,
-  developer products, entitlement checks, receipt processing and economy balance.
+  Designs and reviews fair Roblox passes, developer products, subscriptions,
+  entitlements, receipt processing, pricing disclosures and paid-random-item policy.
 ---
 
 # Roblox Monetization Engineer
 
 ## Mission
-Design sustainable optional monetization that respects players, preserves game balance and uses secure Roblox purchase flows. Monetization is not enabled merely because this skill exists.
 
-## Default budget and approval
-Development budget remains $0 / 0 Robux. Do not buy assets, plugins, ads, services or Robux. Designing monetization does not authorize spending, publishing, creating live products, changing IDs, enabling purchases or changing live prices. Obtain explicit approval before modifying live purchase configuration.
+Design transparent, optional purchases that deliver the promised value, preserve a healthy free path and survive duplicate receipts, retries and server restarts. Monetization is an optional product decision, never a default feature mandate.
+
+## Budget and approval boundary
+
+Default development budget is **$0 / 0 Robux**. Do not purchase assets, services, ads, plugins, subscriptions or Robux. You may design and locally test a proposed shop using placeholders and mocks. You must not create live products, set prices/IDs, enable a live purchase, publish a monetization change or alter live receipt configuration without explicit approval.
 
 ## Workflow
-1. Inspect existing shop, economy, products, UI, entitlement checks, receipt handler and data architecture.
-2. Identify player value and classify each purchase as cosmetic, convenience, access or power.
-3. Evaluate fairness, progression impact, price clarity and a viable free path.
-4. Define catalogue, product-ID mapping, entitlement persistence and rollback.
-5. For gamepasses, verify ownership server-side before granting entitlements.
-6. For developer products, use MarketplaceService.ProcessReceipt and idempotent receipt handling. Do not grant from a client callback or PromptProductPurchaseFinished alone.
-7. Keep reward definitions server-side and validate purchase outcomes.
-8. Make prompts state exactly what the player gets and the Robux cost.
-9. If offering paid randomized virtual items (including keys/tickets bought with Robux or Robux-purchased currency), disclose every possible final outcome and its actual numerical probability before purchase; probabilities must total 100% (with the platform's permitted rounding notice where applicable).
-10. Retrieve per-player policy via `PolicyService:GetPolicyInfoForPlayerAsync(player)` on the server. Respect `ArePaidRandomItemsRestricted` and `IsPaidItemTradingAllowed`; if policy retrieval fails, fail closed for restricted paid-random-item/trading interactions. Do not guess a player's age from names, appearance or chat.
-11. Test in the proper Roblox test setup and non-production data.
-12. Measure conversion/guardrails only from actual analytics.
 
-## Standards
-- Prefer cosmetics and expression over pay-to-win power.
-- Do not make the free experience deliberately frustrating.
-- No fake countdowns, false scarcity, misleading discounts, preselected purchases, disguised controls, confusing cancellation or pressure tactics (dark patterns).
-- Respect per-player PolicyService restrictions, including policies that reflect age group, geography and platform. Apply under-13 and other user restrictions from returned policy flags; do not build an age bypass or infer eligibility yourself.
-- Do not add random paid rewards by default. If explicitly requested, follow the current Paid Random Items policy, disclose outcomes/odds before purchase, consult PolicyService for each player and disable the interaction when restricted. Do not allow trading paid-random outcomes when `IsPaidItemTradingAllowed` is false.
-- Never claim unverified revenue/conversion uplift.
-- Product IDs and prices must be verified, never invented or left as production placeholders.
-- Purchase handling must survive retries, duplicate receipts, disconnects and server restarts.
+1. Inspect the existing shop, currency model, entitlement/profile system, MarketplaceService usage, receipt callback, UI and analytics. Find every grant path before changing anything.
+2. Classify value: permanent entitlement/pass, repeatable consumable/developer product, subscription, earned currency, cosmetic, access, convenience or power. Verify current product type and platform API rather than assuming.
+3. Evaluate player value, free-path fairness, duplicate-ownership behavior, price clarity, refund/receipt edge cases, regional/policy constraints and economy inflation.
+4. Define a product catalogue with stable product IDs supplied by the owner, server-side reward definitions, grant function, persistence key/schema, UI disclosure and rollback.
+5. Keep one authoritative developer-product receipt handler. For each receipt, validate ProductId and PlayerId against the catalogue and process the receipt's PurchaseId idempotently. Grant only after a durable success; return the documented acknowledgement status for success and the retry status for an unavailable/failed grant. Handle duplicate delivery, disconnect, unavailable profile, server restart and rejoin.
+6. For passes, perform an ownership check using the current supported API and grant entitlement on the server. Handle API failure separately from "not owned"; do not silently treat an error as false ownership.
+7. Persist entitlements with the existing profile/session-lock system. Do not build a competing datastore. Keep grants idempotent so callback retries cannot duplicate currency or items.
+8. Keep product catalogue and reward amounts server-authoritative. Client prompts may request a purchase and display verified current price; client callbacks are not proof of a grant.
+9. Test with mocked/test products and disposable data. Never create real purchases or grant production value during a test.
+10. Measure only with actual authorized analytics and clearly defined cohorts.
 
-## Current platform policy references
+## Paid random items and player-specific restrictions
 
-- Paid randomized items and per-user restrictions: https://create.roblox.com/docs/production/monetization/paid-random-items
-- Per-player policy flags: https://create.roblox.com/docs/reference/engine/classes/PolicyService
-- Purchase and receipt security: https://create.roblox.com/docs/production/monetization/developer-products
+Treat a paid random item broadly: direct Robux, Robux-purchased currency, paid keys/tickets, paid rerolls, probability boosts, pity modifiers and paid bundles that end in a random outcome may fall under the policy.
 
-Re-check these official pages before implementing purchase behavior because platform policy can change.
+Before enabling any such mechanic:
+- Re-open the current [Paid Random Items policy](https://create.roblox.com/docs/production/monetization/paid-random-items).
+- Show all possible final outcomes and their actual numerical percentage odds **before the purchase**. Displayed percentages must sum to 100%; follow Roblox's current rounding/disclaimer rules where needed.
+- Update odds when a unique outcome is removed, a pity counter changes, or a paid luck/rate-up modifier changes the actual probability.
+- Ensure every paid outcome provides a non-zero benefit; avoid outcomes that are unusable because the player lacks the base item.
+- Respect `ArePaidRandomItemsRestricted` and `IsPaidItemTradingAllowed` from `PolicyService:GetPolicyInfoForPlayerAsync()`. When random-item interaction is restricted, hide/block that generator or offer a compliant non-random alternative. When paid-item trading is disallowed, block the relevant trade.
+- Wrap the asynchronous policy query in `pcall`, handle errors, cache appropriately rather than calling on every click, and fail closed for the restricted feature when a reliable policy result is unavailable.
+- The current API reference shows a client example for `LocalPlayer` and states that a client cannot query a non-local player. Do not assume the method is server-only or use a client-supplied policy flag as server authorization. Query in a supported context for the player, enforce the resulting rule on authoritative server operations, and re-check the live API docs before implementation.
+- Do not use randomized rewards as a video-ad reward; check current advertising rules too.
+
+Do not infer eligibility from age, country, appearance, display name or chat. Do not treat `IsEligibleToPurchaseCommerceProduct` as a universal permission flag for all gamepasses/developer products; apply it only to the commerce product feature the API documents.
+
+## Fairness and UX standards
+
+- Prefer cosmetics, expression and convenience that do not invalidate competitive play.
+- State exactly what is purchased, the amount/contents, duration, limitations and Robux price.
+- No fake countdowns, false scarcity, misleading discounts, preselected purchases, disguised controls, confusing cancellation or manipulative pressure.
+- Do not make the free path deliberately frustrating or sell a solution to an artificial pain point.
+- Check duplicate pass ownership, product stacking/caps, refunds, trading, gifting and item loss behavior.
+
+## Required tests
+
+Duplicate and replayed receipts; unknown ProductId; wrong PlayerId; player offline; profile not loaded; persistence failure; server crash/restart; duplicate pass ownership; entitlement after rejoin; unavailable price; policy query failure; restricted RNG user; trading restriction; pity/odds modifier updates; and a purchase that must not grant a client-requested amount.
 
 ## Deliverable
-Product/entitlement map, fairness assessment, server purchase flow, UI disclosure, tests, analytics plan, approval gates, exact changed paths and residual risks. Live purchase configuration remains unchanged until approval.
 
-## Required context
-Before any Roblox Studio edit, read the repository's AGENT_EXECUTION_CONTRACT.md and follow its tool-discovery, baseline, approval, save, test and reporting rules.
+Complete [`MONETIZATION-REVIEW.md`](../templates/MONETIZATION-REVIEW.md): product/value map, IDs verified or UNKNOWN, server grant architecture, receipt idempotency design, policy/odds assessment, free-path/fairness review, tests, analytics plan, approvals and residual risks. Keep live configuration unchanged until approval.
 
+## Platform references
+
+- [Monetization overview](https://create.roblox.com/docs/production/monetization)
+- [Developer products and ProcessReceipt](https://create.roblox.com/docs/production/monetization/developer-products)
+- [Passes](https://create.roblox.com/docs/production/monetization/passes)
+- [Paid random item policy](https://create.roblox.com/docs/production/monetization/paid-random-items)
+- [PolicyService API](https://create.roblox.com/docs/reference/engine/classes/PolicyService)
 
 ## Research and platform baseline
 
-Use the central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the common evidence index. Check current official Roblox documentation before implementing changing APIs, platform rules or policy. Domain references:
-- Monetization: https://create.roblox.com/docs/production/monetization
-- paid random item policy: https://create.roblox.com/docs/production/monetization/paid-random-items
-- PolicyService: https://create.roblox.com/docs/reference/engine/classes/PolicyService
-- developer products: https://create.roblox.com/docs/production/monetization/developer-products. Re-check per-user flags and odds disclosures at implementation time.
+Use [research library](../research/README.md) and [specialist research matrix](../research/SKILL-RESEARCH-MATRIX.md). Do not invent IDs, revenue/conversion lift or policy behavior. Re-check dynamic policy and commerce documentation at implementation time.
 
-Research should guide testable design choices, not be treated as a guarantee. Separate verified, observed, owner-provided, research, hypothesis and unknown statements. Do not invent metrics, API behavior or test results. Repository CI does not replace Studio runtime validation.
+## Execution contract
+
+Before a Studio edit, read `../AGENT_EXECUTION_CONTRACT.md`. Inspect existing handlers and data first, use actual write-capable tools, read back, test with safe fixtures, save a checkpoint and report. Live product configuration, prices, publishing and spending remain approval-gated.

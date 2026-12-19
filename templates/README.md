@@ -21,6 +21,16 @@ Copy only the templates relevant to the task into a project planning folder. Fil
 
 For AI-drawn 2D effects, also use the existing roblox-ai-anime-vfx/templates folder. For effect architecture use roblox-custom-vfx/SKILL.md.
 
+## Specialist operations
+- SECURITY-THREAT-MODEL.md — trust boundaries, threat register, server invariants, negative tests and rollback.
+- QA-TEST-PLAN.md — repeatable test cases, environment, evidence, test layers and release gates.
+- PERFORMANCE-BASELINE.md — comparable device/scenario captures, bottleneck diagnosis and before/after comparison.
+- ANALYTICS-METRIC-DICTIONARY.csv — event definitions, cohorts, windows, denominators, sources and guardrails.
+- MONETIZATION-REVIEW.md — product/grant architecture, receipt idempotency, policy, odds and fairness.
+- WORLD-DESIGN-REVIEW.md — zones, routes, sightlines, spawn fairness, device checks and playtest evidence.
+- LIVEOPS-RUNBOOK.md — versioned event state, schedules, idempotent claims, operations and rollback.
+- AUDIO-CINEMATIC-CUE-SHEET.csv — cue purpose, asset rights, modern Audio object graph, priority, accessibility and cleanup.
+
 ## Testing, operations and release
 - QA-TEST-MATRIX.csv — test setup, expected/actual result, device, evidence and status.
 - PLAYTEST-SESSION.md — neutral player tasks, observations and measures.

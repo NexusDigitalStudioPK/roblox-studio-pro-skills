@@ -7,6 +7,8 @@
 - [AI on Roblox](https://create.roblox.com/docs/ai/accelerated-workflows) — AI-assisted Studio setup and workflow overview.
 - [Luau type checking](https://create.roblox.com/docs/luau/type-checking) — gradual typing modes; use strict typing for pure contracts/modules where it improves correctness and respect existing code style.
 - [Luau getting started](https://luau.org/getting-started/) — CLI and static tooling information; pin tool versions deliberately and re-check upstream releases before upgrades.
+- [Studio testing modes](https://create.roblox.com/docs/studio/testing-modes) — Test, Test Here, Run and Server & Clients modes for client/server behavior.
+- [StudioTestService](https://create.roblox.com/docs/reference/engine/classes/StudioTestService) — automated play/multiplayer methods have Plugin security; use only from a supported Studio plugin context, not ordinary game Scripts or assumed agent tools.
 
 ## Client/server architecture and security
 - [Client-server runtime](https://create.roblox.com/docs/projects/client-server) — execution contexts, replication and client/server separation.
@@ -41,7 +43,11 @@ Do not invent universal part counts, triangle limits, particle budgets or frame-
 - [Experiments](https://create.roblox.com/docs/production/experiments) — controlled tests can measure causal impact when correctly configured and sufficiently powered.
 - [Cross-platform input](https://create.roblox.com/docs/input) and [gamepad input](https://create.roblox.com/docs/input/gamepad) — support touch, keyboard/mouse and gamepad where the experience claims support.
 
-Define each event, denominator, cohort and time window. Public experience metadata is not private Creator Analytics. Correlation is not causation; do not attribute changes to one feature if acquisition, seasonality, platform mix or updates also changed.
+Current Creator Hub event constraints: custom events and economy events are sent from the server in published experiences, not from clients or Studio; custom-event charts aggregate daily and may take up to 24 hours; the current custom-event limit is 100. Prefer stable event names with low-cardinality fields. Funnel steps should describe ordered player actions. Similar-experience benchmark scorecards are comparison context, not direct discovery-algorithm inputs. Define each event, denominator, cohort and time window. Public experience metadata is not private Creator Analytics. Correlation is not causation; do not attribute changes to one feature if acquisition, seasonality, platform mix or updates also changed.
+
+## Audio architecture
+- [Audio objects](https://create.roblox.com/docs/audio/objects) — current modular graph: AudioPlayer, AudioEmitter, AudioListener, AudioDeviceOutput, Wire and AudioEffects. Roblox discourages new systems built around legacy Sound, SoundGroup and SoundEffect objects where Audio objects fit; do not migrate an existing stable audio system without a measured reason.
+- [Audio overview](https://create.roblox.com/docs/audio) — 2D/3D playback and routing.
 
 ## Purchases, policy and player restrictions
 - [Monetization overview](https://create.roblox.com/docs/production/monetization) — transparent purchase design and platform requirements.
@@ -49,7 +55,7 @@ Define each event, denominator, cohort and time window. Public experience metada
 - [Paid random items policy](https://create.roblox.com/docs/production/monetization/paid-random-items) — possible outcomes and numerical odds must be disclosed for paid random items, including relevant indirect Robux-funded currencies.
 - [PolicyService](https://create.roblox.com/docs/reference/engine/classes/PolicyService) — per-player policies based on location, age group and platform; retrieve and respect applicable flags rather than guessing eligibility.
 
-Never grant purchases from a client-only completion callback. Process receipts idempotently, verify real product IDs and prices, handle retries/disconnects, and fail closed when required player-policy information is unavailable. Live product/price changes require explicit owner approval.
+Paid-random-item odds must show every possible final outcome before purchase and sum to 100% under the current policy's precision/rounding rules. Update the displayed odds when unique outcomes, pity progress or paid probability modifiers change. The policy also specifies IsPaidItemTradingAllowed for trading restrictions. PolicyService:GetPolicyInfoForPlayerAsync is asynchronous and must be protected with pcall; the API reference shows a LocalPlayer client example and states clients cannot query non-local players. Query in a supported context for the target player, cache appropriately, never trust a client-supplied policy flag to authorize a server grant/trade, and handle lookup errors safely for the regulated interaction. Do not use IsEligibleToPurchaseCommerceProduct as a universal permission flag for all game passes/developer products. Never grant purchases from a client-only completion callback. Process receipts idempotently, verify real product IDs and prices, handle retries/disconnects. Live product/price changes require explicit owner approval.
 
 ## Source maintenance
 - API/class/member/property names and restrictions can change.

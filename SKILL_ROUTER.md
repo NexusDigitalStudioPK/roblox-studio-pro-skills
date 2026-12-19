@@ -43,15 +43,24 @@ Use `roblox-pro-developer/SKILL.md` as the main entry point for broad or multi-d
 | Reel Playbooks | `roblox-reel-playbooks/SKILL.md` | Convert creator examples into original, evidence-checked work |
 
 ## Routing recipes
-- **Existing game feature or bug:** Game Builder + one domain specialist; add Security/QA if remotes, persistence, combat, purchases or multiplayer state change.
-- **New game from idea:** Pro Developer + AI Game Development + Game Builder; add World Architect, Gameplay, Progression, UI and QA as required.
+- **Existing game feature or bug:** Game Builder + one domain specialist + Automated QA for every nontrivial implementation; add Security when remotes, player data, economy, purchases, combat or multiplayer authority change. Keep a focused test plan for small scoped fixes.
+- **New game from idea:** Pro Developer + AI Game Development + Game Builder; add World Architect, Gameplay, Progression and UI as required. Bring in Automated QA at each playable milestone, not only before release.
 - **Combat ability:** Builder + Character Abilities + Gameplay + Security; add Animation, VFX, UI and QA.
 - **Retention/first session:** Growth + Player Analytics + Progression + UI; Builder implements the selected fix.
 - **Shop or purchase:** Builder + Monetization + Security + QA + UI; inspect real product IDs and receipt handler.
 - **Lag/mobile:** Performance + QA + relevant UI/Modeling/VFX/Gameplay specialists.
 - **Map redesign:** World Architect + Builder + Quality Fiver + Performance + QA; major terrain/map replacement requires approval.
 - **Season/event:** LiveOps + Gameplay + Progression + Analytics + QA.
-- **Full audit:** Builder + Game Polish + Security + QA + Performance + Growth only when analytics/research is required.
+- **Audio/cinematic pass:** Audio/Cinematic Director + Builder; add Animation/VFX for synchronized cues, UI for captions/settings, Performance for large mixes and QA for skip/respawn/device regression.
+- **Full audit:** Builder + Game Polish + Security + Automated QA + Performance + Growth only when analytics/research is required.
+
+## Mandatory verification routing
+
+- Every substantive game implementation must have explicit acceptance checks. Load Automated QA by default for multi-step features or changes involving core loops, persistence, multiplayer, remotes, purchases, UI flows or device support.
+- Load Security whenever a client can request a valuable state change, or whenever movement, remotes, trading, purchases, rewards or profile writes change.
+- Load Performance when a change adds/removes many instances, meshes, particles, audio emitters, per-frame code, streaming behavior or network traffic.
+- Load Player Analytics only when the user asks about player behavior, growth, progression friction or a measurable experiment; do not invent private dashboard access.
+- A specialist recommendation is not a test result. Builder remains responsible for implementing the approved change and reading it back.
 
 ## Research sources
 Use `research/README.md` and `research/SKILL-RESEARCH-MATRIX.md`. Skill documents point to the shared evidence base. Current Creator Hub docs supersede old notes where APIs, monetization rules, limits or eligibility change.

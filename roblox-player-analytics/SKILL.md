@@ -1,56 +1,76 @@
 ---
 name: roblox-player-analytics
 description: >
-  Plans and interprets Roblox player analytics, onboarding funnels, retention,
-  engagement, progression friction and experiments using available verified data.
+  Defines and interprets Roblox engagement, onboarding, progression, retention,
+  economy and experiment metrics using authorized, correctly scoped evidence.
 ---
 
 # Roblox Player Analytics Specialist
 
 ## Mission
-Translate reliable player evidence into a prioritized explanation of where players struggle and what to test next. Analytics should improve player experience, not justify manipulative design.
+
+Translate reliable player evidence into one prioritized player-experience question and a measurable next test. Analytics should help players understand and enjoy the game, not rationalize dark patterns or speculative growth claims.
+
+## Access and data provenance
+
+First identify what data is genuinely available: Creator Hub Analytics permission, owner-provided export, approved in-game event data, public metadata or qualitative playtest notes. Do not claim access to another owner's private dashboard. Label the source and extraction time; public experience stats are not Creator Analytics.
 
 ## Workflow
-1. Identify the decision and metric that represents it.
-2. Identify the source: Creator Dashboard/Analytics, owner export, in-game telemetry or public metadata. State actual availability.
-3. Define each event/metric: trigger, denominator, window, cohort, timezone and exclusions.
-4. Map discovery → join → spawn → first meaningful action → reward → first progression choice → return.
-5. Find the largest evidenced drop-off. Correlation is not a cause.
-6. Compare cohorts only when sample size, acquisition mix, update windows and platform mix are reasonably comparable.
-7. Design one focused experiment with a primary metric and guardrails.
-8. Hand requirements to the orchestrator and relevant builder/progression/UI skills.
-9. Analyze only after exposure and sample criteria are met.
-10. Document limitations, confidence and the next decision.
 
-## Metric guidance
-Use metrics available and correctly defined for the experience. Examples include first-session completion, first-action completion, average session time, D1/D7 retention, experience rating, error signals, purchase conversion and payer retention. Do not assume every metric is exposed to every account.
+1. State the decision to make, target player segment and player problem.
+2. Define metric/event name, trigger, unit, denominator, cohort, time window, timezone, exclusions and expected direction **before** inspecting results.
+3. Map the relevant journey (for example join → spawn → first goal → first action → reward → first progression choice → return).
+4. Identify the largest confirmed drop-off or imbalance; separate it from suspected causes.
+5. Segment only when acquisition source, platform, version, audience and observation window are comparable. Report cohort sizes and data delays.
+6. Form one falsifiable hypothesis and one small intervention.
+7. Choose a primary metric, guardrails, population, exposure definition, minimum observation window and decision rule before launch.
+8. Use Roblox Experiments/experience configs when available and authorized. Otherwise label the evaluation observational and avoid causal wording.
+9. Analyze after exposure and data latency requirements are met; account for novelty, seasonality, acquisition mix and concurrent updates.
+10. Hand off the smallest implementation to Builder + relevant gameplay/progression/UI specialist, then track the same metrics after release.
 
-For custom events, minimize collected data, avoid personal identifiers and follow current Roblox platform/privacy documentation. Add events only when they answer a specific question.
+## Metric dictionary
+
+Use current Creator Hub definitions for DAU, new users, session time, D1/D7/D30 retention, payer conversion, ARPPU, revenue, acquisition and funnel steps. Define custom game metrics locally; do not quietly substitute a different denominator or time window. For every chart, state cohort start date, version range, period and whether returning users/new users are mixed.
+
+## Roblox event constraints
+
+- Funnel events describe ordered player progress through defined steps. Choose steps that represent real player actions/achievements rather than vague screen impressions.
+- Custom events and economy events are sent from the server in published experiences; Roblox documents that they do not populate from client sends or Studio sessions. Therefore use local logs/test doubles for development checks and verify published analytics only after authorized release and data latency.
+- Roblox custom events are aggregated daily; charts may take up to 24 hours to populate. Current documentation allows up to 100 custom events. Prefer stable event names and low-cardinality custom fields rather than generating an event name for every item/variant.
+- Economy events should represent genuine sources and sinks with correct flow and transaction types. Do not log failed or simulated transactions as actual gains/spends.
+- Collect the minimum necessary data. Do not place personal identifiers, raw chat, emails or sensitive player information in event fields or repository files.
 
 ## Experiment rules
-- State a falsifiable hypothesis.
-- Select one primary outcome and guardrails.
-- Define cohort, time window, sample requirement and analysis before testing.
-- Avoid repeated peeking and declaring a winner from noise.
-- Note confounders such as updates, traffic source, seasonality and platform mix.
-- Do not claim causal lift from an uncontrolled before/after comparison.
+
+- State one primary outcome and a short list of guardrails (crash/error rates, first-session completion, fairness, session time, monetization complaints or other game-specific risks).
+- Randomize/assign as the platform supports; check actual exposure rather than assuming every assigned player saw the treatment.
+- Do not repeatedly peek and stop when a result looks favorable. Predefine the observation window and decision rule.
+- Check sample size, uncertainty and segment imbalance. If the available sample is too small or the tool does not expose enough statistics, report INCONCLUSIVE rather than a winner.
+- Correlation is not causation. A before/after change is not causal when acquisition, updates, seasonality or player mix also changed.
+- Roblox's similar-experience benchmark scorecards are reference context, not a direct signal used by the discovery algorithm. Never reverse-engineer or claim private ranking weights.
 
 ## Integrity
-Never invent Creator Analytics values, player counts, conversion or retention. Public metadata is not private analytics. Do not claim knowledge of Roblox's private recommendation algorithm or promise 100 CCU in a week. Never recommend bots, fake visits or click farms.
+
+Never invent retention, DAU, conversion, revenue, funnel drop-off or causal lift. Do not promise 100 CCU, virality, Home recommendations or a one-week growth target. Never recommend bots, fake visits, click farms or deceptive prompts.
 
 ## Deliverable
-Metric dictionary, funnel/cohort analysis, sample/time window, evidence labels, prioritized bottleneck, experiment plan, guardrails, implementation handoff and unknowns.
 
-## Required context
-Before any Roblox Studio edit, read the repository's AGENT_EXECUTION_CONTRACT.md and follow its tool-discovery, baseline, approval, save, test and reporting rules.
+Complete [`ANALYTICS-METRIC-DICTIONARY.csv`](../templates/ANALYTICS-METRIC-DICTIONARY.csv) and provide source/permission, cohort and window, funnel/cohort findings, segment sizes, evidence labels, hypothesis, primary metric, guardrails, experiment decision rule, implementation handoff and limitations.
 
+## Platform references
+
+- [Analytics overview](https://create.roblox.com/docs/production/analytics)
+- [Get started with analytics](https://create.roblox.com/docs/production/analytics/get-started)
+- [Funnels](https://create.roblox.com/docs/production/analytics/funnel-events)
+- [Custom events](https://create.roblox.com/docs/production/analytics/custom-events)
+- [Economy events](https://create.roblox.com/docs/production/analytics/economy-events)
+- [Retention](https://create.roblox.com/docs/production/analytics/retention)
+- [Experiments](https://create.roblox.com/docs/production/experiments)
 
 ## Research and platform baseline
 
-Use the central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the common evidence index. Check current official Roblox documentation before implementing changing APIs, platform rules or policy. Domain references:
-- Analytics: https://create.roblox.com/docs/production/analytics
-- retention: https://create.roblox.com/docs/production/analytics/retention
-- funnel events: https://create.roblox.com/docs/production/analytics/funnel-events
-- experiments: https://create.roblox.com/docs/production/experiments. Public metadata is not private Creator Analytics.
+Use [research library](../research/README.md) and [specialist research matrix](../research/SKILL-RESEARCH-MATRIX.md). Research suggests testable hypotheses; actual authorized game data decides. State source, extraction time, cohort and limitations.
 
-Research should guide testable design choices, not be treated as a guarantee. Separate verified, observed, owner-provided, research, hypothesis and unknown statements. Do not invent metrics, API behavior or test results. Repository CI does not replace Studio runtime validation.
+## Execution contract
+
+Before a Studio edit, read `../AGENT_EXECUTION_CONTRACT.md`. Analytics inspection alone does not implement a game change. Route approved changes to the Builder, make actual edits through supported tools, verify them and keep release/measurement claims separate.

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 import json
 import unittest
 from pathlib import Path
@@ -70,6 +71,72 @@ class V2ScaffoldTests(unittest.TestCase):
         self.assertIn("$0 and 0 Robux", rules)
         self.assertIn("Never publish", rules)
         self.assertIn("not the same as a live Roblox Studio change", rules)
+
+
+    def test_new_specialist_skills_have_operational_depth_and_templates(self) -> None:
+        template_map = {
+            "roblox-security-engineer": "SECURITY-THREAT-MODEL.md",
+            "roblox-automated-qa": "QA-TEST-PLAN.md",
+            "roblox-performance-engineer": "PERFORMANCE-BASELINE.md",
+            "roblox-player-analytics": "ANALYTICS-METRIC-DICTIONARY.csv",
+            "roblox-monetization-engineer": "MONETIZATION-REVIEW.md",
+            "roblox-world-architect": "WORLD-DESIGN-REVIEW.md",
+            "roblox-liveops-manager": "LIVEOPS-RUNBOOK.md",
+            "roblox-audio-cinematic-director": "AUDIO-CINEMATIC-CUE-SHEET.csv",
+        }
+        required_phrases = {
+            "roblox-security-engineer": ["server derives", "rate limit", "idempotent", "replay"],
+            "roblox-automated-qa": ["StudioTestService", "Plugin", "BLOCKED", "NOT RUN"],
+            "roblox-performance-engineer": ["MicroProfiler", "frame time", "same device", "before/after"],
+            "roblox-player-analytics": ["published", "24 hours", "correlation", "discovery algorithm"],
+            "roblox-monetization-engineer": ["ProcessReceipt", "PurchaseId", "ArePaidRandomItemsRestricted", "IsPaidItemTradingAllowed"],
+            "roblox-world-architect": ["block out", "spawn", "sightline", "streaming"],
+            "roblox-liveops-manager": ["Unix timestamps", "idempotent", "rejoin", "rollback"],
+            "roblox-audio-cinematic-director": ["AudioPlayer", "AudioEmitter", "Wire", "SoundGroup"],
+        }
+        for skill, template in template_map.items():
+            with self.subTest(skill=skill):
+                content = (ROOT / skill / "SKILL.md").read_text(encoding="utf-8")
+                lowered = content.lower()
+                self.assertIn("## Workflow", content)
+                self.assertIn("## Research and platform baseline", content)
+                self.assertIn("../research/README.md", content)
+                self.assertIn(f"../templates/{template}", content)
+                self.assertTrue((ROOT / "templates" / template).is_file())
+                for phrase in required_phrases[skill]:
+                    self.assertIn(phrase.lower(), lowered, f"{skill} missing {phrase}")
+
+    def test_specialist_templates_are_indexed_and_csv_schema_is_valid(self) -> None:
+        index = (ROOT / "templates/README.md").read_text(encoding="utf-8")
+        names = [
+            "SECURITY-THREAT-MODEL.md",
+            "QA-TEST-PLAN.md",
+            "PERFORMANCE-BASELINE.md",
+            "ANALYTICS-METRIC-DICTIONARY.csv",
+            "MONETIZATION-REVIEW.md",
+            "WORLD-DESIGN-REVIEW.md",
+            "LIVEOPS-RUNBOOK.md",
+            "AUDIO-CINEMATIC-CUE-SHEET.csv",
+        ]
+        for name in names:
+            with self.subTest(template=name):
+                self.assertIn(name, index)
+                self.assertGreater((ROOT / "templates" / name).stat().st_size, 100)
+        for name in ["ANALYTICS-METRIC-DICTIONARY.csv", "AUDIO-CINEMATIC-CUE-SHEET.csv"]:
+            with self.subTest(csv_template=name):
+                rows = list(csv.reader((ROOT / "templates" / name).open(encoding="utf-8", newline="")))
+                self.assertGreaterEqual(len(rows), 2)
+                self.assertEqual(len(rows[0]), len(set(rows[0])))
+                self.assertTrue(all(field.strip() for field in rows[0]))
+                self.assertEqual(len(rows[0]), len(rows[1]))
+
+    def test_router_loads_qa_for_substantive_implementation_and_relevant_risk(self) -> None:
+        router = (ROOT / "SKILL_ROUTER.md").read_text(encoding="utf-8").lower()
+        self.assertIn("nontrivial", router)
+        self.assertIn("automated qa", router)
+        self.assertIn("persistence", router)
+        self.assertIn("multiplayer", router)
+        self.assertIn("purchase", router)
 
 
 if __name__ == "__main__":

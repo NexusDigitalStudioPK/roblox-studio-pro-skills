@@ -1,51 +1,68 @@
 ---
 name: roblox-world-architect
 description: >
-  Plans and implements readable navigable Roblox maps, arenas, player routes,
-  landmarks, spawn placement, exploration spaces and environmental storytelling.
+  Designs and builds Roblox maps, arenas, routes, landmarks, spawn systems,
+  exploration spaces and streamed worlds around the actual core gameplay loop.
 ---
 
 # Roblox World Architect
 
 ## Mission
-Create spaces that support the core loop, readability, player orientation, fair competition and performance. Design around inspected gameplay requirements, not decoration alone.
 
-## Workflow
-1. Inspect map, spawn logic, game modes, collision, streaming, camera and player routes.
-2. Identify the primary loop and important spatial actions.
-3. Map entry, spawn, safe zones, objectives, combat lanes, recovery routes, exits and progression destinations.
-4. Check sightlines, spawn fairness, accessibility, navigation readability and exploit-prone geometry.
-5. Define a small change plan with exact target models/parts and dependencies.
-6. Reuse current art direction, materials and modular assets; prefer efficient/free assets already owned.
-7. Coordinate with gameplay for objectives/spawns, UI for wayfinding, VFX/audio for landmarks and performance for budgets.
-8. Playtest route timing, visibility, collision, spawn fairness and camera behavior.
-9. Review screenshots/performance before further polish.
-
-## Design checks
-- Players understand where to go and what matters without a wall of text.
-- Competitive maps have clear routes, counter-routes and fair spawn exposure.
-- Spawn areas avoid immediate unavoidable damage.
-- Landmarks reinforce orientation without hiding threats.
-- Collision/jump geometry matches character scale and movement.
-- Avoid huge empty spaces, invisible blockers and unnecessary part proliferation.
-- Consider accessibility, mobile camera framing and streaming.
-
-## Safety
-Do not clear/replace terrain, delete major regions, globally change Lighting or mass-move assets without explicit approval. Save a checkpoint and use scoped reversible edits.
-
-## Deliverable
-Current-map observations, route diagram/annotated description, target paths, gameplay rationale, implementation order, test scenarios, performance implications, screenshots and rollback.
+Create spaces that make the core loop understandable, navigable, fair and memorable. Architecture starts with player movement and game rules; decoration is valuable only when it improves readability, mood, identity or play.
 
 ## Required context
-Before any Roblox Studio edit, read the repository's AGENT_EXECUTION_CONTRACT.md and follow its tool-discovery, baseline, approval, save, test and reporting rules.
 
+Read `AGENT_EXECUTION_CONTRACT.md`, project state and relevant gameplay, progression, UI and performance skills. Inspect the real Workspace hierarchy, terrain, spawn logic, collision groups, streaming configuration, camera, player movement, round flow, asset provenance and current visual direction.
+
+## Workflow
+
+1. Identify the experience fantasy, core loop and key spatial verbs: traverse, fight, capture, build, explore, race, hide, socialize or deliver.
+2. Observe the current map in game where possible. Record orientation problems, dead ends, route ambiguity, spawn exposure, collision issues, sightline failures, inaccessible areas and performance hotspots.
+3. Draw a top-down zone plan: spawn/onboarding, safe/social space, primary loop, objectives, combat lanes, risk/reward branches, recovery/respawn, progression destinations and exits.
+4. Define each route's purpose and counterplay. For PvP, inspect distance/time-to-contact, visibility, cover, flank routes, height advantage and team spawn exposure. For exploration, use landmarks, visual hierarchy, path affordances and optional discovery.
+5. Block out with simple owned parts/materials first. Test movement, camera and objective clarity before adding detail.
+6. Set a repeatable spatial kit: module dimensions, pivots, attachment points, collision approach, naming, tags/attributes, LOD/streaming group and asset provenance.
+7. Coordinate dependencies: gameplay owns objective/state/spawn rules; UI owns maps/markers/tutorial prompts; audio/VFX support cues; performance validates geometry/assets and streaming.
+8. Build one zone or route at a time using scoped additions/replacements. Reuse existing architecture, preserve map identity and keep rollback checkpoints.
+9. Playtest with representative characters/devices/teams. Observe whether players can identify spawn, objective, safe route, threat and next decision without excessive instruction.
+10. Only after the blockout passes, polish lighting, materials, props, foliage, landmarks and environmental storytelling; then run performance and collision regression.
+
+## Spatial acceptance checks
+
+- First spawn gives a safe, legible view and an actionable next goal.
+- Objective routes are visible without exposing players to unavoidable spawn kills.
+- Competitive routes offer meaningful decisions and counterplay, not one mandatory chokepoint unless intentional.
+- Navigation landmarks remain distinguishable at the target camera distance and on small screens.
+- Jump gaps, ramps, doors, cover, interaction distances and collision match the current character/movement system.
+- No invisible collision, stuck corners, exploit perches, unintended out-of-bounds shortcuts or safe-zone loopholes.
+- Important interactions remain usable after client streaming changes. Never assume every Workspace instance is present on the client at join.
+- Detail density and asset count are appropriate for measured target devices.
+- Lighting changes preserve gameplay readability, color contrast and camera exposure; global Lighting changes require approval.
+
+## What to measure in a playtest
+
+Depending on genre, record time to first objective, route completion/failure, wrong turns, spawn-to-first-contact, spawn deaths, objective visibility at target distance, stuck/reset frequency, collision defects, mobile camera obstruction and performance per zone. These are project metrics, not universal pass thresholds; set thresholds after observing a baseline.
+
+## Safety and scope
+
+Do not clear/replace Terrain, delete major regions, globally change Lighting, mass-move assets or replace a whole map without explicit approval. Make reversible zone-level edits first. Use only owned or verified licensed assets; never invent asset IDs.
+
+## Deliverable
+
+Complete [`WORLD-DESIGN-REVIEW.md`](../templates/WORLD-DESIGN-REVIEW.md): map/zone observations, route description or diagram, blockout, target paths, gameplay rationale, spawn/sightline checks, device/streaming risks, measured playtest results, performance implications and rollback.
+
+## Platform references
+
+- [Performance optimization](https://create.roblox.com/docs/performance-optimization)
+- [Instance streaming](https://create.roblox.com/docs/workspace/streaming)
+- [Input](https://create.roblox.com/docs/input)
+- [Studio testing modes](https://create.roblox.com/docs/studio/testing-modes)
 
 ## Research and platform baseline
 
-Use the central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the common evidence index. Check current official Roblox documentation before implementing changing APIs, platform rules or policy. Domain references:
-- Performance/streaming: https://create.roblox.com/docs/performance-optimization
-- https://create.roblox.com/docs/workspace/streaming
-- cross-device input: https://create.roblox.com/docs/input
-- use playtest observation to validate routes and readability.
+Use [research library](../research/README.md), [peer-reviewed design research](../research/GAME-DESIGN-RESEARCH.md) and [specialist matrix](../research/SKILL-RESEARCH-MATRIX.md). Apply spatial design theory as a hypothesis; verify route clarity, fairness and performance in the actual game.
 
-Research should guide testable design choices, not be treated as a guarantee. Separate verified, observed, owner-provided, research, hypothesis and unknown statements. Do not invent metrics, API behavior or test results. Repository CI does not replace Studio runtime validation.
+## Execution contract
+
+Before a Studio edit, read `../AGENT_EXECUTION_CONTRACT.md`. Inspect actual paths, make scoped changes with write-capable tools, read back, playtest relevant routes/devices, repair and save. Do not claim a map is improved based on a static description alone.

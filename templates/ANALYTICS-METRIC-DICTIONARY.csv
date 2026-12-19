@@ -1,0 +1,2 @@
+metric_id,question,event_or_dashboard_metric,trigger_or_definition,numerator,denominator,cohort_start,observation_window,timezone,segments,source,latency,guardrail,status,notes
+first_goal_completed,Do new players understand the first goal?,Funnel step,Server-confirmed first goal completion,Players completing first goal,New players joining the cohort,First join date,First session,UTC,Platform and acquisition source,Creator Hub Funnel,Dashboard aggregation delay,Early exit or error rate,PROPOSED,Replace with verified event/API names

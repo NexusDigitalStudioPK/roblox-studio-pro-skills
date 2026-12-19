@@ -48,6 +48,18 @@ class V2ScaffoldTests(unittest.TestCase):
         self.assertTrue(default["defaults"]["publishing_requires_approval"])
         self.assertEqual(set(NEW_SKILLS), set(standards["required_new_v2_skills"]))
 
+    def test_demo_is_a_strict_rojo_project_and_evals_are_present(self) -> None:
+        project = json.loads((ROOT / "examples/territory-demo/default.project.json").read_text(encoding="utf-8"))
+        self.assertEqual(project["name"], "RobloxStudioProV2TerritoryDemo")
+        server = (ROOT / "examples/territory-demo/src/ServerScriptService/TerritoryCapture.server.luau").read_text(encoding="utf-8")
+        client = (ROOT / "examples/territory-demo/src/StarterPlayer/StarterPlayerScripts/TerritoryCapture.client.luau").read_text(encoding="utf-8")
+        self.assertTrue(server.startswith("--!strict"))
+        self.assertTrue(client.startswith("--!strict"))
+        self.assertIn("HumanoidRootPart", server)
+        self.assertNotIn("clientPosition", server)
+        evals = json.loads((ROOT / "tests/evals/skill-routing.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(evals["cases"]), 5)
+
     def test_shared_memory_does_not_claim_live_game_was_inspected(self) -> None:
         state = (ROOT / "PROJECT_STATE.md").read_text(encoding="utf-8")
         self.assertIn("NOT YET INSPECTED", state)

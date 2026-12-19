@@ -12,6 +12,9 @@ Read `../AGENT_EXECUTION_CONTRACT.md`. This skill improves the actual place, but
 
 ## Workflow
 
+Record audit cases and fixes in `../templates/QA-TEST-MATRIX.csv`; use `../templates/RELEASE-READINESS.md` for a complete pre-release pass and `../templates/CHANGE-REPORT.md` for evidence. These are reporting tools, not permission to publish or apply broad edits.
+
+
 1. Capture a baseline in the open Studio place. Verify target map and important play paths.
 2. Audit Workspace, Lighting, StarterGui, ReplicatedStorage, and relevant scripts. Inspect moving assemblies, constraints, physics, collision, terrain, and gameplay volumes before flagging any part.
 3. Treat automated reports as candidates, not ground truth. Z-fighting heuristics and "unanchored" scans can produce false positives in modular geometry, moving mechanisms, vehicles, doors, and physics props.

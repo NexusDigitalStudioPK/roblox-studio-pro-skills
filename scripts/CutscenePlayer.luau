@@ -69,10 +69,10 @@ function CutscenePlayer.Play(beats: {CutsceneBeat}, skippable: boolean?): () -> 
 		if activeTween then activeTween:Cancel() end
 		if skipConnection then skipConnection:Disconnect() end
 		if respawnConnection then respawnConnection:Disconnect() end
-		if workspace.CurrentCamera then
-			workspace.CurrentCamera.CameraType = previousType
-			workspace.CurrentCamera.CameraSubject = previousSubject
-			workspace.CurrentCamera.FieldOfView = previousFOV
+		if camera.Parent then
+			camera.CameraType = previousType
+			camera.CameraSubject = previousSubject
+			camera.FieldOfView = previousFOV
 		end
 		if humanoid and humanoid.Parent then
 			if previousWalkSpeed ~= nil then humanoid.WalkSpeed = previousWalkSpeed end

@@ -4,9 +4,8 @@
 local ContextActionService = game:GetService("ContextActionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local requestCapture = ReplicatedStorage
-    :WaitForChild("Remotes")
-    :WaitForChild("RequestCapture") :: RemoteEvent
+local requestCapture =
+    ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("RequestCapture") :: RemoteEvent
 
 local ACTION_NAME = "RequestCentralCapture"
 

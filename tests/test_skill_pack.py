@@ -175,7 +175,9 @@ class SkillPackTests(unittest.TestCase):
 
     def test_cutscene_has_restore_and_cleanup_guards(self):
         text = (ROOT / "scripts/CutscenePlayer.luau").read_text(encoding="utf-8")
-        self.assertIn("previousSubject", text)
+        self.assertIn("previousType = camera.CameraType", text)
+        self.assertIn("workspace.CurrentCamera.CameraType = previousType", text)
+        self.assertNotIn("CameraSubject =", text)
         self.assertIn("previousJumpHeight", text)
         self.assertIn("xpcall", text)
         self.assertIn("local function cleanup()", text)

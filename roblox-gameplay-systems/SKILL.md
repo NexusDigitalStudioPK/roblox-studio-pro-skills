@@ -25,6 +25,9 @@ Trace the exact server event that confirms each gameplay outcome. Never assume t
 
 ## 2. Define behavior and state machine
 
+Before implementation, use `../templates/FEATURE-IMPLEMENTATION-PLAN.md` to scope exact paths and invariants. Record every client request in `../templates/REMOTE-CONTRACT.md`; use `../templates/DATA-SCHEMA-MIGRATION.md` if permanent player data changes. Keep the current server/profile architecture—these templates are specifications, not a reason to install duplicate frameworks.
+
+
 Before coding, write the state model and invariants. For a round-based arena, example states may include Waiting, Countdown, Active, Intermission, and Shutdown; choose names/transitions from the existing system.
 
 For territory capture define ownership, contesting, neutralization, decay/hold timing, eligibility, tie behavior, and what happens when owner/player leaves. Define anti-farming and no-progress/no-op behavior.
@@ -56,6 +59,9 @@ When growth agent recommends a gameplay fix, translate it into:
 
 ## 5. Test
 
+Record applicable scenarios in `../templates/QA-TEST-MATRIX.csv` and summarize verified changes with `../templates/CHANGE-REPORT.md`.
+
+
 Use actual Studio Play mode and, where available, multiple clients. Test:
 - Normal path and state transition boundaries.
 - Simultaneous capture/score/win event attempts.
@@ -70,3 +76,14 @@ Never invent player count, retention or CCU metrics. If live multiplayer test is
 ## Completion report
 
 List existing scripts inspected, exact scripts/instances changed, new scripts/modules/remotes, invariants implemented, server/client responsibilities, tests actually run, console output findings, save/data effect, and remaining unknowns. Save a place version after significant changes; never publish without approval.
+
+
+## Research and platform baseline
+
+Use the repository's central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the shared evidence index. Re-check current Creator Hub documentation before using changing APIs or platform policy. Research findings are design inputs, not guarantees of Roblox-specific outcomes. Relevant sources:
+- Security tactics: https://create.roblox.com/docs/scripting/security/security-tactics
+- client-server boundary: https://create.roblox.com/docs/scripting/security/client-server-boundary
+- server authority: https://create.roblox.com/docs/projects/server-authority
+- DataStore best practices: https://create.roblox.com/docs/cloud-services/data-stores/best-practices
+
+Apply only what fits the inspected project. Separate verified facts, observations, research findings, hypotheses and unknowns. Never invent APIs, asset IDs, analytics, performance wins or test outcomes. CI is not proof of in-Studio correctness.

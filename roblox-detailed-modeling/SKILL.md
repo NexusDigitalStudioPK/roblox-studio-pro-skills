@@ -80,3 +80,13 @@ Do not auto-weld or alter anchored/collision settings across every descendant. I
 
 ### Model visual gate
 Inspect at least three views where relevant: full silhouette beside the real rig/reference, three-quarter view, and grip/attachment/detail close-up. Test import, equip, collision and interaction in Play mode. Fix observed defects; do not claim quality solely from a generated mesh or source code.
+
+
+## Research and platform baseline
+
+Use the repository's central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the shared evidence index. Re-check current Creator Hub documentation before using changing APIs or platform policy. Research findings are design inputs, not guarantees of Roblox-specific outcomes. Relevant sources:
+- Performance optimization: https://create.roblox.com/docs/performance-optimization
+- MicroProfiler: https://create.roblox.com/docs/performance-optimization/microprofiler
+- use provenance/asset-rights records and verify import behavior in current Studio.
+
+Apply only what fits the inspected project. Separate verified facts, observations, research findings, hypotheses and unknowns. Never invent APIs, asset IDs, analytics, performance wins or test outcomes. CI is not proof of in-Studio correctness.

@@ -1,0 +1,22 @@
+{
+  "profile": "zero-budget-default",
+  "currency_budget_usd": 0,
+  "robux_budget": 0,
+  "allow_paid_assets": false,
+  "allow_paid_plugins": false,
+  "allow_paid_apis": false,
+  "allow_external_subscriptions": false,
+  "allow_paid_ads": false,
+  "allow_creator_marketplace_purchases": false,
+  "require_explicit_approval_for_any_cost": true,
+  "allow_publishing_without_approval": false,
+  "allow_live_data_migration_without_approval": false,
+  "allow_live_monetization_changes_without_approval": false,
+  "default_asset_policy": "reuse_owned_or_verified_free_assets",
+  "unknown_cost_policy": "do_not_use_until_verified",
+  "notes": [
+    "Repository work and local validation should use free tools.",
+    "A game may offer optional Robux purchases, but configuring or enabling them requires separate user approval.",
+    "Never imply that a zero-budget workflow guarantees traffic, concurrent users, retention, or revenue."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": null,
+    "experience_id": null,
+    "place_id": null,
+    "genre": null,
+    "primary_loop": null,
+    "target_platforms": ["desktop", "mobile", "console"]
+  },
+  "defaults": {
+    "budget_profile": "zero-budget-default",
+    "publishing_requires_approval": true,
+    "live_data_migration_requires_approval": true,
+    "monetization_changes_require_approval": true,
+    "server_authoritative_economy": true,
+    "server_authoritative_combat": true,
+    "project_state_path": "PROJECT_STATE.md",
+    "test_matrix_path": "TEST_MATRIX.md"
+  },
+  "analytics": {
+    "enabled_only_when_needed": true,
+    "collect_minimum_necessary": true,
+    "personal_data_in_repository": false,
+    "require_metric_definition": true
+  },
+  "quality": {
+    "require_baseline_for_major_changes": true,
+    "require_relevant_regression_tests": true,
+    "require_explicit_test_status": true,
+    "maximum_repair_passes_per_issue": 3
+  }
+}

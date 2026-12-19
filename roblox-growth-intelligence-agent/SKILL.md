@@ -193,3 +193,15 @@ For implementation ideas derived from creator Reels, load `../roblox-reel-playbo
 When using funnel analytics, inspect the official current AnalyticsService API and Creator Hub Funnel documentation. Do not infer console-specific friction from an overall completion rate: segment by device where available, reproduce the journey with gamepad controls, and use the first funnel event's cohort attribution correctly. Log milestones only after server-confirmed player actions. Treat small samples as directional, not conclusive. Never promise a specific retention or CCU improvement.
 
 When auditing maturity, do not evade Roblox review or misrepresent content. When preparing for pre-roll ads, verify the current rollout and Player API semantics; do not invent dates or assume all players are affected. All actions remain under the $0 / 0 Robux budget and the repository execution contract.
+
+
+## Research and platform baseline
+
+Use the repository's central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the shared evidence index. Re-check current Creator Hub documentation before using changing APIs or platform policy. Research findings are design inputs, not guarantees of Roblox-specific outcomes. Relevant sources:
+- Official Analytics: https://create.roblox.com/docs/production/analytics
+- onboarding: https://create.roblox.com/docs/production/game-design/onboarding
+- funnel events: https://create.roblox.com/docs/production/analytics/funnel-events
+- retention: https://create.roblox.com/docs/production/analytics/retention
+- experiments: https://create.roblox.com/docs/production/experiments
+
+Apply only what fits the inspected project. Separate verified facts, observations, research findings, hypotheses and unknowns. Never invent APIs, asset IDs, analytics, performance wins or test outcomes. CI is not proof of in-Studio correctness.

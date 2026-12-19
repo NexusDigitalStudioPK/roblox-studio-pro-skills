@@ -3,10 +3,6 @@
 -- Client renders only server-approved cosmetic packets; it never requests outcomes.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Players = game:GetService("Players")
-
-local player = Players.LocalPlayer
-local playerGui = player:WaitForChild("PlayerGui")
 local VFXController = require(script.Parent:WaitForChild("VFXController"))
 
 local folder = ReplicatedStorage:WaitForChild("VFXRemotes")

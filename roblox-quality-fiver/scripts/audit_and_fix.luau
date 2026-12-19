@@ -20,10 +20,6 @@ for _, instance in ipairs(TARGET_ROOT:GetDescendants()) do
 		if instance.Transparency < 0 or instance.Transparency > 1 then
 			report("Transparency outside expected range", instance)
 		end
-		-- Unanchored is not inherently a defect: vehicles, doors and physics props may move.
-		if not instance.Anchored and not instance:IsDescendantOf(workspace.Terrain) then
-			-- Deliberately informational, not an automatic finding or fix.
-		end
 	end
 end
 

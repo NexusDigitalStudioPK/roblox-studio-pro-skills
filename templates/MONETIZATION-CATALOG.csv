@@ -1,0 +1,2 @@
+product_key,product_type,display_name,price_robux,grant_type,entitlement_or_reward,receipt_validation_path,server_authority,repeat_purchase_policy,non_paying_alternative,fairness_review,analytics_event,policy_review_status,notes
+[stable_key],[pass|developer_product|subscription|cosmetic|other],[display_name],[owner_defined],[permanent|consumable|time_limited],[exact_grant],[server_script_path],[server_verified],[define],[describe],[reviewed|needs_review],[event_name],[not_checked|checked],[notes]

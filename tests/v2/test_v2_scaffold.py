@@ -1,0 +1,143 @@
+from __future__ import annotations
+
+import csv
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+NEW_SKILLS = [
+    "roblox-security-engineer",
+    "roblox-automated-qa",
+    "roblox-player-analytics",
+    "roblox-monetization-engineer",
+    "roblox-world-architect",
+    "roblox-performance-engineer",
+    "roblox-liveops-manager",
+    "roblox-audio-cinematic-director",
+]
+
+
+class V2ScaffoldTests(unittest.TestCase):
+    def test_all_v2_skills_have_manifest_and_workflow(self) -> None:
+        for skill in NEW_SKILLS:
+            with self.subTest(skill=skill):
+                path = ROOT / skill / "SKILL.md"
+                self.assertTrue(path.is_file(), f"missing {path}")
+                content = path.read_text(encoding="utf-8")
+                self.assertTrue(content.startswith("---\n"))
+                frontmatter = content.split("---", 2)[1]
+                self.assertIn("name:", frontmatter)
+                self.assertIn("description:", frontmatter)
+                self.assertIn("## Mission", content)
+                self.assertIn("## Workflow", content)
+
+    def test_router_references_all_v2_skills(self) -> None:
+        router = (ROOT / "SKILL_ROUTER.md").read_text(encoding="utf-8")
+        for skill in NEW_SKILLS:
+            with self.subTest(skill=skill):
+                self.assertIn(f"{skill}/SKILL.md", router)
+
+    def test_configs_are_valid_and_zero_budget_by_default(self) -> None:
+        zero = json.loads((ROOT / "configs/zero-budget.json").read_text(encoding="utf-8"))
+        default = json.loads((ROOT / "configs/default-game-config.json").read_text(encoding="utf-8"))
+        standards = json.loads((ROOT / "configs/quality-standards.json").read_text(encoding="utf-8"))
+        self.assertEqual(zero["currency_budget_usd"], 0)
+        self.assertEqual(zero["robux_budget"], 0)
+        self.assertFalse(zero["allow_paid_assets"])
+        self.assertFalse(zero["allow_paid_plugins"])
+        self.assertTrue(default["defaults"]["publishing_requires_approval"])
+        self.assertEqual(set(NEW_SKILLS), set(standards["required_new_v2_skills"]))
+
+    def test_demo_is_a_strict_rojo_project_and_evals_are_present(self) -> None:
+        project = json.loads((ROOT / "examples/territory-demo/default.project.json").read_text(encoding="utf-8"))
+        self.assertEqual(project["name"], "RobloxStudioProV2TerritoryDemo")
+        server = (ROOT / "examples/territory-demo/src/ServerScriptService/TerritoryCapture.server.luau").read_text(encoding="utf-8")
+        client = (ROOT / "examples/territory-demo/src/StarterPlayer/StarterPlayerScripts/TerritoryCapture.client.luau").read_text(encoding="utf-8")
+        self.assertTrue(server.startswith("--!strict"))
+        self.assertTrue(client.startswith("--!strict"))
+        self.assertIn("HumanoidRootPart", server)
+        self.assertNotIn("clientPosition", server)
+        evals = json.loads((ROOT / "tests/evals/skill-routing.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(evals["cases"]), 5)
+
+    def test_shared_memory_does_not_claim_live_game_was_inspected(self) -> None:
+        state = (ROOT / "PROJECT_STATE.md").read_text(encoding="utf-8")
+        self.assertIn("NOT YET INSPECTED", state)
+        self.assertIn("UNKNOWN", state)
+
+    def test_root_agent_rules_preserve_approval_boundaries(self) -> None:
+        rules = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        self.assertIn("$0 and 0 Robux", rules)
+        self.assertIn("Never publish", rules)
+        self.assertIn("not the same as a live Roblox Studio change", rules)
+
+
+    def test_new_specialist_skills_have_operational_depth_and_templates(self) -> None:
+        template_map = {
+            "roblox-security-engineer": "SECURITY-THREAT-MODEL.md",
+            "roblox-automated-qa": "QA-TEST-PLAN.md",
+            "roblox-performance-engineer": "PERFORMANCE-BASELINE.md",
+            "roblox-player-analytics": "ANALYTICS-METRIC-DICTIONARY.csv",
+            "roblox-monetization-engineer": "MONETIZATION-REVIEW.md",
+            "roblox-world-architect": "WORLD-DESIGN-REVIEW.md",
+            "roblox-liveops-manager": "LIVEOPS-RUNBOOK.md",
+            "roblox-audio-cinematic-director": "AUDIO-CINEMATIC-CUE-SHEET.csv",
+        }
+        required_phrases = {
+            "roblox-security-engineer": ["server derives", "rate limit", "idempotent", "replay"],
+            "roblox-automated-qa": ["StudioTestService", "Plugin", "BLOCKED", "NOT RUN"],
+            "roblox-performance-engineer": ["MicroProfiler", "frame time", "same device", "before/after"],
+            "roblox-player-analytics": ["published", "24 hours", "correlation", "discovery algorithm"],
+            "roblox-monetization-engineer": ["ProcessReceipt", "PurchaseId", "ArePaidRandomItemsRestricted", "IsPaidItemTradingAllowed"],
+            "roblox-world-architect": ["block out", "spawn", "sightline", "streaming"],
+            "roblox-liveops-manager": ["Unix timestamps", "idempotent", "rejoin", "rollback"],
+            "roblox-audio-cinematic-director": ["AudioPlayer", "AudioEmitter", "Wire", "SoundGroup"],
+        }
+        for skill, template in template_map.items():
+            with self.subTest(skill=skill):
+                content = (ROOT / skill / "SKILL.md").read_text(encoding="utf-8")
+                lowered = content.lower()
+                self.assertIn("## Workflow", content)
+                self.assertIn("## Research and platform baseline", content)
+                self.assertIn("../research/README.md", content)
+                self.assertIn(f"../templates/{template}", content)
+                self.assertTrue((ROOT / "templates" / template).is_file())
+                for phrase in required_phrases[skill]:
+                    self.assertIn(phrase.lower(), lowered, f"{skill} missing {phrase}")
+
+    def test_specialist_templates_are_indexed_and_csv_schema_is_valid(self) -> None:
+        index = (ROOT / "templates/README.md").read_text(encoding="utf-8")
+        names = [
+            "SECURITY-THREAT-MODEL.md",
+            "QA-TEST-PLAN.md",
+            "PERFORMANCE-BASELINE.md",
+            "ANALYTICS-METRIC-DICTIONARY.csv",
+            "MONETIZATION-REVIEW.md",
+            "WORLD-DESIGN-REVIEW.md",
+            "LIVEOPS-RUNBOOK.md",
+            "AUDIO-CINEMATIC-CUE-SHEET.csv",
+        ]
+        for name in names:
+            with self.subTest(template=name):
+                self.assertIn(name, index)
+                self.assertGreater((ROOT / "templates" / name).stat().st_size, 100)
+        for name in ["ANALYTICS-METRIC-DICTIONARY.csv", "AUDIO-CINEMATIC-CUE-SHEET.csv"]:
+            with self.subTest(csv_template=name):
+                rows = list(csv.reader((ROOT / "templates" / name).open(encoding="utf-8", newline="")))
+                self.assertGreaterEqual(len(rows), 2)
+                self.assertEqual(len(rows[0]), len(set(rows[0])))
+                self.assertTrue(all(field.strip() for field in rows[0]))
+                self.assertEqual(len(rows[0]), len(rows[1]))
+
+    def test_router_loads_qa_for_substantive_implementation_and_relevant_risk(self) -> None:
+        router = (ROOT / "SKILL_ROUTER.md").read_text(encoding="utf-8").lower()
+        self.assertIn("nontrivial", router)
+        self.assertIn("automated qa", router)
+        self.assertIn("persistence", router)
+        self.assertIn("multiplayer", router)
+        self.assertIn("purchase", router)
+
+
+if __name__ == "__main__":
+    unittest.main()

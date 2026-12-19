@@ -36,14 +36,22 @@ Load only the skills required by the inspected task; combine them when the imple
 
 Do not load every skill for every request. If a change spans multiple domains, identify dependencies and execute in order (for example: inspect combat/character state → implement server-authoritative ability and hit resolution → add animation → add client-only VFX → wire input/UI → playtest).
 
+## Templates are optional — execution comes first
+
+The files under `../templates/` are optional working aids, not a mandatory pre-edit gate. Do not create or fill planning documents for routine fixes. For a small scoped request, use a short internal plan and proceed directly from inspection to the actual Studio edit. For multi-system work, use only the relevant template when it materially improves safety or the user asked for a written artifact.
+
+**Never substitute a template, plan, proposal, code snippet or repository-only documentation for the requested in-game change.** Templates must not delay or block implementation.
+
+Optional references when they genuinely help: `../templates/FEATURE-IMPLEMENTATION-PLAN.md`, `../templates/REMOTE-CONTRACT.md`, `../templates/DATA-SCHEMA-MIGRATION.md`, `../templates/QA-TEST-MATRIX.csv` and `../templates/CHANGE-REPORT.md`. Do not fill these out for a routine change or treat them as prerequisites.
+
 ## Mandatory workflow
 
 1. Read the user's requested outcome and constraints. Preserve existing names, game fantasy, architecture, budget, and style unless asked to change them.
 2. Use the official Studio MCP to discover the live place and correct `studio_id`. Verify that the target place is correct.
 3. Inspect the actual DataModel, existing scripts, remote interfaces, attributes, tags, UI, saving, and relevant runtime behavior. Do not assume a model's or script's name.
 4. Capture a baseline and create a save/version checkpoint for substantial edits.
-5. Produce an implementation map with exact instance paths and a small ordered change list. For normal scoped implementation requests, continue into edits; do not stop at the plan.
-6. Apply the change through existing architecture. Read and adapt the template scripts; do not execute example code blindly.
+5. Make a brief internal implementation map with exact instance paths and dependencies. Do not write a planning file unless requested or genuinely required. For normal scoped implementation requests, continue into edits immediately; a plan-only response is a failure.
+6. Apply the change through existing architecture using an actual write-capable Studio tool discovered in the live session. Read and adapt template scripts; do not execute example code blindly. If no write-capable tool exists, report the exact blocker and provide an exact source patch rather than pretending to edit.
 7. Create required ModuleScripts/LocalScripts through the correct script-editing API. Never write to `Script.Source` from ordinary runtime Luau; use the Studio script editor/MCP editing tool.
 8. Run source validation and inspect the resulting hierarchy for duplicates and broken `WaitForChild`/require paths.
 9. Playtest the actual feature. Check normal, failure, rejoin, mobile, and exploit-related cases where relevant. Capture evidence and inspect console output.
@@ -75,4 +83,20 @@ For the territory/arena game, inspect the existing JOIN ARENA → first territor
 
 ## Completion rule
 
+For an explicit implementation request, do not stop at inspection, a design, or generated code while a write-capable Studio tool is available. Perform the edit, read the changed source/instances back, and test the result. If no write-capable Studio tool exists, report the exact missing capability as BLOCKED and provide exact paths plus a ready-to-apply patch.
+
 Report what was actually changed and tested. A code edit is not a successful implementation until the feature runs in Studio and the intended behavior is observed. If Studio cannot be accessed, state that the repository skill/code work is complete but live-game implementation remains blocked.
+
+
+## Research and platform baseline
+
+Use the repository's central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the shared evidence index. Re-check current Creator Hub documentation before using changing APIs or platform policy; source notes explain scope and limitations. Do not treat general game research as a guaranteed Roblox outcome. This specialist's relevant official references:
+- Studio MCP: https://create.roblox.com/docs/studio/mcp; Luau typing: https://create.roblox.com/docs/luau/type-checking; security boundary: https://create.roblox.com/docs/scripting/security/client-server-boundary; DataStore: https://create.roblox.com/docs/cloud-services/data-stores/best-practices
+- Onboarding/FTUE: https://create.roblox.com/docs/production/game-design/onboarding; experiments: https://create.roblox.com/docs/production/experiments; data and security architecture: https://create.roblox.com/docs/scripting/security/security-tactics
+- Luau/Animator API must be checked in current Creator Hub: https://create.roblox.com/docs/reference/engine/classes/Animator; performance profiling: https://create.roblox.com/docs/performance-optimization/microprofiler
+- Roblox performance optimization: https://create.roblox.com/docs/performance-optimization; streaming semantics: https://create.roblox.com/docs/workspace/streaming; use project-specific mesh and memory budgets, not invented universal triangle limits.
+- Onboarding/FTUE: https://create.roblox.com/docs/production/game-design/onboarding; cross-platform input: https://create.roblox.com/docs/input; gamepad input: https://create.roblox.com/docs/input/gamepad
+- Security tactics: https://create.roblox.com/docs/scripting/security/security-tactics; client-server boundary: https://create.roblox.com/docs/scripting/security/client-server-boundary; server authority: https://create.roblox.com/docs/projects/server-authority; physics ownership: https://create.roblox.com/docs/physics/network-ownership
+- MicroProfiler: https://create.roblox.com/docs/performance-optimization/microprofiler; performance optimization: https://create.roblox.com/docs/performance-optimization; Reduced Motion and accessibility must be checked against current API docs.
+
+Apply only the principles relevant to the inspected game. Label observed facts, owner-provided evidence, research findings, hypotheses and unknowns separately. Never invent API names, asset IDs, performance wins, analytics or test results. Repository tests do not substitute for Roblox Studio runtime verification.

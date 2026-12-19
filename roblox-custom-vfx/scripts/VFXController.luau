@@ -86,9 +86,7 @@ function VFXController.Play(packet: any)
 	if packet.effectId == "AbilityImpact" then
 		local radius = typeof(packet.radius) == "number" and math.clamp(packet.radius, 0, 30) or 6
 		spawnRing(packet.position, radius)
-	elseif packet.effectId == "AbilityCharge" or packet.effectId == "LevelUp" then
-		spawnCharge(packet.position)
-	elseif packet.effectId == "DashTrail" then
+	elseif packet.effectId == "AbilityCharge" or packet.effectId == "LevelUp" or packet.effectId == "DashTrail" then
 		spawnCharge(packet.position)
 	end
 end

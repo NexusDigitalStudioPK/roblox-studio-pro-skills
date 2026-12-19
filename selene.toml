@@ -1,0 +1,8 @@
+std = "roblox"
+
+[lints]
+# Existing repository scripts have a documented warning baseline. These warning-only
+# style/deprecation rules are non-blocking; all Selene errors remain fatal.
+multiple_statements = "allow"
+roblox_manual_fromscale_or_fromoffset = "allow"
+deprecated = "allow"

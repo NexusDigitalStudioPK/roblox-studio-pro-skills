@@ -45,6 +45,9 @@ For general gameplay VFX/SFX architecture and existing templates, always combine
 
 ### 1. Inspect and define the effect brief
 
+For each production effect, use `../templates/VFX-SFX-CUE-SHEET.csv` and `../templates/ANIMATION-BEAT-SHEET.csv` to synchronize visual frames, animation markers and audio. Register source artwork and audio in `../templates/ASSET-PROVENANCE-REGISTER.csv`.
+
+
 For the requested ability, identify:
 - Gameplay trigger and authoritative source.
 - Wind-up, charge, release, impact, aftermath and cleanup timing.
@@ -226,3 +229,14 @@ Use the playbook as an additional composition recipe, not a replacement for this
 - Actual cost ($ / Robux) and remaining unknowns.
 
 Do not say an effect is finished because an image exists. It is finished only when it is correctly imported, assembled, triggered, synchronized, tested and cleaned up in the actual place.
+
+
+## Research and platform baseline
+
+Use the repository's central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the shared evidence index. Re-check current Creator Hub documentation for image/texture import limits, animation properties, audio APIs and reduced-motion support before implementation. Relevant official references:
+- MicroProfiler: https://create.roblox.com/docs/performance-optimization/microprofiler
+- Performance optimization: https://create.roblox.com/docs/performance-optimization
+- Animator reference: https://create.roblox.com/docs/reference/engine/classes/Animator
+- Client-server security boundary for cosmetic event triggers: https://create.roblox.com/docs/scripting/security/client-server-boundary
+
+Use generated artwork as an asset source, not proof of an in-game effect. Verify alpha, frame alignment, import, provenance, low-end readability, frame timing, and cleanup in Studio. Research-derived design guidance is not a guarantee of engagement, retention or performance. Separate verified facts, observations, research, hypotheses and unknowns; never invent asset IDs or test results.

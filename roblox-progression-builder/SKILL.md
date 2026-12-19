@@ -31,6 +31,9 @@ Create an Existing / Missing / Risk matrix. Do not assume the project is a simul
 
 ## Phase 2 — Design the connected player journey
 
+Use `../templates/PROGRESSION-DESIGN.md` to record first-session, session, short-, medium- and long-term goals, exact triggers, rewards and pacing. Use `../templates/MONETIZATION-CATALOG.csv` only when the game already has products or paid entitlements; do not create a shop just because a template exists.
+
+
 Choose the fewest loops that create a complete experience:
 
 1. **First-minute activation:** understand the fantasy → perform the real core action → receive clear feedback and first payoff → see the next goal.
@@ -70,6 +73,8 @@ Do not use the synthetic example values as recommendations. Simulator warnings a
 
 Every upgrade must have a clear, noticeable effect and a meaningful trade-off. Preserve a viable non-paying path and a satisfying game without Robux.
 
+Before adding or changing remotes, record the request schema and validation in `../templates/REMOTE-CONTRACT.md`. If a save field or profile shape changes, complete `../templates/DATA-SCHEMA-MIGRATION.md` first and reuse the existing profile library.
+
 ## Phase 5 — Implement the server-authoritative pipeline
 
 Use the existing architecture and this conceptual event flow:
@@ -99,4 +104,18 @@ Record source checks, playtest screenshots, console output, and remaining unknow
 
 ## Required output
 
+Use `../templates/CHANGE-REPORT.md` for the final evidence report and `../templates/QA-TEST-MATRIX.csv` for test results. A filled design is not proof that the live system was implemented.
+
+
 Show the current architecture map, selected progression loops and rationale, milestone/reward table, economy sources/sinks, implementation paths changed, save/schema impact, security checks, analytics, playtest results, and rollback path. Then give the user a clear summary of actual completed changes, not a generic roadmap.
+
+
+## Research and platform baseline
+
+Use the repository's central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the shared evidence index. Re-check current Creator Hub documentation before using changing APIs or platform policy. Research findings are design inputs, not guarantees of Roblox-specific outcomes. Relevant sources:
+- Onboarding: https://create.roblox.com/docs/production/game-design/onboarding
+- funnel events: https://create.roblox.com/docs/production/analytics/funnel-events
+- DataStore best practices: https://create.roblox.com/docs/cloud-services/data-stores/best-practices
+- SDT/game motivation literature is summarized with limitations in ../research/GAME-DESIGN-RESEARCH.md
+
+Apply only what fits the inspected project. Separate verified facts, observations, research findings, hypotheses and unknowns. Never invent APIs, asset IDs, analytics, performance wins or test outcomes. CI is not proof of in-Studio correctness.

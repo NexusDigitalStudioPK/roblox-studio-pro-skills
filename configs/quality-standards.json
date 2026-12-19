@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "required_skill_frontmatter": ["name", "description"],
+  "required_v2_skill_sections": ["## Mission", "## Workflow"],
+  "minimum_v2_skill_words": 120,
+  "required_new_v2_skills": [
+    "roblox-security-engineer",
+    "roblox-automated-qa",
+    "roblox-player-analytics",
+    "roblox-monetization-engineer",
+    "roblox-world-architect",
+    "roblox-performance-engineer",
+    "roblox-liveops-manager",
+    "roblox-audio-cinematic-director"
+  ],
+  "repository_gates": [
+    "skill_frontmatter",
+    "skill_registry",
+    "json_configuration",
+    "readme_local_links",
+    "python_unit_tests"
+  ],
+  "runtime_validation_required_for_game_claims": true,
+  "tests_must_distinguish_not_run": true
+}

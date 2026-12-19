@@ -38,3 +38,6 @@ Cover normal play, malformed arguments, excessive values, out-of-range actions, 
 
 ## Deliverable
 Remote inventory, threat model, prioritized findings (severity/precondition/impact), exact changes, mitigations, tests actually run, residual risks and rollback. Never claim the game is "exploit-proof".
+
+## Required context
+Before any Roblox Studio edit, read the repository's AGENT_EXECUTION_CONTRACT.md and follow its tool-discovery, baseline, approval, save, test and reporting rules.

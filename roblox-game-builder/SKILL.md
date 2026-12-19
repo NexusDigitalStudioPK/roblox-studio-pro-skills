@@ -30,7 +30,7 @@ Load only the skills required by the inspected task; combine them when the imple
 | Rounds, territory capture, combat, matchmaking, score, reward events | `../roblox-gameplay-systems/SKILL.md` |
 | Game concept, discovery, retention, analytics, monetization diagnosis | `../roblox-growth-intelligence-agent/SKILL.md` |
 
-Do not load every skill for every request. If a change spans multiple domains, identify dependencies and execute in order (for example: audit round/territory state → implement server-authoritative gameplay and rewards → extend progression state → build UI → add optional VFX → playtest).
+Do not load every skill for every request. If a change spans multiple domains, identify dependencies and execute in order (for example: inspect combat/character state → implement server-authoritative ability and hit resolution → add animation → add client-only VFX → wire input/UI → playtest).
 
 ## Mandatory workflow
 

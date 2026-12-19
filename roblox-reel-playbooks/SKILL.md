@@ -2,7 +2,7 @@
 name: roblox-reel-playbooks
 description: >
   Zero-cost Roblox Studio agent skill for turning creator Reel techniques into verified
-  analytics, onboarding, discovery, content-maturity, pre-roll, Blender prop and gameplay workflows.
+  analytics, onboarding, discovery, content-maturity, pre-roll, Blender props, beginner development and responsive UI workflows.
 ---
 
 # Roblox Reel Playbooks — Unified Agent Skill
@@ -30,6 +30,10 @@ Convert Roblox creator techniques into practical work inside the user's existing
 - **Pre-roll video ads / Player.Presence / join flow:** read `playbooks/PRE-ROLL-READINESS.md`; re-check current rollout and API docs before acting.
 - **Experience page CTR, icon, title, thumbnails, impression-to-play:** read `playbooks/DISCOVERY-CTR.md`; use truthful assets and current Analytics definitions.
 - **Blender chest / hinged prop:** read `playbooks/BLENDER-HINGED-CHEST.md`; inspect model structure and constraints before applying.
+- **Roblox algorithm / eight signals / Recommended for You:** read `playbooks/RECOMMENDATION-SIGNALS.md`; verify current official signal definitions, cohort attribution and diagnostic priority. Never invent weights.
+- **Planning a game before building:** read `playbooks/BEFORE-YOU-BUILD.md`; prove the core loop, differentiator, scope and test plan before production.
+- **Beginner making a first game for free:** read `playbooks/FREE-FIRST-GAME-WORKFLOW.md`; use Studio-native tools, secure server logic and careful publish gates.
+- **UI plugins / responsive interface / free alternatives:** read `playbooks/FREE-UI-TOOLKIT.md`; verify current Creator Store price and inspect plugin effects. Paid tools are prohibited under the $0 rule.
 - **Character ability from a Reel:** use `../roblox-character-abilities/SKILL.md` plus animation/VFX/gameplay specialists. The Reel is a visual brief only; do not invent exact creator code, damage or cooldown values.
 
 ## Universal execution protocol

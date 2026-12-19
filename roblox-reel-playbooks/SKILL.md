@@ -30,6 +30,7 @@ Convert Roblox creator techniques into practical work inside the user's existing
 - **Pre-roll video ads / Player.Presence / join flow:** read `playbooks/PRE-ROLL-READINESS.md`; re-check current rollout and API docs before acting.
 - **Experience page CTR, icon, title, thumbnails, impression-to-play:** read `playbooks/DISCOVERY-CTR.md`; use truthful assets and current Analytics definitions.
 - **Blender chest / hinged prop:** read `playbooks/BLENDER-HINGED-CHEST.md`; inspect model structure and constraints before applying.
+- **Reference-image creature, pet or organic prop:** use `../roblox-blender-creature/SKILL.md`; verify local Blender/Hunyuan3D prerequisites and do not download model weights without approval.
 - **Roblox algorithm / eight signals / Recommended for You:** read `playbooks/RECOMMENDATION-SIGNALS.md`; verify current official signal definitions, cohort attribution and diagnostic priority. Never invent weights.
 - **Planning a game before building:** read `playbooks/BEFORE-YOU-BUILD.md`; prove the core loop, differentiator, scope and test plan before production.
 - **Beginner making a first game for free:** read `playbooks/FREE-FIRST-GAME-WORKFLOW.md`; use Studio-native tools, secure server logic and careful publish gates.

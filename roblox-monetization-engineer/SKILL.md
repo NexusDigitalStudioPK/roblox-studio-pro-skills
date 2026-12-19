@@ -22,17 +22,28 @@ Development budget remains $0 / 0 Robux. Do not buy assets, plugins, ads, servic
 6. For developer products, use MarketplaceService.ProcessReceipt and idempotent receipt handling. Do not grant from a client callback or PromptProductPurchaseFinished alone.
 7. Keep reward definitions server-side and validate purchase outcomes.
 8. Make prompts state exactly what the player gets and the Robux cost.
-9. Test in the proper Roblox test setup and non-production data.
-10. Measure conversion/guardrails only from actual analytics.
+9. If offering paid randomized virtual items (including keys/tickets bought with Robux or Robux-purchased currency), disclose every possible final outcome and its actual numerical probability before purchase; probabilities must total 100% (with the platform's permitted rounding notice where applicable).
+10. Retrieve per-player policy via `PolicyService:GetPolicyInfoForPlayerAsync(player)` on the server. Respect `ArePaidRandomItemsRestricted` and `IsPaidItemTradingAllowed`; if policy retrieval fails, fail closed for restricted paid-random-item/trading interactions. Do not guess a player's age from names, appearance or chat.
+11. Test in the proper Roblox test setup and non-production data.
+12. Measure conversion/guardrails only from actual analytics.
 
 ## Standards
 - Prefer cosmetics and expression over pay-to-win power.
 - Do not make the free experience deliberately frustrating.
-- No fake countdowns, false scarcity, misleading discounts or pressure tactics.
-- Do not add random paid rewards without researching current platform rules and required disclosures; default is not to add them.
+- No fake countdowns, false scarcity, misleading discounts, preselected purchases, disguised controls, confusing cancellation or pressure tactics (dark patterns).
+- Respect per-player PolicyService restrictions, including policies that reflect age group, geography and platform. Apply under-13 and other user restrictions from returned policy flags; do not build an age bypass or infer eligibility yourself.
+- Do not add random paid rewards by default. If explicitly requested, follow the current Paid Random Items policy, disclose outcomes/odds before purchase, consult PolicyService for each player and disable the interaction when restricted. Do not allow trading paid-random outcomes when `IsPaidItemTradingAllowed` is false.
 - Never claim unverified revenue/conversion uplift.
 - Product IDs and prices must be verified, never invented or left as production placeholders.
 - Purchase handling must survive retries, duplicate receipts, disconnects and server restarts.
+
+## Current platform policy references
+
+- Paid randomized items and per-user restrictions: https://create.roblox.com/docs/production/monetization/paid-random-items
+- Per-player policy flags: https://create.roblox.com/docs/reference/engine/classes/PolicyService
+- Purchase and receipt security: https://create.roblox.com/docs/production/monetization/developer-products
+
+Re-check these official pages before implementing purchase behavior because platform policy can change.
 
 ## Deliverable
 Product/entitlement map, fairness assessment, server purchase flow, UI disclosure, tests, analytics plan, approval gates, exact changed paths and residual risks. Live purchase configuration remains unchanged until approval.

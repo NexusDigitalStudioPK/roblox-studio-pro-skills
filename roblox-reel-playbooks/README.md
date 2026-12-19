@@ -16,6 +16,7 @@ Read `SKILL.md` first. It routes tasks to the detailed playbooks and to the exis
 - `playbooks/FREE-FIRST-GAME-WORKFLOW.md` — beginner-friendly end-to-end first game workflow using Studio and free resources only.
 - `playbooks/FREE-UI-TOOLKIT.md` — responsive UI workflow and cautious evaluation of free plugins; excludes paid UI Generator and Icon Library PRO.
 - `playbooks/ABILITY-EXPRESSION-FLIPPING.md` — original contextual ability transformations inspired by the Zentho Flipping Reel; exact Reel mechanics are marked unknown, with secure implementation and testing guidance.
+- **AI-assisted game creation:** use `../roblox-ai-game-development/SKILL.md` for the 12-stage workflow from first prompt through safe publishing and iteration.
 - **Game polish / critique:** use `../roblox-game-polish/SKILL.md` for a full-experience audit and a cohesive, evidence-backed finishing pass. The source Reel's caption supports the broad polish theme; it does not provide a verifiable step-by-step technique.
 - Character abilities, rigging, VFX, UI and gameplay implementation route to the existing `roblox-character-abilities`, `roblox-animation-rig`, `roblox-custom-vfx`, `roblox-gameplay-systems` and `roblox-game-builder` skills.
 

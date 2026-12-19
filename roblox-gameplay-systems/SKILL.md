@@ -35,11 +35,12 @@ For combat define the server-owned hit resolution, target validity, teams/friend
 
 - Extend existing modules/remotes; don't make duplicate round managers or currency paths.
 - Keep all game outcomes server authoritative.
-- Validate every client payload (type, size, allowed values, state, distance, rate limits and ownership).
+- Validate every argument of every client-triggerable RemoteEvent/RemoteFunction server-side (count, type, structure, size bounds, allowlisted values, current state, distance/line of sight, timing, ownership and per-player rate limits).
+- Never trust client position, hit/damage, target eligibility, score, currency or reward amount. Derive character position and combat/game state from the server.
 - Avoid long loops, unbounded connections, per-player Heartbeat loops where event-driven logic suffices, and repeated GetDescendants on hot gameplay paths.
 - Keep game state transitions idempotent and race-safe.
 - Use task scheduling only with cancellation/cleanup; disconnect listeners on PlayerRemoving/round end.
-- Preserve save schemas and use the existing persistence layer for permanent rewards.
+- Preserve save schemas and use the existing persistence layer for permanent rewards. Use its session-locking/profile ownership behavior; for state-dependent concurrent writes use UpdateAsync, pcall, bounded retry/backoff with jitter, per-key ordering, and PlayerRemoving plus BindToClose saves.
 - Build mobile/PC/controller behavior consistent with current input setup.
 
 ## 4. Connect growth/progression recommendations

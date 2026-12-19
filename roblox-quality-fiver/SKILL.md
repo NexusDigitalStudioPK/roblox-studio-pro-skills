@@ -27,12 +27,16 @@ Read `../AGENT_EXECUTION_CONTRACT.md`. This skill improves the actual place, but
 - Never treat "zero detected issues" as proof of a perfect map; report the checks and their limitations.
 - Preserve the game's intended style. Do not force a generic neon/AAA preset onto a stylized or intentionally minimal world.
 
-## Included templates
+## Bundled skill assets
 
-- `scripts/audit_and_fix.luau` (read-only diagnostic by default).
-- `scripts/elevate_environment.luau` (opt-in lighting/ambient-life template).
-- `scripts/InteractiveGuide.luau`.
-- `references/audit-playbooks.md`.
+The three portable helpers are in `assets/`:
+- `assets/audit_and_fix.luau` — historical filename; read-only environment diagnostics.
+- `assets/elevate_environment.luau` — dry-run environment preset; applies global Lighting values only when both confirmation flags are enabled.
+- `assets/InteractiveGuide.luau` — temporary pointer/Highlight/Beam helper with an idempotent cleanup callback.
+- `assets/README.md` — asset roles and safe-use notes.
+- `../references/audit-playbooks.md` — staged read-only audit and controlled-apply workflow.
+
+These skill-local files are synchronized copies of repository-root `scripts/` templates; CI verifies they remain identical. Read the complete helper before use. The audit remains read-only and the Lighting preset remains opt-in.
 
 
 ## Extended environment-quality workflow (reviewed from the supplied source pack)

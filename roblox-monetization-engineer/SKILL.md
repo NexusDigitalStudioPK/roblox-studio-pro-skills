@@ -36,3 +36,6 @@ Development budget remains $0 / 0 Robux. Do not buy assets, plugins, ads, servic
 
 ## Deliverable
 Product/entitlement map, fairness assessment, server purchase flow, UI disclosure, tests, analytics plan, approval gates, exact changed paths and residual risks. Live purchase configuration remains unchanged until approval.
+
+## Required context
+Before any Roblox Studio edit, read the repository's AGENT_EXECUTION_CONTRACT.md and follow its tool-discovery, baseline, approval, save, test and reporting rules.

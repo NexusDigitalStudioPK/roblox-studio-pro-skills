@@ -23,6 +23,7 @@ Read `AGENT_EXECUTION_CONTRACT.md` before Studio edits. It defines tool discover
 | `roblox-custom-vfx` | Server-triggered/client-rendered VFX, telegraphs, impacts, auras, cleanup and performance |
 | `roblox-quality-fiver` | Read-only audit, environment polish, geometry/material/lighting verification |
 | `roblox-animation-rig` | R6/R15/prop rigging, animation, retargeting, cutscenes and stress tests |
+| `roblox-character-abilities` | Character skills, melee combos, server-validated hitboxes, cooldowns, ability UI, animation and combat VFX |
 
 ## One integrated workflow
 
@@ -56,6 +57,7 @@ skills/
   roblox-custom-vfx/SKILL.md
   roblox-quality-fiver/SKILL.md
   roblox-animation-rig/SKILL.md
+  roblox-character-abilities/SKILL.md
 ```
 
 An agent that supports a skill registry should load skills from its configured skill roots. Do not assume a sibling path exists after skill folders have been installed separately.

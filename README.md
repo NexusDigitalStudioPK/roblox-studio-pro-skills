@@ -23,7 +23,7 @@ Read `AGENT_EXECUTION_CONTRACT.md` before Studio edits. It defines tool discover
 | `roblox-detailed-modeling` | 3D props, weapons, skins, buildings, pets, vehicles and Blender/Studio workflow |
 | `roblox-cartoon-ui` | HUDs, shops, inventory, quest panels, responsive UI and accessibility |
 | `roblox-custom-vfx` | Server-triggered/client-rendered VFX, telegraphs, impacts, auras, cleanup and performance |
-| `roblox-quality-fiver` | Read-only audit, environment polish, geometry/material/lighting verification |
+| `roblox-quality-audit` | Read-only audit, environment polish, geometry/material/lighting verification |
 | `roblox-animation-rig` | R6/R15/prop rigging, animation, retargeting, cutscenes and stress tests |
 | `roblox-character-abilities` | Character skills, melee combos, server-validated hitboxes, cooldowns, ability UI, animation and combat VFX |
 | `roblox-reel-playbooks` | Unified zero-cost creator-Reel workflows: eight RFY signals, funnel analytics, pre-build planning, free first-game workflow, free responsive UI toolkit, maturity audit, pre-roll readiness, discovery CTR and Blender hinged props |
@@ -58,7 +58,7 @@ skills/
   roblox-detailed-modeling/SKILL.md
   roblox-cartoon-ui/SKILL.md
   roblox-custom-vfx/SKILL.md
-  roblox-quality-fiver/SKILL.md
+  roblox-quality-audit/SKILL.md
   roblox-animation-rig/SKILL.md
   roblox-character-abilities/SKILL.md
   roblox-reel-playbooks/SKILL.md

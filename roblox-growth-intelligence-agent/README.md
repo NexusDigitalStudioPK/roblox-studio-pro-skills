@@ -20,6 +20,10 @@ When implementation is requested, do not stop at advice: produce the evidence-to
 - `docs/ROBLOX-DISCOVERY-MODEL.md` — Roblox discovery and metric definitions.
 - `docs/SOURCE-QUALITY.md` and `docs/RESEARCH-BASIS.md` — evidence hierarchy and research transfer limits.
 - `docs/PROGRESSION-LOOP-PLAYBOOK.md` — progression architecture and implementation guidance.
+- `docs/LAUNCH-READINESS-PLAYBOOK.md` — pre-launch readiness and staged release decisions.
+- `docs/RETENTION-AND-SESSION-QUALITY-PLAYBOOK.md` — cohort-aware retention and session quality diagnosis.
+- `docs/MONETIZATION-AND-ECONOMY-HEALTH-PLAYBOOK.md` — fair monetization, economy pacing and purchase integrity.
+- `docs/SOCIAL-COOPERATION-PLAYBOOK.md` — optional co-op, party fairness and social safety.
 - `docs/BUILD-IMPLEMENTATION-HANDOFF.md` — required growth-to-Studio handoff.
 - `workflows/` — audit, analytics and experimentation procedures.
 - `templates/` — audit, experiment and economy input templates.

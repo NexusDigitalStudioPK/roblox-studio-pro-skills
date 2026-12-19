@@ -20,3 +20,21 @@ Check the game's Reduced Motion setting and quality policy. Avoid high-frequency
 - scripts/VFXService.luau: server-only ModuleScript, called only after game-specific validation.
 - scripts/VFXController.luau: client-only presentation module.
 - scripts/VFXClient.client.luau: LocalScript bridge with an effect-ID allowlist.
+
+
+## VFX + SFX production recipes
+
+### Sakura / cherry blossom
+Hero layer: blossom sigil, expanding bloom or petal crescent. Motion: directional petal stream with varied trajectories. Detail: drifting petals and occasional larger hero petals. Environment: brief ground bloom only if it does not obscure combat. Finish: petals slow, rotate, descend and fade. Sound: airy pre-cue → rising shimmer → directional swish → warm impact body + crisp petal/wood detail → short airy tail. Ultimate may add a brief canopy/branch silhouette and staged waves while preserving enemy telegraphs.
+
+### Other useful stacks
+- Sword/melee: Trail between attachments during active animation; short arc on release; hit sparks/material impact only on validated hit. Sound: swing whoosh + contact transient + material-specific body. Never play hit audio for a miss.
+- Lightning: readable thin path, branching detail, impact flash. Sound: rising electrical tension + short crack + controlled body + brief fizz. Avoid continuous full-bright beams/random flicker.
+- Fire/explosion: telegraph boundary, core flash, local short-lived embers/debris, smoke fade. Sound: pressure build + launch + low-end body + crack + sparse tail. Avoid clipping/bass overload.
+- Reward reveal: anticipation and clear reveal hierarchy without obscuring text. Sound: short rise + reveal transient + sparkle tail.
+
+### SFX checklist
+Verify audio IDs/permissions; never invent IDs or rip reference audio. Reuse existing SoundGroups and player volume controls. Use positional parenting and deliberate rolloff for world events. Stop/destroy sounds on cancellation and cleanup. Test close/medium/far, simultaneous events, music on/off and volume changes. Prevent clipping, harsh transients, excessive bass, repetitive layers and audio masking.
+
+### Profiling and cleanup
+Set budgets for active emitters/particles, beams/trails, lights/shadows, transparent parts, sound voices, camera post-processing and lifetime. Preserve hero silhouette and essential cues at every tier; profile the weakest supported device. Track only instances owned by this system. After max lifetime plus a buffer, confirm parts, emitters, beams, trails, sounds, tweens and connections are removed. Test cancellation, respawn and player leave; do not require a shared VFX folder to be empty if other systems own effects there.

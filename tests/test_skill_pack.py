@@ -37,6 +37,14 @@ class SkillPackTests(unittest.TestCase):
             "roblox-progression-builder/SKILL.md",
             "roblox-gameplay-systems/SKILL.md",
             "roblox-detailed-modeling/SKILL.md",
+            "roblox-blender-creature/SKILL.md",
+            "roblox-blender-creature/README.md",
+            "roblox-blender-creature/LICENSE",
+            "roblox-blender-creature/scripts/hy3d_shape.py",
+            "roblox-blender-creature/scripts/blender_cleanup.py",
+            "roblox-blender-creature/scripts/export_roblox_fbx.py",
+            "roblox-blender-creature/scripts/roblox_studs.luau",
+            "roblox-blender-creature/assets/studs_overlay.png",
             "roblox-cartoon-ui/SKILL.md",
             "roblox-custom-vfx/SKILL.md",
             "roblox-quality-fiver/SKILL.md",
@@ -121,6 +129,21 @@ class SkillPackTests(unittest.TestCase):
             self.assertNotIn("bpy.ops.object.delete", source)
             self.assertNotIn("clear_scene", source.lower())
             self.assertNotIn("bpy.ops.export_scene.fbx", source)
+
+
+    def test_blender_creature_pipeline_is_optional_and_safe(self):
+        skill = (ROOT / "roblox-blender-creature/SKILL.md").read_text(encoding="utf-8")
+        builder = (ROOT / "roblox-game-builder/SKILL.md").read_text(encoding="utf-8")
+        shape = (ROOT / "roblox-blender-creature/scripts/hy3d_shape.py").read_text(encoding="utf-8")
+        export = (ROOT / "roblox-blender-creature/scripts/export_roblox_fbx.py").read_text(encoding="utf-8")
+        studs = (ROOT / "roblox-blender-creature/scripts/roblox_studs.luau").read_text(encoding="utf-8")
+        self.assertIn("../AGENT_EXECUTION_CONTRACT.md", skill)
+        self.assertIn("OPTIONAL, not a requirement", skill)
+        self.assertIn("8 GB", skill)
+        self.assertIn("../roblox-blender-creature/SKILL.md", builder)
+        self.assertIn("local_files_only", shape)
+        self.assertIn("ALLOW_OVERWRITE", export)
+        self.assertIn("local APPLY_CHANGES = false", studs)
 
     def test_viewport_preview_does_not_clear_user_content(self):
         source = (ROOT / "scripts/CartoonUIFactory.luau").read_text(encoding="utf-8")

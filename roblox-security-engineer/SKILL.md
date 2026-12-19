@@ -27,11 +27,21 @@ Read the execution contract, `SECURITY_CHECKLIST.md` and relevant gameplay/abili
 ## Mandatory rules
 - Server derives the acting player from the remote invocation context.
 - Client requests intent; server validates and calculates outcomes.
-- Client cannot dictate damage, eligibility, cooldown truth, currency, reward quantity, ownership or purchase grant.
+- Validate every argument of every client-triggerable RemoteEvent/RemoteFunction on the server (count, type, shape, bounds, allowlist, current state and per-player rate limit) before any state change.
+- Client cannot dictate position, damage, target eligibility, cooldown truth, currency, reward quantity, ownership or purchase grant; derive these from server-observed state.
 - Never accept arbitrary client-supplied instance paths, module names or asset IDs for privileged actions.
 - Avoid punitive auto-bans based on one anomaly. Reject/rate-limit and collect evidence; sanctions need repeated evidence and product policy.
 - Do not expose server-only state or secrets in replicated objects/logs.
 - Do not add a competing anti-cheat framework without inspecting the current one.
+- For player data, reuse a proven profile/session-lock system or use UpdateAsync for state-dependent concurrent writes. Wrap calls in pcall, use bounded exponential backoff/jitter for transient failures, preserve per-key write order, and save on PlayerRemoving plus BindToClose.
+- UpdateAsync alone is not a substitute for session locking. Never test against production data.
+
+## Policy references
+
+- https://create.roblox.com/docs/scripting/security/client-server-boundary
+- https://create.roblox.com/docs/scripting/security/security-tactics
+- https://create.roblox.com/docs/cloud-services/data-stores/best-practices
+- https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing
 
 ## Test plan
 Cover normal play, malformed arguments, excessive values, out-of-range actions, wrong team/state, replay, rapid requests, fake ownership, invalid targets, respawn, disconnect and latency. Verify legitimate high-latency players are not blocked unfairly.

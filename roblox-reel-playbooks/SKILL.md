@@ -2,7 +2,8 @@
 name: roblox-reel-playbooks
 description: >
   Zero-cost Roblox Studio agent skill for turning creator Reel techniques into verified
-  analytics, onboarding, discovery, content-maturity, pre-roll, Blender props, beginner development and responsive UI workflows.
+  analytics, onboarding, discovery, content-maturity, pre-roll, Blender props, beginner
+  development, responsive UI, and game-polish workflows.
 ---
 
 # Roblox Reel Playbooks — Unified Agent Skill
@@ -25,6 +26,7 @@ Convert Roblox creator techniques into practical work inside the user's existing
 10. Treat unknown pricing or uncertain free-tier limits as blocked/unknown; do not rely on them.
 
 ## Task router
+- **Full-game polish, player-facing critique, visual coherence, game feel, feedback and finishing passes:** use `../roblox-game-polish/SKILL.md`; combine with the actual UI, environment, VFX, animation, modeling, gameplay or progression specialists selected from the audit.
 - **Funnel charts, tutorial abandonment, console drop-off, onboarding measurement:** read `playbooks/FUNNEL-ANALYTICS.md`; route code edits through builder + progression/UI specialists.
 - **Unexpected 16+ or other maturity rating:** read `playbooks/CONTENT-MATURITY.md`; audit actual accessible content and questionnaire accuracy. Never evade review.
 - **Pre-roll video ads / Player.Presence / join flow:** read `playbooks/PRE-ROLL-READINESS.md`; re-check current rollout and API docs before acting.
@@ -64,7 +66,7 @@ The Reel captions/comments can establish the topic but not the complete techniqu
 - No guarantee of lower maturity rating, Home recommendation, CTR, retention, CCU or revenue.
 
 ## Detailed playbooks
-Load only the relevant files from `playbooks/`. Do not copy-paste their sample scripts blindly; adapt to the observed game and verify current API docs.
+Load only the relevant files from `playbooks/`. For holistic quality/presentation work, also load `../roblox-game-polish/SKILL.md`. Do not copy-paste their sample scripts blindly; adapt to the observed game and verify current API docs.
 
 ## Required completion report
 - Target experience/place and Studio instance.

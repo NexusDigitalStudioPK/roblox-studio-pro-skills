@@ -10,6 +10,19 @@ Do not stop after giving a diagnosis or code snippet when the connected Roblox S
 
 If the user asks only for ideas, research, or a plan, do not edit the place.
 
+## 1A. Action is the deliverable
+
+An explicit request to build, add, fix, modify, polish or implement authorizes small, reversible, in-scope edits after target verification and inspection. Do not ask the user to repeat that authorization.
+
+- A multi-script feature is not automatically a broad/destructive change. Break it into ordered, reversible edits and implement them.
+- Keep routine planning internal. Do not create or fill a template, write a roadmap, or return a plan instead of performing the requested change.
+- A read-only tool call is not an implementation. Identify and use a real write-capable Studio operation from the active tool catalogue.
+- After writing, read back the changed path/instance and verify the new state. Then run the relevant test.
+- If the active session exposes only read tools, or the target Studio cannot be reached, report the exact capability/connection blocker and provide a complete, path-specific patch where possible.
+- Never claim a Studio edit, test, save or publish based only on generated code or a proposed operation.
+
+Templates are optional helpers. They are not gates or prerequisites for routine implementation.
+
 ## 2. Discover the actual tool surface
 
 Use only tools actually exposed by the current agent session. Tool names and schemas can change between Studio releases and clients. Never invent a tool, parameter, or successful action.
@@ -42,7 +55,7 @@ Follow this sequence for every substantive implementation:
 
 ## 4. Approval boundaries
 
-Proceed without an extra confirmation for a clearly requested, small, reversible, in-scope code/UI adjustment after inspection.
+Proceed without an extra confirmation for clearly requested, small, reversible, in-scope code/UI adjustments after inspection. Do not classify a feature as destructive merely because it touches several scripts; split it into safe steps. Keep plans/templates internal unless the user requests documentation.
 
 Get explicit approval before:
 - Publishing or releasing a live experience.

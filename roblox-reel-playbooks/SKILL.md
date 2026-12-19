@@ -26,6 +26,7 @@ Convert Roblox creator techniques into practical work inside the user's existing
 10. Treat unknown pricing or uncertain free-tier limits as blocked/unknown; do not rely on them.
 
 ## Task router
+- **AI-generated anime-style 2D/2.5D VFX, sprite sheets, flipbooks, slashes, impact frames, auras, lightning and energy waves:** use `../roblox-ai-anime-vfx/SKILL.md` with `../roblox-custom-vfx/SKILL.md`; actual Studio edits route through `../roblox-game-builder/SKILL.md`.
 - **Full-game polish, player-facing critique, visual coherence, game feel, feedback and finishing passes:** use `../roblox-game-polish/SKILL.md`; combine with the actual UI, environment, VFX, animation, modeling, gameplay or progression specialists selected from the audit.
 - **12-stage AI-assisted game creation from first prompt to release:** use `../roblox-ai-game-development/SKILL.md`; it expands the YorusDevs tutorial workflow into project context, planning, organization, concept, safe integrations, greybox-first implementation, continuous QA, checkpoints and release gates. Actual Studio edits route through `../roblox-game-builder/SKILL.md`.
 - **Funnel charts, tutorial abandonment, console drop-off, onboarding measurement:** read `playbooks/FUNNEL-ANALYTICS.md`; route code edits through builder + progression/UI specialists.

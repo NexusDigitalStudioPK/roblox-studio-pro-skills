@@ -65,7 +65,7 @@ The agent must read the relevant project files before suggesting edits:
 - README, architecture notes, folder tree, and project-specific instructions.
 - Relevant scripts, remotes, UI, assets, attributes, tags, and persistence code in the live place.
 
-Create or maintain a concise project brief containing:
+Start from `../templates/PROJECT-BRIEF.md` and `../templates/CORE-LOOP.md`; keep them concise and update them from verified project evidence. Create or maintain a concise project brief containing:
 - Game name, genre, fantasy, target audience, and platform/device targets.
 - One-sentence player promise and primary differentiator.
 - Core loop, session length target, progression, and social structure.
@@ -89,6 +89,8 @@ Do not ask an AI to "make a full Roblox game" in one unbounded instruction. Firs
 8. Performance/device constraints.
 9. MVP scope, explicit non-goals, milestones, and acceptance tests.
 10. Budget and approval gates.
+
+Use `../templates/FEATURE-IMPLEMENTATION-PLAN.md` for each implementation milestone and `../templates/RELEASE-READINESS.md` before a release review.
 
 Use this prompt scaffold:
 

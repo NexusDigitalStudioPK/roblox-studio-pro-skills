@@ -28,14 +28,22 @@ Read `../AGENT_EXECUTION_CONTRACT.md`. Build effects in the actual place when St
 - Respect player motion/accessibility preferences.
 - Never trust a client as the authority to broadcast a global effect.
 
-## Included templates
+## Bundled skill assets
 
-- `scripts/VFXService.luau` — server-side ModuleScript.
-- `scripts/VFXServerBootstrap.server.luau` — server Script that creates the RemoteEvent before clients wait for it.
-- `scripts/VFXController.luau` — client-side ModuleScript.
-- `scripts/VFXClient.client.luau` — safe allowlisted remote-to-controller bridge (to be integrated with the game's actual event IDs).
-- `references/vfx-recipes-and-budgets.md`.
+The four portable templates are in `assets/`:
+- `assets/VFXService.luau` — server-side ModuleScript; only validated server gameplay calls may broadcast.
+- `assets/VFXServerBootstrap.server.luau` — server Script that initializes the RemoteEvent.
+- `assets/VFXController.luau` — client-side cosmetic presentation module.
+- `assets/VFXClient.client.luau` — allowlisted remote-to-controller LocalScript bridge.
+- `assets/README.md` — asset roles, canonical-source relationship, and safe integration notes.
+- `../references/vfx-recipes-and-budgets.md` — effect recipes, audio design, performance and cleanup guidance.
 
+These skill-local files are synchronized copies of the repository-root `scripts/` templates. CI checks that they stay identical. When using a full repository checkout, either copy may be used; do not install duplicate remotes/controllers into an existing game.
+
+
+## Asset implementation notes
+
+The starter assets are in `scripts/` and `references/`. Treat them as examples to adapt, not drop-in production systems. Inspect and reuse the game's existing remotes, folders, SoundGroups and effect controllers before installing. `VFXService` broadcasts only allowlisted cosmetic packets; call it only after the authoritative gameplay system has validated the action. The included client controller uses simple placeholder geometry and must be replaced or extended with the project's approved visual assets. Validate every Luau script in Studio before use.
 
 ## Extended VFX design standards (reviewed from the supplied source pack)
 

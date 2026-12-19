@@ -9,7 +9,7 @@ Install this folder as the `roblox-growth-intelligence-agent` skill. For actual 
 - `roblox-game-builder` — inspect, plan, implement, playtest, repair and report.
 - `roblox-gameplay-systems` — rounds, territory, combat, score, matchmaking and reward flow.
 - `roblox-progression-builder` — first-session activation, progression, quests, upgrades and economy.
-- `roblox-cartoon-ui`, `roblox-custom-vfx`, `roblox-detailed-modeling`, `roblox-animation-rig`, `roblox-quality-fiver` — specialist presentation and QA skills.
+- `roblox-cartoon-ui`, `roblox-custom-vfx`, `roblox-detailed-modeling`, `roblox-animation-rig`, `roblox-quality-audit` — specialist presentation and QA skills.
 
 When implementation is requested, do not stop at advice: produce the evidence-to-build handoff, load local builder/specialist skills, inspect the actual Studio place, implement the scoped change and playtest it. Follow `../AGENT_EXECUTION_CONTRACT.md`.
 
@@ -20,6 +20,17 @@ When implementation is requested, do not stop at advice: produce the evidence-to
 - `docs/ROBLOX-DISCOVERY-MODEL.md` — Roblox discovery and metric definitions.
 - `docs/SOURCE-QUALITY.md` and `docs/RESEARCH-BASIS.md` — evidence hierarchy and research transfer limits.
 - `docs/PROGRESSION-LOOP-PLAYBOOK.md` — progression architecture and implementation guidance.
+
+## Focused playbooks
+
+- `playbooks/DISCOVERY-PACKAGING-PLAYBOOK.md` — experience-page promise, metadata, creative and source-aware packaging.
+- `playbooks/FIRST-SESSION-ACTIVATION-PLAYBOOK.md` — join, orientation, first meaningful action, payoff and next goal.
+- `playbooks/RETENTION-PROGRESSION-PLAYBOOK.md` — cohort-based return diagnosis, progression ladder, economy and healthy reasons to return.
+- `playbooks/FAIR-MONETIZATION-PLAYBOOK.md` — optional offer integrity, nonpayer fairness, receipt security and measurement.
+- `docs/LAUNCH-READINESS-PLAYBOOK.md` — pre-launch readiness and staged release decisions.
+- `docs/RETENTION-AND-SESSION-QUALITY-PLAYBOOK.md` — cohort-aware retention and session quality diagnosis.
+- `docs/MONETIZATION-AND-ECONOMY-HEALTH-PLAYBOOK.md` — fair monetization, economy pacing and purchase integrity.
+- `docs/SOCIAL-COOPERATION-PLAYBOOK.md` — optional co-op, party fairness and social safety.
 - `docs/BUILD-IMPLEMENTATION-HANDOFF.md` — required growth-to-Studio handoff.
 - `workflows/` — audit, analytics and experimentation procedures.
 - `templates/` — audit, experiment and economy input templates.

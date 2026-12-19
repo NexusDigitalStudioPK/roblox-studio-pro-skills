@@ -33,6 +33,14 @@ Read `AGENT_EXECUTION_CONTRACT.md` before Studio edits. It defines tool discover
 | `roblox-animation-rig` | R6/R15/prop rigging, animation, retargeting, cutscenes and stress tests |
 | `roblox-character-abilities` | Character skills, melee combos, server-validated hitboxes, cooldowns, ability UI, animation and combat VFX |
 | `roblox-reel-playbooks` | Unified zero-cost creator-Reel workflows: eight RFY signals, funnel analytics, pre-build planning, free first-game workflow, free responsive UI toolkit, maturity audit, pre-roll readiness, discovery CTR, Blender hinged props and game-polish routing |
+| `roblox-security-engineer` | Server-authoritative remote validation, exploit resistance, persistence integrity and abuse prevention |
+| `roblox-automated-qa` | Acceptance, regression, device, multiplayer and release-readiness testing |
+| `roblox-player-analytics` | Funnels, cohorts, retention, engagement and experiment measurement |
+| `roblox-monetization-engineer` | Fair offers, product security, receipt handling, odds disclosures and purchase policy |
+| `roblox-world-architect` | Map layout, routes, landmarks, onboarding geography and world flow |
+| `roblox-performance-engineer` | Profiling, streaming, memory, replication, VFX budgets and mobile performance |
+| `roblox-liveops-manager` | Repeatable events, content cadence, updates and player communication |
+| `roblox-audio-cinematic-director` | Audio identity, spatial sound, animation sync, accessibility and cinematics |
 
 ## One integrated workflow
 
@@ -69,6 +77,14 @@ skills/
   roblox-quality-audit/SKILL.md
   roblox-animation-rig/SKILL.md
   roblox-character-abilities/SKILL.md
+  roblox-security-engineer/SKILL.md
+  roblox-automated-qa/SKILL.md
+  roblox-player-analytics/SKILL.md
+  roblox-monetization-engineer/SKILL.md
+  roblox-world-architect/SKILL.md
+  roblox-performance-engineer/SKILL.md
+  roblox-liveops-manager/SKILL.md
+  roblox-audio-cinematic-director/SKILL.md
   roblox-reel-playbooks/SKILL.md
 ```
 

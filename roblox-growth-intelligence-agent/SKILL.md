@@ -101,12 +101,26 @@ Use browser research for current official docs and public market research. For C
 
 ## Final self-check
 Did I use current official docs? Did I isolate RFY cohorts? Are metric names/windows current? Did I identify the actual bottleneck? Does each fix have a measurement and guardrail? Did I avoid unsupported claims and dark patterns? Can a developer act without guessing?
+## Growth playbook routing
+
+Load the focused playbook that matches the task; these complement rather than replace the audit, analytics, experiment, and growth-operator workflows:
+- Discovery metadata, thumbnails, experience promise, or RFY packaging: `playbooks/DISCOVERY-PACKAGING-PLAYBOOK.md`.
+- Join-to-first-action, onboarding, first payoff, or tutorial friction: `playbooks/FIRST-SESSION-ACTIVATION-PLAYBOOK.md`.
+- D1, D2–7, D8–28 return behavior, core-loop depth, economy pacing, or progression walls: `playbooks/RETENTION-PROGRESSION-PLAYBOOK.md`.
+- Passes, products, shop offers, purchase integrity, or nonpayer fairness: `playbooks/FAIR-MONETIZATION-PLAYBOOK.md`.
+
+Each playbook requires current official Roblox documentation, owner-provided private analytics where necessary, evidence labels, measurable guardrails, and the repository's $0 / 0 Robux policy.
+
 ## Supporting-file loading protocol
 Before a full audit or growth strategy, read these repository files:
 - docs/ROBLOX-DISCOVERY-MODEL.md — current Roblox-specific discovery and metric definitions.
 - docs/SOURCE-QUALITY.md — evidence labels, source hierarchy and prohibited claims.
 - docs/RESEARCH-BASIS.md — research findings, bibliography and transfer limits.
 - docs/PROGRESSION-LOOP-PLAYBOOK.md — progression architecture, pacing, economy, safe implementation, analytics, and agent execution directive.
+- docs/LAUNCH-READINESS-PLAYBOOK.md — pre-launch gates, soft-launch stages, storefront, reliability and launch decision.
+- docs/RETENTION-AND-SESSION-QUALITY-PLAYBOOK.md — cohort-aware session and retention diagnosis, interventions and guardrails.
+- docs/MONETIZATION-AND-ECONOMY-HEALTH-PLAYBOOK.md — economy flow, pacing, fair monetization and purchase security.
+- docs/SOCIAL-COOPERATION-PLAYBOOK.md — genre-fit co-play, party fairness, safety and social instrumentation.
 - docs/BUILD-IMPLEMENTATION-HANDOFF.md — routes growth decisions to actual Studio implementation.
 - tools/progression_intelligence/README.md — optional economy pacing simulator usage and limitations.
 - workflows/GAME-AUDIT.md — when auditing an experience or competitors.
@@ -134,7 +148,7 @@ Read `../AGENT_EXECUTION_CONTRACT.md` before Studio edits. Read `docs/BUILD-IMPL
   - `../roblox-custom-vfx/SKILL.md` for cosmetic feedback after server validation.
   - `../roblox-detailed-modeling/SKILL.md` for 3D assets and skins.
   - `../roblox-animation-rig/SKILL.md` for rigs, animation and cutscenes.
-  - `../roblox-quality-fiver/SKILL.md` for map/environment audit and polish.
+  - `../roblox-quality-audit/SKILL.md` for map/environment audit and polish.
 
 The builder must inspect the real Studio place and scripts, use current tool schemas and the correct `studio_id`, implement the requested scoped change, playtest it, inspect output/screenshots, repair observed defects and report exact paths changed. The explicit user request authorizes small reversible in-scope changes after inspection. It does not authorize publishing, destructive mass edits, live data resets/migrations, live monetization changes or paid actions; seek approval for those.
 

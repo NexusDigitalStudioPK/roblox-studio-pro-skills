@@ -24,32 +24,10 @@ class SkillPackTests(unittest.TestCase):
             self.assertIn("AGENT_EXECUTION_CONTRACT.md", text, path)
         self.assertEqual(len(names), len(set(names)))
 
-    def test_readme_skill_table_has_no_duplicate_rows(self):
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        section = readme.split("## Skills included", 1)[1].split("## One integrated workflow", 1)[0]
-        names = re.findall(r"^[ \t]*\|[ \t]*\`(roblox-[a-z0-9-]+)\`[ \t]*\|", section, re.MULTILINE)
-        self.assertEqual(len(names), len(set(names)))
-        self.assertEqual(names.count("roblox-gameplay-systems"), 1)
-
-    def test_renamed_quality_skill_has_no_old_install_path(self):
-        new_path = ROOT / "roblox-quality-audit/SKILL.md"
-        self.assertTrue(new_path.is_file())
-        self.assertFalse((ROOT / "roblox-quality-fiver/SKILL.md").exists())
-        for path in (ROOT / "README.md", ROOT / "SKILL_ROUTER.md", ROOT / "roblox-game-builder/SKILL.md"):
-            self.assertNotIn("roblox-quality-fiver", path.read_text(encoding="utf-8"))
-
     def test_referenced_skill_files_exist(self):
         required = [
             "roblox-game-builder/SKILL.md",
             "roblox-game-polish/SKILL.md",
-            "roblox-blender-creature/SKILL.md",
-            "roblox-blender-creature/README.md",
-            "roblox-blender-creature/LICENSE",
-            "roblox-blender-creature/scripts/hy3d_shape.py",
-            "roblox-blender-creature/scripts/blender_cleanup.py",
-            "roblox-blender-creature/scripts/export_roblox_fbx.py",
-            "roblox-blender-creature/scripts/roblox_studs.luau",
-            "roblox-blender-creature/assets/studs_overlay.png",
             "roblox-growth-intelligence-agent/SKILL.md",
             "roblox-growth-intelligence-agent/docs/BUILD-IMPLEMENTATION-HANDOFF.md",
             "roblox-growth-intelligence-agent/docs/PROGRESSION-LOOP-PLAYBOOK.md",
@@ -61,8 +39,33 @@ class SkillPackTests(unittest.TestCase):
             "roblox-progression-builder/SKILL.md",
             "roblox-gameplay-systems/SKILL.md",
             "roblox-detailed-modeling/SKILL.md",
+            "roblox-blender-creature/SKILL.md",
+            "roblox-blender-creature/README.md",
+            "roblox-blender-creature/LICENSE",
+            "roblox-blender-creature/scripts/hy3d_shape.py",
+            "roblox-blender-creature/scripts/blender_cleanup.py",
+            "roblox-blender-creature/scripts/export_roblox_fbx.py",
+            "roblox-blender-creature/scripts/roblox_studs.luau",
+            "roblox-blender-creature/assets/studs_overlay.png",
             "roblox-cartoon-ui/SKILL.md",
             "roblox-custom-vfx/SKILL.md",
+            "roblox-custom-vfx/assets/README.md",
+            "roblox-custom-vfx/assets/VFXService.luau",
+            "roblox-custom-vfx/assets/VFXServerBootstrap.server.luau",
+            "roblox-custom-vfx/assets/VFXController.luau",
+            "roblox-custom-vfx/assets/VFXClient.client.luau",
+            "roblox-detailed-modeling/assets/README.md",
+            "roblox-detailed-modeling/assets/blender_katana_generator.py",
+            "roblox-detailed-modeling/assets/blender_export_fbx.py",
+            "roblox-detailed-modeling/assets/verify_model.luau",
+            "roblox-quality-audit/assets/README.md",
+            "roblox-quality-audit/assets/audit_and_fix.luau",
+            "roblox-quality-audit/assets/elevate_environment.luau",
+            "roblox-quality-audit/assets/InteractiveGuide.luau",
+            "roblox-growth-intelligence-agent/playbooks/DISCOVERY-PACKAGING-PLAYBOOK.md",
+            "roblox-growth-intelligence-agent/playbooks/FIRST-SESSION-ACTIVATION-PLAYBOOK.md",
+            "roblox-growth-intelligence-agent/playbooks/RETENTION-PROGRESSION-PLAYBOOK.md",
+            "roblox-growth-intelligence-agent/playbooks/FAIR-MONETIZATION-PLAYBOOK.md",
             "roblox-quality-audit/SKILL.md",
             "roblox-animation-rig/SKILL.md",
             "AGENT_EXECUTION_CONTRACT.md",
@@ -97,6 +100,37 @@ class SkillPackTests(unittest.TestCase):
             with self.subTest(path=relative):
                 self.assertTrue((ROOT / relative).is_file(), relative)
 
+
+    def test_skill_local_assets_match_canonical_shared_templates(self):
+        pairs = [
+            ("roblox-custom-vfx/assets/VFXService.luau", "scripts/VFXService.luau"),
+            ("roblox-custom-vfx/assets/VFXServerBootstrap.server.luau", "scripts/VFXServerBootstrap.server.luau"),
+            ("roblox-custom-vfx/assets/VFXController.luau", "scripts/VFXController.luau"),
+            ("roblox-custom-vfx/assets/VFXClient.client.luau", "scripts/VFXClient.client.luau"),
+            ("roblox-detailed-modeling/assets/blender_katana_generator.py", "scripts/blender_katana_generator.py"),
+            ("roblox-detailed-modeling/assets/blender_export_fbx.py", "scripts/blender_export_fbx.py"),
+            ("roblox-detailed-modeling/assets/verify_model.luau", "scripts/verify_model.luau"),
+            ("roblox-quality-audit/assets/audit_and_fix.luau", "scripts/audit_and_fix.luau"),
+            ("roblox-quality-audit/assets/elevate_environment.luau", "scripts/elevate_environment.luau"),
+            ("roblox-quality-audit/assets/InteractiveGuide.luau", "scripts/InteractiveGuide.luau"),
+        ]
+        for bundled, canonical in pairs:
+            with self.subTest(asset=bundled):
+                self.assertEqual((ROOT / bundled).read_bytes(), (ROOT / canonical).read_bytes())
+
+    def test_growth_agent_registers_all_four_focused_playbooks(self):
+        growth = (ROOT / "roblox-growth-intelligence-agent/SKILL.md").read_text(encoding="utf-8")
+        names = [
+            "DISCOVERY-PACKAGING-PLAYBOOK.md",
+            "FIRST-SESSION-ACTIVATION-PLAYBOOK.md",
+            "RETENTION-PROGRESSION-PLAYBOOK.md",
+            "FAIR-MONETIZATION-PLAYBOOK.md",
+        ]
+        for name in names:
+            with self.subTest(playbook=name):
+                self.assertIn(f"playbooks/{name}", growth)
+                self.assertTrue((ROOT / "roblox-growth-intelligence-agent/playbooks" / name).is_file())
+
     def test_growth_skill_routes_to_local_builder(self):
         growth = (ROOT / "roblox-growth-intelligence-agent/SKILL.md").read_text(encoding="utf-8")
         builder = (ROOT / "roblox-game-builder/SKILL.md").read_text(encoding="utf-8")
@@ -112,20 +146,6 @@ class SkillPackTests(unittest.TestCase):
         self.assertIn("../roblox-game-polish/SKILL.md", reel)
         self.assertIn("Evidence boundary for the source Reel", polish)
         self.assertIn("AGENT_EXECUTION_CONTRACT.md", polish)
-
-    def test_blender_creature_pipeline_is_optional_and_safe(self):
-        skill = (ROOT / "roblox-blender-creature/SKILL.md").read_text(encoding="utf-8")
-        builder = (ROOT / "roblox-game-builder/SKILL.md").read_text(encoding="utf-8")
-        shape = (ROOT / "roblox-blender-creature/scripts/hy3d_shape.py").read_text(encoding="utf-8")
-        export = (ROOT / "roblox-blender-creature/scripts/export_roblox_fbx.py").read_text(encoding="utf-8")
-        studs = (ROOT / "roblox-blender-creature/scripts/roblox_studs.luau").read_text(encoding="utf-8")
-        self.assertIn("../AGENT_EXECUTION_CONTRACT.md", skill)
-        self.assertIn("OPTIONAL, not a requirement", skill)
-        self.assertIn("8 GB", skill)
-        self.assertIn("../roblox-blender-creature/SKILL.md", builder)
-        self.assertIn("local_files_only", shape)
-        self.assertIn("ALLOW_OVERWRITE", export)
-        self.assertIn("local APPLY_CHANGES = false", studs)
 
     def test_mutating_templates_default_to_safe_mode(self):
         environment = (ROOT / "scripts/elevate_environment.luau").read_text(encoding="utf-8")
@@ -169,6 +189,20 @@ class SkillPackTests(unittest.TestCase):
             self.assertNotIn("clear_scene", source.lower())
             self.assertNotIn("bpy.ops.export_scene.fbx", source)
 
+    def test_blender_creature_pipeline_is_optional_and_safe(self):
+        skill = (ROOT / "roblox-blender-creature/SKILL.md").read_text(encoding="utf-8")
+        builder = (ROOT / "roblox-game-builder/SKILL.md").read_text(encoding="utf-8")
+        shape = (ROOT / "roblox-blender-creature/scripts/hy3d_shape.py").read_text(encoding="utf-8")
+        export = (ROOT / "roblox-blender-creature/scripts/export_roblox_fbx.py").read_text(encoding="utf-8")
+        studs = (ROOT / "roblox-blender-creature/scripts/roblox_studs.luau").read_text(encoding="utf-8")
+        self.assertIn("../AGENT_EXECUTION_CONTRACT.md", skill)
+        self.assertIn("OPTIONAL, not a requirement", skill)
+        self.assertIn("8 GB", skill)
+        self.assertIn("../roblox-blender-creature/SKILL.md", builder)
+        self.assertIn("local_files_only", shape)
+        self.assertIn("ALLOW_OVERWRITE", export)
+        self.assertIn("local APPLY_CHANGES = false", studs)
+
     def test_viewport_preview_does_not_clear_user_content(self):
         source = (ROOT / "scripts/CartoonUIFactory.luau").read_text(encoding="utf-8")
         self.assertNotIn("ClearAllChildren", source)
@@ -176,6 +210,20 @@ class SkillPackTests(unittest.TestCase):
         self.assertIn("function Factory.createWindow", source)
         self.assertIn("function Factory.createCapButton", source)
 
+
+    def test_readme_skill_table_has_no_duplicate_rows(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        section = readme.split("## Skills included", 1)[1].split("## One integrated workflow", 1)[0]
+        names = re.findall(r"^[ \t]*\|[ \t]*\`(roblox-[a-z0-9-]+)\`[ \t]*\|", section, re.MULTILINE)
+        self.assertEqual(len(names), len(set(names)))
+        self.assertEqual(names.count("roblox-gameplay-systems"), 1)
+
+    def test_renamed_quality_skill_has_no_old_install_path(self):
+        new_path = ROOT / "roblox-quality-audit/SKILL.md"
+        self.assertTrue(new_path.is_file())
+        self.assertFalse((ROOT / "roblox-quality-fiver/SKILL.md").exists())
+        for path in (ROOT / "README.md", ROOT / "SKILL_ROUTER.md", ROOT / "roblox-game-builder/SKILL.md"):
+            self.assertNotIn("roblox-quality-fiver", path.read_text(encoding="utf-8"))
 
 if __name__ == "__main__":
     unittest.main()

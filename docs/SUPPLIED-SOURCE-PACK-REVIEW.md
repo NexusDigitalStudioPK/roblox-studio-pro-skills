@@ -40,3 +40,8 @@ The owner supplied a ZIP containing 27 source files across detailed modeling, ca
 - Studio API/tool schemas can change; use the current connected tool surface and correct studio_id.
 - No script should be run blindly. Inspect target paths and preserve existing architecture, UI, physics and data.
 - No paid asset generator, upload, ads, plugin or external service is required or assumed. Maintain the $0 / 0 Robux constraint.
+
+
+## Provenance and redistribution limitation
+
+This document records a technical review of a 27-file archive supplied for review. It does not independently establish the archive's authorship, original license or the repository owner's right to redistribute or relicense every included file. The fact that an archive was uploaded or supplied is not proof of copyright ownership. See `LICENSING.md`; do not add a root MIT/Apache license or claim all archive-derived material as original work until provenance and permissions are confirmed.

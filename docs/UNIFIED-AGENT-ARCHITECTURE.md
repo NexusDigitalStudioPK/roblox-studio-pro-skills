@@ -15,6 +15,7 @@ Specialists provide focused execution:
 - `roblox-cartoon-ui`: HUD, menus, shops, inventory and quest UI.
 - `roblox-custom-vfx`: validated event feedback and transient effects.
 - `roblox-detailed-modeling`: props, skins, structures and models.
+- `roblox-blender-creature`: reference-image creature/pet/organic prop generation, Blender cleanup, and calibrated Studio export.
 - `roblox-animation-rig`: rigs, animation and cutscenes.
 - `roblox-quality-fiver`: environment and quality audits.
 

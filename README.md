@@ -1,12 +1,14 @@
 # Roblox Studio Pro Skills
 
-A unified, action-oriented skill collection for researching, building, modifying, testing, and growing real Roblox Studio experiences. This is the single repository for growth intelligence and game building; you do not need to install or synchronize a second repository.
+A unified, action-oriented skill collection for researching, building, modifying, testing, and growing real Roblox Studio experiences. This is the single repository for growth intelligence, game building, and the zero-cost Reel playbooks; you do not need to install or synchronize a second repository.
 
 ## Start here
 
 **For requests to build, add, fix, improve, or implement an existing Roblox game, start with `roblox-game-builder/SKILL.md`.**
 
 For growth research (concept, discovery, competitor analysis, analytics, retention, economy, and experiments), start with `roblox-growth-intelligence-agent/SKILL.md`. When implementation is requested, the growth skill hands its prioritized recommendation to the builder and specialist skills.
+
+For techniques collected from creator Reels (funnel analytics, content maturity, pre-roll readiness, discovery CTR, Blender hinged props), load `roblox-reel-playbooks/SKILL.md`. It routes into the existing builder/specialists and keeps all Reel playbooks in this same repository.
 
 Read `AGENT_EXECUTION_CONTRACT.md` before Studio edits. It defines tool discovery, `studio_id` use, safe edits, approval boundaries, persistence, playtesting, and completion reporting.
 
@@ -24,6 +26,7 @@ Read `AGENT_EXECUTION_CONTRACT.md` before Studio edits. It defines tool discover
 | `roblox-quality-fiver` | Read-only audit, environment polish, geometry/material/lighting verification |
 | `roblox-animation-rig` | R6/R15/prop rigging, animation, retargeting, cutscenes and stress tests |
 | `roblox-character-abilities` | Character skills, melee combos, server-validated hitboxes, cooldowns, ability UI, animation and combat VFX |
+| `roblox-reel-playbooks` | Unified zero-cost creator-Reel workflows: funnel drop-off analytics, maturity-rating audit, pre-roll join readiness, discovery CTR, Blender hinged chest |
 
 ## One integrated workflow
 
@@ -58,6 +61,7 @@ skills/
   roblox-quality-fiver/SKILL.md
   roblox-animation-rig/SKILL.md
   roblox-character-abilities/SKILL.md
+  roblox-reel-playbooks/SKILL.md
 ```
 
 An agent that supports a skill registry should load skills from its configured skill roots. Do not assume a sibling path exists after skill folders have been installed separately.

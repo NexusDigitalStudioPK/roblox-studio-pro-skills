@@ -64,9 +64,10 @@ class ProductionTemplateTests(unittest.TestCase):
         self.assertIn("a plan-only response is a failure", builder)
         self.assertIn("Action is the deliverable", contract)
         self.assertIn("write-capable Studio operation", contract)
-        self.assertIn("ACTION-FIRST OVERRIDE", bot)
-        self.assertIn("Do not let templates block execution", bot)
-        self.assertIn("BLOCKED — no write-capable Studio operation is available", bot)
+        self.assertIn("Non-negotiable: do the requested work", bot)
+        self.assertIn("No plan-only trap", bot)
+        self.assertIn("no write-capable Studio operation is exposed", bot)
+        self.assertLess(len(bot), 12000)
 
     def test_specialist_skills_reference_domain_templates(self):
         progression = (ROOT / "roblox-progression-builder/SKILL.md").read_text(encoding="utf-8")

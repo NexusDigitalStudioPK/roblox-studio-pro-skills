@@ -25,7 +25,7 @@ Read `AGENT_EXECUTION_CONTRACT.md` before Studio edits. It defines tool discover
 | `roblox-detailed-modeling` | 3D props, weapons, skins, buildings, pets, vehicles and Blender/Studio workflow |
 | `roblox-blender-creature` | Reference-image-to-3D creature, pet and organic prop pipeline with optional local Hunyuan3D, Blender cleanup and calibrated Studio export |
 | `roblox-cartoon-ui` | HUDs, shops, inventory, quest panels, responsive UI and accessibility |
-| `roblox-custom-vfx` | Server-triggered/client-rendered VFX, telegraphs, impacts, auras, cleanup and performance |
+| `roblox-custom-vfx` | Master VFX + SFX production: anime abilities, Sakura/nature magic, layered sound, animation sync, spatial audio, performance and accessibility |
 | `roblox-quality-fiver` | Read-only audit, environment polish, geometry/material/lighting verification |
 | `roblox-animation-rig` | R6/R15/prop rigging, animation, retargeting, cutscenes and stress tests |
 | `roblox-character-abilities` | Character skills, melee combos, server-validated hitboxes, cooldowns, ability UI, animation and combat VFX |

@@ -26,6 +26,7 @@ Load only the skills required by the inspected task; combine them when the imple
 | Turn a reference image into a creature, pet, mascot, or organic prop using the local Blender pipeline | `../roblox-blender-creature/SKILL.md` (combine with detailed modeling for Studio integration) |
 | Build a weapon, prop, building, pet, vehicle, skin, or detailed mesh | `../roblox-detailed-modeling/SKILL.md` |
 | HUD, shop, inventory, quest panel, settings, menus, interaction UI | `../roblox-cartoon-ui/SKILL.md` |
+| AI-generated anime 2D/2.5D VFX, sprite sheets, flipbooks, slash/impact/aura artwork and effect assembly | `../roblox-ai-anime-vfx/SKILL.md` (combine with custom VFX for gameplay authority and SFX) |
 | Combat telegraphs, impacts, auras, hatch effects, trails, reward VFX | `../roblox-custom-vfx/SKILL.md` |
 | Character/prop rigging, animation, retargeting, scripted cutscenes | `../roblox-animation-rig/SKILL.md` |
 | Character abilities, melee combos, sword skills, dashes, projectiles, cooldowns, hitboxes | `../roblox-character-abilities/SKILL.md` (combine with gameplay, animation, VFX and UI specialists) |

@@ -1,10 +1,12 @@
 # Roblox Studio Pro Skills
 
-A unified, action-oriented skill collection for researching, building, modifying, testing, and growing real Roblox Studio experiences. This is the single repository for growth intelligence, game building, game polish, and the zero-cost Reel playbooks; you do not need to install or synchronize a second repository.
+A unified, action-oriented skill collection for researching, building, modifying, testing, and growing real Roblox Studio experiences. This is the single repository for growth intelligence, game building, game polish, AI-assisted production, and zero-cost Reel playbooks; you do not need to install or synchronize a second repository.
 
 ## Start here
 
 **For requests to build, add, fix, improve, or implement an existing Roblox game, start with `roblox-game-builder/SKILL.md`.**
+
+For starting a game from an idea with an AI agent, or establishing a complete AI-assisted production workflow, load `roblox-ai-game-development/SKILL.md`. It follows 12 stages from AI/tool selection and project briefing through greyboxing, validation, versioning, safe publishing, and evidence-led iteration; it hands actual Studio implementation to the builder and existing specialists.
 
 For a broad presentation/feel pass or a structured critique of an existing game, use `roblox-game-polish/SKILL.md`; it routes implementation to the existing specialists without imposing a generic art style.
 
@@ -22,6 +24,7 @@ Read `AGENT_EXECUTION_CONTRACT.md` before Studio edits. It defines tool discover
 |---|---|
 | `roblox-growth-intelligence-agent` | Concept research, discovery, competitor audits, launch readiness, retention, economy/monetization health, social/co-op design, Creator Analytics and experiments |
 | `roblox-game-builder` | Main Studio implementation orchestrator: inspect → plan → edit → playtest → verify |
+| `roblox-ai-game-development` | 12-stage AI-assisted production workflow: project context, game brief, organization, concept, integrations, greybox-first development, QA, checkpoints, safe publishing and iteration |
 | `roblox-game-polish` | Full-game polish and critique across presentation, game feel, UI/UX, environment, VFX/audio, accessibility and performance |
 | `roblox-progression-builder` | First-session activation, core loops, upgrades, quests, mastery, collections, economy and progression |
 | `roblox-gameplay-systems` | Round lifecycle, territory capture, combat, matchmaking, scoring, rewards and server/client gameplay |
@@ -61,6 +64,7 @@ Keep the skill folders intact in your agent's configured skills directory:
 skills/
   roblox-growth-intelligence-agent/SKILL.md
   roblox-game-builder/SKILL.md
+  roblox-ai-game-development/SKILL.md
   roblox-game-polish/SKILL.md
   roblox-progression-builder/SKILL.md
   roblox-gameplay-systems/SKILL.md

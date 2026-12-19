@@ -45,6 +45,9 @@ For general gameplay VFX/SFX architecture and existing templates, always combine
 
 ### 1. Inspect and define the effect brief
 
+For each production effect, use `../templates/VFX-SFX-CUE-SHEET.csv` and `../templates/ANIMATION-BEAT-SHEET.csv` to synchronize visual frames, animation markers and audio. Register source artwork and audio in `../templates/ASSET-PROVENANCE-REGISTER.csv`.
+
+
 For the requested ability, identify:
 - Gameplay trigger and authoritative source.
 - Wind-up, charge, release, impact, aftermath and cleanup timing.

@@ -39,7 +39,7 @@ class SkillPackTests(unittest.TestCase):
             "roblox-detailed-modeling/SKILL.md",
             "roblox-cartoon-ui/SKILL.md",
             "roblox-custom-vfx/SKILL.md",
-            "roblox-quality-fiver/SKILL.md",
+            "roblox-quality-audit/SKILL.md",
             "roblox-animation-rig/SKILL.md",
             "AGENT_EXECUTION_CONTRACT.md",
             "references/ROBLOX-GROWTH-INTEGRATION.md",

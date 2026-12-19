@@ -37,6 +37,10 @@ Read `../AGENT_EXECUTION_CONTRACT.md`. Build effects in the actual place when St
 - `references/vfx-recipes-and-budgets.md`.
 
 
+## Asset implementation notes
+
+The starter assets are in `scripts/` and `references/`. Treat them as examples to adapt, not drop-in production systems. Inspect and reuse the game's existing remotes, folders, SoundGroups and effect controllers before installing. `VFXService` broadcasts only allowlisted cosmetic packets; call it only after the authoritative gameplay system has validated the action. The included client controller uses simple placeholder geometry and must be replaced or extended with the project's approved visual assets. Validate every Luau script in Studio before use.
+
 ## Extended VFX design standards (reviewed from the supplied source pack)
 
 ### Three-beat timing

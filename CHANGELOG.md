@@ -2,7 +2,7 @@
 
 All notable skill-pack changes are recorded here. Game changes belong here only when the target game and implementation are verified.
 
-## [2.0.0] — 2026-12-19
+## [Unreleased]
 
 ### Added
 - Central orchestrator, router, planner and evidence-based decision engine.
@@ -17,3 +17,17 @@ All notable skill-pack changes are recorded here. Game changes belong here only 
 
 ### Scope note
 This release changes the skill repository. It does not edit a live Roblox experience or prove runtime behavior.
+
+
+### Hardening pass
+- Renamed `roblox-quality-fiver` to `roblox-quality-audit` before merge and updated routes/tests.
+- Added folder/frontmatter alignment and duplicate README skill-row validation.
+- Added explicit MCP prompt-injection/untrusted-place-data rules and concrete place version rollback steps.
+- Added RemoteEvent validation, server-owned movement/rewards, DataStore retries/session-locking and BindToClose requirements.
+- Added paid-random-item odds and PolicyService checks, dark-pattern prohibitions and per-user trade restrictions.
+- Added performance budget guidance for streaming, instances, mesh complexity, particles and mobile devices.
+- Added StyLua, Selene, Luau strict helper checks, Rojo demo build and separate Blender headless smoke workflow.
+- Added example demo, before/after remote hardening sample, routing eval prompts, contributor/security/licensing notes and issue templates.
+
+### Release status
+- This branch is a draft pull request; no v2 release tag or GitHub Release has been created. Follow docs/RELEASE-PROCESS.md after merge.

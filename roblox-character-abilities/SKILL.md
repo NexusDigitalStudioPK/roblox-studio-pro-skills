@@ -262,3 +262,17 @@ Use the shared execution contract's report format. In addition, state:
 - Input methods and UI states supported.
 - Test matrix rows actually completed and any not tested.
 - Whether the feature was saved or published (publishing requires explicit approval).
+
+
+## Contextual ability expression and flipping
+
+When the design brief is about a power system where creativity matters more than raw damage, load `../roblox-reel-playbooks/playbooks/ABILITY-EXPRESSION-FLIPPING.md`. This playbook is inspired by the caption of Eternal's "Zentho Flipping" Reel, but the exact mechanic was not accessible; never claim the original rules are known or copied.
+
+Implement one original contextual transformation at a time:
+- Define base and transformed behavior, exact trigger condition/window, cost, failure state, counterplay and mastery rule.
+- Reuse the existing ability registry, state machine, combat resolver, input, animation, VFX, UI and persistence systems.
+- Let the server validate timing, player/target/world state, cooldown/resource, range, line of sight, team rules, rate limits and per-activation limits.
+- The client may request an allowlisted variant and render anticipation/cosmetics; it cannot select damage, target eligibility, cooldown truth or hit results.
+- Add readable telegraphs, success/failure feedback, mobile/controller access, and cleanup on interruption/respawn.
+- Prefer tactical side-grades and mastery of varied use over damage inflation or pay-to-win upgrades.
+- Test trigger-window boundaries, malformed/replayed requests, invalid targets, interruption, multiplayer and device input.

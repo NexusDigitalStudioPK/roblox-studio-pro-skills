@@ -8,6 +8,8 @@ A unified, action-oriented skill collection for researching, building, modifying
 
 For starting a game from an idea with an AI agent, or establishing a complete AI-assisted production workflow, load `roblox-ai-game-development/SKILL.md`. It follows 12 stages from AI/tool selection and project briefing through greyboxing, validation, versioning, safe publishing, and evidence-led iteration; it hands actual Studio implementation to the builder and existing specialists.
 
+For AI-generated anime-style 2D/2.5D combat artwork, sprite sheets, flipbooks, slashes, impact frames, auras and energy effects, use `roblox-ai-anime-vfx/SKILL.md`; it integrates with the canonical VFX/SFX system.
+
 For a broad presentation/feel pass or a structured critique of an existing game, use `roblox-game-polish/SKILL.md`; it routes implementation to the existing specialists without imposing a generic art style.
 
 For reference-image-to-creature/pet modelling with Blender, use `roblox-blender-creature/SKILL.md`; it is an optional local pipeline and checks GPU/model prerequisites before generation.
@@ -24,6 +26,7 @@ Read `AGENT_EXECUTION_CONTRACT.md` before Studio edits. It defines tool discover
 |---|---|
 | `roblox-growth-intelligence-agent` | Concept research, discovery, competitor audits, launch readiness, retention, economy/monetization health, social/co-op design, Creator Analytics and experiments |
 | `roblox-game-builder` | Main Studio implementation orchestrator: inspect → plan → edit → playtest → verify |
+| `roblox-ai-anime-vfx` | AI-assisted 2D/2.5D anime VFX art-to-Roblox pipeline: transparent artwork, sprite sheets, flipbooks, layered effects, SFX/gameplay sync, accessibility and cleanup |
 | `roblox-ai-game-development` | 12-stage AI-assisted production workflow: project context, game brief, organization, concept, integrations, greybox-first development, QA, checkpoints, safe publishing and iteration |
 | `roblox-game-polish` | Full-game polish and critique across presentation, game feel, UI/UX, environment, VFX/audio, accessibility and performance |
 | `roblox-progression-builder` | First-session activation, core loops, upgrades, quests, mastery, collections, economy and progression |
@@ -65,6 +68,7 @@ skills/
   roblox-growth-intelligence-agent/SKILL.md
   roblox-game-builder/SKILL.md
   roblox-ai-game-development/SKILL.md
+  roblox-ai-anime-vfx/SKILL.md
   roblox-game-polish/SKILL.md
   roblox-progression-builder/SKILL.md
   roblox-gameplay-systems/SKILL.md

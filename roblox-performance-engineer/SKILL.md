@@ -33,3 +33,6 @@ Find measurable bottlenecks and improve frame stability, responsiveness and scal
 
 ## Deliverable
 Baseline/after measurements, environment details, bottleneck evidence, exact changes, visual/gameplay trade-offs, regression tests, performance results and unmeasured areas.
+
+## Required context
+Before any Roblox Studio edit, read the repository's AGENT_EXECUTION_CONTRACT.md and follow its tool-discovery, baseline, approval, save, test and reporting rules.

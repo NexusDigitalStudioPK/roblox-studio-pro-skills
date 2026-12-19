@@ -266,7 +266,7 @@ Use the shared execution contract's report format. In addition, state:
 
 ## Contextual ability expression and flipping
 
-When the design brief is about a power system where creativity matters more than raw damage, load `../roblox-reel-playbooks/playbooks/ABILITY-EXPRESSION-FLIPPING.md`. This playbook is inspired by the caption of Eternal's "Zentho Flipping" Reel, but the exact mechanic was not accessible; never claim the original rules are known or copied.
+When the design brief is about a power system where creativity matters more than raw damage, load `../roblox-reel-../roblox-reel-playbooks/playbooks/ABILITY-EXPRESSION-FLIPPING.md`. This playbook is inspired by the caption of Eternal's "Zentho Flipping" Reel, but the exact mechanic was not accessible; never claim the original rules are known or copied.
 
 Implement one original contextual transformation at a time:
 - Define base and transformed behavior, exact trigger condition/window, cost, failure state, counterplay and mastery rule.

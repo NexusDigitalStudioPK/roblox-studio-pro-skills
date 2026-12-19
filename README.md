@@ -1,16 +1,18 @@
 # Roblox Studio Pro Skills
 
-A unified, action-oriented skill collection for researching, building, modifying, testing, and growing real Roblox Studio experiences. This is the single repository for growth intelligence, game building, and the zero-cost Reel playbooks; you do not need to install or synchronize a second repository.
+A unified, action-oriented skill collection for researching, building, modifying, testing, and growing real Roblox Studio experiences. This is the single repository for growth intelligence, game building, game polish, and the zero-cost Reel playbooks; you do not need to install or synchronize a second repository.
 
 ## Start here
 
 **For requests to build, add, fix, improve, or implement an existing Roblox game, start with `roblox-game-builder/SKILL.md`.**
 
+For a broad presentation/feel pass or a structured critique of an existing game, use `roblox-game-polish/SKILL.md`; it routes implementation to the existing specialists without imposing a generic art style.
+
 For reference-image-to-creature/pet modelling with Blender, use `roblox-blender-creature/SKILL.md`; it is an optional local pipeline and checks GPU/model prerequisites before generation.
 
 For growth research (concept, discovery, competitor analysis, analytics, retention, economy, and experiments), start with `roblox-growth-intelligence-agent/SKILL.md`. When implementation is requested, the growth skill hands its prioritized recommendation to the builder and specialist skills.
 
-For techniques collected from creator Reels (funnel analytics, content maturity, pre-roll readiness, discovery CTR, Blender hinged props), load `roblox-reel-playbooks/SKILL.md`. It routes into the existing builder/specialists and keeps all Reel playbooks in this same repository.
+For techniques collected from creator Reels (funnel analytics, content maturity, pre-roll readiness, discovery CTR, Blender hinged props, and game polish), load `roblox-reel-playbooks/SKILL.md`. It routes into the existing builder/specialists and keeps all Reel playbooks in this same repository.
 
 Read `AGENT_EXECUTION_CONTRACT.md` before Studio edits. It defines tool discovery, `studio_id` use, safe edits, approval boundaries, persistence, playtesting, and completion reporting.
 
@@ -20,6 +22,7 @@ Read `AGENT_EXECUTION_CONTRACT.md` before Studio edits. It defines tool discover
 |---|---|
 | `roblox-growth-intelligence-agent` | Concept research, discovery, competitor audits, Creator Analytics, retention, experiments and growth prioritization |
 | `roblox-game-builder` | Main Studio implementation orchestrator: inspect → plan → edit → playtest → verify |
+| `roblox-game-polish` | Full-game polish and critique across presentation, game feel, UI/UX, environment, VFX/audio, accessibility and performance |
 | `roblox-progression-builder` | First-session activation, core loops, upgrades, quests, mastery, collections, economy and progression |
 | `roblox-gameplay-systems` | Round lifecycle, territory capture, combat, matchmaking, scoring, rewards and server/client gameplay |
 | `roblox-detailed-modeling` | 3D props, weapons, skins, buildings, pets, vehicles and Blender/Studio workflow |
@@ -29,14 +32,14 @@ Read `AGENT_EXECUTION_CONTRACT.md` before Studio edits. It defines tool discover
 | `roblox-quality-fiver` | Read-only audit, environment polish, geometry/material/lighting verification |
 | `roblox-animation-rig` | R6/R15/prop rigging, animation, retargeting, cutscenes and stress tests |
 | `roblox-character-abilities` | Character skills, melee combos, server-validated hitboxes, cooldowns, ability UI, animation and combat VFX |
-| `roblox-reel-playbooks` | Unified zero-cost creator-Reel workflows: eight RFY signals, funnel analytics, pre-build planning, free first-game workflow, free responsive UI toolkit, maturity audit, pre-roll readiness, discovery CTR and Blender hinged props |
+| `roblox-reel-playbooks` | Unified zero-cost creator-Reel workflows: eight RFY signals, funnel analytics, pre-build planning, free first-game workflow, free responsive UI toolkit, maturity audit, pre-roll readiness, discovery CTR, Blender hinged props, and game-polish routing |
 
 ## One integrated workflow
 
 1. **Understand the game and player problem.** Use the growth skill's runbook, current Roblox Creator Hub sources, public game evidence and owner-provided analytics. Label facts, observations, research, hypotheses and unknowns.
 2. **Prioritize a measurable change.** State the player friction, intended behavior, evidence, expected outcome, primary metric, guardrail, effort, risk and rollback.
 3. **Inspect the live Studio place.** The builder verifies the actual DataModel, scripts, persistence, UI, remotes, current behavior and target `studio_id`.
-4. **Implement the change.** Route to gameplay, progression, UI, VFX, modeling, animation or QA specialists. Make the smallest reversible change that addresses the bottleneck.
+4. **Implement the change.** Route to gameplay, progression, UI, VFX, modeling, animation, game-polish or QA specialists. Make the smallest reversible change that addresses the bottleneck.
 5. **Playtest and repair.** Exercise the actual feature, inspect screenshots and console output, repair observed defects and report what was verified.
 6. **Measure and learn.** Compare valid cohorts and guardrails. Never claim a retention, CCU, discovery, revenue or conversion lift without measured evidence.
 
@@ -56,6 +59,7 @@ Keep the skill folders intact in your agent's configured skills directory:
 skills/
   roblox-growth-intelligence-agent/SKILL.md
   roblox-game-builder/SKILL.md
+  roblox-game-polish/SKILL.md
   roblox-progression-builder/SKILL.md
   roblox-gameplay-systems/SKILL.md
   roblox-detailed-modeling/SKILL.md

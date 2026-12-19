@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class SkillPackTests(unittest.TestCase):
     def test_every_skill_has_valid_basic_frontmatter(self):
         skill_files = sorted(ROOT.glob("roblox-*/SKILL.md"))
-        self.assertGreaterEqual(len(skill_files), 9)
+        self.assertGreaterEqual(len(skill_files), 10)
         names = []
         for path in skill_files:
             text = path.read_text(encoding="utf-8")
@@ -26,6 +26,7 @@ class SkillPackTests(unittest.TestCase):
     def test_referenced_skill_files_exist(self):
         required = [
             "roblox-game-builder/SKILL.md",
+            "roblox-game-polish/SKILL.md",
             "roblox-growth-intelligence-agent/SKILL.md",
             "roblox-growth-intelligence-agent/docs/BUILD-IMPLEMENTATION-HANDOFF.md",
             "roblox-growth-intelligence-agent/docs/PROGRESSION-LOOP-PLAYBOOK.md",
@@ -88,6 +89,15 @@ class SkillPackTests(unittest.TestCase):
         self.assertIn("../roblox-growth-intelligence-agent/SKILL.md", builder)
         self.assertNotIn("github.com/NexusDigitalStudioPK/roblox-growth-intelligence-agent", growth)
 
+    def test_game_polish_is_routed_from_builder_and_reel_skill(self):
+        builder = (ROOT / "roblox-game-builder/SKILL.md").read_text(encoding="utf-8")
+        reel = (ROOT / "roblox-reel-playbooks/SKILL.md").read_text(encoding="utf-8")
+        polish = (ROOT / "roblox-game-polish/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("../roblox-game-polish/SKILL.md", builder)
+        self.assertIn("../roblox-game-polish/SKILL.md", reel)
+        self.assertIn("Evidence boundary for the source Reel", polish)
+        self.assertIn("AGENT_EXECUTION_CONTRACT.md", polish)
+
     def test_mutating_templates_default_to_safe_mode(self):
         environment = (ROOT / "scripts/elevate_environment.luau").read_text(encoding="utf-8")
         hud = (ROOT / "scripts/build_aaa_player_hud.luau").read_text(encoding="utf-8")
@@ -129,7 +139,6 @@ class SkillPackTests(unittest.TestCase):
             self.assertNotIn("bpy.ops.object.delete", source)
             self.assertNotIn("clear_scene", source.lower())
             self.assertNotIn("bpy.ops.export_scene.fbx", source)
-
 
     def test_blender_creature_pipeline_is_optional_and_safe(self):
         skill = (ROOT / "roblox-blender-creature/SKILL.md").read_text(encoding="utf-8")

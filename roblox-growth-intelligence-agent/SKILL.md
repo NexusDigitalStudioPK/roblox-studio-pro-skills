@@ -163,3 +163,19 @@ For every research-derived recommendation, include (a) the paper's actual contex
 
 ## Game Intelligence collector
 When the user supplies a Roblox experience URL or place ID and asks for a game/competitor investigation, use the optional read-only collector in `tools/game_intelligence/` as a first-pass evidence gatherer. Read `tools/game_intelligence/README.md` and `docs/GAME-INTELLIGENCE-MODULE.md` before using it. Run it with Python 3.10+ from the repository root; it has no third-party dependencies. Validate that the resolved title and place ID match the intended game. Use `--competitor` only for candidates justified by player intent and core-loop similarity. Inspect referenced images before describing them. The collector is not an analytics scraper: never infer PTR, bounce, retention, revenue, RFY attribution, or ranking performance from its output. Record collection time and preserve warnings. If public endpoints fail, report the failure and continue with manual public-page research rather than bypassing controls.
+
+
+
+## Creator Reel playbook routing (unified repository)
+
+For implementation ideas derived from creator Reels, load `../roblox-reel-playbooks/SKILL.md` and the relevant playbook under `../roblox-reel-playbooks/playbooks/`. The Reel skill is part of this same repository; do not clone or create a separate repo.
+
+- Funnel analytics / tutorial or console drop-off: `playbooks/FUNNEL-ANALYTICS.md`.
+- Unexpected maturity rating / questionnaire audit: `playbooks/CONTENT-MATURITY.md`.
+- Pre-roll ads / Player.Presence join readiness: `playbooks/PRE-ROLL-READINESS.md`.
+- Experience-page CTR / creative audit: `playbooks/DISCOVERY-CTR.md`.
+- Blender chest hinge: `playbooks/BLENDER-HINGED-CHEST.md`.
+
+When using funnel analytics, inspect the official current AnalyticsService API and Creator Hub Funnel documentation. Do not infer console-specific friction from an overall completion rate: segment by device where available, reproduce the journey with gamepad controls, and use the first funnel event's cohort attribution correctly. Log milestones only after server-confirmed player actions. Treat small samples as directional, not conclusive. Never promise a specific retention or CCU improvement.
+
+When auditing maturity, do not evade Roblox review or misrepresent content. When preparing for pre-roll ads, verify the current rollout and Player API semantics; do not invent dates or assume all players are affected. All actions remain under the $0 / 0 Robux budget and the repository execution contract.

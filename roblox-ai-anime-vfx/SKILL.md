@@ -197,6 +197,12 @@ Test:
 
 Inspect console, hierarchy, screenshots, active-instance counts and profiler evidence. Repair observed defects.
 
+## Anime attack impact-frame playbook
+
+When the requested effect is a decisive anime-style strike, also load `templates/anime-attack-impact-frame.md`. This adds a reusable staged recipe based on the Reel [“How to make an attack like in anime”](https://www.instagram.com/reel/Deidw81hnmg/): target read, offset orange afterimage, directional burst lines, hero impact and controlled breakup. The source page exposed the Reel title and comments but not the playable frames; the recipe clearly labels the white-target/orange-silhouette cue as comment-derived and does not pretend to reproduce the exact video.
+
+Use the playbook as an additional composition recipe, not a replacement for this skill's art-to-Roblox pipeline or `../roblox-custom-vfx/SKILL.md` architecture. Preserve server-confirmed hit triggers, client-only cosmetics, allowlisted effects, strict cleanup, quality tiers and reduced-motion behavior. In particular, do not imitate the rapid flashing criticized in the Reel's comments: no full-screen strobe or repeated high-contrast flash sequence.
+
 ## Specialist routing
 
 - General VFX/SFX architecture, server-authoritative broadcast, cleanup, accessibility: `../roblox-custom-vfx/SKILL.md`.

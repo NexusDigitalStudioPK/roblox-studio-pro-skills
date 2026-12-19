@@ -28,6 +28,13 @@ Use with roblox-security-engineer/SKILL.md for remotes, progression, combat, inv
 - [ ] Prompts clearly state the item/benefit and Robux cost.
 - [ ] No purchase or Robux spend occurs without explicit authorization.
 
+## Monetization and player policy
+- [ ] No fake countdowns, false scarcity, misleading discounts, confusing cancellation or coercive interface patterns.
+- [ ] Paid random items are avoided by default. When offered, disclose every possible final outcome and numerical odds before purchase; use the current Roblox display and rounding rules.
+- [ ] Apply PolicyService.GetPolicyInfoForPlayerAsync per player; enforce ArePaidRandomItemsRestricted and IsPaidItemTradingAllowed rather than inferring age or region.
+- [ ] Provide an allowed alternative or remove/block the feature for restricted players as specified by current Roblox guidance.
+- [ ] Odds are updated for remaining outcomes when unique outcomes can no longer be obtained, and any paid probability modifier updates the displayed odds.
+
 ## Persistence
 - [ ] Uses UpdateAsync for state-dependent/concurrent writes, or a proven session-locking profile system; UpdateAsync alone is not treated as a full session lock.
 - [ ] DataStore calls use pcall and bounded transient retry/backoff with jitter; writes for one key are ordered.

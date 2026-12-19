@@ -3,6 +3,8 @@
 Use with roblox-security-engineer/SKILL.md for remotes, progression, combat, inventory, trading, DataStores and purchases.
 
 ## Remote boundary
+- [ ] Every RemoteEvent/RemoteFunction argument is validated server-side before any state change: count, types, shape, size limits, allowed IDs/enums and numeric bounds.
+- [ ] Server derives character position and state; it never trusts client position, claimed hit, damage or reward amount.
 - [ ] Each RemoteEvent/RemoteFunction has a documented purpose and allowed caller.
 - [ ] Server validates argument count, types, structure, bounds and enums.
 - [ ] Server derives player identity from invocation context, never client-supplied UserId.
@@ -27,6 +29,9 @@ Use with roblox-security-engineer/SKILL.md for remotes, progression, combat, inv
 - [ ] No purchase or Robux spend occurs without explicit authorization.
 
 ## Persistence
+- [ ] Uses UpdateAsync for state-dependent/concurrent writes, or a proven session-locking profile system; UpdateAsync alone is not treated as a full session lock.
+- [ ] DataStore calls use pcall and bounded transient retry/backoff with jitter; writes for one key are ordered.
+- [ ] PlayerRemoving and BindToClose save paths exist and are idempotent.
 - [ ] Existing data/profile architecture is reused.
 - [ ] Schema versions/backward compatibility are documented.
 - [ ] DataStore calls handle failures, budgets and retries.

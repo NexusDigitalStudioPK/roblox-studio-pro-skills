@@ -32,3 +32,6 @@ Use sound and cinematic language to make gameplay readable and memorable while r
 
 ## Deliverable
 Cue sheet, cinematic timeline/storyboard description, rights status, target objects, dependencies, accessibility, test scenarios and rollback.
+
+## Required context
+Before any Roblox Studio edit, read the repository's AGENT_EXECUTION_CONTRACT.md and follow its tool-discovery, baseline, approval, save, test and reporting rules.

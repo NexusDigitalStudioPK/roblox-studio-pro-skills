@@ -22,6 +22,7 @@ Load only the skills required by the inspected task; combine them when the imple
 | User request / discovered need | Required skill |
 |---|---|
 | Full-place audit, map polish, lighting, geometry/material cleanup | `../roblox-quality-fiver/SKILL.md` |
+| Turn a reference image into a creature, pet, mascot, or organic prop using the local Blender pipeline | `../roblox-blender-creature/SKILL.md` (combine with detailed modeling for Studio integration) |
 | Build a weapon, prop, building, pet, vehicle, skin, or detailed mesh | `../roblox-detailed-modeling/SKILL.md` |
 | HUD, shop, inventory, quest panel, settings, menus, interaction UI | `../roblox-cartoon-ui/SKILL.md` |
 | Combat telegraphs, impacts, auras, hatch effects, trails, reward VFX | `../roblox-custom-vfx/SKILL.md` |

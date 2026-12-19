@@ -11,6 +11,10 @@ Read `SKILL.md` for the complete workflow: inspect the live game, write an effec
 
 The Reel caption confirms AI-assisted anime effects. The linked tutorial's search-visible snippet describes AI-drawn slashes, explosions, auras and lightning. Full video transcript was not available during preparation, so the skill does not claim to reproduce exact creator prompts or proprietary steps.
 
+## New attack recipe
+
+See [`templates/anime-attack-impact-frame.md`](templates/anime-attack-impact-frame.md) for the anime attack sequence: white target read, orange afterimage, directional burst lines, impact peak, safe timing, Roblox implementation guidance and acceptance checks.
+
 ## Integration
 
 Use with `../roblox-custom-vfx/SKILL.md` and `../roblox-game-builder/SKILL.md`. The existing VFX skill remains canonical for gameplay authority, SFX architecture and cleanup.

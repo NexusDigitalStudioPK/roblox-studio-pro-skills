@@ -2,7 +2,7 @@
 name: roblox-game-builder
 description: >
   Implements requested changes in an existing Roblox Studio experience. Inspects the live
-  DataModel, routes work to modeling, UI, VFX, environment, animation, or progression skills,
+  DataModel, routes work to modeling, UI, VFX, environment, animation, game-polish or progression skills,
   edits the actual place, playtests, repairs defects, and reports evidence. Use whenever the
   user asks to build, add, fix, modify, polish, or implement a Roblox game feature.
 ---
@@ -21,6 +21,7 @@ Load only the skills required by the inspected task; combine them when the imple
 
 | User request / discovered need | Required skill |
 |---|---|
+| Full-experience presentation, game-feel polish, or structured player-facing critique | `../roblox-game-polish/SKILL.md` |
 | Full-place audit, map polish, lighting, geometry/material cleanup | `../roblox-quality-fiver/SKILL.md` |
 | Turn a reference image into a creature, pet, mascot, or organic prop using the local Blender pipeline | `../roblox-blender-creature/SKILL.md` (combine with detailed modeling for Studio integration) |
 | Build a weapon, prop, building, pet, vehicle, skin, or detailed mesh | `../roblox-detailed-modeling/SKILL.md` |

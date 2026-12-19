@@ -59,6 +59,10 @@ Four focused growth playbooks cover discovery packaging, first-session activatio
 
 Run Python utilities from the growth skill folder, not the repository root. They require Python 3.10+ and no third-party runtime packages. Public metadata is not private Creator Analytics; simulation results depend entirely on supplied assumptions.
 
+## Reusable production templates
+
+The root [production template library](templates/README.md) contains copy-ready project briefs, core-loop and feature plans, remote contracts, data migrations, progression/economy, asset provenance, animation/VFX/SFX cue sheets, QA/playtest, live-ops, bug, release and change-report templates. Builder and specialist skills route agents to the relevant templates; use only what the task needs.
+
 ## Install
 
 Keep the skill folders intact in your agent's configured skills directory:

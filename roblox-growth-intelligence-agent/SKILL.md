@@ -107,6 +107,10 @@ Before a full audit or growth strategy, read these repository files:
 - docs/SOURCE-QUALITY.md — evidence labels, source hierarchy and prohibited claims.
 - docs/RESEARCH-BASIS.md — research findings, bibliography and transfer limits.
 - docs/PROGRESSION-LOOP-PLAYBOOK.md — progression architecture, pacing, economy, safe implementation, analytics, and agent execution directive.
+- docs/LAUNCH-READINESS-PLAYBOOK.md — pre-launch gates, soft-launch stages, storefront, reliability and launch decision.
+- docs/RETENTION-AND-SESSION-QUALITY-PLAYBOOK.md — cohort-aware session and retention diagnosis, interventions and guardrails.
+- docs/MONETIZATION-AND-ECONOMY-HEALTH-PLAYBOOK.md — economy flow, pacing, fair monetization and purchase security.
+- docs/SOCIAL-COOPERATION-PLAYBOOK.md — genre-fit co-play, party fairness, safety and social instrumentation.
 - docs/BUILD-IMPLEMENTATION-HANDOFF.md — routes growth decisions to actual Studio implementation.
 - tools/progression_intelligence/README.md — optional economy pacing simulator usage and limitations.
 - workflows/GAME-AUDIT.md — when auditing an experience or competitors.

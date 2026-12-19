@@ -42,6 +42,8 @@ The files under `../templates/` are optional working aids, not a mandatory pre-e
 
 **Never substitute a template, plan, proposal, code snippet or repository-only documentation for the requested in-game change.** Templates must not delay or block implementation.
 
+Optional references when they genuinely help: `../templates/FEATURE-IMPLEMENTATION-PLAN.md`, `../templates/REMOTE-CONTRACT.md`, `../templates/DATA-SCHEMA-MIGRATION.md`, `../templates/QA-TEST-MATRIX.csv` and `../templates/CHANGE-REPORT.md`. Do not fill these out for a routine change or treat them as prerequisites.
+
 ## Mandatory workflow
 
 1. Read the user's requested outcome and constraints. Preserve existing names, game fantasy, architecture, budget, and style unless asked to change them.

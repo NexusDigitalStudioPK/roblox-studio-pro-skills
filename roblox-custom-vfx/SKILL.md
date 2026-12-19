@@ -58,3 +58,37 @@ Use temporary client-local cosmetic parts, non-colliding/non-querying objects, D
 
 ### Cleanup proof
 Track active VFX under a dedicated folder or collection; after the longest effect lifetime plus a small buffer, verify that the effect's own instances have been removed. Do not use an unconditional workspace.VFX child-count assertion if other game systems legitimately own effects in that folder; tag or namespace the instances created by the tested feature.
+
+
+## VFX + SFX Master Upgrade — Cherry Blossom Quality Target
+
+Own both visual effects and sound design. Build a cohesive timed performance, not isolated particles. The Instagram reference is a Cherry Blossom ability showcase by @kyr.odev (Nov 11, 2026); playable frames/audio were unavailable, so use Sakura as a quality direction, not verified implementation details or material to copy.
+
+### Quality bar and workflow
+Every finished ability needs a readable silhouette, anticipation → charge → release → impact → aftermath → cleanup, layered visual motion, synchronized sound, gameplay readability, quality/accessibility tiers, and tested cleanup. Target polished anime action-RPG presentation: controlled palette, strong shape language, purposeful motion, satisfying impact, brief memorable aftermath.
+
+Before editing: read `../AGENT_EXECUTION_CONTRACT.md`; identify the correct Studio instance; inspect ability/combat scripts, animation markers, attachments, existing VFX/SFX folders, remotes, SoundGroups, camera controller, volume/quality settings, and cleanup patterns. Reuse existing modules/assets; avoid duplicate controllers/remotes. Write an effect brief covering theme, gameplay trigger/radius/duration, palette/contrast, shape/motion, beat sheet, camera, animation markers, SFX stack, replication scope, quality tiers, reduced-motion path, and asset provenance.
+
+### Layered VFX
+Use `ParticleEmitter` for petals/sparks/embers/dust/motes/smoke; tune lifetime, rate, speed, spread, drag, acceleration, size/transparency/color, rotation. Use `Beam` + `Attachment` for curved ribbons/arcs; `Trail` + attachments for weapon/dash streaks during the active animation window; meshes/parts for hero crescents, rings, sigils, petals, shockwaves, branches and ground accents; TweenService for controlled motion/fades. Lights/highlights are brief accents; centralize camera effects. Build hero shape + supporting motion + fine detail + optional environment response + finishing accent. Each layer needs a distinct job/timing/scale. Avoid one-emitter effects, endless spam, uniform rings, excessive transparent overdraw, opaque overlays, rapid flicker and white flashes. Cosmetic movement uses local clones/dedicated rigs, never a live replicated gameplay model. Temporary parts normally stay anchored, non-colliding/non-touching/non-querying and shadow-free. Use Debris or bounded pools.
+
+### SFX sound-stack design
+Design audio alongside the visual beat sheet: (1) subtle pre-cue, (2) rising charge tone/shimmer/rumble, (3) directional release whoosh, (4) impact body + midrange crack/thump + high-frequency detail, (5) material layer (petals/leaves/metal/stone/glass/electricity/water), (6) short tail/decay. Use verified, permitted Roblox audio IDs only; prefer original, user-owned, Roblox-approved or clearly licensed audio. Never rip the reel audio, invent IDs, or assume Toolbox assets are safe. Route through existing SoundService/SoundGroups (master/music/SFX/UI). For world sounds, parent to meaningful attachments/parts and tune RollOffMode, RollOffMinDistance, RollOffMaxDistance and EmitterSize. Respect existing SFX volume settings; do not create a competing settings menu. Prevent clipping, harsh transients, excessive bass, repetitive layers and masking of dialogue/UI/gameplay. Test close/medium/far, music on/off, simultaneous abilities and volume changes. Stop/destroy sounds on cancellation/cleanup.
+
+### Animation and gameplay synchronization
+Use animation markers such as `Charge`, `Release`, `Impact`, `Recover` or the game's established timeline; avoid arbitrary wait chains for critical sync. Align audio/visual transients with animation contact and server-validated results. Telegraph radius/duration must match authoritative hitboxes. Server validates state, cooldown, range, target and result; clients render cosmetics only. Broadcast small typed allowlisted effect messages after validation. Never accept arbitrary asset IDs, class names, instance paths, code or unbounded counts from clients. Reuse the existing remote architecture.
+
+### Sakura / Cherry Blossom signature recipe
+- Palette: rose/pink + warm ivory petals, deep plum contrast, restrained gold/white accents; adapt to map contrast.
+- Charge: orbiting petal cluster, curved energy ribbon/blossom sigil, gentle upward drift, rising airy shimmer.
+- Release: directional petal stream or crescent sweep following hand/weapon/aim direction, paired with crisp short whoosh.
+- Impact: blossom-shaped flash/sigil, expanding ring or ground bloom, radial petals and a few larger hero petals; warm impact body + crisp petal/wood/energy detail.
+- Aftermath: varied petal sizes/rotations spiral and descend; subtle ground accent/motes fade; short airy sound tail.
+- Ultimate: brief branch/canopy silhouette, staged waves, controlled camera emphasis and final bloom. Keep UI/enemy telegraphs readable.
+- Avoid flat pink fog, endless petal spam, generic loud explosion audio, opaque overlays and unbounded world decorations.
+
+### Architecture, performance, accessibility
+Adapt to inspected conventions: `ReplicatedStorage/Assets/VFX/<EffectId>`, `ReplicatedStorage/Assets/SFX/<Category>`, shared typed definitions/allowlist, server validation/broadcast, client presentation controller, animation markers, dedicated cleanup folder/pool. Do not force this structure if the game already has one. Define per-effect budgets for particles, emitters, beams/trails, lights, transparent parts, sound voices, camera effects and lifetime. Provide High, Medium, Low (hero silhouette + essential cues), and Reduced Motion (no shake/FOV/large screen movement; preserve gameplay cues). Scale for mobile/low-end; respect `GuiService.ReducedMotionEnabled` when available and existing player settings. Pool only when profiling justifies it. Cancel tweens/connections and stop sounds on teardown.
+
+### Mandatory playtests and report
+Test start/release/hit/miss/cancel/interruption; telegraph vs hitbox timing; cooldown rejection, malformed payload, out-of-range and spam; multiplayer replication/simultaneous effects; R6/R15 and missing attachments; all quality tiers/reduced motion; mobile/low-end where available; audio at multiple distances, music on/off and volume changes; cleanup after max lifetime, respawn and leave. Inspect screenshots, console, owned-instance counts and profiler evidence; repair defects. Report target place/studio_id, inspected/changed paths, verified asset provenance/IDs, beat sheet, SFX layers, replication/authority, accessibility, test evidence, performance, save/publish status and blockers. Repository edits are not live Studio edits; never claim built/saved/published/optimized/tested without evidence.

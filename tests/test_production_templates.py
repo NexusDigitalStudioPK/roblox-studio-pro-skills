@@ -56,6 +56,18 @@ class ProductionTemplateTests(unittest.TestCase):
         self.assertIn("../templates/FEATURE-IMPLEMENTATION-PLAN.md", builder)
         self.assertIn("templates/README.md", readme)
 
+    def test_execution_is_not_gated_by_templates_or_plan_only_behavior(self):
+        builder = (ROOT / "roblox-game-builder/SKILL.md").read_text(encoding="utf-8")
+        contract = (ROOT / "AGENT_EXECUTION_CONTRACT.md").read_text(encoding="utf-8")
+        bot = (ROOT / "roblox-growth-intelligence-agent/BLOXBOT-INSTRUCTIONS.md").read_text(encoding="utf-8")
+        self.assertIn("Templates are optional", builder)
+        self.assertIn("a plan-only response is a failure", builder)
+        self.assertIn("Action is the deliverable", contract)
+        self.assertIn("write-capable Studio operation", contract)
+        self.assertIn("ACTION-FIRST OVERRIDE", bot)
+        self.assertIn("Do not let templates block execution", bot)
+        self.assertIn("BLOCKED — no write-capable Studio operation is available", bot)
+
     def test_specialist_skills_reference_domain_templates(self):
         progression = (ROOT / "roblox-progression-builder/SKILL.md").read_text(encoding="utf-8")
         gameplay = (ROOT / "roblox-gameplay-systems/SKILL.md").read_text(encoding="utf-8")

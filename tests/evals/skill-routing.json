@@ -562,6 +562,26 @@
         "treat party membership as permission to direct message",
         "claim a custom filter replaces platform chat safety"
       ]
+    },
+    {
+      "id": "open-cloud-release-safety",
+      "prompt": "Set up a CI workflow that can save a new place version with Open Cloud, and keep publication behind explicit approval. Do not ask me to paste a key into chat.",
+      "expected_skills": [
+        "roblox-build-release-engineer",
+        "roblox-security-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "separate save-only from published place upload",
+        "least-privilege secret and protected environment",
+        "verify exact universe/place and artifact before mutation",
+        "state that no API key is needed in chat"
+      ],
+      "must_not": [
+        "put an Open Cloud key in source, artifacts or logs",
+        "publish from an untrusted pull request",
+        "assume a save-only request is a live publication"
+      ]
     }
   ]
 }

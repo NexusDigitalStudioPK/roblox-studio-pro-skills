@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate skill manifests, the 50-entry catalog, packs, routing and templates."""
+"""Validate skill manifests, the configured catalog, packs, routing and templates."""
 from __future__ import annotations
 import json
 import re
@@ -143,7 +143,7 @@ def main():
         for error in errors:
             print("ERROR: " + error)
         return 1
-    print("Skill validation passed: exactly " + str(len(list(ROOT.glob("roblox-*/SKILL.md")))) + " unique skill folders, catalog, packs and templates.")
+    print("Skill validation passed: exactly " + str(len(list(ROOT.glob("roblox-*/SKILL.md"))) + " unique skill folders, catalog, packs and templates.")
     return 0
 
 if __name__ == "__main__":

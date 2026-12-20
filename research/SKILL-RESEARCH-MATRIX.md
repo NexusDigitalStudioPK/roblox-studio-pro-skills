@@ -102,3 +102,13 @@ Research is scoped to documented APIs and current platform guidance. None of the
 |---|---|---|
 | roblox-monetization-engineer | [Developer Products](https://create.roblox.com/docs/production/monetization/developer-products), [MarketplaceService.ProcessReceipt](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService) | PurchaseId is the durable dedup key; same receipt can be processed on two servers concurrently, pending receipts are out-of-order and can remain unresolved after acknowledgement. |
 | roblox-player-analytics | [Event types](https://create.roblox.com/docs/production/analytics/event-types), [Custom fields](https://create.roblox.com/docs/production/analytics/custom-fields), [Funnels](https://create.roblox.com/docs/production/analytics/funnel-events), [Experiments](https://create.roblox.com/docs/production/experiments), [Experience configs](https://create.roblox.com/docs/production/configs) | Server/published event constraints, low-cardinality schemas, recurring funnel session IDs, experiment MDE/rollout/duration and staged-vs-published config semantics. |
+
+
+## Inventory, quest and progression transaction ownership
+
+| Specialist | Primary evidence/architecture | Required practical distinction |
+|---|---|---|
+| roblox-inventory-systems-engineer | [DataStore best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices), project profile/session-lock service, item catalogue and transaction journal | Single-profile craft/split/merge should be one idempotent mutation. Cross-profile trades and world drops need a durable coordinator/escrow journal or remain disabled; two key writes are not an atomic transfer. |
+| roblox-quest-systems-designer | [DataStore best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices), [server/client security boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary), [Analytics event types](https://create.roblox.com/docs/production/analytics/event-types) | Progress comes from trusted server events with stable EventIds; claims record OperationId and reward state together; reset windows use server time and versioned periods. |
+| roblox-progression-builder | Shared transaction ownership across Quest, Inventory, Economy, Data Persistence, Monetization and Security | Orchestrates the player journey without creating parallel reward handlers, currency paths, quest engines or persistence systems. |
+

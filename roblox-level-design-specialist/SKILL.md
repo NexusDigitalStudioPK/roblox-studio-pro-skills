@@ -65,3 +65,31 @@ Start with ../research/README.md, then consult ../research/ROBLOX-PLATFORM-KNOWL
 
 ## Output contract
 Deliver a scoped implementation or clearly identified blocker, plus paths, configuration, test evidence, operational risks and next safe action. Prefer reversible patches over broad redesign.
+
+## Blockout and playability procedure
+
+### Constraints first
+Record game mode, player count range, round duration, spawn rules, movement abilities, camera, streaming target, objectives, team rules and device targets. Derive map dimensions and route lengths from actual movement speed and test traversal, not a universal studs-per-second formula.
+
+Block out with simple geometry and test the critical path before decoration. Mark spawn zones, objective approaches, alternate routes, cover, sightlines, height changes, safe areas and recovery paths. Use a route graph to find dead ends, chokepoints, loops and one-way traps. In PvP, compare time-to-contact, objective exposure and escape options for each spawn/team.
+
+### Playtest iteration
+1. Run greybox sessions with representative players and modes. Observe without leading; record where they stop, get lost, spawn into danger or miss the objective.
+2. Time traversal and objective access across routes, teams and mobility abilities.
+3. Check line-of-sight from spawn to spawn/objective, unfair high ground, spawn camping and out-of-bounds recovery.
+4. Re-test after major geometry changes; visual polish can alter sightlines, collision and navigation.
+5. For streaming, test arrival order and landmark visibility. Ensure critical route cues do not depend on distant unstreamed geometry.
+6. Set accessibility landmarks and objective cues that remain readable across input modes and color perception.
+
+## Failure recovery
+- Spawn under immediate fire: move/rotate spawn or add a tested protected transition.
+- Players miss objectives: improve route hierarchy and visible landmarks, then observe a fresh test.
+- One route dominates: inspect timing, cover and exposure, then adjust blockout before adding detail.
+- Players fall/get trapped: add intentional recovery or revise collision and test every traversal ability.
+- Decoration breaks navigation: compare collision/sightlines to the approved blockout and restore readable routes.
+
+## Acceptance tests
+- Every team/spawn has comparable access time and a documented fairness rationale.
+- A fresh player can identify the objective and at least one viable route without private coaching.
+- All required routes pass with intended movement, collision and streaming settings.
+- Spawn, out-of-bounds, timeout and low-population scenarios have safe outcomes.

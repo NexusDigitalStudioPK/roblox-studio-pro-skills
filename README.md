@@ -119,3 +119,10 @@ python -m compileall -q scripts roblox-growth-intelligence-agent/tools
 ```
 
 Luau scripts still require Roblox Studio validation. Blender scripts still require Blender execution; Python compilation alone does not validate Blender runtime behavior.
+
+
+## BloxBot desktop support
+
+The roblox-bloxbot-desktop skill diagnoses Windows launch failures and maps the three Nexus-owned Roblox repositories into BloxBot without replacing legacy skills. It includes a non-destructive PowerShell diagnostic at roblox-bloxbot-desktop/scripts/diagnose-bloxbot.ps1. Run it against the extracted BloxBot.exe when the app shows a loading cursor but no window. See roblox-bloxbot-desktop/references/repo-map.md for source ownership and integration boundaries.
+
+Add roblox-bloxbot-desktop/SKILL.md to the configured skills root.

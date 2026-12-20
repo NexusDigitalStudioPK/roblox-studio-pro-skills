@@ -100,3 +100,19 @@ For Claude Code, replace `.agents/skills` with `.claude/skills`. For Cursor, eit
 - [Claude Code skill folders and discovery](https://code.claude.com/docs/en/skills)
 - [Cursor Agent Skills directories and discovery](https://cursor.com/docs/context/skills)
 - [Agent Skills structure and authoring](https://developers.openai.com/api/docs/guides/tools-skills)
+
+
+## Roblox development tool support
+
+| Tool | Repository status | What the evidence means |
+|---|---|---|
+| Rojo | Pinned and used in CI for the demo place build | Builds this checked-in demo mapping; does not validate a user's full place mapping or Studio plugin compatibility |
+| StyLua | Pinned and run in CI | Formatting check on the listed Luau paths |
+| Selene | Pinned and run in CI | Lint check on the listed Luau paths |
+| Luau CLI / luau-analyze | Pinned and run in CI | Static/type checks on selected pure Luau contracts, not whole-place analysis |
+| Wally | Not configured or run in this repository | Projects may use it; inspect and respect that project's `wally.toml` and lockfile before package changes |
+| Rokit | Not configured or run in this repository | Projects may use it to pin Roblox tooling; do not silently install or alter tool versions |
+| luau-lsp | Not configured in CI | Can support editor diagnostics when the target project configures Roblox types and aliases; no editor integration result is claimed |
+| TestEZ / Jest-Lua | No runner configured | Luau unit tests are NOT RUN here; adopt only when the target project explicitly selects and pins a runner |
+
+Do not describe an optional tool as supported by CI just because a skill mentions it. When a target project uses Wally, Rokit or luau-lsp, record its config/lockfile, exact versions and project-specific commands in that project's setup docs before changing the pipeline.

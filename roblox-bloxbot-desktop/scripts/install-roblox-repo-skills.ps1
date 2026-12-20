@@ -1,5 +1,7 @@
 param(
-  [Parameter(Mandatory=$true)][string]$BloxBotHome
+  [Parameter(Mandatory=$true)][string]$BloxBotHome,
+  [string]$SkillsRef = "feat/bloxbot-desktop-diagnostics-and-repo-bridge",
+  [string]$ScultaRef = "feat/sculta-skills-library-overhaul"
 )
 $ErrorActionPreference = "Stop"
 $BloxBotHome = [IO.Path]::GetFullPath([Environment]::ExpandEnvironmentVariables($BloxBotHome.Trim('"')))
@@ -46,10 +48,11 @@ function Download-Repo([string]$Name, [string]$Url) {
 try {
   [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-  $skillsRepo = Download-Repo "roblox-studio-pro-skills" "https://codeload.github.com/NexusDigitalStudioPK/roblox-studio-pro-skills/zip/refs/heads/main"
+  $skillsRepo = Download-Repo "roblox-studio-pro-skills" ("https://codeload.github.com/NexusDigitalStudioPK/roblox-studio-pro-skills/zip/refs/heads/" + $SkillsRef)
   $growthRepo = Download-Repo "roblox-growth-intelligence-agent" "https://codeload.github.com/NexusDigitalStudioPK/roblox-growth-intelligence-agent/zip/refs/heads/main"
-  $scultaRepo = Download-Repo "sculta" "https://codeload.github.com/NexusDigitalStudioPK/sculta/zip/refs/heads/main"
+  $scultaRepo = Download-Repo "sculta" ("https://codeload.github.com/NexusDigitalStudioPK/sculta/zip/refs/heads/" + $ScultaRef)
 
+  # The defaults use the current BloxBot support PR branch and Sculta skill-library PR branch. They are downloaded as source only; no PR is merged. Override the refs to use main if preferred.
   # Main skill repository: copy only top-level folders that actually contain SKILL.md.
   foreach ($dir in Get-ChildItem -LiteralPath $skillsRepo -Directory) {
     if (Test-Path -LiteralPath (Join-Path $dir.FullName "SKILL.md")) {

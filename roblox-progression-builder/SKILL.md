@@ -19,6 +19,10 @@ Read:
 - `../roblox-growth-intelligence-agent/docs/PROGRESSION-LOOP-PLAYBOOK.md`
 - The current game's own save/economy/round/quest scripts.
 
+## Workflow
+
+Execute the following implementation phases in order, preserving the existing project architecture and player data.
+
 ## Phase 1 — Inspect the actual game
 
 Use the available Studio MCP read tools to inspect:

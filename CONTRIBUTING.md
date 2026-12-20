@@ -45,5 +45,7 @@ For Blender scripts, Python compile checks only validate syntax. Runtime behavio
 - [ ] Security and data/purchase implications are considered.
 - [ ] Tests were run; NOT RUN/BLOCKED is stated honestly.
 - [ ] Before/after sample or evaluation prompt added for meaningful behavior changes.
+- [ ] New or materially changed skills define inputs, outputs, definition of done, failure modes and an example prompt with expected evidence.
+- [ ] If skill behavior was evaluated, record client/model, prompt, artifacts and actual result using docs/EVAL-PROTOCOL.md; do not treat structural CI as behavior evidence.
 - [ ] Changelog updated.
 - [ ] No live game was changed/published by repository-only tests.

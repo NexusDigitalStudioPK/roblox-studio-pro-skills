@@ -62,3 +62,27 @@ Start with ../research/README.md, then consult ../research/ROBLOX-PLATFORM-KNOWL
 
 ## Output contract
 Deliver a scoped implementation or clearly identified blocker, plus paths, configuration, test evidence, operational risks and next safe action. Prefer reversible patches over broad redesign.
+
+## Practical creative workflow
+
+### Promise-to-build audit
+Create a claim ledger for every title phrase, icon element, thumbnail feature and description promise: exact playable evidence, current/available status, rights/provenance, audience and any platform disclosure needed. Label planned content as upcoming only when the product supports that representation. Remove claims the current build cannot substantiate.
+
+For each creative, specify one hypothesis (what player expects), focal point, readable-at-small-size test, crop-safe area, platform format, contrast, distinctiveness and rights proof. Preserve editable source files and export versions. Do not use Roblox/player likenesses, trademarks, music or third-party characters without applicable rights.
+
+### Experiment and measurement plan
+- Diagnose the actual metric first: impressions, qualified click-through, play starts, early exits or downstream session quality. A low click rate and poor post-click retention point to different problems.
+- Compare creative variants under the same audience, placement, duration and game version where the platform supports a valid test. Predeclare the primary metric, denominator and guardrails.
+- Use a minimum detectable effect/sample feasibility check before interpreting a small sample. Do not infer a causal lift from a simple before/after comparison with different traffic or seasonality.
+- Check downstream quality, not just clicks: new-player activation, early exit, reports and mismatch between creative promise and gameplay.
+- Keep a changelog so later creative tests do not mix versions.
+
+## Failure recovery
+If clicks rise but early exits, reports or confusion also rise, pause rollout and inspect promise mismatch before making more variants. If results are inconclusive, retain the safer accurate creative and gather data; do not invent an algorithm cause. If exposure or audience changed, label the test invalid or observational rather than comparing raw rates.
+
+## Acceptance tests
+- Every prominent promise maps to current build evidence or is clearly framed as upcoming.
+- Variants are distinct in one intended message and remain legible at small sizes.
+- Rights and provenance are recorded for all submitted assets.
+- A valid test plan defines exposure, denominator, primary metric, sample feasibility and player-quality guardrails.
+- No discovery, ranking or reach improvement is claimed without actual measured evidence.

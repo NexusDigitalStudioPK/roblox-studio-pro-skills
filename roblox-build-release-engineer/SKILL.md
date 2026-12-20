@@ -144,3 +144,8 @@ Before making a request, record the endpoint, HTTP method, universe/place/asset 
 
 Current references: [API key permissions and security](https://create.roblox.com/docs/cloud/auth/api-keys), [place publishing](https://create.roblox.com/docs/cloud/guides/usage-place-publishing), [asset uploads and versions](https://create.roblox.com/docs/cloud/guides/usage-assets), [Open Cloud DataStores](https://create.roblox.com/docs/cloud/guides/data-stores), [shared DataStore budgets](https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits).
 
+
+
+## Project package toolchain boundary
+
+Before changing package dependencies or CI, inspect the target repo's `rokit.toml`, `wally.toml`, lockfiles, Rojo project and plugin versions. This skills repository pins Rojo, StyLua, Selene and Luau CLI for its own checks; it does not configure Wally, Rokit or luau-lsp. Do not add a second toolchain manager or resolve dependency versions without the project owner's existing convention. See [the compatibility matrix](../docs/COMPATIBILITY.md).

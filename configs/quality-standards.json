@@ -226,6 +226,36 @@
     "roblox-liveops-manager": [
       "## Experience Configs and staged event operations",
       "## Shared reward, progress and analytics ownership"
+    ],
+    "roblox-asset-pipeline-engineer": [
+      "## Practical implementation playbook",
+      "## Failure recovery",
+      "## Acceptance tests"
+    ],
+    "roblox-vfx-qa-engineer": [
+      "## Practical implementation playbook",
+      "## Failure recovery",
+      "## Acceptance tests"
+    ],
+    "roblox-onboarding-designer": [
+      "## Practical implementation playbook",
+      "## Failure recovery",
+      "## Acceptance tests"
+    ],
+    "roblox-discovery-packaging-specialist": [
+      "## Practical implementation playbook",
+      "## Failure recovery",
+      "## Acceptance tests"
+    ],
+    "roblox-retention-experiment-designer": [
+      "## Practical implementation playbook",
+      "## Failure recovery",
+      "## Acceptance tests"
+    ],
+    "roblox-combat-systems-engineer": [
+      "## Practical implementation playbook",
+      "## Failure recovery",
+      "## Acceptance tests"
     ]
   }
 }

@@ -153,9 +153,7 @@
       "## Output contract"
     ],
     "roblox-data-persistence-engineer": [
-      "## Data model, keys and concurrency",
-      "## Save scheduling, retries and shutdown",
-      "## Migration and recovery contract"
+      "## Required task contract and example"
     ],
     "roblox-matchmaking-engineer": [
       "## Cross-server queue protocol",
@@ -201,7 +199,7 @@
       "## Acceptance checks"
     ],
     "roblox-monetization-engineer": [
-      "## Receipt concurrency, durability and recovery"
+      "## Required task contract and example"
     ],
     "roblox-player-analytics": [
       "## Analytics instrumentation schema and platform constraints",
@@ -285,12 +283,21 @@
       "## Acceptance tests"
     ],
     "roblox-cartoon-ui": [
-      "## Adaptive UI verification checklist",
-      "### UI definition of done"
+      "## Required task contract and example"
     ],
     "roblox-animation-rig": [
       "## Animation Editor and external authoring handoff",
       "### Handoff verification"
+    ],
+    "roblox-gameplay-systems": [
+      "## Required task contract",
+      "### Example prompt and expected result"
+    ],
+    "roblox-game-builder": [
+      "## Example prompt and expected evidence"
+    ],
+    "roblox-performance-engineer": [
+      "## Required task contract and example"
     ]
   }
 }

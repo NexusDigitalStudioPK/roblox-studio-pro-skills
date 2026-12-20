@@ -62,3 +62,23 @@ Start with ../research/README.md, then consult ../research/ROBLOX-PLATFORM-KNOWL
 
 ## Output contract
 Deliver a scoped implementation or clearly identified blocker, plus paths, configuration, test evidence, operational risks and next safe action. Prefer reversible patches over broad redesign.
+
+## Incident response runbook
+
+### Triage and containment
+1. Confirm the affected universe/place, version, time window, reporter and reproducible symptom. Separate player reports from observed server/client errors.
+2. Assign severity from player/data/purchase scope: isolated cosmetic issue, widespread gameplay outage, exploit/data integrity risk, or safety/security incident. State what evidence raises severity.
+3. Preserve minimum useful evidence: place/version, timestamps, sanitized logs, affected feature and event IDs. Do not copy raw chat, secrets or unnecessary user identifiers into tickets.
+4. Contain with the smallest reversible action: disable a feature flag/config, pause a queue/claim path, or roll back a known-bad release. Do not reset player data or silently modify receipts.
+5. If live purchase or data integrity may be affected, stop unsafe grants/writes and escalate through the documented owner path. Preserve pending transaction IDs and reconcile against authoritative records before any correction.
+6. Verify containment with a known-safe account/test path and observe error/event rates. Do not assume a deployment rollback reverses durable data or external effects.
+
+### Recovery and closure
+Write a timeline, impact scope, root cause evidence, mitigation, recovery, unresolved risks and concrete follow-up owner. Distinguish “symptom stopped” from “data repaired.” Add a regression test or operational guard for each confirmed failure mode. Avoid public causal claims until evidence is reviewed.
+
+## Recovery acceptance checks
+- Severity and scope use timestamps, place version and observable evidence.
+- Containment is reversible and does not destroy player data or erase evidence.
+- Purchase/data paths are reconciled from authoritative records before correction.
+- Recovery is verified; persistent effects and unverified scope are explicitly reported.
+- A follow-up regression or monitoring signal covers the confirmed cause.

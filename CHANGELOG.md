@@ -47,3 +47,9 @@ This release changes the skill repository. It does not edit a live Roblox experi
 - Added physics/Jolt compatibility, terrain, collision, Blender import and procedural-world research, plus new UI-window and physics templates.
 - Extended the research matrix and sound-design evidence with current source limitations.
 - Repository validation passed: 63 Python tests, all skill/pack/config and 23 routing checks, Luau formatting/lint/type checks, Rojo demo build and Blender workflow. No live Studio place was modified or tested.
+
+### GitHub Actions Node.js 24 runtime migration
+- Updated all workflow references from `actions/checkout@v4` to `actions/checkout@v7`.
+- Updated all workflow references from `actions/setup-python@v5` to `actions/setup-python@v7`.
+- Updated the demo artifact upload from `actions/upload-artifact@v4` to `actions/upload-artifact@v7`.
+- Retained existing workflow inputs and artifact archive defaults; CI reruns verify behavior on the hosted runner.

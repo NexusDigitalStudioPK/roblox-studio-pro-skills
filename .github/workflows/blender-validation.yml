@@ -27,7 +27,7 @@ jobs:
   blender-smoke:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check Python syntax and Blender imports
         run: python scripts/check_blender_scripts.py
       - name: Install Blender runtime

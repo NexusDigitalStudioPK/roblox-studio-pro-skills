@@ -257,6 +257,34 @@
       "## Latency, fairness and lifecycle",
       "## Failure and exploit test matrix",
       "## Acceptance tests"
+    ],
+    "roblox-live-incident-responder": [
+      "## Incident response runbook",
+      "## Recovery acceptance checks"
+    ],
+    "roblox-character-artist": [
+      "## Character production playbook",
+      "## Failure recovery",
+      "## Acceptance tests"
+    ],
+    "roblox-luau-engineer": [
+      "## Engineering workflow",
+      "## Acceptance tests"
+    ],
+    "roblox-cutscene-director": [
+      "## Cutscene lifecycle contract",
+      "## Failure and restoration",
+      "## Acceptance tests"
+    ],
+    "roblox-level-design-specialist": [
+      "## Blockout and playability procedure",
+      "## Failure recovery",
+      "## Acceptance tests"
+    ],
+    "roblox-input-accessibility-engineer": [
+      "## Input action and access procedure",
+      "## Failure recovery",
+      "## Acceptance tests"
     ]
   }
 }

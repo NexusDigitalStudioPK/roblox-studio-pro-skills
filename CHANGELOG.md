@@ -69,3 +69,11 @@ This release changes the skill repository. It does not edit a live Roblox experi
 - Added Creator Hub research for assemblies, mechanical/mover constraints, HingeConstraint, VehicleSeat topology limitations and network-ownership security.
 - Added a vehicle-system design template and a vehicles-and-physics subset pack; expanded the library to 54 skills and 24 packs.
 - Extended routing evaluations and cross-linked gameplay, world/character/camera collaborators where their ownership boundaries meet vehicle work.
+
+
+### Communication safety and persistence/matchmaking refinement
+- Added Player Communication and Safety Engineer after reviewing current Roblox Chat System Guidelines. It separates TextChatService chat flows from filtered non-chat player-authored text and forbids unsafe fallback behavior.
+- Added Communication Safety evidence note and review template, integrated routing, and strengthened Social Systems ownership boundaries.
+- Deepened Data Persistence with stable-key/size guidance, in-memory profiles, serialized retries, session ownership tokens, migration recovery and fail-closed load behavior.
+- Deepened Matchmaking with MemoryStoreQueue invisibility/duplicate-processing semantics, idempotent match claims, current TeleportAsync guidance and partial-party recovery.
+- Deepened Localization with Automatic Text Capture limits, manual-translation preservation, LocalizationTable runtime constraints and asynchronous translator lifecycle.

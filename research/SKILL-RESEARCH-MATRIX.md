@@ -112,3 +112,11 @@ Research is scoped to documented APIs and current platform guidance. None of the
 | roblox-quest-systems-designer | [DataStore best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices), [server/client security boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary), [Analytics event types](https://create.roblox.com/docs/production/analytics/event-types) | Progress comes from trusted server events with stable EventIds; claims record OperationId and reward state together; reset windows use server time and versioned periods. |
 | roblox-progression-builder | Shared transaction ownership across Quest, Inventory, Economy, Data Persistence, Monetization and Security | Orchestrates the player journey without creating parallel reward handlers, currency paths, quest engines or persistence systems. |
 
+
+
+## LiveOps and staged configuration evidence
+
+| Specialist | Current primary evidence | Required practical distinction |
+|---|---|---|
+| roblox-liveops-manager | [Experience Configs](https://create.roblox.com/docs/production/configs), [Analytics Experiments](https://create.roblox.com/docs/production/experiments), [DataStore best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices) | Config snapshots/targeting control rollout; durable event progress and claims still belong to existing profile/transaction services. Staged configs are not live until published. |
+

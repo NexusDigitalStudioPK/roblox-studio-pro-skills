@@ -171,6 +171,18 @@
       "## LocalizationTable and translator lifecycle",
       "## Automatic text capture and translation",
       "## Locale QA matrix"
+    ],
+    "roblox-ui-motion-designer": [
+      "## Motion architecture, ownership and cancellation",
+      "## Safe areas, text size and reduced motion"
+    ],
+    "roblox-sprite-art-director": [
+      "## Atlas and ParticleEmitter flipbook contract",
+      "## Runtime and memory budget"
+    ],
+    "roblox-environment-lighting-artist": [
+      "## Lighting and post-processing ownership",
+      "## Lighting review matrix"
     ]
   }
 }

@@ -63,3 +63,42 @@ Start with ../research/README.md, then consult ../research/ROBLOX-PLATFORM-KNOWL
 
 ## Output contract
 Deliver a scoped implementation or clearly identified blocker, plus paths, configuration, test evidence, operational risks and next safe action. Prefer reversible patches over broad redesign.
+
+## Practical attack contract
+
+Define each attack as a server-owned state contract:
+**Idle → Windup → Active → Recovery → Idle**, with explicit cancel transitions for stun, death, respawn, unequip, round end and disconnect. Record attack ID/version, cooldown owner, active duration, range, target filters, team/safe-zone rules, interruption priority and whether repeated targets may be hit once or multiple times.
+
+The client may send an input intent and may predict animation/visuals. The server derives the attack from equipped state, cooldown, character state and server-observed position. Reject malformed payloads, impossible timestamps, excessive request rate and claimed damage/target lists. Do not trust client hit results. Apply a server-owned hit resolution and damage transaction with a unique attack/hit token so overlap frames or duplicate callbacks cannot apply damage twice.
+
+Choose the hit method from game speed and geometry:
+- Raycasts suit deliberate line attacks where a sampled path is meaningful.
+- Overlap queries suit volume attacks; deduplicate targets per attack window.
+- Swept/blended sampling may help fast movement, but define a server CPU bound and validate against tunneling and latency.
+Use collision filters and exclude the attacker's character deliberately. Do not add per-frame per-player loops without profiling.
+
+## Latency, fairness and lifecycle
+Specify which state is sampled on the server and any bounded rewind/prediction rule. Never accept arbitrary client backdating. Keep range/latency tolerances measurable against the actual game and target network conditions. Animation markers are presentation synchronization, not authority. Resolve ties and simultaneous hits deterministically enough to avoid race-dependent duplicate outcomes.
+
+Every task, connection, hitbox and temporary instance gets an owner and cleanup path. Repeated equip/unequip or respawn must not add duplicate listeners. Damage, assist credit and reward attribution must be idempotent and consistent with team rules.
+
+## Failure and exploit test matrix
+
+| Case | Expected behavior |
+|---|---|
+| Remote spam / malformed attack | rate-limited, rejected without state mutation |
+| Client claims distant or dead target | ignored; server recomputes/rejects |
+| Two active overlap frames hit one target | one hit per defined hit policy |
+| Target respawns during swing | old character is invalidated |
+| Attacker stunned/dead/unequipped | active hitbox and scheduled tasks cancel |
+| Friendly-fire/safe-zone target | rules applied on the authoritative server |
+| High latency or packet replay | bounded, documented tolerance; no arbitrary backdating |
+| Multiple attackers resolve together | deterministic health/credit ordering and no duplicate reward |
+| New tool/ability is added | shared attack contract and QA cases remain reusable |
+
+## Acceptance tests
+- Damage and target eligibility are determined server-side from verified current state.
+- Each attack has a documented state/timing contract, hit policy and cancellation behavior.
+- Duplicate remotes, overlap callbacks and replay do not duplicate damage or rewards.
+- Range, friendly-fire, invulnerability, respawn and latency cases are exercised in Studio/server-client tests.
+- Performance claims include target workload and profiler evidence; no fixed global hitbox budget is invented.

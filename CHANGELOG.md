@@ -5,7 +5,7 @@ All notable skill-pack changes are recorded here. Game changes belong here only 
 ## [Unreleased]
 
 ### Improved
-- Added client-specific subset install guidance, Studio troubleshooting and a model-behavior eval protocol; expanded task contracts/examples for gameplay, builder, performance, monetization, persistence and UI, with section gates.
+- Added client-specific subset install guidance, Studio troubleshooting and a model-behavior eval protocol; expanded task contracts/examples for gameplay, builder, performance, monetization, persistence and UI, with section gates. Documented the pinned Rojo/StyLua/Selene/Luau checks and clarified that Wally, Rokit, luau-lsp and a Luau unit-test runner are not configured here.
 - Added safe specialist scaffolding and documented the research, review, registry, routing and test steps required before a new skill is ready.
 - Expanded asset import/provenance, VFX comparison, onboarding funnels, discovery creative tests, retention experiment validity and server-authoritative combat playbooks.
 - Added section-level quality gates and current Creator Hub source links for the six strengthened specialists.

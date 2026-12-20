@@ -40,6 +40,10 @@ The inspected Electron main process acquires a single-instance lock, copies pack
 
 Do not assume an OpenCode download failure prevents the main window from opening; the primary BrowserWindow is created separately from the OpenCode IPC calls.
 
+## Sync the user's owned skill repositories
+
+Use scripts/install-roblox-repo-skills.ps1 after extracting the app and while BloxBot is closed. It downloads the three public Nexus-owned repositories from GitHub, copies only folders containing SKILL.md into both OpenCode skill roots, preserves existing folders instead of overwriting them, and retains the Growth Agent MIT and Sculta GPL-3.0 license files. It does not alter the packaged resources/skills tree. Restart BloxBot after the sync. Internet access is required; no paid service or dependency is used.
+
 ## Repository integration map
 - NexusDigitalStudioPK/roblox-studio-pro-skills: primary Roblox builder, gameplay, UI, VFX, QA, and workflow skills.
 - NexusDigitalStudioPK/roblox-growth-intelligence-agent: discovery, retention, analytics, experiments, economy, and launch research.

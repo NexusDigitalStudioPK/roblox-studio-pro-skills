@@ -64,3 +64,29 @@ Start with ../research/README.md, then consult ../research/ROBLOX-PLATFORM-KNOWL
 
 ## Output contract
 Deliver a scoped implementation or clearly identified blocker, plus paths, configuration, test evidence, operational risks and next safe action. Prefer reversible patches over broad redesign.
+
+## Input action and access procedure
+
+### Action model
+Inventory player intent as actions (move, interact, attack, navigate, confirm, cancel), not hard-coded keys. Reuse Roblox default controls where they work. For custom actions, use the current Input Action System and map equivalent keyboard/mouse, gamepad and touch bindings. Read PreferredInput when adapting hints or presentation; do not treat it as permission to remove alternate bindings.
+
+Each action needs a name, context, priority/conflict rule, enabled state, input variants, feedback and cancellation behavior. Do not bind reserved system controls. Avoid double-firing when input devices change or a UI captures input.
+
+### Accessibility review
+Test readable contrast and sizing, adjustable text/UI scale where supported, captions or text alternatives for critical audio cues, reduced-motion behavior, hold/toggle options for repeated inputs, safe-area placement, focus order and cancel/back navigation. Keep controls consistent with platform expectations and allow players time to react. Do not communicate critical gameplay state through color alone.
+
+Test actual devices when available: touch with thumb reach and occlusion, gamepad navigation/focus, keyboard rebinding/conflicts, mixed-device PreferredInput transitions, UI modal open/close and reconnect. Record device/OS/Studio version and limitations; simulator-only evidence is not hardware evidence.
+
+## Failure recovery
+- **Action fires twice:** inspect competing input contexts, UI propagation and device-change cleanup.
+- **Touch control is covered:** re-layout around safe areas and one-handed reach; re-test in landscape/portrait as supported.
+- **Gamepad gets trapped in a modal:** restore prior selection on close and provide a deliberate cancel route.
+- **Cue depends on color/audio/motion:** add a redundant text/shape/haptic path where supported and test it.
+- **PreferredInput changes unexpectedly:** preserve all bindings and change only contextual hints/presentation.
+
+## Acceptance tests
+- Every required action has at least one usable path on each supported input family.
+- Device changes do not duplicate actions or strand focus/cancel state.
+- Important warnings and objectives remain understandable without color-only or audio-only cues.
+- UI fits supported safe areas and text scales; reduced-motion mode removes nonessential movement.
+- Hardware/device claims are tied to actual test evidence; otherwise marked NOT RUN.

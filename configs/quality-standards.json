@@ -222,6 +222,10 @@
     ],
     "roblox-progression-builder": [
       "## Shared transaction ownership"
+    ],
+    "roblox-liveops-manager": [
+      "## Experience Configs and staged event operations",
+      "## Shared reward, progress and analytics ownership"
     ]
   }
 }

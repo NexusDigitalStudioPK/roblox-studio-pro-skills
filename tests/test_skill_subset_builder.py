@@ -27,6 +27,7 @@ class SkillSubsetBuilderTests(unittest.TestCase):
             "npc-ai-and-navigation": {"roblox-npc-ai-engineer", "roblox-gameplay-systems", "roblox-networking-engineer", "roblox-security-engineer"},
             "procedural-content-production": {"roblox-procedural-content-engineer", "roblox-terrain-builder", "roblox-level-design-specialist"},
             "camera-and-controls": {"roblox-camera-systems-engineer", "roblox-input-accessibility-engineer"},
+            "vehicles-and-physics": {"roblox-vehicle-systems-engineer", "roblox-gameplay-systems", "roblox-networking-engineer", "roblox-security-engineer", "roblox-input-accessibility-engineer"},
         }
         for pack_id, required in expected.items():
             with self.subTest(pack=pack_id):

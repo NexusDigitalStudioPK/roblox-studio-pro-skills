@@ -226,7 +226,7 @@
     },
     {
       "id": "full-studio-team",
-      "name": "Full Studio Team (All 53)",
+      "name": "Full Studio Team (All 54)",
       "description": "All skills for broad audits; not the default runtime load.",
       "skills": [
         "roblox-pro-developer",
@@ -281,7 +281,8 @@
         "roblox-live-incident-responder",
         "roblox-npc-ai-engineer",
         "roblox-procedural-content-engineer",
-        "roblox-camera-systems-engineer"
+        "roblox-camera-systems-engineer",
+        "roblox-vehicle-systems-engineer"
       ]
     },
     {
@@ -335,6 +336,20 @@
         "roblox-input-accessibility-engineer",
         "roblox-cartoon-ui",
         "roblox-cutscene-director",
+        "roblox-performance-engineer"
+      ]
+    },
+    {
+      "id": "vehicles-and-physics",
+      "name": "Vehicles and Physics",
+      "description": "Vehicle assemblies, mechanical constraints, handling, cross-device controls, physics ownership and secure multiplayer validation.",
+      "skills": [
+        "roblox-vehicle-systems-engineer",
+        "roblox-gameplay-systems",
+        "roblox-networking-engineer",
+        "roblox-security-engineer",
+        "roblox-input-accessibility-engineer",
+        "roblox-camera-systems-engineer",
         "roblox-performance-engineer"
       ]
     }

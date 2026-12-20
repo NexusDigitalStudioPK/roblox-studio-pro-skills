@@ -48,9 +48,10 @@
     "roblox-live-incident-responder",
     "roblox-npc-ai-engineer",
     "roblox-procedural-content-engineer",
-    "roblox-camera-systems-engineer"
+    "roblox-camera-systems-engineer",
+    "roblox-vehicle-systems-engineer"
   ],
-  "target_skill_count": 53,
+  "target_skill_count": 54,
   "minimum_micro_skill_words": 300,
   "repository_gates": [
     "skill_frontmatter",
@@ -110,6 +111,24 @@
       "## Failure modes to catch",
       "## Acceptance gates",
       "## Collaborating skills",
+      "## Research and platform baseline",
+      "## Output contract"
+    ],
+    "roblox-vehicle-systems-engineer": [
+      "## Mission",
+      "## When to load",
+      "## Scope boundaries",
+      "## Required inspection",
+      "## Physics and assembly architecture",
+      "## VehicleSeat and custom controls",
+      "## Network ownership, trust and multiplayer",
+      "## Handling, feel and performance",
+      "## Workflow",
+      "## Non-negotiable invariants",
+      "## Failure modes to catch",
+      "## Acceptance gates",
+      "## Collaborating skills",
+      "## Required template",
       "## Research and platform baseline",
       "## Output contract"
     ]

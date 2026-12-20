@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "target_skill_count": 53,
+  "target_skill_count": 54,
   "core_skills": [
     "roblox-pro-developer",
     "roblox-game-builder",
@@ -630,6 +630,23 @@
       ],
       "template_paths": [
         "templates/CAMERA-CONTROLLER-SPEC.md"
+      ]
+    },
+    {
+      "slug": "roblox-vehicle-systems-engineer",
+      "title": "Vehicle Systems Engineer",
+      "category": "gameplay",
+      "description": "Cars, boats, aircraft and rideable machines with constraint-based handling, responsive controls and secure physics ownership",
+      "trigger": "Vehicle chassis, steering, suspension, propulsion, VehicleSeat, driver lifecycle, replication or physics exploits.",
+      "depends_on": [
+        "roblox-gameplay-systems",
+        "roblox-networking-engineer",
+        "roblox-security-engineer",
+        "roblox-performance-engineer",
+        "roblox-input-accessibility-engineer"
+      ],
+      "template_paths": [
+        "templates/VEHICLE-SYSTEM-DESIGN.md"
       ]
     }
   ]

@@ -90,3 +90,10 @@ This release changes the skill repository. It does not edit a live Roblox experi
 - Expanded monetization guidance for cross-server concurrent ProcessReceipt execution, PurchaseId durability, out-of-order pending receipts, no time-based retries and unresolved acknowledgement recovery.
 - Expanded analytics guidance for current event-name/custom-field limits, server-only published event logging, recurring funnelSessionId behavior, experiment MDE/rollout/duration, staged configs and exposure-versus-assignment.
 - Added quality-standard headings and regression phrases for both high-risk specialists; updated the research matrix and official platform knowledge index.
+
+
+### Inventory, quest and progression transaction hardening
+- Expanded Inventory Systems with server-owned OperationIds, conservation invariants, stable item instance identity, cross-profile trade escrow/journals, recoverable world-drop claims and failure injection requirements.
+- Expanded Quest Systems with trusted server EventIds, replay-deduplicated progress, idempotent reward claims, UTC period IDs, catalog migration and cross-system reward recovery.
+- Connected Progression Builder to the existing Quest, Inventory, Economy, Persistence, Monetization and Security owners so it does not create competing reward/transaction handlers.
+- Added specialist section gates and tests for the new transaction semantics; updated research matrix and platform knowledge on one-key versus multi-profile transaction boundaries.

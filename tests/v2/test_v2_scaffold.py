@@ -121,7 +121,7 @@ class V2ScaffoldTests(unittest.TestCase):
             "roblox-monetization-engineer": ["PurchaseId", "two servers at the same time", "NotProcessedYet", "non-deterministic order", "unresolved"],
             "roblox-player-analytics": ["funnelSessionId", "100 unique custom event names", "up to three custom fields", "minimum detectable effect", "14–60 days", "staged"],
             "roblox-liveops-manager": ["ConfigService:GetConfigAsync", "GetConfigForPlayerAsync", "staged config", "EventId", "OperationId", "known-good prior configuration"],
-            "roblox-inventory-systems-engineer": ["server-generated OperationId", "durable transaction journal", "cross-player trade protocol", "conservation rule", "cannot be assumed atomic"],
+            "roblox-inventory-systems-engineer": ["server-owned OperationId", "durable transaction journal", "cross-player trade protocol", "conservation rule", "cannot be assumed atomic"],
             "roblox-quest-systems-designer": ["stable EventId", "claim OperationId", "UTC period IDs", "durable transaction", "catalog migration"],
             "roblox-progression-builder": ["Shared transaction ownership", "server-generated EventId", "stable OperationId", "duplicate reward handlers"],
         }

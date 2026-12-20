@@ -222,3 +222,13 @@ Engineering rule: persist PurchaseId deduplication with the durable grant state 
 - [Experience configs](https://create.roblox.com/docs/production/configs) — ConfigService:GetConfigAsync() retrieves global configuration, while GetConfigForPlayerAsync() retrieves conditional per-player config. New config changes are staged for Studio team testing before publication to live players; publishing can be immediate or gradual.
 
 Engineering rule: define metric denominator/cohort/window before reading the chart, use low-cardinality event names and custom fields, and log only completed server-validated outcomes. A before/after observation does not establish causality. Treat sample size, MDE, rollout and observation window as part of the experiment design.
+
+
+## Inventory, quest rewards and multi-profile transactions
+
+- [DataStore best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices) — use the existing profile/session-lock abstraction, stable keys, atomic transforms and serialized saves. UpdateAsync is a concurrency-safe update of one key; it does not create a multi-key transaction spanning two player profiles.
+- [Client-server security boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary) — client requests are intent. Server validates objective events, item ownership, inventory capacity, trade participants and claims.
+- [Analytics event types](https://create.roblox.com/docs/production/analytics/event-types) — publish custom/economy events from server code only after successful outcomes; Studio/client calls do not populate live dashboards.
+
+Engineering rule: progress uses a stable server-generated EventId and replay protection; each reward/upgrade/craft uses an OperationId and durable result. A single-profile transaction can be one profile mutation; a cross-profile trade or inventory/world-drop handoff needs an explicit journal/escrow/compensation path or must remain disabled. Do not assume two separate player DataStore writes are atomic. Quest daily/weekly periods use server time and stored period IDs, not client wall-clock time.
+

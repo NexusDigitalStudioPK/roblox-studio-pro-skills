@@ -62,3 +62,16 @@ See [PHYSICS-TERRAIN-3D-WORLD.md](PHYSICS-TERRAIN-3D-WORLD.md) for consolidated 
 - **Camera systems:** use current Camera and Input Action System docs. The default camera is a working platform system; custom camera code must own its property writes and cleanup deliberately. A camera CFrame is not authoritative evidence for a server-side hit.
 
 - **Vehicle Systems:** Creator Hub physics and VehicleSeat references define API behavior and documented topology limits; Network Ownership documentation defines the security trade-off. Tune handling empirically; docs do not provide universal force constants or safe vehicle counts.
+
+
+## Communication, persistence, matchmaking and localization evidence (refreshed 2026-12-20)
+
+| Specialist | Current primary evidence | Required practical distinction |
+|---|---|---|
+| roblox-player-communication-safety-engineer | [Chat system guidelines](https://create.roblox.com/docs/chat/guidelines), [TextChatService](https://create.roblox.com/docs/reference/engine/classes/TextChatService), [TextService](https://create.roblox.com/docs/reference/engine/classes/TextService), [TextFilterResult](https://create.roblox.com/docs/reference/engine/classes/TextFilterResult) | Classify every surface by behavior. Chat under 60 seconds uses TextChatService; qualifying non-chat editable text uses server filtering and rate limit. |
+| roblox-social-systems-engineer | [TextChatService direct-chat APIs](https://create.roblox.com/docs/reference/engine/classes/TextChatService), [MemoryStore](https://create.roblox.com/docs/cloud-services/memory-stores) | Group membership/invites do not grant message permissions. Membership and capacity changes must be atomic/idempotent. |
+| roblox-data-persistence-engineer | [DataStore best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices), [DataStoreService](https://create.roblox.com/docs/reference/engine/classes/DataStoreService) | In-memory profile, stable keys, few keys, serialized retries per key, UpdateAsync concurrency and measured request schedules. |
+| roblox-matchmaking-engineer | [MemoryStore queues](https://create.roblox.com/docs/cloud-services/memory-stores/queue), [TeleportService](https://create.roblox.com/docs/reference/engine/classes/TeleportService) | MemoryStore delivery can be retried after invisibility timeout; idempotent claims and current TeleportAsync flow are required. |
+| roblox-localization-specialist | [Automatic translation](https://create.roblox.com/docs/production/localization/automatic-translations), [LocalizationService](https://create.roblox.com/docs/reference/engine/classes/LocalizationService), [LocalizationTable](https://create.roblox.com/docs/reference/engine/classes/LocalizationTable) | Automatic capture/translation has defined limits; preserve manual translations and avoid mutating tables as runtime storage. |
+
+Research is scoped to documented APIs and current platform guidance. None of these sources prove that a particular social, matchmaking or localization design will increase retention or revenue.

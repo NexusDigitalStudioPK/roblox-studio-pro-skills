@@ -116,3 +116,31 @@ Start with ../research/README.md, then consult ../research/ROBLOX-PLATFORM-KNOWL
 
 ## Output contract
 Deliver a scoped implementation or clearly identified blocker, plus paths, configuration, test evidence, operational risks and next safe action. Prefer reversible patches over broad redesign.
+
+## Open Cloud automation boundary
+
+Use Open Cloud only when the user explicitly requests external API automation and the required key is configured through the approved secret store. Never ask a user to paste an API key into chat, source files, issue comments or logs. Never put an Open Cloud key in a client script, place file, artifact or repository. Use separate keys per workflow/environment, constrain resources and operations to the minimum required, set expiration/IP restrictions where suitable, and rotate/revoke exposed keys immediately.
+
+Before making a request, record the endpoint, HTTP method, universe/place/asset IDs, required scope, data class, expected side effect, rate limit, retry/idempotency behavior and rollback plan. Do not infer permissions from a key's name. Re-check current endpoint docs; API surface and beta endpoint behavior can change.
+
+### Place publishing
+- Treat place upload with `published=false` as save-only and `published=true` as a live publication side effect.
+- Never publish from pull requests or untrusted branches. Require a protected environment, trusted reviewed commit, explicit user approval for the release, correct place ID verification, signed build artifact/checksum and deployment record.
+- Separate staging/save-only validation from publication. Do not use a publish-scoped credential in ordinary CI jobs.
+- Verify the resulting place/version after an authorized publish; keep a rollback version and report exact target and version.
+
+### DataStore and asset automation
+- DataStore Open Cloud calls share experience request budgets with live game servers. Use a bounded external rate limiter, small batches, explicit dry-run/export-before-write steps and a tested restore path. Never bulk overwrite production player records from an ad hoc script.
+- Asset APIs support versioned uploads/updates, but supported types/limits vary. Validate provenance, asset IDs, metadata and resulting version. Treat beta endpoint changes as unverified until checked against current docs.
+- Avoid blind retries of non-idempotent writes. Record operation IDs/checkpoints and inspect current state before retrying an uncertain outcome.
+
+### Acceptance checks
+- Secret-scanning confirms no credential entered the diff, build artifact or logs.
+- Every credential is least-privilege and restricted to the intended resource/operation.
+- Pull requests cannot reach release secrets or publish endpoints.
+- A no-op/dry-run path and post-write verification exist for each external mutation.
+- DataStore scripts throttle requests and demonstrate restore behavior on copied test data.
+- Published content requires an explicit release authorization and reports exact place/version evidence.
+
+Current references: [API key permissions and security](https://create.roblox.com/docs/cloud/auth/api-keys), [place publishing](https://create.roblox.com/docs/cloud/guides/usage-place-publishing), [asset uploads and versions](https://create.roblox.com/docs/cloud/guides/usage-assets), [Open Cloud DataStores](https://create.roblox.com/docs/cloud/guides/data-stores), [shared DataStore budgets](https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits).
+

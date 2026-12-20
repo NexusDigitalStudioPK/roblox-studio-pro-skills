@@ -34,11 +34,11 @@ Treat every value-changing inventory action as a server-owned transaction: acqui
 
 ## Trades, drops and cross-profile transactions
 
-A trade touches two player profiles, and a world drop crosses a profile/world persistence boundary. Do not pretend two independent DataStore writes are atomic.
+A trade touches two player profiles, and a world drop crosses a profile/world persistence boundary. Cross-profile operations cannot be assumed atomic: two independent DataStore writes do not form one transaction. Do not pretend otherwise; use a durable transaction journal and explicit recovery.
 
 ### Cross-player trade protocol
 
-Use an explicit durable coordinator/escrow journal if the current profile system cannot commit both players in one proven atomic boundary:
+Use an explicit durable transaction journal with a coordinator/escrow state if the current profile system cannot commit both players in one proven atomic boundary:
 
 1. Create a server-generated TradeId and persist the participants, offered item instance IDs/quantities, expected profile versions, expiry and state.
 2. Validate both players, permissions, trade settings, item ownership, tradability, capacity and item versions on the server.

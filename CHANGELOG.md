@@ -77,3 +77,10 @@ This release changes the skill repository. It does not edit a live Roblox experi
 - Deepened Data Persistence with stable-key/size guidance, in-memory profiles, serialized retries, session ownership tokens, migration recovery and fail-closed load behavior.
 - Deepened Matchmaking with MemoryStoreQueue invisibility/duplicate-processing semantics, idempotent match claims, current TeleportAsync guidance and partial-party recovery.
 - Deepened Localization with Automatic Text Capture limits, manual-translation preservation, LocalizationTable runtime constraints and asynchronous translator lifecycle.
+
+
+### Economy, audio and release discipline refinements
+- Expanded SFX design with current Audio object graphs, 2D/3D audience scoping, AudioDeviceOutput privacy behavior, emitter/listener parenting, asset privacy and concurrent mix budgets.
+- Expanded Economy Balancer with source/sink/stock equations, reproducible cohort simulation, fixed-seed holdout validation, sensitivity analysis, exploit loops and approved staged tuning.
+- Expanded Build and Release with partial/full Rojo source-of-truth boundaries, fork-PR secret isolation, action lockfile/SHA pinning, least privilege, protected environments, artifact provenance and same-artifact promotion.
+- Added quality-standard section gates, phrase-level regression checks and updated research matrix/platform notes.

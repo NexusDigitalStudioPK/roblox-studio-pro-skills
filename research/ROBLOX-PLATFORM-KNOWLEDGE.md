@@ -144,3 +144,31 @@ Engineering rule: MemoryStore is temporary coordination, not durable profile sto
 - [LocalizationTable](https://create.roblox.com/docs/reference/engine/classes/LocalizationTable) — authored source/translation entries and runtime replication behavior.
 
 Engineering rule: LocalizationTables are resources, not per-player runtime databases. Preserve manually approved translations; automatic translation fills blank entries. Test TextBox PlaceholderText and player-entered Text separately, and do not assume all dynamic text is automatically captured.
+
+
+## UI motion, accessibility and safe areas
+
+- [UI animation/tweens](https://create.roblox.com/docs/ui/animation) — use TweenService and TweenInfo to move GuiObjects between explicit states; anchor points and scale-based UDim2 positions matter for responsive layout.
+- [Accessibility guidelines](https://create.roblox.com/docs/production/publishing/accessibility) — Reduced Motion maps to GuiService.ReducedMotionEnabled; current examples show snapping non-essential tweens to target state when motion is reduced.
+- [ScreenGui](https://create.roblox.com/docs/reference/engine/classes/ScreenGui) and [ScreenInsets](https://create.roblox.com/docs/reference/engine/enums/ScreenInsets) — CoreUISafeInsets keeps interactive content away from device cutouts and Roblox core UI; None is unsuitable for interactive content that must remain visible.
+- [GuiService](https://create.roblox.com/docs/reference/engine/classes/GuiService) — GetInsetArea and GetGuiInset help inspect usable layout regions; don't double-apply insets that ScreenGui already applies.
+
+Engineering rule: every animated property has one owner, stale tween callbacks cannot override newer UI states, and cancellation/error restores a canonical state. Test preference changes and gamepad focus as well as the happy-path animation.
+
+## Particle flipbooks and sprite-sheet import
+
+- [ParticleEmitter](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter) — FlipbookLayout, FlipbookMode, FlipbookFramerate, FlipbookSizeX/Y, FlipbookStartRandom and FlipbookBlendFrames.
+- [ParticleFlipbookLayout](https://create.roblox.com/docs/reference/engine/enums/ParticleFlipbookLayout) — None, Grid2x2, Grid4x4, Grid8x8 and Custom layouts.
+- [ParticleFlipbookMode](https://create.roblox.com/docs/reference/engine/enums/ParticleFlipbookMode) — Loop, OneShot, PingPong and Random. OneShot does not use FlipbookFramerate; the particle Lifetime distributes the frames.
+- [2D particle emitters](https://create.roblox.com/docs/ui/2D-particle-emitters) — GUI/world 2D particle flipbook workflow.
+
+Engineering rule: the texture pixel dimensions must be exact multiples of the selected grid; document grid, mode, lifetime, frame rate and random/blend behavior together. Do not conflate ParticleEmitter flipbooks with ImageLabel/ImageButton atlas animation.
+
+## Atmosphere and post-processing
+
+- [Atmosphere](https://create.roblox.com/docs/environment/atmosphere) — Density and StartDistance alter distance visibility; density can obscure objects and terrain.
+- [Post-processing effects](https://create.roblox.com/docs/environment/post-processing-effects) — Bloom, Blur and ColorCorrection effects compose and should be used with an intentional visual hierarchy.
+- [BloomEffect](https://create.roblox.com/docs/reference/engine/classes/BloomEffect) — glow response can differ with Studio rendering quality settings.
+- [ColorCorrectionEffect](https://create.roblox.com/docs/reference/engine/classes/ColorCorrectionEffect) — Brightness, Contrast, Saturation and TintColor affect the rendered world.
+
+Engineering rule: atmosphere affects navigational sightlines, while post-processing appearance can vary by rendering quality. Test the worst visibility route, interactive silhouettes and low/high graphics settings, not only a single editor screenshot.

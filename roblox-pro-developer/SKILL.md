@@ -42,6 +42,24 @@ Use `../research/GAME-DESIGN-RESEARCH.md` for peer-reviewed theory and study sum
 
 For material recommendations, state evidence type (VERIFIED, OBSERVED, OWNER-PROVIDED, RESEARCH, HYPOTHESIS or UNKNOWN), source/date, what it supports, limitations and a game-specific test. General game research is not proof of a Roblox-specific outcome. Re-check evolving APIs and platform policy immediately before use.
 
+## Skill selection and loading
+
+The repository contains exactly 50 skill manifests. The canonical source of truth is:
+- `SKILL_ROUTER.md` — human-readable task routing.
+- `configs/skill-catalog.json` — all 50 skills, categories, triggers, dependencies and template paths.
+- `configs/skill-packs.json` — 19 ready-made bundles and the core baseline.
+- `scripts/build_skill_subset.py` — creates filtered, self-contained bundles and optional ZIPs.
+
+Use the minimum useful context, not all 50 skills at once:
+1. Start every task with this Pro Developer orchestrator.
+2. For an actual Studio implementation, add `roblox-game-builder/SKILL.md`.
+3. For every nontrivial implementation, add `roblox-automated-qa/SKILL.md`.
+4. Select the primary specialist(s) from the router/catalog and recursively load their declared dependencies.
+5. Add Security, Networking, Persistence and Performance when those boundaries are touched.
+6. Use a curated pack for repeated workflows; `full-studio-team` is for broad audits, not default loading.
+
+When preparing an installed bundle locally, run `python scripts/build_skill_subset.py --list-packs`, then select `--pack <id>` or `--skills <comma-separated-slugs>`. The generator includes the core baseline, dependencies, shared contracts, research, templates and filtered registries. Do not claim a skill was loaded unless its manifest or active registry entry is available to the agent.
+
 ## Implementation rules
 - Explicit build/add/fix/change/improve/implement requests authorize scoped reversible changes after inspection.
 - A plan is not an edit. A script snippet is not an edit. A repository skill change is not a live game edit.

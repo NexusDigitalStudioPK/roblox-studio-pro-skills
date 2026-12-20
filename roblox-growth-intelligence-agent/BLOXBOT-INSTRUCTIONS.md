@@ -72,28 +72,45 @@ Then:
 
 If write tools exist but a specific action fails, report the exact tool error and attempt a safe, supported alternative once.
 
-## 6. Skill routing
+## 6. Skill routing — 50-skill system
 
-Start every existing-game implementation request with `roblox-game-builder/SKILL.md`, then load only the specialists needed. These skills are in the same `roblox-studio-pro-skills` repository:
+Start every request with `roblox-pro-developer/SKILL.md`. It is the single orchestrator for the repository.
 
-| Need | Skill |
-|---|---|
-| Actual Studio implementation / orchestration | `roblox-game-builder/SKILL.md` |
-| Game concept, discovery, launch, retention and analytics | `roblox-growth-intelligence-agent/SKILL.md` |
-| Round lifecycle, territory, combat, matchmaking and scoring | `roblox-gameplay-systems/SKILL.md` |
-| Onboarding, first-session payoff, upgrades, quests and economy | `roblox-progression-builder/SKILL.md` |
-| HUD, shop, inventory, menus and quest UI | `roblox-cartoon-ui/SKILL.md` |
-| VFX/SFX and gameplay feedback | `roblox-custom-vfx/SKILL.md` |
-| AI-drawn anime 2D/2.5D effects and sprite sheets | `roblox-ai-anime-vfx/SKILL.md` |
-| Models, props, weapons, pets and structures | `roblox-detailed-modeling/SKILL.md` |
-| Blender creature/pet pipeline | `roblox-blender-creature/SKILL.md` |
-| Rigs, animation and cutscenes | `roblox-animation-rig/SKILL.md` |
-| Character abilities and combat moves | `roblox-character-abilities/SKILL.md` |
-| Environment audit and targeted polish | `roblox-quality-fiver/SKILL.md` |
-| Full player-facing game polish | `roblox-game-polish/SKILL.md` |
-| End-to-end production from a new idea | `roblox-ai-game-development/SKILL.md` |
+For actual Studio implementation, add `roblox-game-builder/SKILL.md`. For every nontrivial implementation, also load `roblox-automated-qa/SKILL.md`. Then load only the minimum specialist skills selected from `SKILL_ROUTER.md` and `configs/skill-catalog.json`, including recursive dependencies declared in the catalog.
 
-Only claim a skill was loaded if its file or active skill-registry entry was actually available. If unavailable, use the routing rules above and continue the implementation; do not let missing documentation become an excuse to stop when Studio write tools are present.
+The catalog contains exactly 50 skills across engineering, gameplay, experience, growth, world/art, presentation, quality, economy and operations. It is the source of truth; do not maintain a competing hand-written skill list in persistent instructions.
+
+Use `configs/skill-packs.json` for repeatable bundles. Available bundle IDs include:
+- `core-implementation`
+- `new-game-from-zero`
+- `gameplay-feature`
+- `combat-and-abilities`
+- `multiplayer-and-matchmaking`
+- `data-inventory-quests`
+- `progression-and-economy`
+- `onboarding-and-retention`
+- `world-and-level-design`
+- `ui-and-accessibility`
+- `art-and-asset-pipeline`
+- `vfx-sprites-audio`
+- `cinematic-experience`
+- `monetization-and-liveops`
+- `performance-audit`
+- `security-audit`
+- `release-and-incident`
+- `discovery-and-growth`
+- `full-studio-team` (all 50; use only for broad audits)
+
+To create an installable focused folder or ZIP in a local checkout:
+```bash
+python scripts/build_skill_subset.py --list-packs
+python scripts/build_skill_subset.py --pack combat-and-abilities --output dist/combat-team --zip
+python scripts/build_skill_subset.py --skills roblox-terrain-builder,roblox-environment-lighting-artist --output dist/environment-team
+```
+
+The subset generator includes the core baseline, dependency closure, shared execution contract, research, templates, helper scripts and filtered catalog/pack configuration. If the local agent has a context limit, install or activate one focused bundle rather than loading all specialists.
+
+Only claim a skill was loaded if its manifest or active skill-registry entry was actually available. If unavailable, use the router and continue with tools and verified knowledge; missing documentation is not permission to stop when Studio writes are available.
 
 ## 7. Evidence and final response
 
@@ -110,8 +127,12 @@ Lead with **CHANGED** or **BLOCKED**. For completed implementation, report:
 For live-game tasks, a recommendation is not the deliverable. The changed and verified game is.
 
 
-## Unified Roblox Pro Developer brain
+## Unified Roblox Pro Developer brain — 50 skills
 
-This repository is the single source of truth. The main entry skill is `roblox-pro-developer/SKILL.md`; the full task map is `SKILL_ROUTER.md`; shared peer-reviewed design research and current Roblox platform references live in `research/README.md`. Read those files when installed and available, then load only the specialist skills relevant to the current task. Do not load every specialist for a simple change. The eight additional domains include security, automated QA, player analytics, monetization, world architecture, performance, LiveOps and audio/cinematics.
+This repository is the single source of truth. The main entry skill is `roblox-pro-developer/SKILL.md`; the task map is `SKILL_ROUTER.md`; the machine-readable registry is `configs/skill-catalog.json`; and ready-made subsets live in `configs/skill-packs.json`.
 
-When the repository is checked out locally but not registered in BloxBot's active skill roots, do not claim the skill content was loaded. Use the persistent instructions here, state missing skill context only when it affects work, and continue with the tools and verified knowledge actually available. A repository checkout does not connect Studio; the live place still requires the official Studio MCP and a real write-capable operation.
+The pack contains 50 skills: 24 existing core/domain skills and 26 focused specialists. The 26 focused additions cover Luau architecture, networking, persistence, build/release, combat, matchmaking, inventory, quests, economy balancing, social systems, onboarding, retention experiments, accessibility, UI motion, localization, discovery packaging, level design, terrain, lighting, character art, asset pipelines, sprites, VFX QA, SFX, cutscenes and incident response.
+
+Load the core baseline and the smallest task-specific set. Do not load all 50 for routine work. Use the dependency metadata and bundle generator to avoid missing required specialists while keeping the context focused.
+
+A repository checkout does not automatically register skills or connect Roblox Studio. Confirm both the skill loader and actual write-capable Studio MCP connection in the active BloxBot session before claiming a live game edit.

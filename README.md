@@ -98,6 +98,7 @@ The subset builder carries shared contracts, research, references, templates, co
 - templates/README.md — specialist and project template index.
 - research/ — game-design research, Roblox platform references and skill evidence matrix.
 - core/ — orchestration, execution, memory and quality gates.
+- docs/BLOXBOT-INTEGRATION.md — installing and checking the 50-skill system in BloxBot.
 - scripts/, examples/ and tests/ — helpers, examples and validation.
 
 ## BloxBot and Studio activation

@@ -43,6 +43,9 @@ Templates are optional working tools, not prerequisites or substitutes for imple
 - SECURITY-THREAT-MODEL.md, QA-TEST-PLAN.md, QA-TEST-MATRIX.csv
 - PERFORMANCE-BASELINE.md, LIVE-INCIDENT-RUNBOOK.md
 
+## Player communication and safety
+- PLAYER-COMMUNICATION-SAFETY-REVIEW.md — classify every text surface, document TextChatService/filtering path, privacy, rate limits and failure tests.
+
 ## Vehicle systems
 - VEHICLE-SYSTEM-DESIGN.md — chassis/assembly graph, constraints, handling targets, driver lifecycle, network ownership and multiplayer test matrix.
 

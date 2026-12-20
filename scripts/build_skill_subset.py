@@ -180,11 +180,11 @@ def build_subset(root, selected, destination, catalog, packs, pack_id=None, make
         "",
         "## Skills",
         "",
-        "| Skill ID | Focus |",
-        "|---|---|",
+        "| Skill ID | Manifest | Focus |",
+        "|---|---|---|",
     ]
     for slug in selected:
-        lines.append("| " + tick + slug + tick + " | " + by_slug[slug]["description"] + " |")
+        lines.append("| " + tick + slug + tick + " | [Open skill](" + slug + "/SKILL.md) | " + by_slug[slug]["description"] + " |")
     (destination / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     manifest = {

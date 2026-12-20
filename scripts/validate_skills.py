@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate 50 skill manifests, catalog entries, packs and templates."""
 from __future__ import annotations
-import json, sys
+import json, re, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -69,10 +69,13 @@ def validate():
     for slug in files:
         if slug + "/SKILL.md" not in router: errors.append("router missing " + slug)
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    section = readme.split("## Skills included", 1)[-1].split("## ", 1)[0]
-    for slug in files:
-        if "[" + slug + "](" not in section: errors.append("README missing skill " + slug)
-    if section.count("| [") != expected: errors.append("README skill table must contain exactly " + str(expected) + " rows")
+    section = readme.split("## Skills included", 1)[-1].split("## One integrated", 1)[0]
+    rows = re.findall(r"^\\| `((?:roblox-)[a-z0-9-]+)` \\| \\[Open skill\\]\\(([^)]+)\\) \\|", section, re.MULTILINE)
+    row_slugs = [slug for slug, _ in rows]
+    if len(row_slugs) != expected or set(row_slugs) != set(files):
+        errors.append("README skill table must list every skill exactly once")
+    for slug, target in rows:
+        if target != slug + "/SKILL.md": errors.append("README link target mismatch for " + slug)
     index = (ROOT / "templates/README.md").read_text(encoding="utf-8")
     for path in (ROOT / "templates").iterdir():
         if path.is_file() and path.name != "README.md" and path.name not in index: errors.append("template index missing " + path.name)

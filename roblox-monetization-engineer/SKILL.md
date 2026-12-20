@@ -97,3 +97,12 @@ Use [research library](../research/README.md) and [specialist research matrix](.
 ## Execution contract
 
 Before a Studio edit, read `../AGENT_EXECUTION_CONTRACT.md`. Inspect existing handlers and data first, use actual write-capable tools, read back, test with safe fixtures, save a checkpoint and report. Live product configuration, prices, publishing and spending remain approval-gated.
+
+
+## Required task contract and example
+
+Inputs: existing shop and receipt flow, product IDs supplied by the owner, entitlement/purchase semantics, data adapter, budget and test-place boundary. Deliver the server-side transaction design, idempotency key and durable grant state, failure/retry behavior, UX disclosure and test matrix. Definition of done includes duplicate/out-of-order receipt handling, non-owner and malformed request tests, and explicit distinction between mock and real MarketplaceService behavior. No product IDs or live pricing are invented.
+
+**Example prompt:** “Audit the developer-product receipt handler for duplicate grants. Do not change live product settings.”
+
+Expected result: inspect the current handler and persistence layer, trace an unknown receipt outcome, propose or implement a scoped repair in the authorized test environment, and provide actual test evidence. Live purchase or production-data checks remain BLOCKED unless an authorized test setup exists.

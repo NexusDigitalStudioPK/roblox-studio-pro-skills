@@ -208,6 +208,20 @@
     "roblox-player-analytics": [
       "## Analytics instrumentation schema and platform constraints",
       "## Experiment configuration and decision protocol"
+    ],
+    "roblox-inventory-systems-engineer": [
+      "## Transaction model, operation identity and conservation",
+      "## Trades, drops and cross-profile transactions",
+      "## Crafting, stack and equipment rules"
+    ],
+    "roblox-quest-systems-designer": [
+      "## Event identity, deduplication and state transitions",
+      "## Reward transaction and claim protocol",
+      "## Daily/weekly/event period semantics",
+      "## Catalog migration and reward compatibility"
+    ],
+    "roblox-progression-builder": [
+      "## Shared transaction ownership"
     ]
   }
 }

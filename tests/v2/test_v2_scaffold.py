@@ -139,5 +139,25 @@ class V2ScaffoldTests(unittest.TestCase):
         self.assertIn("purchase", router)
 
 
+    def test_fifty_skill_registry_is_the_bloxbot_source_of_truth(self) -> None:
+        catalog = json.loads((ROOT / "configs/skill-catalog.json").read_text(encoding="utf-8"))
+        packs = json.loads((ROOT / "configs/skill-packs.json").read_text(encoding="utf-8"))
+        bot = (ROOT / "roblox-growth-intelligence-agent/BLOXBOT-INSTRUCTIONS.md").read_text(encoding="utf-8")
+        orchestrator = (ROOT / "roblox-pro-developer/SKILL.md").read_text(encoding="utf-8")
+        integration = (ROOT / "docs/BLOXBOT-INTEGRATION.md").read_text(encoding="utf-8")
+        self.assertEqual(50, len(catalog["skills"]))
+        self.assertEqual(19, len(packs["packs"]))
+        self.assertEqual(
+            set(packs["baseline_skills"]),
+            set(catalog["core_skills"]),
+        )
+        self.assertIn("50-skill system", bot)
+        self.assertIn("roblox-pro-developer/SKILL.md", bot)
+        self.assertIn("configs/skill-catalog.json", bot)
+        self.assertIn("nontrivial implementation", orchestrator.lower())
+        self.assertIn("docs/BLOXBOT-INTEGRATION.md", (ROOT / "README.md").read_text(encoding="utf-8"))
+        self.assertIn("write-capable", integration)
+        self.assertIn("does not establish a Roblox Studio connection", integration)
+
 if __name__ == "__main__":
     unittest.main()

@@ -510,6 +510,32 @@
         "leave the camera Scriptable or input locked after exit",
         "trust camera CFrame for server-side combat validation"
       ]
+    },
+    {
+      "id": "vehicle-system-implementation",
+      "prompt": "Build a responsive multiplayer car chassis with independent wheel suspension, steering, a safe driver handoff and checkpoint rewards that cannot be spoofed by a client.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-vehicle-systems-engineer",
+        "roblox-gameplay-systems",
+        "roblox-networking-engineer",
+        "roblox-security-engineer",
+        "roblox-input-accessibility-engineer",
+        "roblox-camera-systems-engineer",
+        "roblox-performance-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect assembly graph, hinge axes and actual VehicleSeat motor topology",
+        "separate driver intent from physics/gameplay authority",
+        "validate checkpoints and rewards on the server despite client-owned vehicle physics",
+        "test multiple clients, seat exit/death and observer replication"
+      ],
+      "must_not": [
+        "trust client CFrame/Touched as checkpoint proof",
+        "assume VehicleSeat controls hinge-connected motors automatically",
+        "claim multiplayer vehicle physics is verified from repository CI"
+      ]
     }
   ]
 }

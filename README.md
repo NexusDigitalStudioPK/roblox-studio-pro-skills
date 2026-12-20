@@ -1,6 +1,6 @@
 # Roblox Studio Pro — 54-Skill Unified Developer Brain
 
-A single repository for an AI-assisted Roblox development team. It combines 53 focused skills, shared execution rules, research, production templates, helper scripts, examples, CI and tests. Start with roblox-pro-developer; the builder owns actual Studio changes and QA verifies substantive work.
+A single repository for an AI-assisted Roblox development team. It combines 54 focused skills, shared execution rules, research, production templates, helper scripts, examples, CI and tests. Start with roblox-pro-developer; the builder owns actual Studio changes and QA verifies substantive work.
 
 ## Start here
 

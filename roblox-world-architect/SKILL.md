@@ -28,6 +28,11 @@ Read `AGENT_EXECUTION_CONTRACT.md`, project state and relevant gameplay, progres
 9. Playtest with representative characters/devices/teams. Observe whether players can identify spawn, objective, safe route, threat and next decision without excessive instruction.
 10. Only after the blockout passes, polish lighting, materials, props, foliage, landmarks and environmental storytelling; then run performance and collision regression.
 
+## Specialist boundaries
+
+- Use `../roblox-procedural-content-engineer/SKILL.md` when the deliverable is a seeded generator for rooms, maps, encounters or repeatable layouts. This skill still owns player spatial hierarchy, landmark readability and the design constraints that generated spaces must satisfy.
+- Use `../roblox-npc-ai-engineer/SKILL.md` when enemies, companions or crowds must navigate the designed world. World layout owns walkable geometry; NPC AI owns behavior and route execution.
+
 ## Spatial acceptance checks
 
 - First spawn gives a safe, legible view and an actionable next goal.

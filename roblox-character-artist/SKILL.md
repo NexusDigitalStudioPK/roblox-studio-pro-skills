@@ -48,6 +48,7 @@ Do not hide failed tool calls or claim edits, tests, performance gains, player o
 Asset imports correctly; rig/attachments match; animations pass; collision, budget and rights are reviewed. Final report identifies inspected paths/instances, actual edits, read-back, tests, unrun checks, save/publish state, cost and residual risks. Repository-only validation is not a live-game result.
 
 ## Collaborating skills
+- ../roblox-npc-ai-engineer/SKILL.md — load only when the task also needs NPC behavior, perception or navigation; this skill owns the visual rig/model, not the AI brain.
 - ../roblox-detailed-modeling/SKILL.md — load when its boundary is involved.
 - ../roblox-animation-rig/SKILL.md — load when its boundary is involved.
 - ../roblox-asset-pipeline-engineer/SKILL.md — load when its boundary is involved.

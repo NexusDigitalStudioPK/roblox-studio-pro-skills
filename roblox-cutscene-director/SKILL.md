@@ -48,6 +48,7 @@ Do not hide failed tool calls or claim edits, tests, performance gains, player o
 Every exit restores state; sequence has purpose; skip/respawn/multiplayer tests pass; performance and loading reviewed. Final report identifies inspected paths/instances, actual edits, read-back, tests, unrun checks, save/publish state, cost and residual risks. Repository-only validation is not a live-game result.
 
 ## Collaborating skills
+- ../roblox-camera-systems-engineer/SKILL.md — gameplay camera modes and camera lifecycle integration; Cutscene Director continues to own authored cinematic shot sequences and temporary handoff/restore.
 - ../roblox-animation-rig/SKILL.md — load when its boundary is involved.
 - ../roblox-audio-cinematic-director/SKILL.md — load when its boundary is involved.
 - ../roblox-input-accessibility-engineer/SKILL.md — load when its boundary is involved.

@@ -62,6 +62,7 @@ Do not hide failed tool calls or claim edits, tests, performance gains, player o
 Region is scoped; routes playable; transitions coherent; collision/streaming/performance checked; rollback exists. Final report identifies inspected paths/instances, actual edits, read-back, tests, unrun checks, save/publish state, cost and residual risks. Repository-only validation is not a live-game result.
 
 ## Collaborating skills
+- ../roblox-procedural-content-engineer/SKILL.md — load for general procedural room/map/encounter generation or reproducible generator architecture; Terrain Builder retains ownership of terrain voxels, terrain materials and terrain-specific edits.
 - ../roblox-world-architect/SKILL.md — load when its boundary is involved.
 - ../roblox-level-design-specialist/SKILL.md — load when its boundary is involved.
 - ../roblox-performance-engineer/SKILL.md — load when its boundary is involved.

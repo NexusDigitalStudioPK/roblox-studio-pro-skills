@@ -48,6 +48,8 @@ Do not hide failed tool calls or claim edits, tests, performance gains, player o
 Objectives/routes are understandable; fairness and spawn safety are playtested; performance and streaming risks are documented. Final report identifies inspected paths/instances, actual edits, read-back, tests, unrun checks, save/publish state, cost and residual risks. Repository-only validation is not a live-game result.
 
 ## Collaborating skills
+- ../roblox-procedural-content-engineer/SKILL.md — load when levels, room graphs or encounter layouts must be generated from seeds/constraints rather than hand-authored.
+- ../roblox-npc-ai-engineer/SKILL.md — load when level routes, cover or traversal must be validated for NPC navigation and path recovery.
 - ../roblox-world-architect/SKILL.md — load when its boundary is involved.
 - ../roblox-performance-engineer/SKILL.md — load when its boundary is involved.
 - ../roblox-input-accessibility-engineer/SKILL.md — load when its boundary is involved.

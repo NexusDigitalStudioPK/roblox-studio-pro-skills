@@ -73,6 +73,12 @@ Use actual Studio Play mode and, where available, multiple clients. Test:
 
 Never invent player count, retention or CCU metrics. If live multiplayer test is unavailable, state the limitation and test isolated server/client logic as far as the tools permit.
 
+## Specialist routing and ownership
+
+- Load `../roblox-npc-ai-engineer/SKILL.md` for NPC perception, patrol/chase/flee state machines, navigation, pathfinding and stuck recovery. NPC AI requests attacks from the shared combat resolver; it must not duplicate damage, team or hit validation.
+- Load `../roblox-procedural-content-engineer/SKILL.md` for reproducible generation of rooms, arenas, encounter placement or other generated content; this skill owns runtime gameplay rules and state, not general generation strategy.
+- Load `../roblox-camera-systems-engineer/SKILL.md` for reusable gameplay camera modes; this skill defines mechanics and hit validation, not local camera ownership.
+
 ## Completion report
 
 List existing scripts inspected, exact scripts/instances changed, new scripts/modules/remotes, invariants implemented, server/client responsibilities, tests actually run, console output findings, save/data effect, and remaining unknowns. Save a place version after significant changes; never publish without approval.

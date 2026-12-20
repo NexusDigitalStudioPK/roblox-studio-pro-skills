@@ -33,6 +33,17 @@ Every specialist skill in this repository uses the central research library and 
 | roblox-liveops-manager | Analytics, experiments, funnels, fair design research | Sustainable event calendar and reliable reset/claim rules |
 | roblox-reel-playbooks | Current Creator Hub docs, source-quality rules, game design research | Treat social creator techniques as hypotheses until verified |
 
+## Asset, combat and growth specialist evidence
+
+| Specialist | Primary source | Application boundary |
+|---|---|---|
+| roblox-asset-pipeline-engineer | [Texture specifications](https://create.roblox.com/docs/art/modeling/texture-specifications), [Studio importer](https://create.roblox.com/docs/studio/importer), [asset privacy](https://create.roblox.com/docs/projects/assets/privacy) | Re-check supported formats, import behavior and access permissions; set budgets from measured target-device cost. |
+| roblox-combat-systems-engineer | [Raycasting](https://create.roblox.com/docs/workspace/raycasting), [WorldRoot overlap queries](https://create.roblox.com/docs/reference/engine/classes/WorldRoot), [network ownership security](https://create.roblox.com/docs/scripting/security/network-ownership) | Select hit detection from actual geometry and workload; clients cannot decide damage or ownership-sensitive outcomes. |
+| roblox-onboarding-designer | [Analytics event types](https://create.roblox.com/docs/production/analytics/event-types), [accessibility](https://create.roblox.com/docs/production/publishing/accessibility) | Separate prompt exposure, player attempt and server-confirmed success; analytics is evidence about behavior, not a causal explanation. |
+| roblox-discovery-packaging-specialist | [Analytics event types](https://create.roblox.com/docs/production/analytics/event-types), [Creator Dashboard experiments](https://create.roblox.com/docs/production/experiments) | Test accurate creative claims against real exposure and downstream player-quality guardrails; do not infer ranking factors. |
+| roblox-retention-experiment-designer | [Experiments](https://create.roblox.com/docs/production/experiments), [Analytics event types](https://create.roblox.com/docs/production/analytics/event-types) | Predeclare metric and denominator, verify assignment/events, heed experiment duration/SRM and harm metrics; no causal claim from invalid exposure. |
+| roblox-vfx-qa-engineer | [ParticleEmitter](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter), [MicroProfiler](https://create.roblox.com/docs/performance-optimization/microprofiler) | Compare identical render scenarios and measured workload; do not invent a universal particle budget. |
+
 ## Mandatory specialist practice
 1. Start from the relevant source in this matrix and shared research library.
 2. Re-open dynamic official docs immediately before using an API or policy.

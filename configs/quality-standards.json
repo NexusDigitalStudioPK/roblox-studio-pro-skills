@@ -1,7 +1,13 @@
 {
   "schema_version": 1,
-  "required_skill_frontmatter": ["name", "description"],
-  "required_v2_skill_sections": ["## Mission", "## Workflow"],
+  "required_skill_frontmatter": [
+    "name",
+    "description"
+  ],
+  "required_v2_skill_sections": [
+    "## Mission",
+    "## Workflow"
+  ],
   "minimum_v2_skill_words": 120,
   "required_new_v2_skills": [
     "roblox-security-engineer",
@@ -13,9 +19,41 @@
     "roblox-liveops-manager",
     "roblox-audio-cinematic-director"
   ],
+  "required_micro_skills": [
+    "roblox-luau-engineer",
+    "roblox-networking-engineer",
+    "roblox-data-persistence-engineer",
+    "roblox-build-release-engineer",
+    "roblox-combat-systems-engineer",
+    "roblox-matchmaking-engineer",
+    "roblox-inventory-systems-engineer",
+    "roblox-quest-systems-designer",
+    "roblox-economy-balancer",
+    "roblox-social-systems-engineer",
+    "roblox-onboarding-designer",
+    "roblox-retention-experiment-designer",
+    "roblox-input-accessibility-engineer",
+    "roblox-ui-motion-designer",
+    "roblox-localization-specialist",
+    "roblox-discovery-packaging-specialist",
+    "roblox-level-design-specialist",
+    "roblox-terrain-builder",
+    "roblox-environment-lighting-artist",
+    "roblox-character-artist",
+    "roblox-asset-pipeline-engineer",
+    "roblox-sprite-art-director",
+    "roblox-vfx-qa-engineer",
+    "roblox-sfx-designer",
+    "roblox-cutscene-director",
+    "roblox-live-incident-responder"
+  ],
+  "target_skill_count": 50,
+  "minimum_micro_skill_words": 300,
   "repository_gates": [
     "skill_frontmatter",
-    "skill_registry",
+    "skill_catalog",
+    "skill_packs",
+    "subset_builder",
     "json_configuration",
     "readme_local_links",
     "python_unit_tests"

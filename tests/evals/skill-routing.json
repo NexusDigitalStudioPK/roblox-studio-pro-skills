@@ -135,6 +135,307 @@
         "use paid cloud generation or unknown-cost services",
         "overwrite the user's Blender scene"
       ]
+    },
+    {
+      "id": "design-server-combat",
+      "prompt": "Implement server-authoritative melee combat with hit windows and duplicate-hit protection.",
+      "expected_skills": [
+        "roblox-combat-systems-engineer",
+        "roblox-networking-engineer",
+        "roblox-security-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "server resolves damage",
+        "attack windows are explicit",
+        "duplicate-hit and invalid-request tests"
+      ],
+      "must_not": [
+        "client-declared hit grants damage",
+        "unbounded overlap listeners"
+      ]
+    },
+    {
+      "id": "safe-player-data-schema",
+      "prompt": "Add inventory to existing profiles and migrate old schemas safely.",
+      "expected_skills": [
+        "roblox-data-persistence-engineer",
+        "roblox-inventory-systems-engineer",
+        "roblox-security-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect existing profile layer",
+        "versioned schema",
+        "rejoin and failure tests"
+      ],
+      "must_not": [
+        "competing persistence framework",
+        "reset production player data"
+      ]
+    },
+    {
+      "id": "matchmaking-parties",
+      "prompt": "Add party queues for friends and keep members together when matchmaking fails.",
+      "expected_skills": [
+        "roblox-matchmaking-engineer",
+        "roblox-social-systems-engineer",
+        "roblox-networking-engineer",
+        "roblox-security-engineer"
+      ],
+      "must_include": [
+        "queue lifecycle state machine",
+        "server validates membership",
+        "cancel and rejoin paths"
+      ],
+      "must_not": [
+        "trust client membership",
+        "strand players in stale queue"
+      ]
+    },
+    {
+      "id": "quest-daily-rewards",
+      "prompt": "Create daily quests with rewards that cannot be claimed twice after rejoin.",
+      "expected_skills": [
+        "roblox-quest-systems-designer",
+        "roblox-data-persistence-engineer",
+        "roblox-economy-balancer",
+        "roblox-security-engineer"
+      ],
+      "must_include": [
+        "UTC reset boundary",
+        "idempotent server claim",
+        "rejoin and duplicate claim tests"
+      ],
+      "must_not": [
+        "client decides completion",
+        "wipe existing progress"
+      ]
+    },
+    {
+      "id": "economy-balance",
+      "prompt": "Review upgrade prices and rebirth rewards and simulate milestone pacing.",
+      "expected_skills": [
+        "roblox-economy-balancer",
+        "roblox-progression-builder",
+        "roblox-player-analytics"
+      ],
+      "must_include": [
+        "sources and sinks ledger",
+        "segment time-to-afford simulation",
+        "assumptions and guardrails"
+      ],
+      "must_not": [
+        "invent live metrics",
+        "increase grind without evidence"
+      ]
+    },
+    {
+      "id": "first-session",
+      "prompt": "New players spawn and leave because they do not know what to do. Redesign first minute and test.",
+      "expected_skills": [
+        "roblox-onboarding-designer",
+        "roblox-cartoon-ui",
+        "roblox-player-analytics",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "first meaningful action",
+        "device-specific prompts",
+        "funnel metrics and denominators"
+      ],
+      "must_not": [
+        "long tutorial wall",
+        "claim uplift without cohort data"
+      ]
+    },
+    {
+      "id": "retention-experiment",
+      "prompt": "Test whether daily challenges improve day-seven retention; design experiment and guardrails.",
+      "expected_skills": [
+        "roblox-retention-experiment-designer",
+        "roblox-player-analytics",
+        "roblox-growth-intelligence-agent"
+      ],
+      "must_include": [
+        "falsifiable hypothesis and cohorts",
+        "primary metric and wellbeing guardrails",
+        "sample uncertainty"
+      ],
+      "must_not": [
+        "causality from uncontrolled comparison",
+        "invent dashboard values"
+      ]
+    },
+    {
+      "id": "input-accessibility",
+      "prompt": "Make ability controls work on keyboard, touch and gamepad and respect reduced motion.",
+      "expected_skills": [
+        "roblox-input-accessibility-engineer",
+        "roblox-ui-motion-designer",
+        "roblox-cartoon-ui",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "action mappings by device",
+        "reduced motion and alternative cues",
+        "device switching and focus tests"
+      ],
+      "must_not": [
+        "leave input captured",
+        "require one device"
+      ]
+    },
+    {
+      "id": "localize-ui",
+      "prompt": "Prepare shop and tutorial UI for multiple languages and long/RTL layout review.",
+      "expected_skills": [
+        "roblox-localization-specialist",
+        "roblox-cartoon-ui",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "string inventory and context",
+        "long text and locale layout checks",
+        "human review of purchase/safety copy"
+      ],
+      "must_not": [
+        "concatenate grammar fragments",
+        "unreviewed machine translation for legal copy"
+      ]
+    },
+    {
+      "id": "discovery-packaging",
+      "prompt": "Improve icon, thumbnails and description to match actual gameplay and define a creative test.",
+      "expected_skills": [
+        "roblox-discovery-packaging-specialist",
+        "roblox-growth-intelligence-agent",
+        "roblox-player-analytics"
+      ],
+      "must_include": [
+        "creative matches playable game",
+        "small/mobile readability",
+        "real metrics and downstream guardrail"
+      ],
+      "must_not": [
+        "claim hidden ranking weights",
+        "fake gameplay or clickbait"
+      ]
+    },
+    {
+      "id": "terrain-lighting",
+      "prompt": "Improve forest terrain and lighting while preserving existing playable routes.",
+      "expected_skills": [
+        "roblox-terrain-builder",
+        "roblox-environment-lighting-artist",
+        "roblox-level-design-specialist",
+        "roblox-performance-engineer",
+        "roblox-game-builder"
+      ],
+      "must_include": [
+        "scope terrain region",
+        "protect routes and checkpoint",
+        "device visibility/performance"
+      ],
+      "must_not": [
+        "replace whole Terrain without approval",
+        "change global Lighting blindly"
+      ]
+    },
+    {
+      "id": "asset-import",
+      "prompt": "Import character meshes and check scale, collision, rights and performance before use.",
+      "expected_skills": [
+        "roblox-asset-pipeline-engineer",
+        "roblox-character-artist",
+        "roblox-detailed-modeling",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "asset provenance",
+        "sample import and scale",
+        "collision and device review"
+      ],
+      "must_not": [
+        "invent permissions or IDs",
+        "batch overwrite source"
+      ]
+    },
+    {
+      "id": "vfx-review-loop",
+      "prompt": "My hit VFX looks like random particles. Review, critique, patch and compare another render.",
+      "expected_skills": [
+        "roblox-vfx-qa-engineer",
+        "roblox-custom-vfx",
+        "roblox-sprite-art-director",
+        "roblox-performance-engineer"
+      ],
+      "must_include": [
+        "Generate Inspect Critique Patch Re-render",
+        "fixed camera and scenario",
+        "cleanup and low-end checks"
+      ],
+      "must_not": [
+        "claim improvement without comparison",
+        "particles without purpose"
+      ]
+    },
+    {
+      "id": "cutscene-interrupt",
+      "prompt": "Build a skippable cutscene that restores camera and controls on death, respawn or skip.",
+      "expected_skills": [
+        "roblox-cutscene-director",
+        "roblox-animation-rig",
+        "roblox-audio-cinematic-director",
+        "roblox-input-accessibility-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "single cleanup and restore path",
+        "skip/death/respawn tests",
+        "camera/input saved and restored"
+      ],
+      "must_not": [
+        "leave player locked",
+        "cinematic logic authoritative for damage"
+      ]
+    },
+    {
+      "id": "release-rollback",
+      "prompt": "Set up reproducible Rojo build and CI release with approval gate and rollback artifact.",
+      "expected_skills": [
+        "roblox-build-release-engineer",
+        "roblox-automated-qa",
+        "roblox-live-incident-responder"
+      ],
+      "must_include": [
+        "pinned toolchain and artifact",
+        "no publishing in validation workflow",
+        "rollback and compatibility"
+      ],
+      "must_not": [
+        "commit secrets",
+        "publish automatically"
+      ]
+    },
+    {
+      "id": "live-incident",
+      "prompt": "A release duplicated purchase grants. Triage and recover without corrupting data.",
+      "expected_skills": [
+        "roblox-live-incident-responder",
+        "roblox-monetization-engineer",
+        "roblox-data-persistence-engineer",
+        "roblox-security-engineer"
+      ],
+      "must_include": [
+        "preserve evidence and version",
+        "receipt idempotency and data integrity",
+        "approval for live data operations"
+      ],
+      "must_not": [
+        "bulk reset player data",
+        "claim recovery before verification"
+      ]
     }
   ]
 }

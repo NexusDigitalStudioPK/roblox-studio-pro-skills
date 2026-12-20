@@ -64,3 +64,29 @@ Start with ../research/README.md, then consult ../research/ROBLOX-PLATFORM-KNOWL
 
 ## Output contract
 Deliver a scoped implementation or clearly identified blocker, plus paths, configuration, test evidence, operational risks and next safe action. Prefer reversible patches over broad redesign.
+
+## Character production playbook
+
+### Character brief and rig contract
+Define silhouette/readability at gameplay camera distance, role, emotion, palette, material language, animation needs, target rig (R6/R15/custom), scale range, accessory policy, collision needs and low-end target. Separate visual requirements from gameplay hitbox requirements; decorative geometry must not determine combat authority.
+
+### Build and integration
+1. Block out primary masses and silhouette before detail. Compare against team/enemy roles and the actual environment lighting.
+2. Confirm skeleton, joint orientation, attachment names, neutral pose and animation range with the receiving rig/animation owner before production detail.
+3. Keep source model and export separate. Record unit scale, axis, pivot, material/texture references, creator and permission evidence.
+4. Import one sample in Studio. Verify proportions, texture/material appearance, rig deformation, accessory attachments, animation clips and collision against the live character controller.
+5. For avatar-derived modifications, start from the current applied HumanoidDescription when appropriate; re-open appearance docs and test avatar rules. Apply through documented Humanoid methods, which can yield and may reflect experience Avatar Settings.
+6. Stress test extreme supported body scales/accessories, respawn, emotes/animations and camera distance. Check silhouette and clipping across supported devices.
+
+## Failure recovery
+- **Joint collapse or deformation:** inspect bone/joint naming, bind pose and weighted transitions; simplify/repair before adding more detail.
+- **Accessory floats or clips:** validate attachment names/transforms on the target rig, not just in the authoring viewport.
+- **Gameplay hit area changes with cosmetics:** decouple gameplay hitboxes from render mesh and test server-owned damage rules.
+- **Avatar application overwrites edits:** read the current applied description and Avatar Settings; preserve the intended appearance workflow.
+- **Beautiful close-up but unreadable in play:** reduce small detail and retest at real camera distance and lighting.
+
+## Acceptance tests
+- Target rig, scale range, attachment contract and animation owner are documented.
+- Studio import passes visual, deformation, attachment and collision checks on representative devices.
+- Cosmetic changes cannot change authoritative hit/reward behavior.
+- Asset provenance and modification rights are recorded; rollback source is retained.

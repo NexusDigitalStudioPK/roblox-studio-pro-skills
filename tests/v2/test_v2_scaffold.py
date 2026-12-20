@@ -108,7 +108,7 @@ class V2ScaffoldTests(unittest.TestCase):
             "roblox-player-communication-safety-engineer": ["TextChatService", "under 60 seconds", "GetNonChatStringForBroadcastAsync", "fail closed", "SetDirectChatRequester"],
             "roblox-ui-motion-designer": ["ReducedMotionEnabled", "CoreUISafeInsets", "single owner", "canonical target state", "ScreenInsets"],
             "roblox-sprite-art-director": ["FlipbookLayout", "OneShot", "FlipbookFramerate", "Lifetime", "exact multiples"],
-            "roblox-environment-lighting-artist": ["Atmosphere Density", "BloomEffect", "ColorCorrectionEffect", "graphics quality", "sightlines"],
+            "roblox-environment-lighting-artist": ["Atmosphere Density", "BloomEffect", "ColorCorrectionEffect", "graphics quality", "sightline"],
         }
         for skill, template in template_map.items():
             with self.subTest(skill=skill):

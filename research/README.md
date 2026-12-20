@@ -9,7 +9,8 @@ This library is the shared knowledge source for all skills in this repository. I
 4. [NPC AI and pathfinding](NPC-AI-AND-PATHFINDING.md) — pathfinding, modifiers, links, streaming, server authority and NPC scaling.
 5. [Procedural content generation](PROCEDURAL-CONTENT-GENERATION.md) — deterministic seeds, ProceduralModel, evaluation, diversity and controllability.
 6. [Vehicle physics and systems](ROBLOX-VEHICLE-PHYSICS.md) — assemblies, mechanical constraints, VehicleSeat limitations, network ownership and vehicle security.
-7. [Skill research matrix](SKILL-RESEARCH-MATRIX.md) — maps every specialist to its evidence sources and decisions.
+7. [Communication safety](ROBLOX-COMMUNICATION-SAFETY.md) — TextChatService classification, TextService filtering, player privacy and custom messaging UI constraints.
+8. [Skill research matrix](SKILL-RESEARCH-MATRIX.md) — maps every specialist to its evidence sources and decisions.
 
 ## How to use this research
 - **Official Roblox documentation** is authoritative for current Roblox APIs, platform features, policy and service behavior. Re-open the relevant page immediately before implementation.

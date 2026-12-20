@@ -64,3 +64,26 @@ Start with ../research/README.md, then consult ../research/ROBLOX-PLATFORM-KNOWL
 
 ## Output contract
 Deliver a scoped implementation or clearly identified blocker, plus paths, configuration, test evidence, operational risks and next safe action. Prefer reversible patches over broad redesign.
+
+## Cutscene lifecycle contract
+
+Model playback as **Idle → Preparing → Playing → Restoring → Complete/Cancelled**. Every exit path, including skip, death, reset, teleport, character removal, player leave, script error and round end, must converge on one cleanup function.
+
+Before playback, snapshot only properties the cutscene will own: CurrentCamera/CameraType/CameraSubject/CFrame/FOV, controls, UI state, audio and any character transforms. Claim camera/control ownership through the existing controller if present; do not compete with the default camera or another feature's render binding. Use named RunService render bindings and always unbind them.
+
+### Authoring and playback
+- Specify shot timing, camera target, actor pose/animation, cue timing, subtitle text and skip policy on a timeline.
+- Use animation markers/events for presentation sync; server gameplay state remains authoritative.
+- Make client-only cinematic presentation by default. For synchronized multiplayer story beats, define server start time, late-join behavior, cancellation and per-player skip semantics explicitly.
+- Keep input available for skip/continue and avoid uninterruptible camera locks. Make required story information recoverable after skip.
+- Yielding asset/character setup must be bounded and cancellation-aware. Do not leave a half-prepared camera if an asset fails.
+- Test on spawn, respawn, mobile, controller and reduced-motion settings. Avoid rapid camera motion and flashes.
+
+## Failure and restoration
+On any error, stop owned tracks/audio, disconnect signals, destroy only cutscene-owned temporary objects, unbind render callbacks, restore snapshots if the camera/character still exists, and return control to the normal player controller. Cleanup must be idempotent.
+
+## Acceptance tests
+- Normal completion and every cancellation path restore camera, controls, UI and audio to the correct current state.
+- Skip cannot grant gameplay progress or omit a required non-cinematic action.
+- Repeated start/stop does not leak connections, bindings, tracks or instances.
+- Late join/disconnect behavior is defined for synchronized scenes; unsupported sync claims are marked NOT RUN.

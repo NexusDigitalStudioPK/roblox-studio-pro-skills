@@ -139,7 +139,7 @@ def main():
         for error in errors:
             print("ERROR: " + error)
         return 1
-    print("Skill validation passed: exactly " + str(len(list(ROOT.glob("roblox-*/SKILL.md"))) + " unique skill folders, catalog, packs and templates.")
+    print("Skill validation passed: exactly " + str(len(list(ROOT.glob("roblox-*/SKILL.md")))) + " unique skill folders, catalog, packs and templates.")
     return 0
 
 if __name__ == "__main__":

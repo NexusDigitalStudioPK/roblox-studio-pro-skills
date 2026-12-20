@@ -75,13 +75,28 @@ Every upgrade must have a clear, noticeable effect and a meaningful trade-off. P
 
 Before adding or changing remotes, record the request schema and validation in `../templates/REMOTE-CONTRACT.md`. If a save field or profile shape changes, complete `../templates/DATA-SCHEMA-MIGRATION.md` first and reuse the existing profile library.
 
+## Shared transaction ownership
+
+Progression is the orchestrator for player goals and pacing, not a second owner of inventory, quests, persistence, purchases or currency.
+
+- Route quest definitions/progress/reset/claims to ../roblox-quest-systems-designer/SKILL.md.
+- Route item ownership, crafting, stack operations, drops and trades to ../roblox-inventory-systems-engineer/SKILL.md.
+- Route currency sources/sinks, inflation and repeatable economy simulation to ../roblox-economy-balancer/SKILL.md.
+- Route all permanent profile schema/save/lock/recovery work to ../roblox-data-persistence-engineer/SKILL.md.
+- Route developer-product/pass/subscription receipts and paid-random-item policy to ../roblox-monetization-engineer/SKILL.md.
+- Route cross-domain trust validation and replay/race testing to ../roblox-security-engineer/SKILL.md.
+
+Use one server-domain event contract and one existing player profile owner. Each progress event carries a stable server-generated EventId; processors deduplicate replay. Each reward claim/upgrade/craft grant has a stable OperationId and a durable outcome record. A retry after disconnect, lost response or uncertain save must resolve the existing operation instead of granting again.
+
+Do not assume separate profile, inventory and currency DataStore keys commit atomically. Use the existing transaction/journal service for cross-resource grants or split a compound reward into individually recoverable operations. If the project lacks a safe transaction boundary, do not ship a feature whose correctness depends on it.
+
 ## Phase 5 — Implement the server-authoritative pipeline
 
 Use the existing architecture and this conceptual event flow:
 
 Validated gameplay outcome → typed server domain event → prerequisite/progress evaluation → idempotent reward transaction → existing profile save queue → client presentation update → analytics event.
 
-Server owns currency, XP, quest completion, claims, unlocks, purchases, inventory ownership, and prestige. Clients only display progress and request actions. Validate type, size, permission, distance, timing, state, cooldown, ownership, and rate limits. Never trust client-supplied reward amounts or progression claims.
+Server owns currency, XP, quest completion, claims, unlocks, purchases, inventory ownership, and prestige. Domain specialists own their respective mutations; Progression Builder defines the player journey and coordinates them without duplicate reward handlers. Clients only display progress and request actions. Validate type, size, permission, distance, timing, state, cooldown, ownership, and rate limits. Never trust client-supplied reward amounts or progression claims.
 
 Do not yield inside a DataStore UpdateAsync transform. Follow the existing persistence library's locking and retry contract. Version schema changes and maintain backwards compatibility. Test retries, rejoin, concurrent claims, player leave, server shutdown, and save failure. Never test destructive migrations against production data.
 

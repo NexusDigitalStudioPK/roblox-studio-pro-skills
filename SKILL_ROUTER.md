@@ -1,6 +1,6 @@
 # Skill Router — Roblox Studio Pro (50-skill edition)
 
-Use roblox-pro-developer as the entry point for broad tasks. For focused work, load the core baseline plus the smallest sufficient specialist set. The canonical registry and packs are in configs/skill-catalog.json and configs/skill-packs.json.
+Use roblox-pro-developer as the entry point for broad tasks. For focused work, load the core baseline plus the smallest sufficient specialist set. Read research/README.md for the shared research foundation. The canonical registry and packs are in configs/skill-catalog.json and configs/skill-packs.json.
 
 ## Core baseline
 
@@ -116,8 +116,8 @@ Run python scripts/build_skill_subset.py --list-packs. Packs cover core implemen
 
 ## Routing rules
 
-- Every substantive edit: core baseline + primary specialist + QA. Builder inspects, writes, reads back, tests, repairs and reports.
-- Remotes, combat, rewards, purchases, inventory or player data: add Security; add Networking/Persistence when those boundaries change.
+- For every nontrivial implementation, load Automated QA alongside the core baseline and relevant specialist. Builder inspects, writes, reads back, tests, repairs and reports.
+- Remotes, combat, rewards, purchase flows, inventory, persistence or player data: add Security; add Networking/Persistence when those boundaries change. Multiplayer changes require explicit network and disconnect testing.
 - Many instances, meshes, particles, audio sources, loops or network calls: add Performance and compare before/after measures.
 - UI/input: add UX, input/accessibility and localization only where relevant.
 - Map/art changes: prototype first; add world, terrain, lighting, asset pipeline and QA by touched domain.

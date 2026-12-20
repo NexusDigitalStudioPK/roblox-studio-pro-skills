@@ -28,6 +28,25 @@ Default development budget is **$0 / 0 Robux**. Do not purchase assets, services
 9. Test with mocked/test products and disposable data. Never create real purchases or grant production value during a test.
 10. Measure only with actual authorized analytics and clearly defined cohorts.
 
+## Receipt concurrency, durability and recovery
+
+Developer-product receipt processing must be designed for re-entrancy and cross-server delivery, not just a duplicate callback in one server.
+
+- Use one server-side ProcessReceipt callback owner for developer products. Do not assign competing callbacks from multiple scripts; centralize a product-ID handler catalogue behind the single callback.
+- PurchaseId is the stable identifier for one receipt. Persist a durable processed/granted record for each PurchaseId so a retry after server restart, rejoin or an unresolved backend result does not grant twice.
+- Roblox documents that a ProcessReceipt callback for one purchase can run on two servers at the same time if the player joins a second server before the first callback returns. Use the existing session-lock/profile system or another reviewed atomic claim on the PurchaseId; a local Lua table is not a cross-server deduplication mechanism.
+- When the receipt player is not present, their authoritative profile cannot be acquired, the grant catalogue is unknown, or the grant cannot be durably completed, return the documented NotProcessedYet decision. Do not acknowledge a grant that has not committed.
+- Apply the entitlement/value and the PurchaseId grant record in one durable transaction where the existing profile architecture permits. Avoid split writes across two independent keys that can leave the value granted without the receipt marker or vice versa. If the architecture requires separate records, design a reviewed idempotent recovery protocol for the partial-commit cases.
+- If a save reports failure or an uncertain outcome, do not blindly grant again. Re-read the durable receipt state through the owning profile/transaction path; retry safely with the same PurchaseId.
+- Roblox states ProcessReceipt has no time-based retry schedule. NotProcessedYet is retried when the player rejoins any server in the experience or starts another developer-product purchase; do not assume it will retry after a short fixed interval.
+- Pending receipts for a player may be processed in non-deterministic order. Do not assume PurchaseId or product purchase callbacks arrive in chronological order. Grants should be independent and idempotent.
+- The callback can yield while the server is running; do not design an unbounded wait for a profile, external API or remote confirmation. Bound internal retries and fail without acknowledgement when a required dependency is unavailable.
+- Roblox notes that a successful PurchaseGranted return may still fail to be recorded by the backend, leaving the receipt unresolved. Durable PurchaseId deduplication is what makes a later redelivery safe.
+- Do not acknowledge unknown product IDs as granted; alert/record the configuration defect without exposing player data. Never grant from PromptProductPurchaseFinished.
+- Robux transfer receipt types, where used, have their own BindReceiptHandler API and TransferRequestId semantics. Do not conflate those with developer-product ProcessReceipt/PurchaseId handling; re-check current MarketplaceService docs before implementing transfers.
+
+For each receipt test, capture receipt ID, PlayerId/ProductId, durable state before/after, callback return, concurrent duplicate attempt and rejoin outcome. Use test fixtures and disposable data; never make real purchases to validate the handler.
+
 ## Paid random items and player-specific restrictions
 
 Treat a paid random item broadly: direct Robux, Robux-purchased currency, paid keys/tickets, paid rerolls, probability boosts, pity modifiers and paid bundles that end in a random outcome may fall under the policy.
@@ -54,7 +73,7 @@ Do not infer eligibility from age, country, appearance, display name or chat. Do
 
 ## Required tests
 
-Duplicate and replayed receipts; unknown ProductId; wrong PlayerId; player offline; profile not loaded; persistence failure; server crash/restart; duplicate pass ownership; entitlement after rejoin; unavailable price; policy query failure; restricted RNG user; trading restriction; pity/odds modifier updates; and a purchase that must not grant a client-requested amount.
+Duplicate and replayed receipts; same PurchaseId on two servers concurrently; out-of-order pending receipts; unknown ProductId; wrong PlayerId; player offline; profile locked/unavailable; persistence failure and uncertain write outcome; server crash/restart; NotProcessedYet redelivery after rejoin or another purchase; duplicate pass ownership; entitlement after rejoin; unavailable price; policy query failure; restricted RNG user; trading restriction; pity/odds modifier updates; and a purchase that must not grant a client-requested amount.
 
 ## Deliverable
 
@@ -64,11 +83,14 @@ Complete [`MONETIZATION-REVIEW.md`](../templates/MONETIZATION-REVIEW.md): produc
 
 - [Monetization overview](https://create.roblox.com/docs/production/monetization)
 - [Developer products and ProcessReceipt](https://create.roblox.com/docs/production/monetization/developer-products)
+- [MarketplaceService API: ProcessReceipt and BindReceiptHandler](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService)
 - [Passes](https://create.roblox.com/docs/production/monetization/passes)
 - [Paid random item policy](https://create.roblox.com/docs/production/monetization/paid-random-items)
 - [PolicyService API](https://create.roblox.com/docs/reference/engine/classes/PolicyService)
 
 ## Research and platform baseline
+
+The current [MarketplaceService reference](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService) documents ProcessReceipt re-entrancy across servers, no time-based retry schedule and possible unresolved recording even after PurchaseGranted. Treat PurchaseId as a durable deduplication key. If Robux transfers are supported, BindReceiptHandler and TransferRequestId are a separate receipt path from developer products. Read the latest API reference before implementation.
 
 Use [research library](../research/README.md) and [specialist research matrix](../research/SKILL-RESEARCH-MATRIX.md). Do not invent IDs, revenue/conversion lift or policy behavior. Re-check dynamic policy and commerce documentation at implementation time.
 

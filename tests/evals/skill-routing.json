@@ -536,6 +536,32 @@
         "assume VehicleSeat controls hinge-connected motors automatically",
         "claim multiplayer vehicle physics is verified from repository CI"
       ]
+    },
+    {
+      "id": "player-chat-safety",
+      "prompt": "Add a custom radio and private messaging panel for players, plus editable pet names and public signs. Make sure the messaging rules, filtering, permissions and privacy are safe.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-player-communication-safety-engineer",
+        "roblox-social-systems-engineer",
+        "roblox-security-engineer",
+        "roblox-cartoon-ui",
+        "roblox-localization-specialist",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "classify the radio and private messaging panel as chat when they enable back-and-forth communication in under 60 seconds",
+        "route player-to-player chat through TextChatService",
+        "filter non-chat public text server-side and use audience-appropriate TextFilterResult output",
+        "fail closed on filter or permission failure and enforce the public-text rate limit",
+        "test direct-chat eligibility, author identity, group membership, disconnect and cleanup"
+      ],
+      "must_not": [
+        "build a separate RemoteEvent chat transport",
+        "display raw unfiltered text after a filtering error",
+        "treat party membership as permission to direct message",
+        "claim a custom filter replaces platform chat safety"
+      ]
     }
   ]
 }

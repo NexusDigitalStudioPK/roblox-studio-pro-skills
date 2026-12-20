@@ -79,6 +79,9 @@ class V2ScaffoldTests(unittest.TestCase):
             "roblox-automated-qa": "QA-TEST-PLAN.md",
             "roblox-performance-engineer": "PERFORMANCE-BASELINE.md",
             "roblox-player-analytics": "ANALYTICS-METRIC-DICTIONARY.csv",
+            "roblox-inventory-systems-engineer": "INVENTORY-ITEM-SCHEMA.md",
+            "roblox-quest-systems-designer": "QUEST-STATE-MACHINE.md",
+            "roblox-progression-builder": "PROGRESSION-DESIGN.md",
             "roblox-monetization-engineer": "MONETIZATION-REVIEW.md",
             "roblox-world-architect": "WORLD-DESIGN-REVIEW.md",
             "roblox-liveops-manager": "LIVEOPS-RUNBOOK.md",
@@ -117,6 +120,9 @@ class V2ScaffoldTests(unittest.TestCase):
             "roblox-build-release-engineer": ["pull_request_target", "full-length commit SHA", "protected GitHub Environment", "artifact checksum", "Rojo", "untrusted PR"],
             "roblox-monetization-engineer": ["PurchaseId", "two servers at the same time", "NotProcessedYet", "non-deterministic order", "unresolved"],
             "roblox-player-analytics": ["funnelSessionId", "100 unique custom event names", "up to three custom fields", "minimum detectable effect", "14–60 days", "staged"],
+            "roblox-inventory-systems-engineer": ["server-generated OperationId", "durable transaction journal", "cross-player trade protocol", "conservation rule", "cannot be assumed atomic"],
+            "roblox-quest-systems-designer": ["stable EventId", "claim OperationId", "UTC period IDs", "durable transaction", "catalog migration"],
+            "roblox-progression-builder": ["Shared transaction ownership", "server-generated EventId", "stable OperationId", "duplicate reward handlers"],
         }
         for skill, template in template_map.items():
             with self.subTest(skill=skill):
@@ -141,6 +147,9 @@ class V2ScaffoldTests(unittest.TestCase):
             "WORLD-DESIGN-REVIEW.md",
             "LIVEOPS-RUNBOOK.md",
             "AUDIO-CINEMATIC-CUE-SHEET.csv",
+            "INVENTORY-ITEM-SCHEMA.md",
+            "QUEST-STATE-MACHINE.md",
+            "PROGRESSION-DESIGN.md",
             "NPC-AI-BEHAVIOR-SPEC.md",
             "PROCEDURAL-CONTENT-GENERATION-SPEC.md",
             "CAMERA-CONTROLLER-SPEC.md",

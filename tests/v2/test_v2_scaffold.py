@@ -91,6 +91,9 @@ class V2ScaffoldTests(unittest.TestCase):
             "roblox-ui-motion-designer": "UI-MOTION-SPEC.md",
             "roblox-sprite-art-director": "SPRITESHEET-TECH-SPEC.md",
             "roblox-environment-lighting-artist": "ENVIRONMENT-LIGHTING-BRIEF.md",
+            "roblox-sfx-designer": "SFX-MIX-PLAN.md",
+            "roblox-economy-balancer": "ECONOMY-SIMULATION-WORKSHEET.md",
+            "roblox-build-release-engineer": "BUILD-RELEASE-CHECKLIST.md",
         }
         required_phrases = {
             "roblox-security-engineer": ["server derives", "rate limit", "idempotent", "replay"],
@@ -109,6 +112,9 @@ class V2ScaffoldTests(unittest.TestCase):
             "roblox-ui-motion-designer": ["ReducedMotionEnabled", "CoreUISafeInsets", "single owner", "canonical target state", "ScreenInsets"],
             "roblox-sprite-art-director": ["FlipbookLayout", "OneShot", "FlipbookFramerate", "Lifetime", "exact multiples"],
             "roblox-environment-lighting-artist": ["Atmosphere Density", "BloomEffect", "ColorCorrectionEffect", "graphics quality", "sightline"],
+            "roblox-sfx-designer": ["AudioDeviceOutput.Player", "AudioEmitter", "AudioListener", "DistanceAttenuation", "asset privacy", "Wire"],
+            "roblox-economy-balancer": ["Net issuance", "Time-to-afford", "fixed random seed", "holdout", "sensitivity", "cohort", "purchased"],
+            "roblox-build-release-engineer": ["pull_request_target", "full-length commit SHA", "protected GitHub Environment", "artifact checksum", "Rojo", "untrusted PR"],
         }
         for skill, template in template_map.items():
             with self.subTest(skill=skill):
@@ -141,6 +147,9 @@ class V2ScaffoldTests(unittest.TestCase):
             "UI-MOTION-SPEC.md",
             "SPRITESHEET-TECH-SPEC.md",
             "ENVIRONMENT-LIGHTING-BRIEF.md",
+            "SFX-MIX-PLAN.md",
+            "ECONOMY-SIMULATION-WORKSHEET.md",
+            "BUILD-RELEASE-CHECKLIST.md",
         ]
         for name in names:
             with self.subTest(template=name):

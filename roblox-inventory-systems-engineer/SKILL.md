@@ -16,7 +16,56 @@ Owned items, metadata, equipment, stacks, crafting, loot, drops, storage or play
 Find authoritative schema, persistence adapter, item definitions, unique IDs, equip slots, UI cache, trading, purchases and duplication protections. Label facts VERIFIED, OBSERVED, OWNER-PROVIDED, RESEARCH, HYPOTHESIS or UNKNOWN. Read actual source and inspect the existing implementation before editing. Identify safe scope, state owner, dependencies, constraints and target environment.
 
 ## Domain architecture
+
 Separate immutable item definitions from per-player instances. Server owns identity, quantity, ownership and transfer; UI reflects confirmed state.
+
+## Transaction model, operation identity and conservation
+
+Treat every value-changing inventory action as a server-owned transaction: acquire, consume, split, merge, equip, unequip, craft, drop, claim, trade, refund or migrate.
+
+- Validate the current profile/session owner and generate a server-owned OperationId for each mutation. Bind repeated client requests to the same in-flight server operation where appropriate; never accept a client-chosen OperationId as proof of a completed action.
+- Define the operation's preconditions, inputs, outputs, cost, item ownership and allowed state transition before mutation. A successful request must have one terminal result; retries return the existing outcome rather than repeating the grant.
+- For a single-profile action, apply all related changes in one in-memory profile mutation and the existing profile save/transaction path. For example, crafting consumes all inputs and creates the output as one operation; a claim consumes/records the claim and grants its items in one transaction boundary.
+- Persist an operation/receipt marker with the resulting state so a retry after reconnect, server restart or uncertain save outcome can be deduplicated. Keep the existing Data Persistence Engineer's profile lock and write serialization; do not build a second profile store.
+- Define an inventory conservation rule for every operation: items in + created by an allowed source − consumed/destroyed − items in a valid sink = items out/owned. Splits and merges preserve total quantity; transfers preserve total value/instance identity; only explicitly authorized sources may mint new items.
+- For unique items, assign stable instance IDs and preserve provenance/metadata. For stacks, define stack compatibility (item definition, binding, attributes, durability, expiration, ownership restrictions) before merge. Never merge items merely because their display name matches.
+- Version item definitions and profile schema separately. A catalog rename or balance adjustment must not silently invalidate stored instances; unknown legacy fields should be preserved or migrated through an explicit compatibility path.
+- Avoid yielding while holding partially mutated in-memory state unless the existing profile/transaction framework explicitly supports that pattern. Do not put item grants, remote calls or external effects inside a DataStore UpdateAsync transform.
+
+## Trades, drops and cross-profile transactions
+
+A trade touches two player profiles, and a world drop crosses a profile/world persistence boundary. Do not pretend two independent DataStore writes are atomic.
+
+### Cross-player trade protocol
+
+Use an explicit durable coordinator/escrow journal if the current profile system cannot commit both players in one proven atomic boundary:
+
+1. Create a server-generated TradeId and persist the participants, offered item instance IDs/quantities, expected profile versions, expiry and state.
+2. Validate both players, permissions, trade settings, item ownership, tradability, capacity and item versions on the server.
+3. Reserve the offered items in each owner's inventory so they cannot be equipped, dropped, crafted, sold or offered elsewhere while the trade is pending.
+4. Record an immutable accepted trade snapshot and move to a commit-ready state only after both reservations are durable.
+5. Apply each recipient grant idempotently using the TradeId; remove the corresponding reservation/source item only as part of the same profile-owned mutation that records the applied grant.
+6. Mark the trade complete only after both sides are confirmed. Repeated callbacks/retries read the journal and continue from the last durable state, never replay a completed grant.
+7. On expiry, decline, disconnect or unrecoverable failure, run an explicit compensation/unreserve path. Do not delete the journal while an item is still reserved or ownership is uncertain.
+
+If the project lacks a safe transaction coordinator, disable trading rather than implementing two unsynchronized profile writes. Do not claim "atomic trade" unless the chosen storage design proves it.
+
+### World drop and pickup protocol
+
+- Give each drop a server-generated DropId, source OperationId, item-instance ID, quantity, owner/team permissions, creation time and expiry.
+- Commit the inventory reservation/removal and authoritative drop record through a recoverable protocol before making the item claimable.
+- A pickup request is intent only. Server checks distance, eligibility, expiry, item capacity, current owner/claim state and whether the DropId is already claimed.
+- Claim by atomically transitioning the drop from AVAILABLE to CLAIMED/CONSUMED with a unique claim operation, and then apply the inventory grant idempotently. If the world object and profile are stored separately, persist a transaction journal that resolves partial failure.
+- On server restart/rejoin, reconcile pending drops/claims from the durable journal. Never respawn an item whose ownership transfer may already have committed.
+- TTL/cleanup must not delete the only durable copy of a reserved item.
+
+## Crafting, stack and equipment rules
+
+- Define all ingredient quantities, output quantities, chance/roll inputs, recipe version, station/zone permission, cooldown and capacity before crafting.
+- Use a fixed server-derived craft OperationId and deterministic roll result so retrying a craft cannot reroll into a better outcome or consume ingredients twice.
+- Equip/unequip is a state transition that updates one canonical equipment slot map; derive stat effects from the authoritative equipped instances, not from UI attributes or client-supplied stats.
+- Splitting creates a new stable instance ID or a defined stack identity; merging validates metadata equality and records both consumed source stacks.
+- Do not trust client-supplied item IDs, asset IDs, rarity, quantities, price, durability, attributes or recipe output. Resolve all values from server-side definitions.
 
 ## Workflow
 1. Define item identity, stack rules, metadata, rarity, capacity, slots and schema.
@@ -25,11 +74,16 @@ Separate immutable item definitions from per-player instances. Server owns ident
 4. Validate capacity, ownership, prerequisites and destination before mutation.
 5. Recover from disconnect, crash, duplicate request and partial persistence failure.
 6. Test no-duplication, nonnegative quantities, ownership and transfer conservation.
+7. Inject failures between each durable step of a trade/drop/craft and verify the journal recovers to exactly one terminal outcome.
+8. Test simultaneous trades, claim races, stale profile versions, disconnect, server restart and a retry after an uncertain save result.
 
 ## Non-negotiable invariants
 - Never trust client inventory, price, rarity, quantity or ownership.
 - UI state cannot grant stats or entitlements.
-- Do not enable trading before atomic transfer and rollback tests pass.
+- Do not enable trading before the coordinator/escrow path, duplicate-delivery protection and compensation tests pass.
+- Cross-profile trade must not be described as atomic unless both sides truly share an atomic commit boundary; otherwise use a durable transaction journal or disable the feature.
+- Every value-changing operation has a server-owned idempotency key and a recovery path.
+- Drops and pickups cannot exist as a second untracked copy of an inventory item.
 - Follow the shared ../AGENT_EXECUTION_CONTRACT.md; its rules take precedence over examples.
 - Default to $0 and 0 Robux. Do not introduce paid or unknown-cost dependencies.
 - Preserve current place identity, player data, UI, remotes and working systems unless a scoped change requires otherwise.
@@ -59,6 +113,8 @@ Transitions validate server-side, ownership persists, conservation passes failur
 Use ../templates/INVENTORY-ITEM-SCHEMA.md when a task needs a formal artifact or handoff. Templates are optional aids, never a prerequisite or substitute for implementation.
 
 ## Research and platform baseline
+
+Use the shared [research library](../research/README.md) and [DataStore best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices). Reuse the existing profile/session-lock service and serialize writes per key. Roblox DataStore UpdateAsync helps resolve concurrent writes to one key; it does not create an atomic transaction across two player keys. Trades/drops therefore need a durable transaction journal or must remain disabled until the project has a safe coordinator.
 Start with ../research/README.md, then consult ../research/ROBLOX-PLATFORM-KNOWLEDGE.md and ../research/SKILL-RESEARCH-MATRIX.md. Re-open dynamic Creator Hub references before using APIs, limits or policies that may have changed. Apply general research as a game-specific hypothesis and define how to test it.
 
 ## Output contract

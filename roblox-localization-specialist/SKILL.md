@@ -16,7 +16,40 @@ Multiple target languages, localized store copy, text overflow or language-speci
 Inventory strings, concatenation, number/date/currency formats, fonts, player text and embedded text in assets. Label facts VERIFIED, OBSERVED, OWNER-PROVIDED, RESEARCH, HYPOTHESIS or UNKNOWN. Read actual source and inspect the existing implementation before editing. Identify safe scope, state owner, dependencies, constraints and target environment.
 
 ## Domain architecture
+
 Use stable keys and complete phrase-level translations. Design for expansion and RTL where supported; avoid grammar assembled from fragments.
+
+## LocalizationTable and translator lifecycle
+
+- Treat LocalizationTables as authored localization resources, not mutable runtime databases. The current API reference warns that changing table contents replicates the entire table to all players and that tables are not optimized for runtime modification.
+- Use unique stable keys for source phrases. Preserve context, speaker, UI surface, length constraints, placeholders and meaning; do not create duplicate keys for identical meanings without a context reason.
+- For manual or cloud translations, keep a deterministic fallback chain: approved target translation → source-language phrase. Do not display a half-formatted string when translation lookup fails.
+- For per-player dynamic translation, use the current asynchronous player translator API such as LocalizationService:GetTranslatorForPlayerAsync() inside pcall. Do not use deprecated GetTranslatorForPlayer() in new work.
+- Cache a translator per player/locale where appropriate; clear it on PlayerRemoving or locale/session changes. Do not repeatedly make yielding lookups during every UI render.
+- Use the translator's documented formatting API for parameterized phrases. Keep dynamic values as typed parameters; do not concatenate translated fragments into grammar that changes by language.
+- Distinguish RobloxLocaleId, SystemLocaleId and user-selected in-game language settings. Use the intended one and make any manual override explicit.
+- Re-open current Creator Hub API references before relying on specific translator methods or automatic-translation rollout behavior.
+
+## Automatic text capture and translation
+
+- Automatic Text Capture only collects supported text objects with AutoLocalize enabled. Current docs note that for TextBox, PlaceholderText is captured; Text is treated as user-provided text and is not captured.
+- Newly encountered strings may take time to appear in Translator Portal. Use the documented Studio text-capture workflow when a string needs immediate collection.
+- Automatic translation fills blank translation entries and does not overwrite existing manual translations. Preserve approved human translations and do not blank an entry to trigger machine translation unless that is the deliberate workflow.
+- Audit dynamic UI, player names, generated labels, rich text, images, subtitles, prompts and non-GUI text separately; automatic capture does not guarantee every player-visible string is captured.
+- Localize content at its source whenever possible. Text baked into a texture/image or audio asset requires a separate asset/localization workflow.
+
+## Locale QA matrix
+
+Test at least:
+- English/source language and every supported target language;
+- long expansion strings, short labels and button widths;
+- pluralization, gender/grammatical variants and placeholder order;
+- number, date, time, currency, percentage and unit formatting;
+- right-to-left rendering where supported, mixed direction digits and punctuation;
+- missing translation, translator lookup failure and fallback;
+- fonts/glyphs for every target script;
+- accessibility scale, touch safe areas and narrow screens;
+- purchase, safety, privacy and reporting copy with human review.
 
 ## Workflow
 1. Inventory strings with context, limits, speaker, placeholders and screenshots.
@@ -30,6 +63,8 @@ Use stable keys and complete phrase-level translations. Design for expansion and
 - Machine translation is not enough for legal, safety or purchase copy without human review.
 - Never truncate critical warnings or alter purchase terms.
 - Verify platform locale and font support.
+- Do not mutate LocalizationTable entries as a per-player runtime storage mechanism.
+- Preserve manual translations when enabling automatic translation; only blank entries are eligible for automated fill.
 - Follow the shared ../AGENT_EXECUTION_CONTRACT.md; its rules take precedence over examples.
 - Default to $0 and 0 Robux. Do not introduce paid or unknown-cost dependencies.
 - Preserve current place identity, player data, UI, remotes and working systems unless a scoped change requires otherwise.

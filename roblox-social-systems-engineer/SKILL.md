@@ -16,7 +16,33 @@ Parties, clans, guilds, squads, cooperative objectives, social rewards or invita
 Map group ownership, roles, permissions, invite flows, privacy controls, moderation and persistence. Label facts VERIFIED, OBSERVED, OWNER-PROVIDED, RESEARCH, HYPOTHESIS or UNKNOWN. Read actual source and inspect the existing implementation before editing. Identify safe scope, state owner, dependencies, constraints and target environment.
 
 ## Domain architecture
+
 Social features support opt-in collaboration. Server owns membership, consent and lifecycle transitions.
+
+## Membership and invitation state
+
+- Model each group with a stable group ID, owner/leader, role policy, membership version, status, capacity and current member set. Do not rely on replicated attributes alone as the source of truth.
+- Represent invitations as expiring records with inviter, target, group, role granted on acceptance, unique invitation ID, creation/expiry timestamps and terminal status. Keep the default role least-privileged.
+- Make accept/decline/revoke idempotent. A repeated accept must not create duplicate members or reward grants; stale/replayed invites must not revive a disbanded group.
+- Make concurrent capacity checks atomic with the membership claim. Two simultaneous accepts must not exceed the group cap.
+- Validate inviter authority, target privacy/eligibility, block/decline state, group capacity and invite expiry on the server at both creation and acceptance.
+- Leadership transfer must have explicit eligibility, confirmation, rollback and behavior if the leader disconnects. A leader role is not permission to bypass platform moderation or safety settings.
+- Keep group membership separate from matchmaking queue state and reserved-server access. Joining a party does not automatically grant direct-message eligibility or access to private channels.
+
+## Cross-server, persistence and privacy
+
+- Separate durable group data (if the game needs it) from ephemeral presence/queue/online-session data. Use the appropriate Roblox service and TTL semantics; do not treat MemoryStore as permanent.
+- Define how group membership is reconciled after teleport, rejoin, leader departure, server crash and membership update races.
+- Expose only the minimum member profile fields needed by each viewer. Public roster, member-only details, private invitation state and moderation metadata need distinct visibility rules.
+- Avoid public disclosure of whether a user blocked another user or is eligible for direct chat. Return a generic safe failure where revealing that reason would leak privacy.
+- Keep invite telemetry aggregated or pseudonymous; do not store private conversation content as a side effect of group membership.
+
+## Communication and text boundary
+
+- This skill owns groups and invitations, not a custom chat transport.
+- Load ../roblox-player-communication-safety-engineer/SKILL.md for any player-to-player messages, direct/team/group chat, radios, phones, admin messages, player-authored signs or other visible UGC text.
+- Group/party membership is not proof that users are permitted to direct-message each other. TextChatService permission and channel rules remain authoritative for messaging.
+- Do not create a custom filtered chat RemoteEvent or a private messaging bypass to support parties/guilds.
 
 ## Workflow
 1. Define group types, roles, permissions, size limits, transfer and disband behavior.
@@ -28,6 +54,8 @@ Social features support opt-in collaboration. Server owns membership, consent an
 
 ## Non-negotiable invariants
 - Never expose private data or bypass platform safety controls.
+- Group membership, invite acceptance and role changes are server-authoritative, idempotent and versioned.
+- Group membership never overrides TextChatService privacy or direct-message eligibility.
 - Client claims do not prove membership or authority.
 - Avoid forced sharing or punitive decline mechanics.
 - Follow the shared ../AGENT_EXECUTION_CONTRACT.md; its rules take precedence over examples.

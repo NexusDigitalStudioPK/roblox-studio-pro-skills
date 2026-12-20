@@ -33,7 +33,7 @@ A single repository for an AI-assisted Roblox development team. It combines 55 f
 | `roblox-world-architect` | [Open skill](roblox-world-architect/SKILL.md) | Maps, routes, arenas, landmarks and spatial onboarding |
 | `roblox-cartoon-ui` | [Open skill](roblox-cartoon-ui/SKILL.md) | HUD, shops, inventory, menus, quests and responsive UI |
 | `roblox-game-polish` | [Open skill](roblox-game-polish/SKILL.md) | Whole-game feel, presentation and player quality |
-| Environment Quality Audit (legacy ID: `roblox-quality-fiver`) | [Open skill](roblox-quality-fiver/SKILL.md) | Environment audit, lighting, materials and map polish |
+| `roblox-quality-fiver` | [Open skill](roblox-quality-fiver/SKILL.md) | Environment Quality Audit: lighting, materials and map polish |
 | `roblox-detailed-modeling` | [Open skill](roblox-detailed-modeling/SKILL.md) | Props, weapons, buildings, vehicles, pets and meshes |
 | `roblox-blender-creature` | [Open skill](roblox-blender-creature/SKILL.md) | Optional local creature/pet modeling pipeline |
 | `roblox-animation-rig` | [Open skill](roblox-animation-rig/SKILL.md) | Rigs, animation, retargeting and cutscenes |

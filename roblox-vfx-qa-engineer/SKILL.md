@@ -63,3 +63,31 @@ Start with ../research/README.md, then consult ../research/ROBLOX-PLATFORM-KNOWL
 
 ## Output contract
 Deliver a scoped implementation or clearly identified blocker, plus paths, configuration, test evidence, operational risks and next safe action. Prefer reversible patches over broad redesign.
+
+## Practical implementation playbook
+
+### Establish a repeatable visual test
+Record the effect trigger and gameplay message, target (and camera distance), device, graphics quality, camera pose, lighting, animation phase and exact capture time. Capture baseline and candidate with identical conditions. If an effect is randomized, record the seed or use a fixed test configuration where the implementation supports it.
+
+Score separately: silhouette/readability, anticipation, active impact, recovery, team/color contrast, occlusion, lifetime/cleanup and frame/render cost. State pass criteria before patching; examples include “hit direction is distinguishable at normal combat camera distance” or “reduced-motion mode removes camera shake.” Do not claim a universal particle budget.
+
+### Closed-loop patch procedure
+1. Reproduce one visible defect and identify its owner: authored texture, emitter, attachment, lighting, animation timing, camera or gameplay signal.
+2. Change one high-impact variable at a time. Keep a short note of previous/current property values and why the change addresses the defect.
+3. Re-render the same scenario and compare side by side. Check the actual Roblox particle properties and emitter parenting rather than judging only a still image.
+4. Validate lifetime bounds, Debris/task cleanup, connection disconnection, duplicate-trigger handling and cancellation on death/respawn.
+5. Repeat on the target low-end device/graphics tier and with reduced-motion/accessibility settings. Test a combat scene with overlapping effects to catch masking and overdraw.
+6. If the effect communicates hit, damage or reward state, confirm the server-owned gameplay event is authoritative; the effect itself must not make that decision.
+
+## Failure recovery
+- **Unreadable flash:** reduce peak brightness/coverage or separate layers in time; preserve the core gameplay cue.
+- **Effect hides target/UI:** narrow screen-space occupancy and duration, then test mobile safe areas and multiple targets.
+- **Particles persist after owner leaves:** centralize cleanup and cancel tasks/connections on lifecycle end.
+- **Performance spikes:** isolate emitters/lights/trails, compare profiler evidence at the same workload, then reduce the measured source.
+- **Patch looks better only in a still:** repeat with motion, normal camera and the full gameplay sequence; reject if timing or counterplay becomes less readable.
+
+## Acceptance tests
+- Baseline and candidate use the same reproducible scenario and include a brief written comparison.
+- The effect communicates its intended event at target viewing distance without concealing critical state.
+- Death, respawn, cancel and repeated trigger paths leave no stale effect instances or connections.
+- Reduced-motion and low-end checks are recorded; untested device claims are marked NOT RUN.

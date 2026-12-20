@@ -61,7 +61,7 @@ The repository contains exactly 53 skill manifests. The canonical source of trut
 - `configs/skill-packs.json` — 23 ready-made bundles and the core baseline.
 - `scripts/build_skill_subset.py` — creates filtered, self-contained bundles and optional ZIPs.
 
-Use the minimum useful context, not all 50 skills at once:
+Use the minimum useful context, not all 53 skills at once:
 1. Start every task with this Pro Developer orchestrator.
 2. For an actual Studio implementation, add `roblox-game-builder/SKILL.md`.
 3. For every nontrivial implementation, add `roblox-automated-qa/SKILL.md`.

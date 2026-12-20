@@ -436,6 +436,80 @@
         "bulk reset player data",
         "claim recovery before verification"
       ]
+    },
+    {
+      "id": "npc-ai-pathfinding",
+      "prompt": "Add patrol, investigate and chase behavior to existing enemy NPCs, including safe recovery when paths are blocked and target players respawn.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-npc-ai-engineer",
+        "roblox-gameplay-systems",
+        "roblox-combat-systems-engineer",
+        "roblox-networking-engineer",
+        "roblox-security-engineer",
+        "roblox-performance-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "separate perception, decision, navigation and presentation",
+        "replan only for a blockage ahead or meaningful route failure",
+        "server owns consequential NPC decisions and damage",
+        "test target loss, respawn, blocked route and representative NPC population"
+      ],
+      "must_not": [
+        "compute a new path every frame",
+        "let client select authoritative target or damage",
+        "claim live Studio results from repository tests"
+      ]
+    },
+    {
+      "id": "procedural-dungeon-generation",
+      "prompt": "Build a seed-reproducible modular dungeon generator with connected rooms, reachable objectives, encounter spacing and a safe fallback layout.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-procedural-content-engineer",
+        "roblox-level-design-specialist",
+        "roblox-world-architect",
+        "roblox-asset-pipeline-engineer",
+        "roblox-performance-engineer",
+        "roblox-security-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "record seed, generator version and parameters",
+        "validate connectivity, spawn and objective reachability before decoration",
+        "evaluate quality, diversity and controllability separately",
+        "preserve authored content and include a known-valid fallback"
+      ],
+      "must_not": [
+        "unbounded retries or object creation",
+        "clear the existing map as a regeneration shortcut",
+        "claim a procedural result is fun from a generator score alone"
+      ]
+    },
+    {
+      "id": "custom-gameplay-camera",
+      "prompt": "Add a responsive third-person shoulder camera with wall occlusion, gamepad/touch controls, reduced shake and reliable restoration after death and cutscenes.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-camera-systems-engineer",
+        "roblox-input-accessibility-engineer",
+        "roblox-cartoon-ui",
+        "roblox-cutscene-director",
+        "roblox-performance-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect all existing camera writers and preserve default controls outside the custom mode",
+        "one explicit camera owner with cleanup and restore paths",
+        "test wall obstruction, device switching, death, respawn, menus and cutscenes",
+        "camera is local presentation and never proof of a valid server hit"
+      ],
+      "must_not": [
+        "create a second competing camera controller without inspection",
+        "leave the camera Scriptable or input locked after exit",
+        "trust camera CFrame for server-side combat validation"
+      ]
     }
   ]
 }

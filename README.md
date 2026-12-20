@@ -14,7 +14,6 @@ A single repository for an AI-assisted Roblox development team. It combines 50 f
 
 | Skill ID | Manifest | Focus |
 |---|---|---|
-|---|---|
 | `roblox-pro-developer` | [Open skill](roblox-pro-developer/SKILL.md) | Whole-project orchestration and specialist routing |
 | `roblox-game-builder` | [Open skill](roblox-game-builder/SKILL.md) | Inspect, edit, verify, playtest and save the actual Studio place |
 | `roblox-ai-game-development` | [Open skill](roblox-ai-game-development/SKILL.md) | Milestone-driven development from idea to tested release |

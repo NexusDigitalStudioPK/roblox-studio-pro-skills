@@ -63,3 +63,34 @@ Start with ../research/README.md, then consult ../research/ROBLOX-PLATFORM-KNOWL
 
 ## Output contract
 Deliver a scoped implementation or clearly identified blocker, plus paths, configuration, test evidence, operational risks and next safe action. Prefer reversible patches over broad redesign.
+
+## Practical experiment protocol
+
+### Pre-registration
+Before exposure, record the player problem, mechanism, hypothesis, eligibility, randomization unit, control/variant, config keys, start/end dates, one primary metric, denominator, analysis window, guardrails, exclusions and stop conditions. Use the smallest intervention that distinguishes the hypothesis. Avoid simultaneous changes that contaminate attribution.
+
+Check event definitions and assignment with test users before launch. Confirm that every eligible player gets a stable assignment and that treatment is not chosen by client claims. Define minimum detectable effect and whether projected eligible traffic can detect it. If not, prefer qualitative evidence or report an underpowered directional result.
+
+Roblox Experience Experiments support in-experience config variants, with duration and enrollment constraints; re-check current docs before setup: https://create.roblox.com/docs/production/experiments. Analytics event availability and limits also need current verification: https://create.roblox.com/docs/production/analytics/event-types
+
+### Run and analysis
+1. Verify correct place/config and test variant behavior in Studio before any live rollout.
+2. Start only after telemetry is present and assignment is stable; record rollout/version changes.
+3. Monitor predefined harm and safety guardrails. Stop for meaningful harm, broken assignment or sample-ratio mismatch rather than waiting to complete.
+4. Do not repeatedly peek and stop on a favorable fluctuation. Use the platform's planned duration and decision process.
+5. Report enrolled and analyzed counts, event completeness, effect estimate/uncertainty, guardrails, segments, missingness and concurrent events.
+6. Separate intention-to-treat from participant-only rates. State the denominator; participant-only estimates can hide players who never engaged.
+7. Record null or negative findings and retain the control when evidence is inconclusive.
+
+## Failure recovery
+- **Sample-ratio mismatch:** stop interpretation and follow the platform procedure to diagnose/restart; do not choose a winner.
+- **Missing events:** verify server-side successful-operation logging and schema before interpreting the result.
+- **Config was fetched too early:** audit enrollment call timing; evaluate only players enrolled for the intended key.
+- **Not enough sample:** do not extend or pool cohorts opportunistically without a prespecified reason; record limits.
+- **Safety regression:** stop the harmful variant promptly even if the primary metric improves.
+
+## Acceptance tests
+- A test record exists before rollout with one primary metric, explicit denominator, MDE/sample feasibility, guardrails and stop conditions.
+- Control and treatment behavior are reproducible in Studio; assignment is stable and server-resolved.
+- Sample-ratio mismatch, missing analytics and harm paths have documented responses.
+- The final decision includes uncertainty and does not claim causality from an invalid or underpowered experiment.

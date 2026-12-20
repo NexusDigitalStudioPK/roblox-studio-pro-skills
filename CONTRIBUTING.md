@@ -19,6 +19,12 @@ Thanks for helping improve this skill pack. Contributions should make the agent 
 - Add the skill to SKILL_ROUTER.md and README.md exactly once.
 - Add routing/format tests where useful.
 
+Start a new manifest with the scaffold command:
+```bash
+python scripts/scaffold_skill.py --name roblox-example-specialist --title "Example Specialist" --description "Use for example-specific Roblox tasks."
+```
+The command refuses invalid names and existing folders. It creates only the starter manifest; it does not bypass the new-skill admission gate or auto-register unfinished work. Complete the specialist, research and tests, then update the catalog, a focused pack and the full-team pack, router, README and research matrix. Run `python scripts/validate_skills.py` and the test suite before submitting.
+
 ## Code and content checks
 Run locally:
 ```bash

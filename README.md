@@ -9,6 +9,8 @@ A single repository for an AI-assisted Roblox development team. It combines 55 f
 - Ready-made subset: python scripts/build_skill_subset.py --list-packs then --pack <id>.
 - Operating rules: AGENTS.md, AGENT_EXECUTION_CONTRACT.md and SKILL_ROUTER.md.
 - Research: research/README.md.
+- Compatibility and tested boundaries: [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
+- Reproducible sample task: [docs/DEMO-SESSION.md](docs/DEMO-SESSION.md).
 
 ## Skills included
 

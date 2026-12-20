@@ -114,3 +114,12 @@ A screen is done only when its data source and server-owned actions are identifi
 
 Current platform references: [ScreenGui safe areas](https://create.roblox.com/docs/reference/engine/classes/ScreenGui), [adaptive design](https://create.roblox.com/docs/production/publishing/adaptive-design), [console guidelines](https://create.roblox.com/docs/production/publishing/console-guidelines), [preferred text size](https://create.roblox.com/docs/reference/engine/classes/GuiService), [Studio testing modes and VR](https://create.roblox.com/docs/studio/testing-modes), [localization](https://create.roblox.com/docs/production/localization).
 
+
+
+## Required task contract and example
+
+Inputs: target screen and interaction, input devices, minimum viewport/text scaling, supported locales/RTL needs, safe-area constraints and current navigation ownership. Deliver layout states, focus/input behavior, text keys, empty/loading/error states, and a device/localization test matrix. Definition of done covers safe areas, text scaling, keyboard/mouse, touch and gamepad; console/VR are tested only when available and otherwise marked NOT RUN.
+
+**Example prompt:** “Make the inventory panel fit phone safe areas and large text without changing its data behavior.”
+
+Expected result: inspect the actual UI and event flow, make a bounded layout change, verify listed viewport/input states in an available simulator or Studio session, and report the exact states not tested. A screenshot/mock alone is not runtime verification.

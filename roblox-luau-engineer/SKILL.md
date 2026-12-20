@@ -85,3 +85,8 @@ Capture behavior before editing, make the smallest compatible change, run format
 - Invalid payloads cannot reach state mutation; repeated requests are idempotent or deliberately rejected.
 - Connections/tasks are cleaned up on owner teardown and repeated initialization does not duplicate listeners.
 - Formatter, lint and type-check results are attached to the exact changed revision; live behavior is labeled NOT RUN when Studio was unavailable.
+
+
+## Toolchain and unit-test boundary
+
+Use the target project's existing package and toolchain manifests as the source of truth. This repository's CI pins Rojo, StyLua, Selene and Luau CLI, but does not configure Wally, Rokit or luau-lsp. Do not introduce package/toolchain files by assumption. See [the compatibility matrix](../docs/COMPATIBILITY.md) for exactly what this repository checks. Keep deterministic business logic testable outside Roblox services; no TestEZ/Jest-Lua runner is installed in this pack.

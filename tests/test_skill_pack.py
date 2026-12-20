@@ -54,6 +54,7 @@ class SkillPackTests(unittest.TestCase):
             "templates/NPC-AI-BEHAVIOR-SPEC.md",
             "templates/PROCEDURAL-CONTENT-GENERATION-SPEC.md",
             "templates/CAMERA-CONTROLLER-SPEC.md",
+            "templates/VEHICLE-SYSTEM-DESIGN.md",
             "docs/SKILL-QUALITY-AND-RESEARCH-STANDARD.md",
             "roblox-game-polish/SKILL.md",
             "roblox-growth-intelligence-agent/SKILL.md",

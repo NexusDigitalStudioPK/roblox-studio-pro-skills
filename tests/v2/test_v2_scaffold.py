@@ -83,6 +83,10 @@ class V2ScaffoldTests(unittest.TestCase):
             "roblox-world-architect": "WORLD-DESIGN-REVIEW.md",
             "roblox-liveops-manager": "LIVEOPS-RUNBOOK.md",
             "roblox-audio-cinematic-director": "AUDIO-CINEMATIC-CUE-SHEET.csv",
+            "roblox-npc-ai-engineer": "NPC-AI-BEHAVIOR-SPEC.md",
+            "roblox-procedural-content-engineer": "PROCEDURAL-CONTENT-GENERATION-SPEC.md",
+            "roblox-camera-systems-engineer": "CAMERA-CONTROLLER-SPEC.md",
+            "roblox-vehicle-systems-engineer": "VEHICLE-SYSTEM-DESIGN.md",
         }
         required_phrases = {
             "roblox-security-engineer": ["server derives", "rate limit", "idempotent", "replay"],
@@ -93,6 +97,10 @@ class V2ScaffoldTests(unittest.TestCase):
             "roblox-world-architect": ["block out", "spawn", "sightline", "streaming"],
             "roblox-liveops-manager": ["Unix timestamps", "idempotent", "rejoin", "rollback"],
             "roblox-audio-cinematic-director": ["AudioPlayer", "AudioEmitter", "Wire", "SoundGroup"],
+            "roblox-npc-ai-engineer": ["PathfindingService", "Path.Blocked", "server-owned", "streaming", "blocked waypoint"],
+            "roblox-procedural-content-engineer": ["seed", "fallback", "quality", "diversity", "controllability", "targetContainer"],
+            "roblox-camera-systems-engineer": ["CurrentCamera", "Scriptable", "PreferredInput", "restore", "reduced-motion"],
+            "roblox-vehicle-systems-engineer": ["VehicleSeat", "SteerFloat", "network ownership", "server", "HingeConstraint"],
         }
         for skill, template in template_map.items():
             with self.subTest(skill=skill):
@@ -117,6 +125,10 @@ class V2ScaffoldTests(unittest.TestCase):
             "WORLD-DESIGN-REVIEW.md",
             "LIVEOPS-RUNBOOK.md",
             "AUDIO-CINEMATIC-CUE-SHEET.csv",
+            "NPC-AI-BEHAVIOR-SPEC.md",
+            "PROCEDURAL-CONTENT-GENERATION-SPEC.md",
+            "CAMERA-CONTROLLER-SPEC.md",
+            "VEHICLE-SYSTEM-DESIGN.md",
         ]
         for name in names:
             with self.subTest(template=name):

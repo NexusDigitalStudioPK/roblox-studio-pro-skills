@@ -95,3 +95,12 @@ Start with ../research/README.md, then consult ../research/ROBLOX-PLATFORM-KNOWL
 
 ## Output contract
 Deliver a scoped implementation or clearly identified blocker, plus paths, configuration, test evidence, operational risks and next safe action. Prefer reversible patches over broad redesign.
+
+
+## Required task contract and example
+
+Inputs: current profile/DataStore adapter, schema/version, session ownership strategy, shutdown behavior, data sensitivity, test namespace and rollback constraints. Deliver schema and migration plan, write ordering, retry bounds, unknown-outcome recovery, concurrency behavior, disposable fixture tests and recovery procedure. Definition of done requires old/new schema fixtures, interrupted migration, duplicate save/grant and competing-session cases. Production data must never be reset for testing.
+
+**Example prompt:** “Add a schema migration for an optional cosmetic inventory field. Preserve old profiles and test on disposable fixtures only.”
+
+Expected result: inspect the active schema and persistence owner, define a backward-safe transform and version marker, add tests in the existing runner (or mark them NOT RUN), and specify recovery if the outcome is unknown. Do not report a mock as proof of Roblox DataStore behavior.

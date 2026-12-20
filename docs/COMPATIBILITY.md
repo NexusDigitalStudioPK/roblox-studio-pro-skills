@@ -50,16 +50,37 @@ The repository has **no Luau unit-test runner configured today**. The current Lu
 
 ## Installing a skill subset into an agent
 
-1. From the repository root, list available packs and build the smallest suitable subset:
-   `python scripts/build_skill_subset.py --list-packs`
-   `python scripts/build_skill_subset.py --pack <pack-id> --output dist/<pack-id>`
-2. Inspect the generated folder and its included `SKILL.md` files. Keep the relative skill-folder structure intact.
-3. Copy the generated skill folders into the skills directory configured by the selected agent client, or register that generated directory using the client's supported skills setting.
-4. Restart or refresh the client if its skill loader requires it, then ask it to list/read one included skill and confirm the trigger works.
-5. For live Roblox work, separately connect Studio MCP and verify the actual discovered tools. Loading Markdown does not connect Studio.
+Build only the skills needed for the task:
 
-This is a portable Agent Skills-style folder layout, but this repository does not publish a client-version compatibility suite. Client-specific installation paths and discovery behavior can change; use the selected client's current official instructions instead of assuming a path. BloxBot-specific setup is documented in [BLOXBOT-INTEGRATION.md](BLOXBOT-INTEGRATION.md).
+```bash
+python scripts/build_skill_subset.py --pack combat-and-abilities --output dist/combat-and-abilities
+```
 
+Keep each skill as a folder containing its `SKILL.md`; preserve any relative `assets/`, `references/` and `scripts/` directories. Copy the generated skill folders into a supported project-level skills directory:
+
+| Client | Project directory | Local check |
+|---|---|---|
+| Codex | `.agents/skills/` | Start a new session and ask it to invoke one included skill |
+| Cursor | `.agents/skills/` or `.cursor/skills/` | Open Customize → Skills or invoke the skill in Agent chat |
+| Claude Code | `.claude/skills/` | Start Claude Code in the repository and check the `/` skill menu |
+
+For a direct local one-line installation with GitHub CLI, use the generated subset as the source and select the client/scope:
+`gh skill install ./dist/combat-and-abilities <skill-name> --from-local --agent codex --scope project`
+Check `gh skill install --help` first; availability and argument support depend on the installed CLI version. This repository has no tagged release yet, so the install flow here is based on the local generated bundle.
+
+Project folder copy examples:
+
+```bash
+mkdir -p .agents/skills
+cp -R dist/combat-and-abilities/roblox-* .agents/skills/
+```
+
+```powershell
+New-Item -ItemType Directory -Force .agents/skills | Out-Null
+Get-ChildItem dist/combat-and-abilities -Directory | Copy-Item -Destination .agents/skills -Recurse -Force
+```
+
+For Claude Code, replace `.agents/skills` with `.claude/skills`. For Cursor, either supported project skills root above may be used. Reopen/refresh the client if it does not discover the files, then verify one skill is visible and activates for a matching prompt. This documents format and paths; it is not a client runtime compatibility test. Loading skill files never connects Roblox Studio.
 ## Troubleshooting
 
 | Symptom | Check | Safe next step |
@@ -71,3 +92,11 @@ This is a portable Agent Skills-style folder layout, but this repository does no
 | Save failed or save result is unclear | Re-read the target state and inspect Studio/tool output for an explicit result | Do not claim saved; retry only after understanding whether the prior write partially applied |
 | User asked for a publish | Confirm the place/version, destination and explicit approval; distinguish local save from publish | Prepare and verify the artifact first; publish only through an authorized tool after approval |
 | Luau tests are missing | Check whether the project has pinned Luau CLI/TestEZ/Jest-Lua dependencies and a runnable test command | Mark unit execution NOT RUN; do not treat static checks or demo build as unit/runtime tests |
+
+
+### Official agent documentation
+
+- [Codex and Claude Code skill installation paths](https://developers.openai.com/api/reference/cli#use-the-cli-from-a-coding-agent)
+- [Claude Code skill folders and discovery](https://code.claude.com/docs/en/skills)
+- [Cursor Agent Skills directories and discovery](https://cursor.com/docs/context/skills)
+- [Agent Skills structure and authoring](https://developers.openai.com/api/docs/guides/tools-skills)

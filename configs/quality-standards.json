@@ -183,6 +183,24 @@
     "roblox-environment-lighting-artist": [
       "## Lighting and post-processing ownership",
       "## Lighting review matrix"
+    ],
+    "roblox-sfx-designer": [
+      "## Audio object graph and audience ownership",
+      "## Mix, concurrency and masking budget",
+      "## Audio asset rights and readiness",
+      "## Spatial and perceptual QA matrix"
+    ],
+    "roblox-economy-balancer": [
+      "## Economy model and invariants",
+      "## Reproducible simulation protocol",
+      "## Economy pressure and exploit analysis",
+      "## Controlled tuning and rollout"
+    ],
+    "roblox-build-release-engineer": [
+      "## Source of truth and Rojo boundaries",
+      "## GitHub Actions security and supply-chain controls",
+      "## CI, protected environments and publishing boundary",
+      "## Artifact identity, promotion and rollback"
     ]
   }
 }

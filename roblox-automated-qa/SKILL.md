@@ -76,3 +76,16 @@ Use [research library](../research/README.md) and [specialist research matrix](.
 ## Execution contract
 
 Before Studio mutation, read `../AGENT_EXECUTION_CONTRACT.md`. Inspect the target, use actual available tools, make scoped changes, read back, test, save and report. Repository-only work must not be described as a live-game test.
+
+
+## Luau unit testing boundary
+
+First separate deterministic rules from engine services: keep validation, state transitions, pricing and other pure logic in modules that accept time, randomness and service adapters as dependencies. Test those modules with the runner already selected by the project.
+
+This repository currently pins Luau CLI, StyLua, Selene and Rojo for static checks/building, but it does **not** configure TestEZ, Jest-Lua or another Luau unit-test runner. Do not report type-checking, linting, a Rojo build or Python tests as Luau unit tests. If no Luau runner exists, add the proposed cases and mark execution NOT RUN. If the project adopts a runner, pin its version and dependencies, document the exact command, and keep tests for Roblox engine behavior in an appropriate Studio/plugin integration layer.
+
+## Example prompt and expected evidence
+
+**Prompt:** “Review the server-side reward validation module. Add deterministic tests for negative amounts, duplicate operation IDs and valid grants. Do not connect to production data or change reward behavior.”
+
+**Expected output:** identify the module and its current contract; propose cases and fixtures; implement tests only in the project's existing runner (otherwise provide a test plan and mark execution NOT RUN); show the exact command and captured result if run; separately list any Studio integration checks as BLOCKED/NOT RUN. Never infer a passing live test from pure-module results.

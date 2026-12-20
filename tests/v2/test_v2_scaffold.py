@@ -88,6 +88,9 @@ class V2ScaffoldTests(unittest.TestCase):
             "roblox-camera-systems-engineer": "CAMERA-CONTROLLER-SPEC.md",
             "roblox-vehicle-systems-engineer": "VEHICLE-SYSTEM-DESIGN.md",
             "roblox-player-communication-safety-engineer": "PLAYER-COMMUNICATION-SAFETY-REVIEW.md",
+            "roblox-ui-motion-designer": "UI-MOTION-SPEC.md",
+            "roblox-sprite-art-director": "SPRITESHEET-TECH-SPEC.md",
+            "roblox-environment-lighting-artist": "ENVIRONMENT-LIGHTING-BRIEF.md",
         }
         required_phrases = {
             "roblox-security-engineer": ["server derives", "rate limit", "idempotent", "replay"],
@@ -103,6 +106,9 @@ class V2ScaffoldTests(unittest.TestCase):
             "roblox-camera-systems-engineer": ["CurrentCamera", "Scriptable", "PreferredInput", "restore", "reduced-motion"],
             "roblox-vehicle-systems-engineer": ["VehicleSeat", "SteerFloat", "network ownership", "server", "HingeConstraint"],
             "roblox-player-communication-safety-engineer": ["TextChatService", "under 60 seconds", "GetNonChatStringForBroadcastAsync", "fail closed", "SetDirectChatRequester"],
+            "roblox-ui-motion-designer": ["ReducedMotionEnabled", "CoreUISafeInsets", "single owner", "canonical target state", "ScreenInsets"],
+            "roblox-sprite-art-director": ["FlipbookLayout", "OneShot", "FlipbookFramerate", "Lifetime", "exact multiples"],
+            "roblox-environment-lighting-artist": ["Atmosphere Density", "BloomEffect", "ColorCorrectionEffect", "graphics quality", "sightlines"],
         }
         for skill, template in template_map.items():
             with self.subTest(skill=skill):
@@ -132,6 +138,9 @@ class V2ScaffoldTests(unittest.TestCase):
             "CAMERA-CONTROLLER-SPEC.md",
             "VEHICLE-SYSTEM-DESIGN.md",
             "PLAYER-COMMUNICATION-SAFETY-REVIEW.md",
+            "UI-MOTION-SPEC.md",
+            "SPRITESHEET-TECH-SPEC.md",
+            "ENVIRONMENT-LIGHTING-BRIEF.md",
         ]
         for name in names:
             with self.subTest(template=name):

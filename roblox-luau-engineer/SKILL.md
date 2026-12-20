@@ -63,3 +63,25 @@ Start with ../research/README.md, then consult ../research/ROBLOX-PLATFORM-KNOWL
 
 ## Output contract
 Deliver a scoped implementation or clearly identified blocker, plus paths, configuration, test evidence, operational risks and next safe action. Prefer reversible patches over broad redesign.
+
+## Engineering workflow
+
+### Boundaries and module contract
+Before editing, map callers, state ownership, initialization order, service/client context and existing public API. Define a module contract: inputs, outputs, side effects, lifecycle owner, failure result and thread/yield behavior. Keep pure domain logic separate from Roblox Instances where possible. A ModuleScript is shared code, not a security boundary; server-only validation remains on the server.
+
+### Type and runtime discipline
+- Use strict mode for new standalone modules when project/tool support permits. Add domain types and narrow optional values at boundaries rather than spreading `any`.
+- Treat RemoteEvent, attributes, saved data, tags and external asset metadata as untrusted; validate type, range, shape and authority before domain functions.
+- Use explicit state transitions and idempotent operations for concurrent requests. Avoid yielding inside critical state mutation and DataStore transform callbacks.
+- Give every connection, task, temporary Instance and render-step binding an owner and a cleanup path. Make Init/Start/Destroy behavior explicit and safe under repeated calls.
+- Prefer bounded work and event-driven updates. Measure before adding caches, per-frame loops or generalized frameworks.
+- Keep require paths and dependency direction acyclic. Inject dependencies only when it materially improves testability; do not make tiny modules into a framework.
+
+### Change loop
+Capture behavior before editing, make the smallest compatible change, run formatter/linter/type checks, inspect call sites, and test error/respawn/repeated-call paths. Avoid widening a public API without a migration plan. Record which checks are static and which were run in Studio.
+
+## Acceptance tests
+- Public API has typed inputs/outputs and documented ownership/side effects.
+- Invalid payloads cannot reach state mutation; repeated requests are idempotent or deliberately rejected.
+- Connections/tasks are cleaned up on owner teardown and repeated initialization does not duplicate listeners.
+- Formatter, lint and type-check results are attached to the exact changed revision; live behavior is labeled NOT RUN when Studio was unavailable.

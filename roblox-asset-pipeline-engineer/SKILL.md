@@ -63,3 +63,35 @@ Start with ../research/README.md, then consult ../research/ROBLOX-PLATFORM-KNOWL
 
 ## Output contract
 Deliver a scoped implementation or clearly identified blocker, plus paths, configuration, test evidence, operational risks and next safe action. Prefer reversible patches over broad redesign.
+
+## Practical implementation playbook
+
+### Asset intake record
+For each source, record a stable internal ID, source file hash, creator/rights evidence, intended use, source units/axis, export version, target place, import date and reviewer. Keep the original source immutable; put normalized exports in a separate versioned folder. Reject assets whose provenance or license is unknown.
+
+### Preflight and import
+1. Check file existence, supported format, duplicate IDs/names, texture references, empty geometry and unreasonable dimensions before opening Studio.
+2. Normalize units and origin in the authoring tool, but preserve a documented transform so scale changes are reversible.
+3. Choose collision fidelity by gameplay need: simple collision for ordinary props, more detailed collision only when movement/gameplay requires it. Check pivots and attachment points with a known-size reference.
+4. Import one representative asset first. Compare Studio hierarchy, materials, texture appearance, collision, animation/rig behavior and client memory/render cost against the source.
+5. Batch only after the sample passes. Record import settings and asset IDs as output evidence; never invent successful IDs.
+6. Reimport a changed asset into a test copy or isolated container, compare the resulting hierarchy, and preserve a rollback path before replacing a live reference.
+
+### Budgeting and provenance
+Use measured device and scene budgets supplied by the project. Track mesh/texture/material counts and memory/render observations per asset family; do not impose a universal triangle or texture budget without a target-device reason. Validate that third-party assets permit the planned modification, redistribution and publication. Roblox texture specs and import rules change, so re-open the official docs before relying on format, resolution or mesh limits: https://create.roblox.com/docs/art/modeling/texture-specifications
+
+## Failure recovery
+
+| Symptom | Likely cause | Safe response |
+|---|---|---|
+| Asset appears at wrong size/origin | unit or pivot mismatch | restore prior transform, compare to scale reference, document conversion |
+| Texture missing or wrong | broken path, unsupported channel or import setting | verify source references and importer output; do not substitute an unlicensed texture |
+| Collision blocks movement | render mesh used as collision | switch to tested simpler collision geometry and playtest routes |
+| Duplicate/incorrect asset ID | registry drift or copied reference | stop replacement, inspect exact asset metadata and re-link only after identity is confirmed |
+| Reimport changes a live model unexpectedly | hierarchy/material/rig drift | revert to prior version and compare exported/imported structures before retry |
+
+## Acceptance tests
+- Every shipped asset has recorded provenance, intended use, source hash/version and verified rights status.
+- A sample import matches the approved scale, pivot, material and collision behavior in Studio.
+- Missing-file, broken-texture, duplicate-ID and wrong-scale cases are detected before bulk import.
+- Reimport can be rolled back, and device-cost claims include the device/place/version and measurement source.

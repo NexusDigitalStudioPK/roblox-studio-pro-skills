@@ -199,3 +199,26 @@ Engineering rule: implement receipt ownership/idempotency in Monetization and Se
 - [Workflow artifacts](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts) and [artifact attestations](https://docs.github.com/en/actions/concepts/security/artifact-attestations) — store, share and verify the provenance of build/test outputs.
 
 Engineering rule: PR workflows run without publishing credentials. Production publishing uses a protected environment, approved operator, target allowlist and the exact reviewed artifact. A green CI result, tag or upload is not publishing approval.
+
+
+## Developer-product receipt concurrency and durable grant semantics
+
+- [Developer Products](https://create.roblox.com/docs/production/monetization/developer-products) — use ProcessReceipt for server-side developer-product grants; PromptProductPurchaseFinished is not a proof of purchase.
+- [MarketplaceService API](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService) — ProcessReceipt includes PurchaseId, PlayerId, ProductId, PlaceIdWherePurchased and CurrencySpent. The callback may run on two different servers concurrently for the same purchase, pending receipts can be delivered in non-deterministic order, and Roblox can fail to record a PurchaseGranted result, leaving a receipt unresolved.
+- The current API says ProcessReceipt has no time-based retry schedule; NotProcessedYet is retried when the player rejoins any server in the experience or makes another developer-product purchase. Do not design around an assumed minute-based retry.
+- A developer-product ProcessReceipt callback can be assigned by only one server-side script. Centralize the handler and delegate by validated ProductId.
+- MarketplaceService now also exposes BindReceiptHandler for other receipt types, such as Robux transfer sender/receiver receipts. Do not conflate their TransferRequestId/ReceiptDecision semantics with developer-product PurchaseId/ProcessReceipt.
+
+Engineering rule: persist PurchaseId deduplication with the durable grant state under the existing player-profile/transaction owner. Handle two-server concurrency, offline player, profile unavailable, out-of-order pending receipts and uncertain write outcomes. Never acknowledge an award before it is durably committed.
+
+## Analytics event schemas and experiment controls
+
+- [Custom events](https://create.roblox.com/docs/production/analytics/custom-events) — custom events are server-only in published experiences, daily aggregated (charts may take up to 24 hours), with a maximum of 100 custom event names. Use custom fields to compare event variants rather than multiplying event names.
+- [Event types and limitations](https://create.roblox.com/docs/production/analytics/event-types) — documented global AnalyticsService request-rate limit is 120 + (20 × CCU) per minute; economy, funnel and custom events permit three custom fields; economy, funnel and custom event limits vary by resource/event/funnel category. Re-open this table before defining the schema.
+- [Custom fields](https://create.roblox.com/docs/production/analytics/custom-fields) — custom fields are string values with a maximum of three supported field keys and a documented 8,000 unique value-combinations limit.
+- [Funnel events](https://create.roblox.com/docs/production/analytics/funnel-events) — up to ten funnels and 100 steps per funnel; recurring funnels may use funnelSessionId to distinguish separate attempts. Analytics retains only the ten most recent unique funnelSessionId values per user per funnel.
+- [Economy events](https://create.roblox.com/docs/production/analytics/economy-events) — log true source/sink outcomes from the server, after the transaction succeeds, using the documented flow and transaction types.
+- [Experiments](https://create.roblox.com/docs/production/experiments) — in-experience experiments use configs, have a documented 14–60 day duration, at most two variants plus one control, and respect a rollout percentage. Metrics update on their documented cadence; check minimum detectable effect before launch.
+- [Experience configs](https://create.roblox.com/docs/production/configs) — ConfigService:GetConfigAsync() retrieves global configuration, while GetConfigForPlayerAsync() retrieves conditional per-player config. New config changes are staged for Studio team testing before publication to live players; publishing can be immediate or gradual.
+
+Engineering rule: define metric denominator/cohort/window before reading the chart, use low-cardinality event names and custom fields, and log only completed server-validated outcomes. A before/after observation does not establish causality. Treat sample size, MDE, rollout and observation window as part of the experiment design.

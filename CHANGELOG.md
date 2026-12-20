@@ -9,6 +9,8 @@ All notable skill-pack changes are recorded here. Game changes belong here only 
 - Expanded asset import/provenance, VFX comparison, onboarding funnels, discovery creative tests, retention experiment validity and server-authoritative combat playbooks.
 - Added section-level quality gates and current Creator Hub source links for the six strengthened specialists.
 - Expanded incident response, character production, typed Luau architecture, cutscene cleanup, level blockouts and cross-device accessibility, with enforced section gates and source links.
+- Added a tested/unverified compatibility matrix, a non-claiming sample session, Open Cloud secret/publish guardrails, and adaptive UI plus animation handoff checklists.
+- Corrected stale skill counts/edition headers; confirmed the README has one gameplay-systems table row. Kept the root license reserved because the imported archive's redistribution rights remain unverified.
 
 ### Added
 - Central orchestrator, router, planner and evidence-based decision engine.

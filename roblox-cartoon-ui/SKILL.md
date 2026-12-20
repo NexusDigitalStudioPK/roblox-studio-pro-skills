@@ -97,3 +97,20 @@ For multi-window interfaces, use one owner/controller for registration, opening,
 - Never clear or replace an entire ScreenGui to implement a window stack.
 
 See `../templates/UI-WINDOW-SYSTEM-SPEC.md` for the state model and test matrix.
+
+## Adaptive UI verification checklist
+
+For every screen, record supported aspect ratios/orientations, safe-area behavior, preferred input, text-size setting, localization expansion, console focus path and VR status. Do not claim a device or mode is supported based only on a desktop screenshot.
+
+- **Safe areas:** use the current `ScreenGui.ScreenInsets` behavior for important/interactive content. Use `None` only for content intentionally allowed behind cutouts/core UI (typically backgrounds). Test Roblox top bar, mobile camera notches and console TV-safe areas.
+- **Text sizing:** observe the player's preferred text-size setting. Avoid relying on `TextScaled` alone because the property does not respond to PreferredTextSize. Use wrapping/AutomaticSize and sensible constraints; verify long source and translated copy without clipping.
+- **Localization and RTL:** route all UI through stable keys and the localization pipeline. Test long-string expansion, placeholder order, mixed-direction digits/punctuation, right-to-left reading order, mirrored navigation where appropriate, and a missing-translation fallback. Keep player-entered text in the communications/filtering flow rather than treating it as static copy.
+- **Console:** test 10-foot readability, TV-safe areas, sequential navigation, visible selection, short paths to frequent actions, and Back/Close behavior. Ensure every essential control is reachable without a mouse.
+- **VR:** if the experience supports VR, test comfortable distance/scale, controller targeting, focus/input and motion comfort in a real headset session. If headset access is unavailable, mark VR as NOT RUN and do not infer support from desktop layout.
+- **Mixed input:** test transitions among touch, keyboard/mouse and gamepad without duplicate actions or lost focus.
+
+### UI definition of done
+A screen is done only when its data source and server-owned actions are identified; loading/empty/error/disabled/success states exist; keyboard, touch and gamepad paths work where supported; safe-area/text-size/localization checks pass; console/VR status is explicit; and read-back plus target-device evidence is recorded. Add screenshots for meaningful before/after changes only when captured from the actual target environment and labeled with device/build.
+
+Current platform references: [ScreenGui safe areas](https://create.roblox.com/docs/reference/engine/classes/ScreenGui), [adaptive design](https://create.roblox.com/docs/production/publishing/adaptive-design), [console guidelines](https://create.roblox.com/docs/production/publishing/console-guidelines), [preferred text size](https://create.roblox.com/docs/reference/engine/classes/GuiService), [Studio testing modes and VR](https://create.roblox.com/docs/studio/testing-modes), [localization](https://create.roblox.com/docs/production/localization).
+

@@ -94,3 +94,14 @@ Use the repository's central [research library](../research/README.md) and [skil
 - DataStore best practices: https://create.roblox.com/docs/cloud-services/data-stores/best-practices
 
 Apply only what fits the inspected project. Separate verified facts, observations, research findings, hypotheses and unknowns. Never invent APIs, asset IDs, analytics, performance wins or test outcomes. CI is not proof of in-Studio correctness.
+
+
+## Required task contract
+
+Before implementation, capture: target place/version, requested player outcome, existing state owner and remote path, relevant persistence/economy dependencies, available Studio operations, and explicit constraints. Return a scoped change plan, affected files/instances, tests and unchanged areas. Definition of done: server/client authority is clear, success and denial states are observable, repeated/concurrent requests do not duplicate rewards or state changes, and each unrun Studio check is marked NOT RUN. Failure cases must include invalid payload, stale state, disconnect/respawn and duplicate request where applicable.
+
+### Example prompt and expected result
+
+**Prompt:** “Add a short capture cooldown to the existing territory feature if repeat capture is currently possible. Keep ownership and rewards server-side. Do not change territory rules.”
+
+**Expected result:** inspect current code first; report a no-op if it is already safe; otherwise identify the smallest server-owned change, deterministic tests for normal/repeat/malformed/concurrent requests, actual command/output, and separate Studio multiplayer checks. Do not invent a successful live playtest.

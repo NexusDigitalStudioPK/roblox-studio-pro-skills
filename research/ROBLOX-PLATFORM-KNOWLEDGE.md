@@ -172,3 +172,30 @@ Engineering rule: the texture pixel dimensions must be exact multiples of the se
 - [ColorCorrectionEffect](https://create.roblox.com/docs/reference/engine/classes/ColorCorrectionEffect) — Brightness, Contrast, Saturation and TintColor affect the rendered world.
 
 Engineering rule: atmosphere affects navigational sightlines, while post-processing appearance can vary by rendering quality. Test the worst visibility route, interactive silhouettes and low/high graphics settings, not only a single editor screenshot.
+
+
+## Audio object graphs and asset privacy
+
+- [Audio objects](https://create.roblox.com/docs/audio/objects) — AudioPlayer produces streams, AudioEmitter emits into 3D space, AudioListener receives spatial streams, AudioDeviceOutput plays to a hardware device, and Wire carries the stream. Roblox discourages legacy Sound/SoundGroup/SoundEffect for new work where Audio objects are suitable.
+- [Audio assets](https://create.roblox.com/docs/audio/assets) — uploaded audio must be rights-cleared, meet import requirements and pass moderation. Audio privacy controls which experiences can access private asset IDs.
+- [AudioEmitter](https://create.roblox.com/docs/reference/engine/classes/AudioEmitter) — emits from its parent location; an Attachment, Camera or PVInstance parent is required for a valid spatial source. DistanceAttenuation/AngleAttenuation define how the source is heard.
+- [AudioListener](https://create.roblox.com/docs/reference/engine/classes/AudioListener) — listens from its parent transform; wire its output to the device output. Reuse the existing SoundService listener configuration where possible.
+- [AudioDeviceOutput](https://create.roblox.com/docs/reference/engine/classes/AudioDeviceOutput) — Player is an optional intended listener. If unspecified, wired streams are heard by everyone; define audience deliberately.
+
+Engineering rule: validate the complete producer → emitter/listener → output graph and each Wire endpoint. Asset ID alone does not prove rights/access. An unset AudioDeviceOutput.Player is not a private-output guarantee.
+
+## Economy and receipt behavior
+
+- [Developer Products](https://create.roblox.com/docs/production/monetization/developer-products) — ProcessReceipt is the required server-side developer-product receipt processing path; PromptProductPurchaseFinished is not proof of a successful purchase.
+- [MarketplaceService.ProcessReceipt](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService) — receipt fields include PurchaseId, PlayerId, ProductId, PlaceIdWherePurchased and CurrencySpent. The callback may run on two servers for the same purchase concurrently, pending receipts can be called again after rejoin or a later purchase, and multiple purchases may be processed in non-deterministic order.
+
+Engineering rule: implement receipt ownership/idempotency in Monetization and Security skills with persistent PurchaseId handling. Economy Balancer models the resulting flow; it must not invent purchase metrics or make reward grants.
+
+## Rojo and release pipeline boundaries
+
+- [Rojo](https://create.roblox.com/docs/projects/rojo) — file-system-first source sync/build tool; Roblox Creator Hub describes it as a community tool, not Roblox-maintained. Most teams can use partial management: Git owns code, while Studio/Team Create/packages retain assets and content not managed by Rojo.
+- [Fully managed Rojo](https://create.roblox.com/docs/projects/rojo/fully-managed) — a complete source-controlled place needs deliberate asset merging and a staged CI publishing pipeline. Its example separates PR build/test from dev deployment, release tags and approved production publishing.
+- [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use) — use least-privilege GITHUB_TOKEN permissions, protect secrets and pin external action dependencies to immutable full-length SHAs or a supported workflow dependency lockfile.
+- [Workflow artifacts](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts) and [artifact attestations](https://docs.github.com/en/actions/concepts/security/artifact-attestations) — store, share and verify the provenance of build/test outputs.
+
+Engineering rule: PR workflows run without publishing credentials. Production publishing uses a protected environment, approved operator, target allowlist and the exact reviewed artifact. A green CI result, tag or upload is not publishing approval.

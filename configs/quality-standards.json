@@ -238,23 +238,24 @@
       "## Acceptance tests"
     ],
     "roblox-onboarding-designer": [
-      "## Practical implementation playbook",
+      "## Practical first-session playbook",
       "## Failure recovery",
       "## Acceptance tests"
     ],
     "roblox-discovery-packaging-specialist": [
-      "## Practical implementation playbook",
+      "## Practical creative workflow",
       "## Failure recovery",
       "## Acceptance tests"
     ],
     "roblox-retention-experiment-designer": [
-      "## Practical implementation playbook",
+      "## Practical experiment protocol",
       "## Failure recovery",
       "## Acceptance tests"
     ],
     "roblox-combat-systems-engineer": [
-      "## Practical implementation playbook",
-      "## Failure recovery",
+      "## Practical attack contract",
+      "## Latency, fairness and lifecycle",
+      "## Failure and exploit test matrix",
       "## Acceptance tests"
     ]
   }

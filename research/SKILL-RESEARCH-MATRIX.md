@@ -37,3 +37,15 @@ Every specialist skill in this repository uses the central research library and 
 5. Avoid broad claims from small samples or unrelated genres.
 6. Report source, date, limitation and test evidence.
 7. Never claim a live-game result from repository-only tests.
+
+## Physics, procedural world and presentation evidence
+
+| Specialist | Additional evidence | Application boundary |
+|---|---|---|
+| roblox-networking-engineer | [Roblox physics](https://create.roblox.com/docs/physics), [network ownership](https://create.roblox.com/docs/physics/network-ownership), [security implications](https://create.roblox.com/docs/scripting/security/network-ownership), [Jolt source](https://github.com/jrouwe/JoltPhysics) | Use Roblox physics APIs in runtime; treat client simulation ownership as a trust boundary; Jolt is external C++ tooling, not a Luau drop-in. |
+| roblox-terrain-builder | [Terrain API and 4-stud voxels](https://create.roblox.com/docs/parts/terrain), [procedural content survey](https://doi.org/10.1109/TCIAIG.2011.2148116) | Constrain generation and evaluate traversal, visibility, fairness and actual device performance. |
+| roblox-detailed-modeling | [3D Importer](https://create.roblox.com/docs/studio/importer), [Blender pipeline](https://create.roblox.com/docs/art/blender), [collision fidelity](https://create.roblox.com/docs/workspace/collisions) | Preview imported meshes; choose collision representations from gameplay need and measured cost. |
+| roblox-cartoon-ui | [ScreenGui display order](https://create.roblox.com/docs/reference/engine/classes/ScreenGui), [GuiObject ZIndex](https://create.roblox.com/docs/reference/engine/classes/GuiObject), [UI layout](https://create.roblox.com/docs/ui) | Manage windows, focus and modal state without replacing existing screens. |
+| roblox-sfx-designer | [2026 PLOS ONE systematic review](https://doi.org/10.1371/journal.pone.0361519) | Audio may support positive affect; the review did not quantitatively establish engagement/retention uplift. |
+
+See [PHYSICS-TERRAIN-3D-WORLD.md](PHYSICS-TERRAIN-3D-WORLD.md) for consolidated sources and limitations.

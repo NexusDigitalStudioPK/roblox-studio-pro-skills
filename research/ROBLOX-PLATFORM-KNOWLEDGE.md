@@ -1,6 +1,6 @@
 # Roblox Platform Knowledge — Official Sources
 
-**Snapshot date: 2026-12-19.** Official Creator Hub documentation is authoritative for current Roblox APIs and policies. Open the linked page again before implementing a changing feature; code snippets and notes in this repository are not a substitute for current reference documentation.
+**Snapshot date: 2026-12-20.** Official Creator Hub documentation is authoritative for current Roblox APIs and policies. Open the linked page again before implementing a changing feature; code snippets and notes in this repository are not a substitute for current reference documentation.
 
 ## Studio and AI-agent integration
 - [Roblox Studio MCP setup and tool reference](https://create.roblox.com/docs/studio/mcp) — Studio runs a local MCP server and exposes operations to inspect the DataModel, read/edit scripts, run Luau and playtest. Discover actual connected tool schemas in the agent session; availability and client configuration matter.
@@ -56,6 +56,21 @@ Current Creator Hub event constraints: custom events and economy events are sent
 - [PolicyService](https://create.roblox.com/docs/reference/engine/classes/PolicyService) — per-player policies based on location, age group and platform; retrieve and respect applicable flags rather than guessing eligibility.
 
 Paid-random-item odds must show every possible final outcome before purchase and sum to 100% under the current policy's precision/rounding rules. Update the displayed odds when unique outcomes, pity progress or paid probability modifiers change. The policy also specifies IsPaidItemTradingAllowed for trading restrictions. PolicyService:GetPolicyInfoForPlayerAsync is asynchronous and must be protected with pcall; the API reference shows a LocalPlayer client example and states clients cannot query non-local players. Query in a supported context for the target player, cache appropriately, never trust a client-supplied policy flag to authorize a server grant/trade, and handle lookup errors safely for the regulated interaction. Do not use IsEligibleToPurchaseCommerceProduct as a universal permission flag for all game passes/developer products. Never grant purchases from a client-only completion callback. Process receipts idempotently, verify real product IDs and prices, handle retries/disconnects. Live product/price changes require explicit owner approval.
+
+## Physics, collision and 3D world pipeline
+
+- [Physics overview](https://create.roblox.com/docs/physics) — Roblox's rigid-body physics engine, assemblies, attachments, constraints, collision filtering, adaptive timestepping and sleep system.
+- [Mover constraints](https://create.roblox.com/docs/physics/mover-constraints) and [mechanical constraints](https://create.roblox.com/docs/physics/mechanical-constraints) — supported force/torque and joint mechanisms.
+- [Network ownership](https://create.roblox.com/docs/physics/network-ownership) and [network-ownership security](https://create.roblox.com/docs/scripting/security/network-ownership) — client-owned physics improves responsiveness but grants simulation authority and creates exploit risk.
+- [Terrain](https://create.roblox.com/docs/parts/terrain) — Terrain Editor, voxel regions and scripting methods. Terrain voxels are documented as 4×4×4 studs.
+- [3D Importer](https://create.roblox.com/docs/studio/importer), [meshes](https://create.roblox.com/docs/parts/meshes), [Blender workflow](https://create.roblox.com/docs/art/blender) and [collision fidelity](https://create.roblox.com/docs/workspace/collisions) — supported mesh import, PBR/rigging, render fidelity and collision trade-offs.
+- [Instance streaming](https://create.roblox.com/docs/workspace/streaming) and [MicroProfiler](https://create.roblox.com/docs/performance-optimization/microprofiler) — evaluate large worlds on target devices and real replication conditions.
+
+Engineering rule: use Roblox-native assemblies, attachments, constraints, Terrain and MeshParts for experience runtime. Profile real device and server behavior before changing simulation settings. Client network ownership is not proof that client-reported contact, position or damage is trustworthy; validate high-value outcomes on the server.
+
+Jolt compatibility boundary: the official [Jolt Physics repository](https://github.com/jrouwe/JoltPhysics) describes a C++17 rigid-body library intended to be compiled into native applications. Roblox Creator documentation describes the supported in-experience physics surface through Roblox engine APIs and Luau. No supported drop-in Jolt runtime integration is documented here. Do not invent `JoltService`, require C++ headers from Luau, or claim Jolt replaces Roblox physics. Use Jolt only for separately built offline/native prototypes or tooling when that separate build pipeline is explicitly available; port only the design results into a Roblox-native implementation and retest there.
+
+Procedural-world research is indexed in [PHYSICS-TERRAIN-3D-WORLD.md](PHYSICS-TERRAIN-3D-WORLD.md).
 
 ## Source maintenance
 - API/class/member/property names and restrictions can change.

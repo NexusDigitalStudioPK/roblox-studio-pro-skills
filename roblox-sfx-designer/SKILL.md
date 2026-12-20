@@ -58,6 +58,10 @@ Cue purpose/rights documented; overlap mix is clear; controls work; cleanup and 
 ## Required template
 Use ../templates/SFX-MIX-PLAN.md when a task needs a formal artifact or handoff. Templates are optional aids, never a prerequisite or substitute for implementation.
 
+## Research evidence and interpretation
+
+The 2026 systematic review by Heikkilä, Danso and Luck (PLOS ONE, DOI 10.1371/journal.pone.0361519) found that game audio was associated with more positively valenced player experience than silence across a small evidence base. The authors note that engagement effects were not quantitatively tested and that evidence remains preliminary. Apply this as support for testing clear, purposeful audio feedback—not as proof of Roblox retention, session-length or discovery gains. See `../research/GAME-DESIGN-RESEARCH.md` for the summary and limitations.
+
 ## Research and platform baseline
 Start with ../research/README.md, then consult ../research/ROBLOX-PLATFORM-KNOWLEDGE.md and ../research/SKILL-RESEARCH-MATRIX.md. Re-open dynamic Creator Hub references before using APIs, limits or policies that may have changed. Apply general research as a game-specific hypothesis and define how to test it.
 

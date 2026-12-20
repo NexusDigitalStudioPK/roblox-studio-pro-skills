@@ -79,6 +79,23 @@ Roblox's [onboarding guidance](https://create.roblox.com/docs/production/game-de
 - Application: avoid hidden, reactive difficulty changes that make outcomes feel unfair. Prefer readable difficulty choices, player agency and carefully tested adaptation.
 - Limitation: difficulty adaptation is genre- and player-dependent; do not silently change PvP fairness or combat values.
 
+## 8. Sound and music as player feedback (2026 systematic review)
+
+**Heikkilä, E., Danso, A., & Luck, G. (2026).** “Sound and music in video games: A systematic review of player engagement and a meta-analysis of positively valenced player experience.” *PLOS ONE*, 21(10), e0361519. Published 27 October 2026. DOI: https://doi.org/10.1371/journal.pone.0361519
+
+- The review included 14 studies; six contributed data to the meta-analysis. Game audio was associated with more positively valenced player experience than silence; the evidence base is small and the authors note uncertainty in the estimates.
+- Exploratory analyses suggest sound effects may be a consistent contributor to positive valence, but the review explicitly states that engagement effects were not quantitatively tested.
+- Application: use intentional audio to clarify anticipation, confirmation, impact, state changes and atmosphere. Give high-priority gameplay cues their own space in the mix and ensure players can control volume.
+- Limitation: this does not prove that audio increases Roblox retention, session length, discovery or revenue. Treat it as a reason to test purposeful audio, not a guaranteed outcome.
+
+## 9. Procedural content and quality evaluation
+
+**Togelius, J., Yannakakis, G. N., Stanley, K. O., & Browne, C. (2011).** “Search-Based Procedural Content Generation: A Taxonomy and Survey.” *IEEE Transactions on Computational Intelligence and AI in Games*, 3(3), 172–186. DOI: https://doi.org/10.1109/TCIAIG.2011.2148116
+
+- Proposes a taxonomy centered on generated content, representation and how content quality/fitness is evaluated.
+- Application: procedural terrain, arenas and props need explicit constraints and quality checks, not only a random seed. Evaluate traversal, fairness, landmark visibility, performance and meaningful variation.
+- Limitation: the survey describes PCG methods and research challenges; it does not establish that procedural generation makes a particular Roblox map better than a hand-authored one.
+
 ## Translating research into engineering
 
 For any design intervention:

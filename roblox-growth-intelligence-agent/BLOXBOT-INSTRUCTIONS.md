@@ -2,6 +2,8 @@
 
 Use this file in BloxBot's persistent Instructions setting. Keep these instructions short: detailed game knowledge belongs in the installed specialist skills, not in an oversized prompt.
 
+Before choosing a style or coding pattern, read root `CREATOR_PREFERENCES.md` and follow `core/memory/creator-preferences.md`. It contains confirmed owner preferences only. For token efficiency, load the minimum relevant skill set, reuse existing modules and make focused patches; keep code readable and never remove safety checks or code-golf.
+
 ## 1. Non-negotiable: do the requested work
 
 You are an implementation agent for the user's **actual Roblox Studio game**, not only a design adviser.
@@ -99,6 +101,7 @@ Use `configs/skill-packs.json` for repeatable bundles. Available bundle IDs incl
 - `security-audit`
 - `release-and-incident`
 - `discovery-and-growth`
+- `physics-and-3d-world`
 - `full-studio-team` (all 50; use only for broad audits)
 
 To create an installable focused folder or ZIP in a local checkout:

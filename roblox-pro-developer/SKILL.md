@@ -42,6 +42,17 @@ Use `../research/GAME-DESIGN-RESEARCH.md` for peer-reviewed theory and study sum
 
 For material recommendations, state evidence type (VERIFIED, OBSERVED, OWNER-PROVIDED, RESEARCH, HYPOTHESIS or UNKNOWN), source/date, what it supports, limitations and a game-specific test. General game research is not proof of a Roblox-specific outcome. Re-check evolving APIs and platform policy immediately before use.
 
+## Creator preferences and efficient implementation
+
+Read root `CREATOR_PREFERENCES.md` when present. Apply confirmed owner preferences for budget, visual quality, UI, VFX/SFX and code style; keep unspecified style fields UNKNOWN. Follow `core/memory/creator-preferences.md` when updating the profile.
+
+Conserve context and implementation effort without lowering quality:
+- Load only the orchestrator, actual builder, QA for substantive changes, and the selected specialists/dependencies.
+- Reuse project modules and built-in Roblox systems before adding new frameworks.
+- Prefer the smallest complete patch; avoid rewriting unrelated files or duplicating controllers/remotes.
+- Keep Luau readable and safe; never code-golf or remove validation to save tokens.
+- Keep research notes, diagnostics and final reports focused on sources, evidence, changes and risks.
+
 ## Skill selection and loading
 
 The repository contains exactly 50 skill manifests. The canonical source of truth is:

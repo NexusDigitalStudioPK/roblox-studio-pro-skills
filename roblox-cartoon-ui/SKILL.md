@@ -82,3 +82,18 @@ Use the repository's central [research library](../research/README.md) and [skil
 - MicroProfiler: https://create.roblox.com/docs/performance-optimization/microprofiler; performance optimization: https://create.roblox.com/docs/performance-optimization; Reduced Motion and accessibility must be checked against current API docs.
 
 Apply only the principles relevant to the inspected game. Label observed facts, owner-provided evidence, research findings, hypotheses and unknowns separately. Never invent API names, asset IDs, performance wins, analytics or test results. Repository tests do not substitute for Roblox Studio runtime verification.
+
+## Window and modal management
+
+For multi-window interfaces, use one owner/controller for registration, opening, closing, focus and z-order. The optional `scripts/UIWindowManager.luau` module manages a dedicated ScreenGui per registered window, raises the active ScreenGui using DisplayOrder, tracks open order, restores gamepad selection and closes the top eligible window on Escape. It does not create, destroy or replace user-owned GUIs.
+
+- Register only windows whose instance paths and ownership have been inspected.
+- Keep one authoritative source for open/closed state; do not maintain duplicate booleans in several controllers.
+- Distinguish modal from non-modal behavior. Modal backdrops must block interaction with underlying content; closing a modal must restore valid focus.
+- Preserve input focus for TextBoxes and restore gamepad selection after close, respawn or controller switches.
+- Use UIScale/constraints and anchor-based layout for responsive sizing. Respect safe areas and touch controls.
+- Close on Escape/Back only when the window's policy allows it; do not hijack system or text-entry input.
+- Use reduced-motion-aware transitions and cancel active tweens on close or destruction.
+- Never clear or replace an entire ScreenGui to implement a window stack.
+
+See `../templates/UI-WINDOW-SYSTEM-SPEC.md` for the state model and test matrix.

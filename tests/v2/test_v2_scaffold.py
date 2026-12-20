@@ -146,7 +146,7 @@ class V2ScaffoldTests(unittest.TestCase):
         orchestrator = (ROOT / "roblox-pro-developer/SKILL.md").read_text(encoding="utf-8")
         integration = (ROOT / "docs/BLOXBOT-INTEGRATION.md").read_text(encoding="utf-8")
         self.assertEqual(50, len(catalog["skills"]))
-        self.assertEqual(19, len(packs["packs"]))
+        self.assertEqual(20, len(packs["packs"]))
         self.assertEqual(
             set(packs["baseline_skills"]),
             set(catalog["core_skills"]),
@@ -161,3 +161,25 @@ class V2ScaffoldTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+def test_creator_preferences_and_token_efficiency_are_documented(self) -> None:
+        preferences = (ROOT / "CREATOR_PREFERENCES.md").read_text(encoding="utf-8")
+        memory = (ROOT / "core/memory/creator-preferences.md").read_text(encoding="utf-8")
+        contract = (ROOT / "AGENT_EXECUTION_CONTRACT.md").read_text(encoding="utf-8")
+        self.assertIn("$0 and 0 Robux", preferences)
+        self.assertIn("confirmed", memory.lower())
+        self.assertIn("token efficiency", contract.lower())
+        self.assertIn("code-golf", contract.lower())
+
+    def test_physics_terrain_window_and_research_assets_are_wired(self) -> None:
+        packs = json.loads((ROOT / "configs/skill-packs.json").read_text(encoding="utf-8"))
+        self.assertIn("physics-and-3d-world", {pack["id"] for pack in packs["packs"]})
+        for name in ["PHYSICS-SYSTEM-DESIGN.md", "UI-WINDOW-SYSTEM-SPEC.md", "CREATOR-PREFERENCES.md"]:
+            self.assertTrue((ROOT / "templates" / name).is_file(), name)
+            self.assertIn(name, (ROOT / "templates/README.md").read_text(encoding="utf-8"))
+        research = (ROOT / "research/PHYSICS-TERRAIN-3D-WORLD.md").read_text(encoding="utf-8")
+        networking = (ROOT / "roblox-networking-engineer/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("Jolt", research)
+        self.assertIn("not a Roblox runtime", networking)
+        self.assertIn("Terrain", research)
+        self.assertTrue((ROOT / "scripts/UIWindowManager.luau").is_file())

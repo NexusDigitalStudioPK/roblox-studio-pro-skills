@@ -5,7 +5,8 @@ This library is the shared knowledge source for all skills in this repository. I
 ## Read in this order
 1. [Game-design research](GAME-DESIGN-RESEARCH.md) — peer-reviewed theory, study findings, limitations and actionable design implications.
 2. [Roblox platform knowledge](ROBLOX-PLATFORM-KNOWLEDGE.md) — official Creator Hub references for Studio MCP, Luau, security, data, performance, analytics, UX and monetization.
-3. [Skill research matrix](SKILL-RESEARCH-MATRIX.md) — maps every specialist to its evidence sources and decisions.
+3. [Physics, terrain and 3D-world research](PHYSICS-TERRAIN-3D-WORLD.md) — Roblox-native physics, Jolt boundaries, terrain voxels, Blender import, collision fidelity and new evidence.
+4. [Skill research matrix](SKILL-RESEARCH-MATRIX.md) — maps every specialist to its evidence sources and decisions.
 
 ## How to use this research
 - **Official Roblox documentation** is authoritative for current Roblox APIs, platform features, policy and service behavior. Re-open the relevant page immediately before implementation.
@@ -28,4 +29,4 @@ This library is the shared knowledge source for all skills in this repository. I
 | UNKNOWN | Not inspected, unavailable or not independently confirmed |
 
 ## Review cadence
-Research snapshots in this repo were assembled on **2026-12-19**. This is a dated starting point, not a promise that platform docs stay unchanged. Re-check dynamic Roblox APIs, limits, product rules, eligibility and service rollout before use.
+Research snapshots in this repo were assembled on **2026-12-20**. This is a dated starting point, not a promise that platform docs stay unchanged. Re-check dynamic Roblox APIs, limits, product rules, eligibility and service rollout before use.

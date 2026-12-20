@@ -90,3 +90,15 @@ Use the repository's central [research library](../research/README.md) and [skil
 - use provenance/asset-rights records and verify import behavior in current Studio.
 
 Apply only what fits the inspected project. Separate verified facts, observations, research findings, hypotheses and unknowns. Never invent APIs, asset IDs, analytics, performance wins or test outcomes. CI is not proof of in-Studio correctness.
+
+## Production-ready mesh handoff
+
+- Keep a documented real-world-to-studs scale, origin/pivot, forward/up axes, naming and attachment convention. Apply transforms before export where the rig/animation workflow permits.
+- Separate render geometry from collision intent. Use simple collision proxies for ordinary props; reserve high-fidelity collision decomposition for objects whose gameplay truly requires it.
+- Check topology, normals, UVs, texture/material count, PBR maps, transparency, skin weights, rig hierarchy and animation export before importing.
+- Use supported Studio Importer formats (.fbx, .gltf/.glb or .obj as appropriate); inspect the import preview and every warning rather than assuming parity with Blender.
+- Choose `RenderFidelity` and `CollisionFidelity` intentionally. Precise collision generally has a higher compute cost; test contact, doorways, cavities and moving-object behavior in Studio.
+- Keep high-detail source files in the external art pipeline and import only game-ready assets into the place. Track source file, version, license/provenance and Roblox asset ID in the asset register.
+- Do not invent universal triangle, texture-size or memory budgets. Measure the actual asset family on the weakest supported device and with the target number of simultaneous objects.
+
+See `../research/PHYSICS-TERRAIN-3D-WORLD.md` and `../templates/ASSET-IMPORT-CHECKLIST.md` for current source and handoff criteria.

@@ -126,3 +126,17 @@ python scripts/check_links.py
 python scripts/audit_project.py
 python scripts/check_blender_scripts.py
 ```
+
+## Creator preferences, efficient changes and advanced systems
+
+- `CREATOR_PREFERENCES.md` stores confirmed preferences only: $0 / 0 Robux, action-first implementation when real write tools are available, lean readable code, low-token skill loading, researched knowledge and polished 3D/UI/VFX/SFX. Unknown art direction remains unspecified.
+- `core/memory/creator-preferences.md` defines safe update rules and avoids raw chat history or personal data.
+- `scripts/UIWindowManager.luau` provides a reusable registered-window stack with focus restoration, Escape handling and ScreenGui display-order management. See `templates/UI-WINDOW-SYSTEM-SPEC.md`.
+- `physics-and-3d-world` is a new task pack for Roblox-native physics, network ownership, procedural terrain, 3D assets, performance and QA.
+- Jolt Physics is documented as an external C++ prototyping library, not a drop-in Roblox/Luau runtime replacement. Roblox runtime physics uses the native engine and supported constraints.
+- `research/PHYSICS-TERRAIN-3D-WORLD.md` consolidates current Creator Hub references, Jolt compatibility boundaries, terrain voxels, Blender import, collision and current research evidence.
+
+Example:
+```bash
+python scripts/build_skill_subset.py --pack physics-and-3d-world --output dist/physics-world --zip
+```

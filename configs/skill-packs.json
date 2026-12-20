@@ -280,6 +280,22 @@
         "roblox-cutscene-director",
         "roblox-live-incident-responder"
       ]
+    },
+    {
+      "id": "physics-and-3d-world",
+      "name": "Physics and 3D World",
+      "description": "Roblox-native rigid-body physics, network ownership, procedural terrain, 3D assets and measured performance.",
+      "skills": [
+        "roblox-networking-engineer",
+        "roblox-gameplay-systems",
+        "roblox-terrain-builder",
+        "roblox-world-architect",
+        "roblox-level-design-specialist",
+        "roblox-detailed-modeling",
+        "roblox-asset-pipeline-engineer",
+        "roblox-performance-engineer",
+        "roblox-security-engineer"
+      ]
     }
   ]
 }

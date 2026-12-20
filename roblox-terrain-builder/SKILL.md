@@ -26,6 +26,20 @@ Terrain is visual form and gameplay geometry. Establish broad landforms before d
 5. Test physics, water, visibility, streaming and mobile performance.
 6. Save checkpoint and report exact region before broad edits.
 
+## 3D terrain production workflow
+
+Start with a bounded, reversible region. Roblox Terrain uses 4×4×4-stud voxels; the Terrain Editor and `Terrain` APIs are the default runtime-authoring path. Use voxel-writing APIs when material/occupancy control is needed, and use MeshParts for authored overhangs, arches, buildings, large props or shapes that voxel terrain cannot represent cleanly.
+
+1. Define region bounds, target resolution, seed, biome palette, water, walkable slopes and landmark positions.
+2. Generate or sculpt macro terrain first; use a stable seed and store generation parameters so a patch can be reproduced.
+3. Test routes, spawn sightlines, fall boundaries, jump distances, water depth, collision and vehicle traversal before adding decorative detail.
+4. Use region/chunk boundaries and staged edits for large landscapes. Never call global terrain clear/fill operations as a shortcut.
+5. Use instanced meshes or reusable assets for repeated rocks/trees/props; avoid thousands of unique loose parts.
+6. Verify streaming boundaries, memory, draw calls, physics cost and mobile readability in the actual target build.
+7. Preserve a backup/checkpoint and read back the edited region before expanding the footprint.
+
+A procedural result is a draft until a human-readable traversal/fairness pass and playtest pass. Do not optimize terrain solely for editor-camera screenshots. Consult `../research/PHYSICS-TERRAIN-3D-WORLD.md` and `../templates/PHYSICS-SYSTEM-DESIGN.md` where terrain interacts with dynamic bodies.
+
 ## Non-negotiable invariants
 - Do not replace whole Terrain without approval and backup.
 - Do not hide pickups, hazards or silhouettes.

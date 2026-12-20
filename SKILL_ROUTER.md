@@ -127,3 +127,15 @@ Run python scripts/build_skill_subset.py --list-packs. Packs cover core implemen
 ## Zero-budget and evidence rules
 
 Default budget is $0 / 0 Robux. Do not use paid assets, plugins, services or credits. Re-check dynamic Creator Hub APIs and policy. Distinguish repository validation from Studio playtests. Mark unavailable checks NOT RUN or BLOCKED.
+
+## Physics, terrain, 3D assets and UI windows
+
+| User task | Load first | Add when relevant |
+|---|---|---|
+| Rigid-body physics, vehicles, mechanisms, ragdolls, projectiles, collision or network ownership | `roblox-networking-engineer/SKILL.md` | `roblox-gameplay-systems`, `roblox-security-engineer`, `roblox-performance-engineer`, Automated QA |
+| Procedural terrain, biomes, heightmaps, caves, water or traversal | `roblox-terrain-builder/SKILL.md` | `roblox-world-architect`, `roblox-level-design-specialist`, `roblox-performance-engineer` |
+| Blender-to-Studio 3D props, characters, vehicles, weapons or environment meshes | `roblox-detailed-modeling/SKILL.md` | `roblox-blender-creature`, `roblox-character-artist`, `roblox-asset-pipeline-engineer`, Animation Rig |
+| UI windows, overlays, modal stacks, focus, responsive panels or multi-window state | `roblox-cartoon-ui/SKILL.md` | `roblox-ui-motion-designer`, `roblox-input-accessibility-engineer`, Localization |
+| Generate/inspect/revise VFX and SFX | `roblox-custom-vfx/SKILL.md` | `roblox-vfx-qa-engineer`, `roblox-sfx-designer`, Sprite Art Director, Performance |
+
+For physics and 3D-world work, consult `research/PHYSICS-TERRAIN-3D-WORLD.md` and use the matching templates. Roblox uses its own rigid-body physics engine. Jolt is a separate C++ library and is not a supported drop-in Luau runtime replacement; do not invent a Jolt Roblox service or API.

@@ -45,6 +45,16 @@ Client messages express intent, never outcomes. Server validates identity, types
 - Client/server disagreement and ownership exploits.
 Do not hide failed tool calls or claim edits, tests, performance gains, player outcomes or releases that did not happen. Mark unavailable checks NOT RUN or BLOCKED and name the blocker.
 
+## Physics and Jolt compatibility
+
+For physical gameplay, inspect assemblies, constraints, collision groups, ownership, contact events, simulation rates and the current server/client authority model. Use Roblox-native `BasePart`, `Attachment`, `LinearVelocity`, `VectorForce`, `AlignPosition`, hinges, springs and other supported constraints as appropriate. Avoid per-frame teleports when force/constraint-based motion fits the problem.
+
+Treat network ownership as a security boundary: a client that owns an unanchored assembly controls its simulation. For competitive or reward-bearing mechanics, never treat client-owned contact, position or `Touched` as sufficient proof of a hit or reward. Validate position, speed, travel time, state, range and server-observed consequences; keep critical outcomes server-authoritative. Assign ownership only when the responsiveness/performance benefit is understood and the resulting trust boundary is acceptable.
+
+**Jolt Physics is not a Roblox runtime drop-in.** Jolt is a C++17 library for separately compiled native applications. No supported way to link its C++ runtime into a Roblox experience through Luau is documented. Do not invent a Jolt service or plugin API. If the owner explicitly requests Jolt, use it only in a separately available offline/native prototype; transfer design insights, not unverified simulation state, into Roblox-native physics and validate again in Studio.
+
+Use `../templates/PHYSICS-SYSTEM-DESIGN.md` for nontrivial physics systems. Full source evidence: `../research/PHYSICS-TERRAIN-3D-WORLD.md`.
+
 ## Acceptance gates
 Every remote has a documented contract and server validation; invalid/replayed requests fail; latency and disconnect tests pass. Final report identifies inspected paths/instances, actual edits, read-back, tests, unrun checks, save/publish state, cost and residual risks. Repository-only validation is not a live-game result.
 

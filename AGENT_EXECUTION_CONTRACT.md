@@ -116,6 +116,20 @@ If Studio is not connected, the correct place is not open, or a required operati
 - Mark the live Studio change as BLOCKED and tell the user the exact action needed to connect/unlock the missing capability.
 - Do not silently replace an implementation request with a vague strategy.
 
+## 9A. Context, code and token efficiency
+
+- Read `CREATOR_PREFERENCES.md` when present and follow only confirmed preferences; do not invent a palette, genre, camera style or audio mood.
+- Load the minimum sufficient skills and dependencies for the task. Do not preload all 50 skills for routine work.
+- Inspect only relevant files and bounded code ranges first. Expand inspection only when dependency tracing or correctness requires it.
+- Reuse existing services, modules, assets and helpers. Prefer a focused patch to a full-file rewrite.
+- Avoid duplicate abstractions, wrapper layers, remotes, connections, UI controllers, assets and configuration.
+- Prefer built-in Roblox APIs and existing repository utilities over custom frameworks.
+- Write readable, typed Luau where appropriate. Do not code-golf, remove safety checks or compress names merely to reduce tokens.
+- Add comments for non-obvious invariants and platform traps; do not narrate every line.
+- Keep generated code proportional to the requirement. Do not create scaffolding, reports or templates when the actual task can be completed directly.
+- Keep research, logs and final reports concise while retaining source links, test evidence and critical risks.
+- Token savings never override correctness, security, accessibility or maintainability.
+
 ## 10. Required completion report
 
 Use this structure:

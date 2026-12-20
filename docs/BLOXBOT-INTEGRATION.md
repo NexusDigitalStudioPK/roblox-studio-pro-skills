@@ -60,3 +60,11 @@ For a real implementation, require:
 ## 6. Zero-budget defaults
 
 The pack assumes $0 and 0 Robux. Do not use paid services, plugins, assets, credits or unknown-cost tools. No skill or template grants permission to spend, publish or modify production player data.
+
+## Creator preferences and minimal-context mode
+
+Read root `CREATOR_PREFERENCES.md` before selecting visual, interaction, audio, code-style or workflow defaults. It is intentionally small and stores confirmed preferences only. Use `core/memory/creator-preferences.md` as the update policy; do not write raw conversation history or personal data.
+
+For low-token operation, begin with Pro Developer + Game Builder + Automated QA for actual implementation, then load only the selected specialist set and recursive dependencies. Reuse existing repository scripts and modules. Do not rewrite whole files or create new abstractions when a small compatible patch is enough. Keep code readable; code-golf and omitted safety checks are not token optimization.
+
+The optional `scripts/UIWindowManager.luau` helper manages registered windows; each registered window must own a dedicated ScreenGui. Install it as a ModuleScript only when the target place actually needs the helper, and integrate it with the existing GUI rather than replacing the UI tree. The new `physics-and-3d-world` pack routes rigid-body, terrain and modeling tasks; use Roblox-native runtime physics and the research note for Jolt compatibility boundaries.

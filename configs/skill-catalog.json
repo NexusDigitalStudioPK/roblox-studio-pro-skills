@@ -152,7 +152,9 @@
       "description": "HUD, shops, inventory, menus, quests and responsive UI",
       "trigger": "Player-facing interface.",
       "depends_on": [],
-      "template_paths": []
+      "template_paths": [
+        "templates/UI-WINDOW-SYSTEM-SPEC.md"
+      ]
     },
     {
       "slug": "roblox-game-polish",
@@ -258,7 +260,8 @@
         "roblox-security-engineer"
       ],
       "template_paths": [
-        "templates/REMOTE-REPLICATION-DESIGN.md"
+        "templates/REMOTE-REPLICATION-DESIGN.md",
+        "templates/PHYSICS-SYSTEM-DESIGN.md"
       ]
     },
     {

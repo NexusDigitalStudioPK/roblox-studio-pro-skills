@@ -12,6 +12,7 @@ A single repository for an AI-assisted Roblox development team. It combines 55 f
 - Compatibility, client install paths, troubleshooting and tested boundaries: [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 - Project terms and contribution steps: [LICENSING.md](LICENSING.md), [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md).
 - Reproducible sample task: [docs/DEMO-SESSION.md](docs/DEMO-SESSION.md).
+- Skill behavior evaluation protocol: [docs/EVAL-PROTOCOL.md](docs/EVAL-PROTOCOL.md) (manual model/client runs are not claimed by CI).
 
 ## Skills included
 

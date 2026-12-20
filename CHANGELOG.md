@@ -4,6 +4,11 @@ All notable skill-pack changes are recorded here. Game changes belong here only 
 
 ## [Unreleased]
 
+### Improved
+- Added safe specialist scaffolding and documented the research, review, registry, routing and test steps required before a new skill is ready.
+- Expanded asset import/provenance, VFX comparison, onboarding funnels, discovery creative tests, retention experiment validity and server-authoritative combat playbooks.
+- Added section-level quality gates and current Creator Hub source links for the six strengthened specialists.
+
 ### Added
 - Central orchestrator, router, planner and evidence-based decision engine.
 - Agent operating instructions, project-state template, task queue and rollback protocol.

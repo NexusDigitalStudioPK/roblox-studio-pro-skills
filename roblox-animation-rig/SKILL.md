@@ -71,3 +71,26 @@ Use the repository's central [research library](../research/README.md) and [skil
 - MicroProfiler: https://create.roblox.com/docs/performance-optimization/microprofiler; performance optimization: https://create.roblox.com/docs/performance-optimization; Reduced Motion and accessibility must be checked against current API docs.
 
 Apply only the principles relevant to the inspected game. Label observed facts, owner-provided evidence, research findings, hypotheses and unknowns separately. Never invent API names, asset IDs, performance wins, analytics or test results. Repository tests do not substitute for Roblox Studio runtime verification.
+
+## Animation Editor and external authoring handoff
+
+Use Studio's Animation Editor as the baseline handoff because it is available in the Roblox toolchain. If the project already uses an external plugin such as Moon Animator, treat it as an optional authoring dependency: verify the installed version, owner/license, rig compatibility and export result; do not require a paid or unknown-cost plugin under the $0 default.
+
+Every animation handoff should include:
+- Rig contract: R6/R15/custom type, hierarchy/joint names, scale, neutral pose and root-motion owner.
+- Clip ID/name, intended owner/permissions, loop/priority, duration and start/end pose expectation.
+- Timeline notes for anticipation, action, recovery and exact marker names/times used by gameplay or audio.
+- Required animation weight/blend behavior and which other tracks must stop/fade.
+- Export/import format, source project path and a known-good test place/version.
+- Evidence: Studio preview, runtime Animator playback, marker receipt and interruption/respawn cleanup.
+
+Do not let an animation marker decide damage, rewards or other server-owned gameplay. Before publishing/uploading a clip, verify the correct creator/group ownership and permissions and obtain required user approval.
+
+### Handoff verification
+1. Open the receiving rig and confirm the exact joint/bone hierarchy; repair the rig contract before retargeting.
+2. Preview in Animation Editor (or the existing authorized external workflow), then import/play through the actual Animator.
+3. Confirm clip permission and asset ID in the target experience rather than copying an ID from another creator context.
+4. Test blend/priority with the real locomotion/combat tracks, markers at expected times, interruption, death/respawn and repeated playback.
+5. Save the editable source and a concise change note; record plugin/version when external authoring was used.
+
+Definition of done: a teammate can identify the intended rig, clip/version, marker contract, ownership, import steps and cleanup behavior without guessing.

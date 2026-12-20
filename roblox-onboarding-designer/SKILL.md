@@ -63,3 +63,37 @@ Start with ../research/README.md, then consult ../research/ROBLOX-PLATFORM-KNOWL
 
 ## Output contract
 Deliver a scoped implementation or clearly identified blocker, plus paths, configuration, test evidence, operational risks and next safe action. Prefer reversible patches over broad redesign.
+
+## Practical first-session playbook
+
+### Define the first success event
+Write one observable server/gameplay event that means the player understood and performed the core action (for example, completed a first safe interaction). Distinguish “prompt shown,” “input attempted,” “action succeeded,” and “reward received.” Do not use time-in-game alone as activation.
+
+Map the actual first session into states:
+**spawn/load → orientation → first decision → safe attempt → readable success/failure → recovery → reward/feedback → next choice**.
+For each state, record the player question, UI/control cue, possible failure, exit event and owner. Remove steps that do not teach the core loop.
+
+### Design for agency and devices
+- Teach one decision at a time with contextual cues; let the player retry or dismiss noncritical help.
+- Use input actions rather than keyboard-only instructions. Show device-appropriate controls for touch, gamepad and keyboard/mouse.
+- Keep camera and movement under player control; provide skip/recovery paths for optional sequences.
+- Ensure tutorial completion is server-derived where it unlocks durable rewards. Clients can display state but cannot grant it.
+- Test fresh and returning players separately, including players who join mid-round, respawn or encounter an empty server.
+
+### Measure without overclaiming
+Define funnel stages and denominators before instrumentation: eligible new sessions, prompt/action exposure, successful action, reward and next-loop action. Use one stable event schema/version and do not count a client button click as a successful gameplay action. Check event delivery and data availability before interpreting drop-off; platform analytics dashboards can take time to populate. Roblox recommends validating tracked event behavior with View Events: https://create.roblox.com/docs/production/analytics/event-types
+
+Run moderated sessions first to find confusion, then use a controlled experiment only if traffic, event quality and a meaningful minimum detectable effect are adequate. Record sample, device, game version, concurrent events and qualitative failure notes. A change that improves completion while harming accessibility, fairness or safety fails.
+
+## Failure recovery
+- **Player misses the prompt:** provide a persistent, discoverable objective/status cue rather than repeatedly blocking play.
+- **Tutorial action cannot complete:** detect the real gameplay state and offer a safe retry/alternate route; do not award completion by skipping validation.
+- **Player joins late or respawns:** resume from a valid state, not a stale camera/UI lock.
+- **Low population makes progression impossible:** use a solo or asynchronous fallback where genre-appropriate.
+- **High completion but poor understanding:** observe an unprompted playtest and measure the actual next-loop behavior; do not optimize the prompt click.
+
+## Acceptance tests
+- A new player can identify the next action and complete the defined first success event on supported input devices.
+- Failure, death, respawn, late join and leave paths do not strand or falsely complete onboarding.
+- Events distinguish exposure, attempt, success and reward with a stable denominator.
+- The next goal is visible after success, and purchase is never a prerequisite for learning the core loop.

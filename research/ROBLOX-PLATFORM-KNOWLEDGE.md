@@ -112,3 +112,35 @@ Engineering rule: prefer the Input Action System for new cross-device bindings, 
 - [Network ownership](https://create.roblox.com/docs/physics/network-ownership) and [network ownership security](https://create.roblox.com/docs/scripting/security/network-ownership) — distributed physics, automatic/manual ownership and the trust implications of client-owned parts.
 
 Engineering rule: inspect the full assembly graph before tuning. Attachment axes and rigid/hinge topology must match the intended mechanism. Treat client-owned vehicle motion as untrusted for race/checkpoint/damage/reward decisions; validate consequential outcomes on the server. See [ROBLOX-VEHICLE-PHYSICS.md](ROBLOX-VEHICLE-PHYSICS.md).
+
+
+## Player communication and user-generated text safety
+
+- [Chat system guidelines](https://create.roblox.com/docs/chat/guidelines) — classify by whether players can hold back-and-forth communication in under 60 seconds. Examples include custom chat UIs, radios, phones, direct/team messages and admin messaging tools.
+- [TextChatService](https://create.roblox.com/docs/reference/engine/classes/TextChatService) and [TextChannel](https://create.roblox.com/docs/reference/engine/classes/TextChannel) — platform chat lifecycle, eligibility checks and direct-message requester gating.
+- [TextService](https://create.roblox.com/docs/reference/engine/classes/TextService) and [TextFilterResult](https://create.roblox.com/docs/reference/engine/classes/TextFilterResult) — non-chat user-generated text filtering. Use broadcast or recipient-specific results according to the audience; these do not replace TextChatService for chat.
+
+Engineering rule: classify every player-authored text surface before implementation. Rapid back-and-forth chat must use TextChatService. Non-chat player-editable text visible to others must follow the documented filter and per-player rate-limit path. Filter failure must never reveal raw text. See [ROBLOX-COMMUNICATION-SAFETY.md](ROBLOX-COMMUNICATION-SAFETY.md).
+
+## DataStore reliability and player profile lifecycle
+
+- [DataStore best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices) — few stores/keys, stable UserId-based keys, in-memory session data, staggered autosaves, bounded exponential backoff with jitter, serial per-key retry ordering, and UpdateAsync for concurrent value-dependent writes.
+- [DataStoreService](https://create.roblox.com/docs/reference/engine/classes/DataStoreService) — current request operations and API contracts.
+- [Save player data](https://create.roblox.com/docs/tutorials/use-case-tutorials/data-storage/save-player-data) — baseline load, autosave and leave/shutdown workflow.
+
+Engineering rule: never persist every gameplay tick. Keep one authoritative profile in memory, serialize save operations per key, avoid retry storms and fail closed when the existing profile cannot be safely acquired. The documented 4 MB object limit is not a target; keep headroom and measure size.
+
+## MemoryStore queues and cross-server matchmaking
+
+- [Memory stores](https://create.roblox.com/docs/cloud-services/memory-stores) and [MemoryStoreQueue](https://create.roblox.com/docs/cloud-services/memory-stores/queue) — ephemeral cross-server coordination, FIFO/priority queueing, item TTL/invisibility timeout and asynchronous failures.
+- [TeleportService](https://create.roblox.com/docs/reference/engine/classes/TeleportService) — current TeleportAsync entry point and TeleportInitFailed lifecycle; several older convenience teleport methods are documented as deprecated.
+
+Engineering rule: MemoryStore is temporary coordination, not durable profile storage. Queue items can be returned again if processing/removal fails or their invisibility timeout expires. Use stable item/match IDs and idempotent claims. Verify TeleportAsync and TeleportOptions behavior immediately before implementation; do not create duplicate matches or silently split parties.
+
+## Localization capture, tables and translators
+
+- [Automatic translations](https://create.roblox.com/docs/production/localization/automatic-translations) — automatic text capture and translation behavior, including capture delay, AutoLocalize and blank-entry behavior.
+- [LocalizationService](https://create.roblox.com/docs/reference/engine/classes/LocalizationService) — translator APIs and locale selection.
+- [LocalizationTable](https://create.roblox.com/docs/reference/engine/classes/LocalizationTable) — authored source/translation entries and runtime replication behavior.
+
+Engineering rule: LocalizationTables are resources, not per-player runtime databases. Preserve manually approved translations; automatic translation fills blank entries. Test TextBox PlaceholderText and player-entered Text separately, and do not assume all dynamic text is automatically captured.

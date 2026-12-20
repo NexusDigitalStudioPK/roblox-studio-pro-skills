@@ -44,6 +44,17 @@ Every specialist skill in this repository uses the central research library and 
 | roblox-retention-experiment-designer | [Experiments](https://create.roblox.com/docs/production/experiments), [Analytics event types](https://create.roblox.com/docs/production/analytics/event-types) | Predeclare metric and denominator, verify assignment/events, heed experiment duration/SRM and harm metrics; no causal claim from invalid exposure. |
 | roblox-vfx-qa-engineer | [ParticleEmitter](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter), [MicroProfiler](https://create.roblox.com/docs/performance-optimization/microprofiler) | Compare identical render scenarios and measured workload; do not invent a universal particle budget. |
 
+## Incident, character, code and input specialist evidence
+
+| Specialist | Primary source | Application boundary |
+|---|---|---|
+| roblox-live-incident-responder | [Session observability](https://create.roblox.com/docs/production/analytics/observability), [DataStore best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices) | Use versioned, sanitized evidence; operational containment does not undo durable transactions. |
+| roblox-character-artist | [Character appearance](https://create.roblox.com/docs/characters/appearance), [Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid) | Use current applied descriptions and documented yielding apply methods; validate Avatar Settings and target rigs. |
+| roblox-luau-engineer | [Luau type checking](https://create.roblox.com/docs/luau/type-checking), [Luau language](https://create.roblox.com/docs/luau) | Use strict types as useful static checks; types do not replace runtime validation of untrusted values. |
+| roblox-cutscene-director | [Camera](https://create.roblox.com/docs/reference/engine/classes/Camera), [RunService](https://create.roblox.com/docs/reference/engine/classes/RunService) | Render bindings are client-side and must be unbound; restore camera/control ownership on every exit. |
+| roblox-level-design-specialist | [Streaming](https://create.roblox.com/docs/workspace/streaming), [SpawnLocation](https://create.roblox.com/docs/reference/engine/classes/SpawnLocation) | Validate actual routes/spawn fairness in the target experience and streaming configuration; docs do not prove map fairness. |
+| roblox-input-accessibility-engineer | [Input](https://create.roblox.com/docs/input), [Accessibility](https://create.roblox.com/docs/production/publishing/accessibility) | Preserve alternate bindings when PreferredInput changes; verify each supported device and accessibility setting. |
+
 ## Mandatory specialist practice
 1. Start from the relevant source in this matrix and shared research library.
 2. Re-open dynamic official docs immediately before using an API or policy.

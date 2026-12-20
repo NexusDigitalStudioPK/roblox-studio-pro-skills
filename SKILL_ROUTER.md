@@ -1,4 +1,4 @@
-# Skill Router — Roblox Studio Pro (50-skill edition)
+# Skill Router — Roblox Studio Pro (53-skill edition)
 
 Use roblox-pro-developer as the entry point for broad tasks. For focused work, load the core baseline plus the smallest sufficient specialist set. Read research/README.md for the shared research foundation. The canonical registry and packs are in configs/skill-catalog.json and configs/skill-packs.json.
 
@@ -41,6 +41,7 @@ Use roblox-pro-developer as the entry point for broad tasks. For focused work, l
 | [roblox-quest-systems-designer](roblox-quest-systems-designer/SKILL.md) | Tutorial tasks, daily quests, achievements and event objectives. |
 | [roblox-economy-balancer](roblox-economy-balancer/SKILL.md) | Currencies, upgrades, rewards, rebirths and economy inflation. |
 | [roblox-social-systems-engineer](roblox-social-systems-engineer/SKILL.md) | Parties, groups, invitations and cooperative play. |
+| [roblox-npc-ai-engineer](roblox-npc-ai-engineer/SKILL.md) | NPC state machines, perception, patrol/chase/flee, pathfinding and crowd movement. |
 
 ### Security, QA and performance
 
@@ -77,6 +78,7 @@ Use roblox-pro-developer as the entry point for broad tasks. For focused work, l
 | [roblox-environment-lighting-artist](roblox-environment-lighting-artist/SKILL.md) | Lighting cleanup, day/night mood and environment polish. |
 | [roblox-character-artist](roblox-character-artist/SKILL.md) | Character, pet, enemy and NPC asset creation. |
 | [roblox-asset-pipeline-engineer](roblox-asset-pipeline-engineer/SKILL.md) | Large asset imports and repeatable asset QA. |
+| [roblox-procedural-content-engineer](roblox-procedural-content-engineer/SKILL.md) | Deterministic rooms, dungeons, arenas, encounter/prop placement and parameterized models. |
 
 ### Onboarding, UI, accessibility and localization
 
@@ -85,7 +87,8 @@ Use roblox-pro-developer as the entry point for broad tasks. For focused work, l
 | [roblox-cartoon-ui](roblox-cartoon-ui/SKILL.md) | Player-facing interface. |
 | [roblox-game-polish](roblox-game-polish/SKILL.md) | Game-wide polish. |
 | [roblox-onboarding-designer](roblox-onboarding-designer/SKILL.md) | New players struggle to understand or start the core loop. |
-| [roblox-input-accessibility-engineer](roblox-input-accessibility-engineer/SKILL.md) | Input, camera, accessibility and cross-device work. |
+| [roblox-input-accessibility-engineer](roblox-input-accessibility-engineer/SKILL.md) | Action bindings, input accessibility and device adaptation. |
+| [roblox-camera-systems-engineer](roblox-camera-systems-engineer/SKILL.md) | Follow/shoulder/lock-on/top-down/vehicle camera modes, occlusion and camera comfort. |
 | [roblox-ui-motion-designer](roblox-ui-motion-designer/SKILL.md) | UI transitions, tweens, menus and interaction feedback. |
 | [roblox-localization-specialist](roblox-localization-specialist/SKILL.md) | Multiple languages, localization and text overflow. |
 
@@ -139,3 +142,14 @@ Default budget is $0 / 0 Robux. Do not use paid assets, plugins, services or cre
 | Generate/inspect/revise VFX and SFX | `roblox-custom-vfx/SKILL.md` | `roblox-vfx-qa-engineer`, `roblox-sfx-designer`, Sprite Art Director, Performance |
 
 For physics and 3D-world work, consult `research/PHYSICS-TERRAIN-3D-WORLD.md` and use the matching templates. Roblox uses its own rigid-body physics engine. Jolt is a separate C++ library and is not a supported drop-in Luau runtime replacement; do not invent a Jolt Roblox service or API.
+
+
+## NPC AI, procedural content and camera routing
+
+| User task | Load first | Add when relevant |
+|---|---|---|
+| NPC patrol/chase/flee, companions, perception, route failure or crowded AI | `roblox-npc-ai-engineer/SKILL.md` | Gameplay Systems, Combat Systems, Networking, Security, Performance, Automated QA |
+| Procedural rooms, dungeons, arenas, encounters, seeded prop placement or parameterized models | `roblox-procedural-content-engineer/SKILL.md` | Terrain Builder for terrain; Level Design, World Architect, Asset Pipeline, Performance, Automated QA |
+| Gameplay camera modes, follow/shoulder/lock-on, occlusion, camera-relative movement or shake | `roblox-camera-systems-engineer/SKILL.md` | Input/Accessibility, UI, Performance; Cutscene Director for authored cinematic sequences |
+
+The responsibilities are deliberately separated: NPC AI owns decision/navigation, not damage resolution; procedural content owns reproducible generation, not terrain sculpting or all level design; Camera Systems owns gameplay camera behavior, not remapping or cinematic choreography.

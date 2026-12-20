@@ -1,6 +1,6 @@
-# Roblox Studio Pro — 50-Skill Unified Developer Brain
+# Roblox Studio Pro — 53-Skill Unified Developer Brain
 
-A single repository for an AI-assisted Roblox development team. It combines 50 focused skills, shared execution rules, research, production templates, helper scripts, examples, CI and tests. Start with roblox-pro-developer; the builder owns actual Studio changes and QA verifies substantive work.
+A single repository for an AI-assisted Roblox development team. It combines 53 focused skills, shared execution rules, research, production templates, helper scripts, examples, CI and tests. Start with roblox-pro-developer; the builder owns actual Studio changes and QA verifies substantive work.
 
 ## Start here
 
@@ -65,6 +65,10 @@ A single repository for an AI-assisted Roblox development team. It combines 50 f
 | `roblox-cutscene-director` | [Open skill](roblox-cutscene-director/SKILL.md) | Camera and character sequences with interruption safety and player-control restoration |
 | `roblox-live-incident-responder` | [Open skill](roblox-live-incident-responder/SKILL.md) | Production incident triage, containment, evidence preservation and safe rollback |
 
+## Skill quality and ongoing research
+
+New specialists are admitted only for distinct ownership boundaries. Review and refine existing skills when Roblox APIs/policies change, tests fail, or real project work exposes a gap. See [the skill quality and research standard](docs/SKILL-QUALITY-AND-RESEARCH-STANDARD.md).
+
 ## One integrated system
 
 ## Skill subsets and packs
@@ -92,7 +96,7 @@ The subset builder carries shared contracts, research, references, templates, co
 
 ## Shared resources
 
-- configs/skill-catalog.json — canonical registry of exactly 50 skills and dependencies.
+- configs/skill-catalog.json — canonical registry of exactly 53 skills and dependencies.
 - configs/skill-packs.json — ready-made subsets.
 - scripts/build_skill_subset.py — focused bundle generator.
 - templates/README.md — specialist and project template index.

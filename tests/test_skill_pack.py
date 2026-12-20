@@ -23,9 +23,35 @@ class SkillPackTests(unittest.TestCase):
             self.assertIn("AGENT_EXECUTION_CONTRACT.md", text, path)
         self.assertEqual(len(names), len(set(names)))
 
+    def test_new_skills_meet_declared_specialist_quality_sections(self):
+        import json
+        standards = json.loads((ROOT / "configs/quality-standards.json").read_text(encoding="utf-8"))
+        for slug, sections in standards.get("required_specialist_skill_sections", {}).items():
+            source = (ROOT / slug / "SKILL.md").read_text(encoding="utf-8")
+            for section in sections:
+                with self.subTest(skill=slug, section=section):
+                    self.assertIn(section, source)
+
+    def test_new_skills_are_registered_in_router_and_research_matrix(self):
+        router = (ROOT / "SKILL_ROUTER.md").read_text(encoding="utf-8")
+        matrix = (ROOT / "research/SKILL-RESEARCH-MATRIX.md").read_text(encoding="utf-8")
+        for slug in ("roblox-npc-ai-engineer", "roblox-procedural-content-engineer", "roblox-camera-systems-engineer"):
+            with self.subTest(skill=slug):
+                self.assertIn(slug + "/SKILL.md", router)
+                self.assertIn(slug, matrix)
+
     def test_referenced_skill_files_exist(self):
         required = [
             "roblox-game-builder/SKILL.md",
+            "roblox-npc-ai-engineer/SKILL.md",
+            "roblox-procedural-content-engineer/SKILL.md",
+            "roblox-camera-systems-engineer/SKILL.md",
+            "research/NPC-AI-AND-PATHFINDING.md",
+            "research/PROCEDURAL-CONTENT-GENERATION.md",
+            "templates/NPC-AI-BEHAVIOR-SPEC.md",
+            "templates/PROCEDURAL-CONTENT-GENERATION-SPEC.md",
+            "templates/CAMERA-CONTROLLER-SPEC.md",
+            "docs/SKILL-QUALITY-AND-RESEARCH-STANDARD.md",
             "roblox-game-polish/SKILL.md",
             "roblox-growth-intelligence-agent/SKILL.md",
             "roblox-growth-intelligence-agent/docs/BUILD-IMPLEMENTATION-HANDOFF.md",

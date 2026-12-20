@@ -32,6 +32,9 @@ Load only the skills required by the inspected task; combine them when the imple
 | Character abilities, melee combos, sword skills, dashes, projectiles, cooldowns, hitboxes | `../roblox-character-abilities/SKILL.md` (combine with gameplay, animation, VFX and UI specialists) |
 | Core loop, onboarding, rewards, economy, upgrades, quests, mastery, rebirth | `../roblox-progression-builder/SKILL.md` |
 | Rounds, territory capture, combat, matchmaking, score, reward events | `../roblox-gameplay-systems/SKILL.md` |
+| NPC patrols, enemy brains, companions, pathfinding, navigation failures or crowd movement | `../roblox-npc-ai-engineer/SKILL.md` (combine with gameplay/combat, networking, security and performance as needed) |
+| Procedural dungeons, modular arenas, encounter/prop placement, seeded maps or parameterized models | `../roblox-procedural-content-engineer/SKILL.md` (combine with terrain/level/world/asset pipeline by content type) |
+| Gameplay camera modes, follow/shoulder/lock-on, camera collision, FOV or shake | `../roblox-camera-systems-engineer/SKILL.md` (combine with input/accessibility; use Cutscene Director for authored cinematic sequences) |
 | Game concept, discovery, retention, analytics, monetization diagnosis | `../roblox-growth-intelligence-agent/SKILL.md` |
 
 Do not load every skill for every request. If a change spans multiple domains, identify dependencies and execute in order (for example: inspect combat/character state → implement server-authoritative ability and hit resolution → add animation → add client-only VFX → wire input/UI → playtest).

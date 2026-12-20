@@ -16,7 +16,31 @@ Lighting cleanup, day/night mood, atmosphere, color correction or environment po
 Record current Lighting, effects, time-of-day, exposure, materials, player visibility, device tier and scripts changing lighting. Label facts VERIFIED, OBSERVED, OWNER-PROVIDED, RESEARCH, HYPOTHESIS or UNKNOWN. Read actual source and inspect the existing implementation before editing. Identify safe scope, state owner, dependencies, constraints and target environment.
 
 ## Domain architecture
+
 Build a readable palette and hierarchy between foreground, objectives, threats and background. Mood supports play.
+
+## Lighting and post-processing ownership
+
+- Inventory the existing Lighting properties, Atmosphere, Sky, Clouds, post-processing effects, scripts and per-camera effects before adding anything. Multiple post-processing effects can compose; an apparently small new effect may amplify an existing one.
+- Establish one clear owner for global Lighting properties and named owners for local camera effects/status effects. Do not let a day/night controller, cinematic and gameplay status script all overwrite the same properties without an explicit priority/restore contract.
+- Use Atmosphere Density and StartDistance as visibility controls, not just mood sliders. High density can obscure distant geometry/terrain and landmarks. Test objective readability, silhouettes, navigation and threat visibility at real gameplay distances.
+- Bloom exaggerates bright lights and can make bright colors glow across the scene. Keep Threshold/Intensity/Size tuned against actual materials and test on multiple graphics quality levels; appearance can differ with rendering quality.
+- ColorCorrectionEffect adjusts Brightness, Contrast, Saturation and TintColor. Use it to support palette/readability or a bounded status cue, not to make every biome or character lose its authored material identity.
+- Prefer scoped effects parented to the intended Lighting or CurrentCamera context. Camera-specific effects should be cleaned up/restored when the player respawns, spectates, exits a vehicle or closes a cinematic.
+- Keep effects minimal. Do not stack duplicate Bloom/Blur/ColorCorrection objects per update; update the owned instance and clean up connections/instances on teardown.
+
+## Lighting review matrix
+
+Capture the baseline and compare the same scene/camera/exposure on:
+- shadowed and sunlit areas;
+- bright emissive props and UI overlays;
+- indoor/outdoor transitions and different times of day;
+- objective markers, enemy silhouettes and interactable prompts;
+- low and high graphics quality;
+- mobile-scale display and color-vision alternatives;
+- fog/atmosphere at the maximum intended sightline.
+
+Record which problem each adjustment solves and the regression check that could reject it. Aesthetic preference and gameplay readability are distinct review columns.
 
 ## Workflow
 1. Capture baseline and record current Lighting properties and scripts.
@@ -25,11 +49,14 @@ Build a readable palette and hierarchy between foreground, objectives, threats a
 4. Review dark corners, bright surfaces, VFX, UI contrast and silhouettes.
 5. Profile target devices and check exposure, flicker and transitions.
 6. Apply approved scoped changes and provide rollback details.
+7. Re-read the Lighting/effect hierarchy and inspect target routes after each pass; test quality-level differences and the worst visibility case before declaring acceptance.
 
 ## Non-negotiable invariants
 - Do not overwrite global Lighting blindly.
 - Never obscure critical information with dark or flashing effects.
 - Maintain contrast and non-color cues.
+- Atmosphere must not hide objectives, route landmarks or threats at tested distances.
+- Post-processing effects have explicit owners and teardown; never accumulate duplicates.
 - Follow the shared ../AGENT_EXECUTION_CONTRACT.md; its rules take precedence over examples.
 - Default to $0 and 0 Robux. Do not introduce paid or unknown-cost dependencies.
 - Preserve current place identity, player data, UI, remotes and working systems unless a scoped change requires otherwise.
@@ -59,6 +86,8 @@ Art direction is consistent, gameplay remains readable, device checks pass and c
 Use ../templates/ENVIRONMENT-LIGHTING-BRIEF.md when a task needs a formal artifact or handoff. Templates are optional aids, never a prerequisite or substitute for implementation.
 
 ## Research and platform baseline
+
+Start with the shared [research library](../research/README.md). Current references: [Atmosphere](https://create.roblox.com/docs/environment/atmosphere), [post-processing effects](https://create.roblox.com/docs/environment/post-processing-effects), [BloomEffect](https://create.roblox.com/docs/reference/engine/classes/BloomEffect), [ColorCorrectionEffect](https://create.roblox.com/docs/reference/engine/classes/ColorCorrectionEffect) and [performance optimization](https://create.roblox.com/docs/performance-optimization). Re-open current API documentation and test at actual Studio quality levels; screenshots at one editor quality do not establish runtime visibility.
 Start with ../research/README.md, then consult ../research/ROBLOX-PLATFORM-KNOWLEDGE.md and ../research/SKILL-RESEARCH-MATRIX.md. Re-open dynamic Creator Hub references before using APIs, limits or policies that may have changed. Apply general research as a game-specific hypothesis and define how to test it.
 
 ## Output contract

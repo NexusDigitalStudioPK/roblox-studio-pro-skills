@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "target_skill_count": 50,
+  "target_skill_count": 53,
   "core_skills": [
     "roblox-pro-developer",
     "roblox-game-builder",
@@ -585,6 +585,51 @@
       ],
       "template_paths": [
         "templates/LIVE-INCIDENT-RUNBOOK.md"
+      ]
+    },
+    {
+      "slug": "roblox-npc-ai-engineer",
+      "title": "NPC AI and Navigation Engineer",
+      "category": "gameplay",
+      "description": "Server-owned NPC perception, behavior states, pathfinding, navigation and scalable recovery",
+      "trigger": "NPC patrols, chase/flee, companions, pathfinding or crowd behavior.",
+      "depends_on": [
+        "roblox-gameplay-systems",
+        "roblox-networking-engineer",
+        "roblox-security-engineer"
+      ],
+      "template_paths": [
+        "templates/NPC-AI-BEHAVIOR-SPEC.md"
+      ]
+    },
+    {
+      "slug": "roblox-procedural-content-engineer",
+      "title": "Procedural Content Engineer",
+      "category": "world-art",
+      "description": "Seeded, constraint-checked and reproducible generation of rooms, maps, encounters and models",
+      "trigger": "Procedural dungeons, modular maps, replayable encounters or parameterized models.",
+      "depends_on": [
+        "roblox-world-architect",
+        "roblox-level-design-specialist",
+        "roblox-terrain-builder",
+        "roblox-asset-pipeline-engineer",
+        "roblox-performance-engineer"
+      ],
+      "template_paths": [
+        "templates/PROCEDURAL-CONTENT-GENERATION-SPEC.md"
+      ]
+    },
+    {
+      "slug": "roblox-camera-systems-engineer",
+      "title": "Camera Systems Engineer",
+      "category": "experience",
+      "description": "Gameplay camera modes, occlusion, camera-relative controls, transitions and player comfort",
+      "trigger": "Follow/shoulder/lock-on/top-down/vehicle cameras, camera collision or camera feel.",
+      "depends_on": [
+        "roblox-input-accessibility-engineer"
+      ],
+      "template_paths": [
+        "templates/CAMERA-CONTROLLER-SPEC.md"
       ]
     }
   ]

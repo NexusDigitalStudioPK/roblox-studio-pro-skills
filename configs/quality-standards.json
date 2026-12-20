@@ -45,9 +45,12 @@
     "roblox-vfx-qa-engineer",
     "roblox-sfx-designer",
     "roblox-cutscene-director",
-    "roblox-live-incident-responder"
+    "roblox-live-incident-responder",
+    "roblox-npc-ai-engineer",
+    "roblox-procedural-content-engineer",
+    "roblox-camera-systems-engineer"
   ],
-  "target_skill_count": 50,
+  "target_skill_count": 53,
   "minimum_micro_skill_words": 300,
   "repository_gates": [
     "skill_frontmatter",
@@ -59,5 +62,56 @@
     "python_unit_tests"
   ],
   "runtime_validation_required_for_game_claims": true,
-  "tests_must_distinguish_not_run": true
+  "tests_must_distinguish_not_run": true,
+  "required_specialist_skill_sections": {
+    "roblox-npc-ai-engineer": [
+      "## Mission",
+      "## When to load",
+      "## Scope boundaries",
+      "## Required inspection",
+      "## Architecture and state ownership",
+      "## Navigation engineering",
+      "## Performance and scaling",
+      "## Workflow",
+      "## Non-negotiable invariants",
+      "## Failure modes to catch",
+      "## Acceptance gates",
+      "## Collaborating skills",
+      "## Research and platform baseline",
+      "## Output contract"
+    ],
+    "roblox-procedural-content-engineer": [
+      "## Mission",
+      "## When to load",
+      "## Scope boundaries",
+      "## Required inspection",
+      "## Generation architecture",
+      "## Determinism, constraints and safety",
+      "## Roblox ProceduralModel boundary",
+      "## Evaluation: quality, diversity and controllability",
+      "## Workflow",
+      "## Non-negotiable invariants",
+      "## Failure modes to catch",
+      "## Acceptance gates",
+      "## Collaborating skills",
+      "## Research and platform baseline",
+      "## Output contract"
+    ],
+    "roblox-camera-systems-engineer": [
+      "## Mission",
+      "## When to load",
+      "## Scope boundaries",
+      "## Required inspection",
+      "## Camera architecture",
+      "## Camera collision and motion",
+      "## Cross-device and comfort",
+      "## Workflow",
+      "## Non-negotiable invariants",
+      "## Failure modes to catch",
+      "## Acceptance gates",
+      "## Collaborating skills",
+      "## Research and platform baseline",
+      "## Output contract"
+    ]
+  }
 }

@@ -16,10 +16,23 @@ class SkillSubsetBuilderTests(unittest.TestCase):
     def setUp(self):
         self.catalog, self.packs = MODULE.load_registry()
 
-    def test_catalog_contains_exactly_fifty_unique_skills(self):
+    def test_catalog_count_matches_quality_standards_and_is_unique(self):
         names = [item["slug"] for item in self.catalog["skills"]]
-        self.assertEqual(50, len(names))
+        standards = json.loads((ROOT / "configs" / "quality-standards.json").read_text(encoding="utf-8"))
+        self.assertEqual(standards["target_skill_count"], len(names))
         self.assertEqual(len(names), len(set(names)))
+
+    def test_new_specialist_packs_resolve_their_dependencies(self):
+        expected = {
+            "npc-ai-and-navigation": {"roblox-npc-ai-engineer", "roblox-gameplay-systems", "roblox-networking-engineer", "roblox-security-engineer"},
+            "procedural-content-production": {"roblox-procedural-content-engineer", "roblox-terrain-builder", "roblox-level-design-specialist"},
+            "camera-and-controls": {"roblox-camera-systems-engineer", "roblox-input-accessibility-engineer"},
+        }
+        for pack_id, required in expected.items():
+            with self.subTest(pack=pack_id):
+                names = set(MODULE.resolve_skill_set(self.catalog, self.packs, pack_id))
+                self.assertTrue(required.issubset(names))
+                self.assertTrue(set(self.packs["baseline_skills"]).issubset(names))
 
     def test_pack_includes_baseline_and_recursive_dependencies(self):
         names = set(MODULE.resolve_skill_set(self.catalog, self.packs, "combat-and-abilities"))

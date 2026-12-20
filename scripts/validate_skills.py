@@ -51,6 +51,7 @@ def validate():
     record_map = {item.get("slug"): item for item in records}
     micro = set(standards.get("required_micro_skills", []))
     required_v2 = set(standards.get("required_new_v2_skills", []))
+    specialist_sections = standards.get("required_specialist_skill_sections", {})
 
     for slug, path in discovered.items():
         try:
@@ -67,6 +68,9 @@ def validate():
             for section_name in standards.get("required_v2_skill_sections", []):
                 if section_name not in source:
                     errors.append(slug + ": missing " + section_name)
+        for section_name in specialist_sections.get(slug, []):
+            if section_name not in source:
+                errors.append(slug + ": missing specialist quality section " + section_name)
         if slug in micro and len(source.split()) < int(standards.get("minimum_micro_skill_words", 300)):
             errors.append(slug + ": focused skill is too short")
         for template in record_map.get(slug, {}).get("template_paths", []):

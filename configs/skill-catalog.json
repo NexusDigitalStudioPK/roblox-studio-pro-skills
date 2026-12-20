@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "target_skill_count": 54,
+  "target_skill_count": 55,
   "core_skills": [
     "roblox-pro-developer",
     "roblox-game-builder",
@@ -647,6 +647,21 @@
       ],
       "template_paths": [
         "templates/VEHICLE-SYSTEM-DESIGN.md"
+      ]
+    },
+    {
+      "slug": "roblox-player-communication-safety-engineer",
+      "title": "Player Communication and Safety Engineer",
+      "category": "social",
+      "description": "TextChatService integration, filtered player-generated text, privacy-aware channels, reporting and communication-safety QA",
+      "trigger": "Custom chat, direct/team messages, radios, phones, admin messaging, player-authored public text or chat-policy safety.",
+      "depends_on": [
+        "roblox-social-systems-engineer",
+        "roblox-security-engineer",
+        "roblox-automated-qa"
+      ],
+      "template_paths": [
+        "templates/PLAYER-COMMUNICATION-SAFETY-REVIEW.md"
       ]
     }
   ]

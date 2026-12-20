@@ -55,13 +55,13 @@ Conserve context and implementation effort without lowering quality:
 
 ## Skill selection and loading
 
-The repository contains exactly 54 skill manifests. The canonical source of truth is:
+The repository contains exactly 55 skill manifests. The canonical source of truth is:
 - `SKILL_ROUTER.md` — human-readable task routing.
-- `configs/skill-catalog.json` — all 54 skills, categories, triggers, dependencies and template paths.
-- `configs/skill-packs.json` — 24 ready-made bundles and the core baseline.
+- `configs/skill-catalog.json` — all 55 skills, categories, triggers, dependencies and template paths.
+- `configs/skill-packs.json` — 25 ready-made bundles and the core baseline.
 - `scripts/build_skill_subset.py` — creates filtered, self-contained bundles and optional ZIPs.
 
-Use the minimum useful context, not all 54 skills at once:
+Use the minimum useful context, not all 55 skills at once:
 1. Start every task with this Pro Developer orchestrator.
 2. For an actual Studio implementation, add `roblox-game-builder/SKILL.md`.
 3. For every nontrivial implementation, add `roblox-automated-qa/SKILL.md`.
@@ -98,3 +98,6 @@ For NPC AI, deterministic procedural content or reusable gameplay camera systems
 
 
 For vehicle chassis, constraints, steering/suspension, driver lifecycle or physics ownership, load `roblox-vehicle-systems-engineer/SKILL.md` alongside the relevant gameplay, networking, security and input specialists.
+
+
+For any player-to-player messaging or player-authored text visible to others, load `roblox-player-communication-safety-engineer/SKILL.md` before implementing the surface. Do not create a parallel chat transport to bypass TextChatService.

@@ -50,3 +50,13 @@ Otherwise improve the existing specialist and its router entry rather than multi
 
 ## Automated validation boundary
 The repository validator checks manifest identity, section coverage, catalog/pack consistency, template references and routing. These checks catch structural omissions; they do **not** judge correctness, originality, fun, safety under every game architecture or runtime success. Human review and Studio evidence remain required.
+
+
+## High-risk platform surface review
+
+Whenever a skill touches player communications, player persistence, cross-server coordination, purchases or user-generated content, require a platform-specific review:
+- Classify authorship, audience, durability, privacy and authority before choosing an API.
+- Prefer current first-party service APIs over hand-built substitutes for platform safety features.
+- Model asynchronous failure, duplicate delivery, unknown write outcomes, stale ownership and cleanup.
+- Fail closed when permissions, filtering, profile ownership or destination authority cannot be verified.
+- Add tests for policy boundaries and service failures, not merely the happy path.

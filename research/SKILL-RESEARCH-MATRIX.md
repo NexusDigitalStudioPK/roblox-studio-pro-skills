@@ -94,3 +94,11 @@ Research is scoped to documented APIs and current platform guidance. None of the
 | roblox-economy-balancer | [Developer Products](https://create.roblox.com/docs/production/monetization/developer-products), [ProcessReceipt](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService) plus observed game telemetry | Simulate sources/sinks and cohort distributions; purchase receipts are idempotency/ownership work for Monetization and Security, not an economy-tuning shortcut. |
 | roblox-build-release-engineer | [Rojo](https://create.roblox.com/docs/projects/rojo), [fully managed Rojo CI](https://create.roblox.com/docs/projects/rojo/fully-managed), [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use), [artifact attestations](https://docs.github.com/en/actions/concepts/security/artifact-attestations) | Separate partial/full source-of-truth, isolate fork PRs from secrets, least-privilege workflows, protected environments and exact-artifact promotion. |
 
+
+
+## Monetization receipts and analytics experiment evidence
+
+| Specialist | Current primary evidence | Required practical distinction |
+|---|---|---|
+| roblox-monetization-engineer | [Developer Products](https://create.roblox.com/docs/production/monetization/developer-products), [MarketplaceService.ProcessReceipt](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService) | PurchaseId is the durable dedup key; same receipt can be processed on two servers concurrently, pending receipts are out-of-order and can remain unresolved after acknowledgement. |
+| roblox-player-analytics | [Event types](https://create.roblox.com/docs/production/analytics/event-types), [Custom fields](https://create.roblox.com/docs/production/analytics/custom-fields), [Funnels](https://create.roblox.com/docs/production/analytics/funnel-events), [Experiments](https://create.roblox.com/docs/production/experiments), [Experience configs](https://create.roblox.com/docs/production/configs) | Server/published event constraints, low-cardinality schemas, recurring funnel session IDs, experiment MDE/rollout/duration and staged-vs-published config semantics. |

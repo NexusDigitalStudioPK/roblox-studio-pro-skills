@@ -128,6 +128,8 @@ Use human review for readability, theme coherence, pacing, accessibility and exp
 Use `../templates/PROCEDURAL-CONTENT-GENERATION-SPEC.md` for new production generators or major generator revisions. It is optional for a small, safe placement helper.
 
 ## Research and platform baseline
+
+Start with the shared [research library](../research/README.md), then consult the domain-specific evidence noted below. Re-open dynamic Creator Hub references immediately before implementation.
 Use `../research/PROCEDURAL-CONTENT-GENERATION.md`, `../research/PHYSICS-TERRAIN-3D-WORLD.md` where terrain is involved, and the shared platform/research matrix. The PCG surveys support evaluation and method selection; they do not establish that a particular generated level is fun or that Roblox's own systems use a given algorithm.
 
 ## Output contract

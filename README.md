@@ -64,6 +64,9 @@ A single repository for an AI-assisted Roblox development team. It combines 53 f
 | `roblox-sfx-designer` | [Open skill](roblox-sfx-designer/SKILL.md) | Rights-safe sound effects, spatial audio, mix and accessibility |
 | `roblox-cutscene-director` | [Open skill](roblox-cutscene-director/SKILL.md) | Camera and character sequences with interruption safety and player-control restoration |
 | `roblox-live-incident-responder` | [Open skill](roblox-live-incident-responder/SKILL.md) | Production incident triage, containment, evidence preservation and safe rollback |
+| `roblox-npc-ai-engineer` | [Open skill](roblox-npc-ai-engineer/SKILL.md) | NPC perception, behavior states, pathfinding and scalable navigation |
+| `roblox-procedural-content-engineer` | [Open skill](roblox-procedural-content-engineer/SKILL.md) | Seeded, constraint-checked maps, dungeons, encounters and parameterized models |
+| `roblox-camera-systems-engineer` | [Open skill](roblox-camera-systems-engineer/SKILL.md) | Gameplay camera modes, collision, transitions and player comfort |
 
 ## Skill quality and ongoing research
 

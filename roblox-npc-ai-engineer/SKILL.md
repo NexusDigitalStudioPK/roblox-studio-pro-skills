@@ -115,6 +115,8 @@ Avoid computing a full path every frame or for every NPC in one synchronized bur
 Use `../templates/NPC-AI-BEHAVIOR-SPEC.md` for a new behavior system or a multi-state navigation change. It is optional for a one-line defect fix.
 
 ## Research and platform baseline
+
+Start with the shared [research library](../research/README.md), then consult the domain-specific evidence noted below. Re-open dynamic Creator Hub references immediately before implementation.
 Use `../research/NPC-AI-AND-PATHFINDING.md` and `../research/ROBLOX-PLATFORM-KNOWLEDGE.md`. Current primary references include Roblox Pathfinding, PathfindingService, PathfindingLink, PathfindingModifier, streaming, client-server security and MicroProfiler. General pathfinding surveys support algorithm selection concepts, not a claim that Roblox uses a particular algorithm internally.
 
 ## Output contract

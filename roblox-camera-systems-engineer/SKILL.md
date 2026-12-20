@@ -104,6 +104,8 @@ Capture baseline behavior on keyboard/mouse, touch and gamepad where supported. 
 Use `../templates/CAMERA-CONTROLLER-SPEC.md` for a new reusable camera mode or a camera stack refactor. It is optional for a small isolated correction.
 
 ## Research and platform baseline
+
+Start with the shared [research library](../research/README.md), then consult the domain-specific evidence noted below. Re-open dynamic Creator Hub references immediately before implementation.
 Use current [camera](https://create.roblox.com/docs/workspace/camera), [input](https://create.roblox.com/docs/input), [gamepad](https://create.roblox.com/docs/input/gamepad), [UserInputService](https://create.roblox.com/docs/reference/engine/classes/UserInputService) and [ContextActionService](https://create.roblox.com/docs/reference/engine/classes/ContextActionService) references. Read `../research/ROBLOX-PLATFORM-KNOWLEDGE.md` and verify any changing API immediately before implementation. The Input Action System is the preferred current path for new cross-platform bindings; legacy binding APIs may remain in an existing project and should not be replaced without a reason.
 
 ## Output contract

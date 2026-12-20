@@ -8,6 +8,7 @@ All notable skill-pack changes are recorded here. Game changes belong here only 
 - Added safe specialist scaffolding and documented the research, review, registry, routing and test steps required before a new skill is ready.
 - Expanded asset import/provenance, VFX comparison, onboarding funnels, discovery creative tests, retention experiment validity and server-authoritative combat playbooks.
 - Added section-level quality gates and current Creator Hub source links for the six strengthened specialists.
+- Expanded incident response, character production, typed Luau architecture, cutscene cleanup, level blockouts and cross-device accessibility, with enforced section gates and source links.
 
 ### Added
 - Central orchestrator, router, planner and evidence-based decision engine.

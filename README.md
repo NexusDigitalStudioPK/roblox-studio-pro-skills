@@ -9,7 +9,8 @@ A single repository for an AI-assisted Roblox development team. It combines 55 f
 - Ready-made subset: python scripts/build_skill_subset.py --list-packs then --pack <id>.
 - Operating rules: AGENTS.md, AGENT_EXECUTION_CONTRACT.md and SKILL_ROUTER.md.
 - Research: research/README.md.
-- Compatibility and tested boundaries: [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
+- Compatibility, client install paths, troubleshooting and tested boundaries: [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
+- Project terms and contribution steps: [LICENSING.md](LICENSING.md), [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md).
 - Reproducible sample task: [docs/DEMO-SESSION.md](docs/DEMO-SESSION.md).
 
 ## Skills included
@@ -32,7 +33,7 @@ A single repository for an AI-assisted Roblox development team. It combines 55 f
 | `roblox-world-architect` | [Open skill](roblox-world-architect/SKILL.md) | Maps, routes, arenas, landmarks and spatial onboarding |
 | `roblox-cartoon-ui` | [Open skill](roblox-cartoon-ui/SKILL.md) | HUD, shops, inventory, menus, quests and responsive UI |
 | `roblox-game-polish` | [Open skill](roblox-game-polish/SKILL.md) | Whole-game feel, presentation and player quality |
-| `roblox-quality-fiver` | [Open skill](roblox-quality-fiver/SKILL.md) | Environment audit, lighting, materials and map polish |
+| Environment Quality Audit (legacy ID: `roblox-quality-fiver`) | [Open skill](roblox-quality-fiver/SKILL.md) | Environment audit, lighting, materials and map polish |
 | `roblox-detailed-modeling` | [Open skill](roblox-detailed-modeling/SKILL.md) | Props, weapons, buildings, vehicles, pets and meshes |
 | `roblox-blender-creature` | [Open skill](roblox-blender-creature/SKILL.md) | Optional local creature/pet modeling pipeline |
 | `roblox-animation-rig` | [Open skill](roblox-animation-rig/SKILL.md) | Rigs, animation, retargeting and cutscenes |

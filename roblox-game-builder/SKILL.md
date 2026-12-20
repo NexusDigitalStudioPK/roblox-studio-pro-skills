@@ -105,3 +105,10 @@ Use the repository's central [research library](../research/README.md) and [skil
 - MicroProfiler: https://create.roblox.com/docs/performance-optimization/microprofiler; performance optimization: https://create.roblox.com/docs/performance-optimization; Reduced Motion and accessibility must be checked against current API docs.
 
 Apply only the principles relevant to the inspected game. Label observed facts, owner-provided evidence, research findings, hypotheses and unknowns separately. Never invent API names, asset IDs, performance wins, analytics or test results. Repository tests do not substitute for Roblox Studio runtime verification.
+
+
+## Example prompt and expected evidence
+
+**Prompt:** “Add a reversible low-risk UI improvement to the current place and verify it without publishing.”
+
+**Expected result:** confirm place/session identity and current hierarchy before editing; state the exact instance/script change and checkpoint; read it back; run the available focused test and Studio scenario; report saved state only if the save tool returned success. Mark unavailable MCP/device checks NOT RUN. Do not interpret a generated Rojo artifact as a live-place edit.

@@ -87,6 +87,7 @@ class V2ScaffoldTests(unittest.TestCase):
             "roblox-procedural-content-engineer": "PROCEDURAL-CONTENT-GENERATION-SPEC.md",
             "roblox-camera-systems-engineer": "CAMERA-CONTROLLER-SPEC.md",
             "roblox-vehicle-systems-engineer": "VEHICLE-SYSTEM-DESIGN.md",
+            "roblox-player-communication-safety-engineer": "PLAYER-COMMUNICATION-SAFETY-REVIEW.md",
         }
         required_phrases = {
             "roblox-security-engineer": ["server derives", "rate limit", "idempotent", "replay"],
@@ -101,6 +102,7 @@ class V2ScaffoldTests(unittest.TestCase):
             "roblox-procedural-content-engineer": ["seed", "fallback", "quality", "diversity", "controllability", "targetContainer"],
             "roblox-camera-systems-engineer": ["CurrentCamera", "Scriptable", "PreferredInput", "restore", "reduced-motion"],
             "roblox-vehicle-systems-engineer": ["VehicleSeat", "SteerFloat", "network ownership", "server", "HingeConstraint"],
+            "roblox-player-communication-safety-engineer": ["TextChatService", "under 60 seconds", "GetNonChatStringForBroadcastAsync", "fail closed", "SetDirectChatRequester"],
         }
         for skill, template in template_map.items():
             with self.subTest(skill=skill):
@@ -129,6 +131,7 @@ class V2ScaffoldTests(unittest.TestCase):
             "PROCEDURAL-CONTENT-GENERATION-SPEC.md",
             "CAMERA-CONTROLLER-SPEC.md",
             "VEHICLE-SYSTEM-DESIGN.md",
+            "PLAYER-COMMUNICATION-SAFETY-REVIEW.md",
         ]
         for name in names:
             with self.subTest(template=name):
@@ -157,13 +160,13 @@ class V2ScaffoldTests(unittest.TestCase):
         bot = (ROOT / "roblox-growth-intelligence-agent/BLOXBOT-INSTRUCTIONS.md").read_text(encoding="utf-8")
         orchestrator = (ROOT / "roblox-pro-developer/SKILL.md").read_text(encoding="utf-8")
         integration = (ROOT / "docs/BLOXBOT-INTEGRATION.md").read_text(encoding="utf-8")
-        self.assertEqual(54, len(catalog["skills"]))
-        self.assertEqual(24, len(packs["packs"]))
+        self.assertEqual(55, len(catalog["skills"]))
+        self.assertEqual(25, len(packs["packs"]))
         self.assertEqual(
             set(packs["baseline_skills"]),
             set(catalog["core_skills"]),
         )
-        self.assertIn("54-skill system", bot)
+        self.assertIn("55-skill system", bot)
         self.assertIn("roblox-pro-developer/SKILL.md", bot)
         self.assertIn("configs/skill-catalog.json", bot)
         self.assertIn("nontrivial implementation", orchestrator.lower())

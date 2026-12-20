@@ -75,3 +75,12 @@ See [PHYSICS-TERRAIN-3D-WORLD.md](PHYSICS-TERRAIN-3D-WORLD.md) for consolidated 
 | roblox-localization-specialist | [Automatic translation](https://create.roblox.com/docs/production/localization/automatic-translations), [LocalizationService](https://create.roblox.com/docs/reference/engine/classes/LocalizationService), [LocalizationTable](https://create.roblox.com/docs/reference/engine/classes/LocalizationTable) | Automatic capture/translation has defined limits; preserve manual translations and avoid mutating tables as runtime storage. |
 
 Research is scoped to documented APIs and current platform guidance. None of these sources prove that a particular social, matchmaking or localization design will increase retention or revenue.
+
+
+## UI motion, sprites and environment lighting research
+
+| Specialist | Current primary evidence | Required practical distinction |
+|---|---|---|
+| roblox-ui-motion-designer | [UI tweens](https://create.roblox.com/docs/ui/animation), [accessibility guidelines](https://create.roblox.com/docs/production/publishing/accessibility), [ScreenGui](https://create.roblox.com/docs/reference/engine/classes/ScreenGui), [GuiService](https://create.roblox.com/docs/reference/engine/classes/GuiService) | Respect ReducedMotionEnabled and CoreUISafeInsets; animations have one property owner, cancellation and canonical restore. |
+| roblox-sprite-art-director | [ParticleEmitter](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter), [ParticleFlipbookLayout](https://create.roblox.com/docs/reference/engine/enums/ParticleFlipbookLayout), [ParticleFlipbookMode](https://create.roblox.com/docs/reference/engine/enums/ParticleFlipbookMode) | Flipbook texture dimensions and grid must match; OneShot timing follows particle Lifetime; GUI atlas and ParticleEmitter paths differ. |
+| roblox-environment-lighting-artist | [Atmosphere](https://create.roblox.com/docs/environment/atmosphere), [post-processing](https://create.roblox.com/docs/environment/post-processing-effects), [BloomEffect](https://create.roblox.com/docs/reference/engine/classes/BloomEffect), [ColorCorrectionEffect](https://create.roblox.com/docs/reference/engine/classes/ColorCorrectionEffect) | Atmosphere is a visibility control; post effects can compose and vary by graphics quality, so verify gameplay sightlines on target settings. |

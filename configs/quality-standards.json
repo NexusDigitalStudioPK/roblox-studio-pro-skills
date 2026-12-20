@@ -201,6 +201,13 @@
       "## GitHub Actions security and supply-chain controls",
       "## CI, protected environments and publishing boundary",
       "## Artifact identity, promotion and rollback"
+    ],
+    "roblox-monetization-engineer": [
+      "## Receipt concurrency, durability and recovery"
+    ],
+    "roblox-player-analytics": [
+      "## Analytics instrumentation schema and platform constraints",
+      "## Experiment configuration and decision protocol"
     ]
   }
 }

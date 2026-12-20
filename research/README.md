@@ -8,7 +8,8 @@ This library is the shared knowledge source for all skills in this repository. I
 3. [Physics, terrain and 3D-world research](PHYSICS-TERRAIN-3D-WORLD.md) — Roblox-native physics, Jolt boundaries, terrain voxels, Blender import and collision fidelity.
 4. [NPC AI and pathfinding](NPC-AI-AND-PATHFINDING.md) — pathfinding, modifiers, links, streaming, server authority and NPC scaling.
 5. [Procedural content generation](PROCEDURAL-CONTENT-GENERATION.md) — deterministic seeds, ProceduralModel, evaluation, diversity and controllability.
-6. [Skill research matrix](SKILL-RESEARCH-MATRIX.md) — maps every specialist to its evidence sources and decisions.
+6. [Vehicle physics and systems](ROBLOX-VEHICLE-PHYSICS.md) — assemblies, mechanical constraints, VehicleSeat limitations, network ownership and vehicle security.
+7. [Skill research matrix](SKILL-RESEARCH-MATRIX.md) — maps every specialist to its evidence sources and decisions.
 
 ## How to use this research
 - **Official Roblox documentation** is authoritative for current Roblox APIs, platform features, policy and service behavior. Re-open the relevant page immediately before implementation.

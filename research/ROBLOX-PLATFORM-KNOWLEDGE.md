@@ -101,3 +101,14 @@ Engineering rule: record seed, generator version and parameters; validate hard p
 - [Input](https://create.roblox.com/docs/input), [gamepad input](https://create.roblox.com/docs/input/gamepad), [UserInputService](https://create.roblox.com/docs/reference/engine/classes/UserInputService) and [ContextActionService](https://create.roblox.com/docs/reference/engine/classes/ContextActionService) — action binding and preferred-input detection.
 
 Engineering rule: prefer the Input Action System for new cross-device bindings, but inspect and preserve an existing working binding architecture. A custom camera is client-side, must have one intentional owner at a time and must restore state on death, respawn, modal UI, cutscene, vehicle exit and errors.
+
+
+## Vehicle physics, assemblies and constraints
+
+- [Physics](https://create.roblox.com/docs/physics) and [Assemblies](https://create.roblox.com/docs/physics/assemblies) — rigid-body assemblies, assembly root, force application and replication/ownership context.
+- [Mechanical constraints](https://create.roblox.com/docs/physics/mechanical-constraints) and [Mover constraints](https://create.roblox.com/docs/physics/mover-constraints) — hinges, springs, universal/prismatic/cylindrical/ball-socket connections and force/velocity/orientation movers.
+- [HingeConstraint](https://create.roblox.com/docs/reference/engine/classes/HingeConstraint) and [Hinge guide](https://create.roblox.com/docs/physics/constraints/hinge) — attachment alignment, motor/servo modes, torque, acceleration and angle limits.
+- [VehicleSeat](https://create.roblox.com/docs/reference/engine/classes/VehicleSeat) — built-in seating and vehicle input; its motor discovery only covers motors directly connected or rigidly connected to the seat. Current float inputs are SteerFloat and ThrottleFloat; legacy Steer and Throttle are deprecated.
+- [Network ownership](https://create.roblox.com/docs/physics/network-ownership) and [network ownership security](https://create.roblox.com/docs/scripting/security/network-ownership) — distributed physics, automatic/manual ownership and the trust implications of client-owned parts.
+
+Engineering rule: inspect the full assembly graph before tuning. Attachment axes and rigid/hinge topology must match the intended mechanism. Treat client-owned vehicle motion as untrusted for race/checkpoint/damage/reward decisions; validate consequential outcomes on the server. See [ROBLOX-VEHICLE-PHYSICS.md](ROBLOX-VEHICLE-PHYSICS.md).

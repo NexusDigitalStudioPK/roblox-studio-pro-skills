@@ -43,6 +43,9 @@ Templates are optional working tools, not prerequisites or substitutes for imple
 - SECURITY-THREAT-MODEL.md, QA-TEST-PLAN.md, QA-TEST-MATRIX.csv
 - PERFORMANCE-BASELINE.md, LIVE-INCIDENT-RUNBOOK.md
 
+## Vehicle systems
+- VEHICLE-SYSTEM-DESIGN.md — chassis/assembly graph, constraints, handling targets, driver lifecycle, network ownership and multiplayer test matrix.
+
 ## NPC, procedural content and camera systems
 - NPC-AI-BEHAVIOR-SPEC.md — NPC states, perception, navigation, pathfinding, server authority and population tests.
 - PROCEDURAL-CONTENT-GENERATION-SPEC.md — generator identity, seed/version, constraints, seed suites and quality/diversity/controllability.

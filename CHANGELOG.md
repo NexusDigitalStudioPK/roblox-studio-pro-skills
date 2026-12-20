@@ -62,3 +62,10 @@ This release changes the skill repository. It does not edit a live Roblox experi
 - Tightened Input and Accessibility routing so general input/accessibility does not duplicate custom camera-controller ownership.
 - Added specialist section requirements to the skill validator and tests that keep the new skills, catalog, routing, research and bundles synchronized.
 - Added the skill quality/research maintenance standard. It defines evidence-led review triggers and distinguishes structural checks from human and live Studio validation.
+
+
+### Vehicle systems specialist
+- Added a dedicated Vehicle Systems Engineer for cars, boats, aircraft and rideable machines, with explicit boundaries between vehicle physics, gameplay outcomes, input, camera, security and performance.
+- Added Creator Hub research for assemblies, mechanical/mover constraints, HingeConstraint, VehicleSeat topology limitations and network-ownership security.
+- Added a vehicle-system design template and a vehicles-and-physics subset pack; expanded the library to 54 skills and 24 packs.
+- Extended routing evaluations and cross-linked gameplay, world/character/camera collaborators where their ownership boundaries meet vehicle work.

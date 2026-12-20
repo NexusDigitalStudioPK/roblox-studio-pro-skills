@@ -15,5 +15,7 @@ jobs:
           python-version: "3.11"
       - name: Run skill-pack tests
         run: python -m unittest discover -s tests -v
+      - name: Validate skill manifests, routing, packs and templates
+        run: python scripts/validate_skills.py
       - name: Compile Python templates
         run: python -m compileall -q scripts roblox-blender-creature/scripts roblox-detailed-modeling/assets roblox-growth-intelligence-agent/tools

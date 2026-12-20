@@ -55,10 +55,10 @@ Conserve context and implementation effort without lowering quality:
 
 ## Skill selection and loading
 
-The repository contains exactly 50 skill manifests. The canonical source of truth is:
+The repository contains exactly 53 skill manifests. The canonical source of truth is:
 - `SKILL_ROUTER.md` — human-readable task routing.
-- `configs/skill-catalog.json` — all 50 skills, categories, triggers, dependencies and template paths.
-- `configs/skill-packs.json` — 19 ready-made bundles and the core baseline.
+- `configs/skill-catalog.json` — all 53 skills, categories, triggers, dependencies and template paths.
+- `configs/skill-packs.json` — 23 ready-made bundles and the core baseline.
 - `scripts/build_skill_subset.py` — creates filtered, self-contained bundles and optional ZIPs.
 
 Use the minimum useful context, not all 50 skills at once:
@@ -92,3 +92,6 @@ See root `SKILL_ROUTER.md` for specialist selection. Load the minimum sufficient
 ## Research and platform baseline
 
 Use the shared [research library](../research/README.md), [peer-reviewed game-design research](../research/GAME-DESIGN-RESEARCH.md), [official Roblox platform guide](../research/ROBLOX-PLATFORM-KNOWLEDGE.md) and [specialist evidence matrix](../research/SKILL-RESEARCH-MATRIX.md). Re-check current Creator Hub documentation for changing APIs and policy. Apply research as a testable hypothesis, not a guaranteed Roblox result; cite source/date and limitations.
+
+
+For NPC AI, deterministic procedural content or reusable gameplay camera systems, use the dedicated specialists in `SKILL_ROUTER.md` rather than loading broad world, gameplay or cutscene skills unnecessarily. Maintain the registry, research, templates and quality gates together under `docs/SKILL-QUALITY-AND-RESEARCH-STANDARD.md`.

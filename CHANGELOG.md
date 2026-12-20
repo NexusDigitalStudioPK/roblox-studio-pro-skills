@@ -53,3 +53,12 @@ This release changes the skill repository. It does not edit a live Roblox experi
 - Updated all workflow references from `actions/setup-python@v5` to `actions/setup-python@v7`.
 - Updated the demo artifact upload from `actions/upload-artifact@v4` to `actions/upload-artifact@v7`.
 - Retained existing workflow inputs and artifact archive defaults; CI reruns verify behavior on the hosted runner.
+
+
+### Specialist expansion and quality hardening
+- Added dedicated NPC AI/navigation, procedural content generation and gameplay camera systems skills after auditing the existing skill ownership boundaries.
+- Added Roblox Creator Hub research for PathfindingService, pathfinding modifiers/links, streaming, ProceduralModel generation/sandboxing, camera and input systems; added peer-reviewed pathfinding/PCG evidence with scope limitations.
+- Added three specialist implementation/spec templates and three focused task packs; expanded the library to 53 skills and 23 packs.
+- Tightened Input and Accessibility routing so general input/accessibility does not duplicate custom camera-controller ownership.
+- Added specialist section requirements to the skill validator and tests that keep the new skills, catalog, routing, research and bundles synchronized.
+- Added the skill quality/research maintenance standard. It defines evidence-led review triggers and distinguishes structural checks from human and live Studio validation.

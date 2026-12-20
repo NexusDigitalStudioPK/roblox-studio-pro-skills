@@ -16,7 +16,64 @@ Currencies, upgrades, rewards, rebirths, gates, crafting prices or inflation cha
 Collect sources/sinks, prices, progression times, rewards, cohorts, exploit vectors and telemetry; label estimates. Label facts VERIFIED, OBSERVED, OWNER-PROVIDED, RESEARCH, HYPOTHESIS or UNKNOWN. Read actual source and inspect the existing implementation before editing. Identify safe scope, state owner, dependencies, constraints and target environment.
 
 ## Domain architecture
+
 Treat economy as a flow system. Model creation, destruction, storage, conversion and item supply by session and player segment.
+
+## Economy model and invariants
+
+Define separate ledgers for each currency/resource. For a time window:
+
+- **Net issuance** = earned sources − destroyed/spent sinks.
+- **Closing stock** = opening stock + issuance + explicit migration/adjustment entries.
+- **Average issuance per active player** = net issuance ÷ the chosen active-player denominator. Always name the denominator and window.
+- **Time-to-afford** = the first simulated time at which cumulative eligible earnings, after mandatory/expected costs, reach the price. Do not approximate this with a single global average when rewards are gated, random or session-based.
+- **Item supply** = initial supply + grants/crafts/drops − destruction/consumption. For unique/capped assets, track ownership count and transfer/craft creation separately.
+- **Conversion paths** must conserve value or explicitly document the fee, sink or subsidy. Check cycles for arbitrage.
+
+Every model must define:
+- Currency/resource units and precision; whether fractional values are possible.
+- Source and sink event names, triggers, repeatability, caps, eligibility and server authority.
+- Whether a value is earned, purchased, premium, non-tradable, tradable or account-bound.
+- Opening stock, creation rate, destruction rate and cohorts/segments included.
+- Time window, active-player denominator, telemetry coverage and data quality.
+- Permanent versus temporary/resettable progression and rebirth/season reset rules.
+
+Never combine earned and paid currency in one unexplained metric. Keep premium-currency transactions and purchase grants within Monetization Engineer and Security Engineer boundaries; this skill models the effect on the economy but does not own receipt handling or platform policy.
+
+## Reproducible simulation protocol
+
+Use an explicit configuration and fixed random seed. Record the simulator version, input snapshot, parameter values and output checksum/summary so another run can reproduce the result.
+
+The model should be event-driven where possible:
+1. Define player archetypes/cohorts from observed data (for example new, returning, casual, high-activity and edge-case users). Label synthetic archetypes HYPOTHESIS.
+2. Define a canonical session/event sequence for each cohort: join, play action, reward, spend, upgrade, rebirth, leave/rejoin and reset.
+3. Generate source/sink events using deterministic inputs; do not put balancing logic in unbounded frame loops.
+4. Track per-player balances, total currency stock, source/sink totals, unlocks, item ownership and time-to-afford at each event.
+5. Assert invariants after every event: balances non-negative, capped inventories respected, event/receipt idempotency, no duplicate rewards, no unbounded stock creation outside intended faucets.
+6. Run baseline and candidate parameter sets on identical seeds and cohorts. Compare distributions, not only mean values.
+7. Run sensitivity scenarios for participation, session length, player skill, party size, reward uptime, exploit rates and source/sink changes.
+8. Keep a holdout seed/cohort set for validation so tuning does not only optimize to the sample used to create the model.
+
+Useful outputs: median and tail time-to-afford, unlock conversion by cohort, balance distribution (median/P75/P90), currency stock and net issuance over time, sink coverage, item ownership/concentration, repeatable reward share, rebirth reset effects and predicted player friction. Name sample sizes and confidence/uncertainty; simulated values are predictions, not actual player data.
+
+## Economy pressure and exploit analysis
+
+- Model the full loop, including daily/weekly resets, offline accrual, party multipliers, boosts, multipliers, streaks, events, trading, refunds and cross-place rewards.
+- Check source amplification: stacking quests, rebirth bonuses, party bonuses, idle farming, duplicated event claims, alternate accounts, server hopping, reset timing and concurrent remote requests.
+- Check sink sufficiency and sink fairness: required upgrades, optional cosmetics, repairs, crafting, travel, fees and caps. Avoid making the only viable progression path an arbitrary sink wall.
+- Check price/reward ratios over the whole progression. An affordable early upgrade that creates more earning power can change all future pacing; simulate the cascade.
+- For tradable items, analyze creation, destruction, transfer velocity, concentration and arbitrage; do not infer market value from a small number of trades.
+- For seasonal/reset economies, calculate what persists, what expires, what converts and what is refunded. Communicate rules before the player commits.
+- For paid random items, premium conversions, trading and purchases, route policy/receipt implementation to Monetization Engineer and Security Engineer and verify current platform requirements separately.
+
+## Controlled tuning and rollout
+
+- Propose parameter changes as a diff with old value, new value, affected cohort, predicted effect and guardrail.
+- Prefer one high-leverage parameter change at a time. If several must move together, use a documented bundle and a sensitivity analysis that isolates the contribution of each change.
+- Estimate both expected and worst-reasonable effects on existing player stock and progression. Do not silently devalue accumulated currency or remove paid/earned entitlements.
+- For live tuning, define a staged test or reversible configuration release. Monitor the primary metric and guardrails at a defined interval before widening.
+- If a change alters purchased entitlements, permanent balances, inventory or reset behavior, require owner approval, versioned migration/compensation plan and a rollback path; consult Data Persistence and Monetization.
+- Avoid tests that knowingly disadvantage or deceive players. Provide fairness, accessibility and wellbeing guardrails alongside economy KPIs.
 
 ## Workflow
 1. Build a source/sink ledger with units, trigger, repeatability and authority.
@@ -25,9 +82,15 @@ Treat economy as a flow system. Model creation, destruction, storage, conversion
 4. Check arbitrage, idle farming, reward stacking, rebirth resets and infinite supply.
 5. Propose small parameter changes and predicted metrics/guardrails.
 6. Run bounded playtests or experiments and revise model assumptions.
+7. Compare candidate vs baseline with the same seed/cohort set, then validate against a holdout scenario.
+8. Report simulation separately from observed player telemetry; never present model output as a measured result.
 
 ## Non-negotiable invariants
 - Model outputs are not actual player metrics.
+- Every simulation records version, input snapshot, parameters, seeds and cohort/sample size.
+- Earned, purchased, tradable and resettable resources are tracked separately.
+- Balance changes preserve accumulated entitlements unless an explicitly approved migration/compensation plan says otherwise.
+- Averages cannot replace cohort distributions or tail-risk reporting.
 - Do not solve engagement with arbitrary grind or pay-to-win pressure.
 - Server validates reward grants and costs.
 - Follow the shared ../AGENT_EXECUTION_CONTRACT.md; its rules take precedence over examples.
@@ -59,6 +122,8 @@ Currencies have source/sink maps; progression is simulated; tuning includes guar
 Use ../templates/ECONOMY-SIMULATION-WORKSHEET.md when a task needs a formal artifact or handoff. Templates are optional aids, never a prerequisite or substitute for implementation.
 
 ## Research and platform baseline
+
+Start with the shared [research library](../research/README.md), then use the [economy simulation worksheet](../templates/ECONOMY-SIMULATION-WORKSHEET.md). For receipt and purchase consequences, consult [Developer Products](https://create.roblox.com/docs/production/monetization/developer-products) and [MarketplaceService.ProcessReceipt](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService); never use PromptProductPurchaseFinished as proof of a successful grant. Use actual game telemetry for calibration and label synthetic player archetypes as HYPOTHESIS. Re-open platform purchase and policy references whenever the design includes premium currency, trading or random rewards.
 Start with ../research/README.md, then consult ../research/ROBLOX-PLATFORM-KNOWLEDGE.md and ../research/SKILL-RESEARCH-MATRIX.md. Re-open dynamic Creator Hub references before using APIs, limits or policies that may have changed. Apply general research as a game-specific hypothesis and define how to test it.
 
 ## Output contract

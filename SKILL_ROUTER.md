@@ -155,4 +155,15 @@ For physics and 3D-world work, consult `research/PHYSICS-TERRAIN-3D-WORLD.md` an
 
 The responsibilities are deliberately separated: NPC AI owns decision/navigation, not damage resolution; procedural content owns reproducible generation, not terrain sculpting or all level design; Camera Systems owns gameplay camera behavior, not remapping or cinematic choreography.
 
+| Custom chat, direct/team messages, radios/phones, admin messaging, player-authored signs/names or communication safety | `roblox-player-communication-safety-engineer/SKILL.md` | Social Systems, Security, UI, Localization and Automated QA |
 | Player-operated vehicle, chassis, suspension, steering, propulsion, VehicleSeat or vehicle physics exploit | `roblox-vehicle-systems-engineer/SKILL.md` | Gameplay Systems, Networking, Security, Input/Accessibility, Camera Systems, Performance and Automated QA |
+
+
+## Communication safety routing
+
+| User task | Load first | Add when relevant |
+|---|---|---|
+| Any player-to-player messaging surface, including chat windows, bubbles, radios, phones, custom direct/team messages or admin messaging | `roblox-player-communication-safety-engineer/SKILL.md` | Social Systems, Security, UI, Localization, Automated QA |
+| Player-authored public text (signs, pet names, labels, bulletin boards) | `roblox-player-communication-safety-engineer/SKILL.md` | Security, Localization, UI, Automated QA |
+
+Do not route a rapid back-and-forth messaging feature to Social Systems alone. Social Systems owns membership; Communication Safety owns platform chat classification and filtering boundaries.

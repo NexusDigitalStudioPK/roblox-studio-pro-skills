@@ -115,6 +115,8 @@ class V2ScaffoldTests(unittest.TestCase):
             "roblox-sfx-designer": ["AudioDeviceOutput.Player", "AudioEmitter", "AudioListener", "DistanceAttenuation", "asset privacy", "Wire"],
             "roblox-economy-balancer": ["Net issuance", "Time-to-afford", "fixed random seed", "holdout", "sensitivity", "cohort", "purchased"],
             "roblox-build-release-engineer": ["pull_request_target", "full-length commit SHA", "protected GitHub Environment", "artifact checksum", "Rojo", "untrusted PR"],
+            "roblox-monetization-engineer": ["PurchaseId", "two servers at the same time", "NotProcessedYet", "non-deterministic order", "unresolved"],
+            "roblox-player-analytics": ["funnelSessionId", "100 custom event names", "up to three custom fields", "minimum detectable effect", "14–60 days", "staged"],
         }
         for skill, template in template_map.items():
             with self.subTest(skill=skill):

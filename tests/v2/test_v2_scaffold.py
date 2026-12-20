@@ -159,10 +159,7 @@ class V2ScaffoldTests(unittest.TestCase):
         self.assertIn("write-capable", integration)
         self.assertIn("does not establish a Roblox Studio connection", integration)
 
-if __name__ == "__main__":
-    unittest.main()
-
-def test_creator_preferences_and_token_efficiency_are_documented(self) -> None:
+    def test_creator_preferences_and_token_efficiency_are_documented(self) -> None:
         preferences = (ROOT / "CREATOR_PREFERENCES.md").read_text(encoding="utf-8")
         memory = (ROOT / "core/memory/creator-preferences.md").read_text(encoding="utf-8")
         contract = (ROOT / "AGENT_EXECUTION_CONTRACT.md").read_text(encoding="utf-8")
@@ -183,3 +180,6 @@ def test_creator_preferences_and_token_efficiency_are_documented(self) -> None:
         self.assertIn("not a Roblox runtime", networking)
         self.assertIn("Terrain", research)
         self.assertTrue((ROOT / "scripts/UIWindowManager.luau").is_file())
+
+if __name__ == "__main__":
+    unittest.main()

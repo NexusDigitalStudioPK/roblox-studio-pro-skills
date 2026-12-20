@@ -43,6 +43,11 @@ Templates are optional working tools, not prerequisites or substitutes for imple
 - SECURITY-THREAT-MODEL.md, QA-TEST-PLAN.md, QA-TEST-MATRIX.csv
 - PERFORMANCE-BASELINE.md, LIVE-INCIDENT-RUNBOOK.md
 
+## NPC, procedural content and camera systems
+- NPC-AI-BEHAVIOR-SPEC.md — NPC states, perception, navigation, pathfinding, server authority and population tests.
+- PROCEDURAL-CONTENT-GENERATION-SPEC.md — generator identity, seed/version, constraints, seed suites and quality/diversity/controllability.
+- CAMERA-CONTROLLER-SPEC.md — camera ownership, modes, collision, comfort, cross-device QA and restoration.
+
 ## New specialist templates
 - LUAU-MODULE-SPEC.md
 - REMOTE-REPLICATION-DESIGN.md

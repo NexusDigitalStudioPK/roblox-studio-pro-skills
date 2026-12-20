@@ -19,6 +19,9 @@ Every specialist skill in this repository uses the central research library and 
 | roblox-animation-rig | Animator reference, profiling and rig-specific playtests | Animation correctness, replication, markers and cleanup |
 | roblox-custom-vfx | MicroProfiler, performance, security boundary, reduced motion | Readable event-driven effects with predictable budgets/cleanup |
 | roblox-ai-anime-vfx | MicroProfiler, Animator, texture import and provenance | Turn original artwork into tested in-game effects |
+| roblox-npc-ai-engineer | [Pathfinding guide/API, PathfindingLink, PathfindingModifier, streaming, server security, MicroProfiler; planning/pathfinding surveys] | Separate perception/decision/navigation/presentation; recover from blocked paths and scale server-owned NPCs. |
+| roblox-procedural-content-engineer | [ProceduralModel guide/API, procedural content generation surveys and 2025 PCG benchmark, terrain/streaming/performance] | Reproducible generation with quality, diversity and controllability tests. |
+| roblox-camera-systems-engineer | [Camera API, camera scripting, Input Action System, PreferredInput, gamepad, UI/cutscene lifecycle] | Single camera ownership, predictable mode transitions, obstruction handling and comfort across devices. |
 | roblox-audio-cinematic-director | Audio asset rights, animation markers, input/camera usability, profiling | Communicate gameplay beats without audio/camera lock or performance debt |
 | roblox-world-architect | Onboarding, streaming, input and performance | Fair routes, landmarks, orientation and device navigation |
 | roblox-security-engineer | Security tactics, boundary, server authority, network ownership | Validate intent and defend valuable state |
@@ -49,3 +52,10 @@ Every specialist skill in this repository uses the central research library and 
 | roblox-sfx-designer | [2026 PLOS ONE systematic review](https://doi.org/10.1371/journal.pone.0361519) | Audio may support positive affect; the review did not quantitatively establish engagement/retention uplift. |
 
 See [PHYSICS-TERRAIN-3D-WORLD.md](PHYSICS-TERRAIN-3D-WORLD.md) for consolidated sources and limitations.
+
+
+## New specialist evidence boundaries
+
+- **NPC AI:** official PathfindingService, PathfindingLink and PathfindingModifier docs define Roblox API behavior; general academic pathfinding surveys support method selection only. Do not claim Roblox internally uses A* or another algorithm unless official documentation says so.
+- **Procedural content:** Roblox ProceduralModel is a parameterized generation feature with a specific target-container and sandbox contract. Broader PCG literature supports separating quality, diversity and controllability; it does not certify a generated level as fun or balanced.
+- **Camera systems:** use current Camera and Input Action System docs. The default camera is a working platform system; custom camera code must own its property writes and cleanup deliberately. A camera CFrame is not authoritative evidence for a server-side hit.

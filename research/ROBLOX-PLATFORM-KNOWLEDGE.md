@@ -77,3 +77,27 @@ Procedural-world research is indexed in [PHYSICS-TERRAIN-3D-WORLD.md](PHYSICS-TE
 - Search snippets are discovery aids, not enough evidence for a breaking API change.
 - Prefer current official class/API reference and migration docs.
 - When a feature is unavailable in the connected Studio build or tool schema, report the mismatch and implement a supported alternative only when safe.
+
+
+## NPC navigation and AI
+
+- [Pathfinding](https://create.roblox.com/docs/characters/pathfinding) — CreatePath parameters, ComputeAsync, waypoint actions, navigation mesh visualization, blocked routes, streaming and custom links.
+- [PathfindingService](https://create.roblox.com/docs/reference/engine/classes/PathfindingService), [PathfindingLink](https://create.roblox.com/docs/reference/engine/classes/PathfindingLink) and [PathfindingModifier](https://create.roblox.com/docs/reference/engine/classes/PathfindingModifier) — supported route construction, custom traversal and region cost control.
+- [Streaming](https://create.roblox.com/docs/workspace/streaming), [client-server security](https://create.roblox.com/docs/scripting/security/client-server-boundary) and [MicroProfiler](https://create.roblox.com/docs/performance-optimization/microprofiler) — client instance availability, server authority and measured scaling.
+
+Engineering rule: state machine, perception, navigation and visual presentation must be separable. Replan for a meaningful destination change, a blockage ahead or a measured stuck condition—not every frame. Validate that the physical rig can traverse the computed path. See [NPC-AI-AND-PATHFINDING.md](NPC-AI-AND-PATHFINDING.md).
+
+## Procedural content and parameterized models
+
+- [Procedural models](https://create.roblox.com/docs/parts/procedural-models) and [ProceduralModel API](https://create.roblox.com/docs/reference/engine/classes/ProceduralModel) — generator module, Attributes, OnGenerate, targetContainer, Pause, sandboxing and documented limitations.
+- [Terrain Editor generation](https://create.roblox.com/docs/studio/terrain-editor) — terrain generation workflow; terrain-specific voxel editing belongs to Terrain Builder.
+- [Streaming](https://create.roblox.com/docs/workspace/streaming) and [MicroProfiler](https://create.roblox.com/docs/performance-optimization/microprofiler) — measure generated worlds under realistic client/server conditions.
+
+Engineering rule: record seed, generator version and parameters; validate hard playability constraints before visual polish; measure quality, diversity and controllability separately. ProceduralModel generators must write only to their provided output container and yield cooperatively with parameters:Pause() during long loops. See [PROCEDURAL-CONTENT-GENERATION.md](PROCEDURAL-CONTENT-GENERATION.md).
+
+## Camera and cross-device controls
+
+- [Customize the camera](https://create.roblox.com/docs/workspace/camera) and [Camera API](https://create.roblox.com/docs/reference/engine/classes/Camera) — CurrentCamera, Scriptable mode, CFrame, Focus, FOV and render-time updates.
+- [Input](https://create.roblox.com/docs/input), [gamepad input](https://create.roblox.com/docs/input/gamepad), [UserInputService](https://create.roblox.com/docs/reference/engine/classes/UserInputService) and [ContextActionService](https://create.roblox.com/docs/reference/engine/classes/ContextActionService) — action binding and preferred-input detection.
+
+Engineering rule: prefer the Input Action System for new cross-device bindings, but inspect and preserve an existing working binding architecture. A custom camera is client-side, must have one intentional owner at a time and must restore state on death, respawn, modal UI, cutscene, vehicle exit and errors.

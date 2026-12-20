@@ -40,6 +40,7 @@ Read `AGENT_EXECUTION_CONTRACT.md` before Studio edits. It defines tool discover
 | `roblox-character-abilities` | Character skills, melee combos, server-validated hitboxes, cooldowns, ability UI, animation and combat VFX |
 | `roblox-reel-playbooks` | Unified zero-cost creator-Reel workflows: eight RFY signals, funnel analytics, pre-build planning, free first-game workflow, free responsive UI toolkit, maturity audit, pre-roll readiness, discovery CTR, Blender hinged props, and game-polish routing |
 | `roblox-bloxbot-desktop` | Diagnose BloxBot Windows startup failures and safely sync the user's Roblox skills, growth-intelligence and Sculta repositories |
+| `roblox-bloxbot-desktop` | Diagnose BloxBot Windows startup failures and safely sync the user's Roblox skills, growth-intelligence and Sculta repositories |
 
 ## One integrated workflow
 
@@ -81,6 +82,7 @@ skills/
   roblox-animation-rig/SKILL.md
   roblox-character-abilities/SKILL.md
   roblox-reel-playbooks/SKILL.md
+  roblox-bloxbot-desktop/SKILL.md
   roblox-bloxbot-desktop/SKILL.md
 ```
 

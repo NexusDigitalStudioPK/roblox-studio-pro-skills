@@ -84,3 +84,9 @@ This release changes the skill repository. It does not edit a live Roblox experi
 - Expanded Economy Balancer with source/sink/stock equations, reproducible cohort simulation, fixed-seed holdout validation, sensitivity analysis, exploit loops and approved staged tuning.
 - Expanded Build and Release with partial/full Rojo source-of-truth boundaries, fork-PR secret isolation, action lockfile/SHA pinning, least privilege, protected environments, artifact provenance and same-artifact promotion.
 - Added quality-standard section gates, phrase-level regression checks and updated research matrix/platform notes.
+
+
+### Monetization receipt and analytics experiment hardening
+- Expanded monetization guidance for cross-server concurrent ProcessReceipt execution, PurchaseId durability, out-of-order pending receipts, no time-based retries and unresolved acknowledgement recovery.
+- Expanded analytics guidance for current event-name/custom-field limits, server-only published event logging, recurring funnelSessionId behavior, experiment MDE/rollout/duration, staged configs and exposure-versus-assignment.
+- Added quality-standard headings and regression phrases for both high-risk specialists; updated the research matrix and official platform knowledge index.

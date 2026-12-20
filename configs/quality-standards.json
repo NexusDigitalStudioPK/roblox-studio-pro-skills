@@ -49,9 +49,10 @@
     "roblox-npc-ai-engineer",
     "roblox-procedural-content-engineer",
     "roblox-camera-systems-engineer",
-    "roblox-vehicle-systems-engineer"
+    "roblox-vehicle-systems-engineer",
+    "roblox-player-communication-safety-engineer"
   ],
-  "target_skill_count": 54,
+  "target_skill_count": 55,
   "minimum_micro_skill_words": 300,
   "repository_gates": [
     "skill_frontmatter",
@@ -131,6 +132,45 @@
       "## Required template",
       "## Research and platform baseline",
       "## Output contract"
+    ],
+    "roblox-player-communication-safety-engineer": [
+      "## Mission",
+      "## When to load",
+      "## Scope boundaries",
+      "## Required inspection",
+      "## Communication classification",
+      "## TextChatService implementation",
+      "## Safe non-chat text pipeline",
+      "## Privacy, moderation and reporting",
+      "## Abuse and privacy threat model",
+      "## Workflow",
+      "## Non-negotiable invariants",
+      "## Failure modes to catch",
+      "## Acceptance gates",
+      "## Collaborating skills",
+      "## Required template",
+      "## Research and platform baseline",
+      "## Output contract"
+    ],
+    "roblox-data-persistence-engineer": [
+      "## Data model, keys and concurrency",
+      "## Save scheduling, retries and shutdown",
+      "## Migration and recovery contract"
+    ],
+    "roblox-matchmaking-engineer": [
+      "## Cross-server queue protocol",
+      "## Match formation and fairness",
+      "## Teleport and reserved-server lifecycle"
+    ],
+    "roblox-social-systems-engineer": [
+      "## Membership and invitation state",
+      "## Cross-server, persistence and privacy",
+      "## Communication and text boundary"
+    ],
+    "roblox-localization-specialist": [
+      "## LocalizationTable and translator lifecycle",
+      "## Automatic text capture and translation",
+      "## Locale QA matrix"
     ]
   }
 }

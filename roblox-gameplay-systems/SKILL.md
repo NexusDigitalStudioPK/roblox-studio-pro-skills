@@ -78,6 +78,7 @@ Never invent player count, retention or CCU metrics. If live multiplayer test is
 - Load `../roblox-npc-ai-engineer/SKILL.md` for NPC perception, patrol/chase/flee state machines, navigation, pathfinding and stuck recovery. NPC AI requests attacks from the shared combat resolver; it must not duplicate damage, team or hit validation.
 - Load `../roblox-procedural-content-engineer/SKILL.md` for reproducible generation of rooms, arenas, encounter placement or other generated content; this skill owns runtime gameplay rules and state, not general generation strategy.
 - Load `../roblox-camera-systems-engineer/SKILL.md` for reusable gameplay camera modes; this skill defines mechanics and hit validation, not local camera ownership.
+- Load `../roblox-vehicle-systems-engineer/SKILL.md` for vehicle assemblies, controls, handling, occupants and physics ownership; this skill continues to own race/delivery rules, objectives and reward decisions.
 
 ## Completion report
 

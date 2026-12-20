@@ -34,6 +34,7 @@ Load only the skills required by the inspected task; combine them when the imple
 | Rounds, territory capture, combat, matchmaking, score, reward events | `../roblox-gameplay-systems/SKILL.md` |
 | NPC patrols, enemy brains, companions, pathfinding, navigation failures or crowd movement | `../roblox-npc-ai-engineer/SKILL.md` (combine with gameplay/combat, networking, security and performance as needed) |
 | Procedural dungeons, modular arenas, encounter/prop placement, seeded maps or parameterized models | `../roblox-procedural-content-engineer/SKILL.md` (combine with terrain/level/world/asset pipeline by content type) |
+| Player-operated cars, boats, aircraft, vehicle chassis, steering, suspension, VehicleSeat, or vehicle physics ownership | `../roblox-vehicle-systems-engineer/SKILL.md` (combine with gameplay/networking/security/input/camera/performance as needed) |
 | Gameplay camera modes, follow/shoulder/lock-on, camera collision, FOV or shake | `../roblox-camera-systems-engineer/SKILL.md` (combine with input/accessibility; use Cutscene Director for authored cinematic sequences) |
 | Game concept, discovery, retention, analytics, monetization diagnosis | `../roblox-growth-intelligence-agent/SKILL.md` |
 

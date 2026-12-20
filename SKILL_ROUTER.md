@@ -1,4 +1,4 @@
-# Skill Router — Roblox Studio Pro (53-skill edition)
+# Skill Router — Roblox Studio Pro (54-skill edition)
 
 Use roblox-pro-developer as the entry point for broad tasks. For focused work, load the core baseline plus the smallest sufficient specialist set. Read research/README.md for the shared research foundation. The canonical registry and packs are in configs/skill-catalog.json and configs/skill-packs.json.
 
@@ -42,6 +42,7 @@ Use roblox-pro-developer as the entry point for broad tasks. For focused work, l
 | [roblox-economy-balancer](roblox-economy-balancer/SKILL.md) | Currencies, upgrades, rewards, rebirths and economy inflation. |
 | [roblox-social-systems-engineer](roblox-social-systems-engineer/SKILL.md) | Parties, groups, invitations and cooperative play. |
 | [roblox-npc-ai-engineer](roblox-npc-ai-engineer/SKILL.md) | NPC state machines, perception, patrol/chase/flee, pathfinding and crowd movement. |
+| [roblox-vehicle-systems-engineer](roblox-vehicle-systems-engineer/SKILL.md) | Cars, boats, aircraft, chassis/constraints, steering, suspension and network ownership. |
 
 ### Security, QA and performance
 
@@ -153,3 +154,5 @@ For physics and 3D-world work, consult `research/PHYSICS-TERRAIN-3D-WORLD.md` an
 | Gameplay camera modes, follow/shoulder/lock-on, occlusion, camera-relative movement or shake | `roblox-camera-systems-engineer/SKILL.md` | Input/Accessibility, UI, Performance; Cutscene Director for authored cinematic sequences |
 
 The responsibilities are deliberately separated: NPC AI owns decision/navigation, not damage resolution; procedural content owns reproducible generation, not terrain sculpting or all level design; Camera Systems owns gameplay camera behavior, not remapping or cinematic choreography.
+
+| Player-operated vehicle, chassis, suspension, steering, propulsion, VehicleSeat or vehicle physics exploit | `roblox-vehicle-systems-engineer/SKILL.md` | Gameplay Systems, Networking, Security, Input/Accessibility, Camera Systems, Performance and Automated QA |

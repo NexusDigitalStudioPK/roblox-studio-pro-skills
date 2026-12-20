@@ -1,4 +1,4 @@
-# Roblox Studio Pro — 53-Skill Unified Developer Brain
+# Roblox Studio Pro — 54-Skill Unified Developer Brain
 
 A single repository for an AI-assisted Roblox development team. It combines 53 focused skills, shared execution rules, research, production templates, helper scripts, examples, CI and tests. Start with roblox-pro-developer; the builder owns actual Studio changes and QA verifies substantive work.
 
@@ -67,6 +67,7 @@ A single repository for an AI-assisted Roblox development team. It combines 53 f
 | `roblox-npc-ai-engineer` | [Open skill](roblox-npc-ai-engineer/SKILL.md) | NPC perception, behavior states, pathfinding and scalable navigation |
 | `roblox-procedural-content-engineer` | [Open skill](roblox-procedural-content-engineer/SKILL.md) | Seeded, constraint-checked maps, dungeons, encounters and parameterized models |
 | `roblox-camera-systems-engineer` | [Open skill](roblox-camera-systems-engineer/SKILL.md) | Gameplay camera modes, collision, transitions and player comfort |
+| `roblox-vehicle-systems-engineer` | [Open skill](roblox-vehicle-systems-engineer/SKILL.md) | Vehicle assemblies, constraints, handling, cross-device controls and secure physics |
 
 ## Skill quality and ongoing research
 
@@ -99,7 +100,7 @@ The subset builder carries shared contracts, research, references, templates, co
 
 ## Shared resources
 
-- configs/skill-catalog.json — canonical registry of exactly 53 skills and dependencies.
+- configs/skill-catalog.json — canonical registry of exactly 54 skills and dependencies.
 - configs/skill-packs.json — ready-made subsets.
 - scripts/build_skill_subset.py — focused bundle generator.
 - templates/README.md — specialist and project template index.

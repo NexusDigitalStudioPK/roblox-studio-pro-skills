@@ -35,7 +35,7 @@ class SkillPackTests(unittest.TestCase):
     def test_new_skills_are_registered_in_router_and_research_matrix(self):
         router = (ROOT / "SKILL_ROUTER.md").read_text(encoding="utf-8")
         matrix = (ROOT / "research/SKILL-RESEARCH-MATRIX.md").read_text(encoding="utf-8")
-        for slug in ("roblox-npc-ai-engineer", "roblox-procedural-content-engineer", "roblox-camera-systems-engineer"):
+        for slug in ("roblox-npc-ai-engineer", "roblox-procedural-content-engineer", "roblox-camera-systems-engineer", "roblox-vehicle-systems-engineer"):
             with self.subTest(skill=slug):
                 self.assertIn(slug + "/SKILL.md", router)
                 self.assertIn(slug, matrix)
@@ -46,6 +46,9 @@ class SkillPackTests(unittest.TestCase):
             "roblox-npc-ai-engineer/SKILL.md",
             "roblox-procedural-content-engineer/SKILL.md",
             "roblox-camera-systems-engineer/SKILL.md",
+            "roblox-vehicle-systems-engineer/SKILL.md",
+            "research/ROBLOX-VEHICLE-PHYSICS.md",
+            "templates/VEHICLE-SYSTEM-DESIGN.md",
             "research/NPC-AI-AND-PATHFINDING.md",
             "research/PROCEDURAL-CONTENT-GENERATION.md",
             "templates/NPC-AI-BEHAVIOR-SPEC.md",

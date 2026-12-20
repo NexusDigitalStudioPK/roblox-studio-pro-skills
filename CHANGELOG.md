@@ -97,3 +97,11 @@ This release changes the skill repository. It does not edit a live Roblox experi
 - Expanded Quest Systems with trusted server EventIds, replay-deduplicated progress, idempotent reward claims, UTC period IDs, catalog migration and cross-system reward recovery.
 - Connected Progression Builder to the existing Quest, Inventory, Economy, Persistence, Monetization and Security owners so it does not create competing reward/transaction handlers.
 - Added specialist section gates and tests for the new transaction semantics; updated research matrix and platform knowledge on one-key versus multi-profile transaction boundaries.
+
+
+### Shared progression transactions and LiveOps configuration
+- Added inventory OperationId/conservation rules, trade escrow/journal lifecycle, world-drop recovery and failure-injection requirements.
+- Added quest EventId replay protection, idempotent reward claims, UTC period IDs and catalog migration compatibility.
+- Connected Progression Builder and LiveOps to existing Quest, Inventory, Economy, Persistence, Monetization and Security ownership instead of parallel reward handlers.
+- LiveOps now documents staged Experience Configs, safe fallback defaults, conditional rule order, rollout/kill-switch behavior and preservation of existing claim history.
+- Added specialist quality gates and domain-specific regression phrases for inventory, quests, progression and LiveOps.

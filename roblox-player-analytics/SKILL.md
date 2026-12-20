@@ -37,7 +37,7 @@ Use current Creator Hub definitions for DAU, new users, session time, D1/D7/D30 
 Design a compact, stable event schema before adding logging:
 
 - Keep event names low-cardinality and stable. For example, prefer one UpgradePurchased event plus fields for UpgradeType/Zone/PlayerSegment rather than a new event name for every product, map or level.
-- Current Roblox custom-event guidance allows up to 100 unique custom event names. Use no more than three custom fields for economy, funnel and custom events; combined distinct field-value combinations have a documented limit. Re-open the event-types/custom-fields docs before implementation because limits can change.
+- Current Roblox custom-event guidance allows up to 100 unique custom event names. Use up to three custom fields for economy, funnel and custom events; combined distinct field-value combinations have a documented limit. Re-open the event-types/custom-fields docs before implementation because limits can change.
 - Custom event names, field values and item SKUs are schema, not arbitrary debug text. Do not include UserId, email, raw chat, IP, display name or sensitive player content in custom fields.
 - Define a versioning/deprecation plan for event names and fields. Never rename an event mid-experiment without documenting the measurement discontinuity.
 - Track actual completed actions/outcomes. Do not log a purchase sink when the player merely opens a prompt, a reward source when a claim is rejected, or a quest completion when the server has not committed it.

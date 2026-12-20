@@ -197,10 +197,8 @@
       "## Controlled tuning and rollout"
     ],
     "roblox-build-release-engineer": [
-      "## Source of truth and Rojo boundaries",
-      "## GitHub Actions security and supply-chain controls",
-      "## CI, protected environments and publishing boundary",
-      "## Artifact identity, promotion and rollback"
+      "## Open Cloud automation boundary",
+      "## Acceptance checks"
     ],
     "roblox-monetization-engineer": [
       "## Receipt concurrency, durability and recovery"
@@ -285,6 +283,14 @@
       "## Input action and access procedure",
       "## Failure recovery",
       "## Acceptance tests"
+    ],
+    "roblox-cartoon-ui": [
+      "## Adaptive UI verification checklist",
+      "### UI definition of done"
+    ],
+    "roblox-animation-rig": [
+      "## Animation Editor and external authoring handoff",
+      "### Handoff verification"
     ]
   }
 }

@@ -64,3 +64,12 @@ Use [research library](../research/README.md) and [specialist research matrix](.
 ## Execution contract
 
 Before a Studio edit, read `../AGENT_EXECUTION_CONTRACT.md`. Inspect first, change one measured cause, read back, rerun the same scenario, check regressions and save a checkpoint. Do not claim repository CI is a live performance benchmark.
+
+
+## Required task contract and example
+
+Inputs: target place/version, device class, representative player count, scenario, current profiler evidence and budget. Deliver baseline and post-change metrics with matching setup, the single largest measured bottleneck, smallest reversible fix, regression checks, and unmeasured targets. Definition of done requires comparable measurements and no claimed improvement without them. Failure modes include measuring different workloads, optimizing an unobserved subsystem, and treating desktop data as mobile evidence.
+
+**Example prompt:** “Investigate a hitch during a four-player round on a low-end phone. Profile first and propose one small fix.”
+
+Expected output includes the exact capture/tool and device or emulator, time range, profiler finding, before/after values if actually collected, and checks not run. If no device or Studio MCP is connected, provide a test plan and mark measurement NOT RUN.

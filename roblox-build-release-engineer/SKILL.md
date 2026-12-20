@@ -16,7 +16,51 @@ Rojo/source control, build pipelines, asset packaging, CI or release preparation
 Inspect project mappings, source-of-truth, generated files, branch model, workflow permissions, secrets, tool versions, artifacts and release process. Label facts VERIFIED, OBSERVED, OWNER-PROVIDED, RESEARCH, HYPOTHESIS or UNKNOWN. Read actual source and inspect the existing implementation before editing. Identify safe scope, state owner, dependencies, constraints and target environment.
 
 ## Domain architecture
+
 Keep builds reproducible and least-privileged. Separate validation artifacts from publishing. Pin tools, name target places and preserve rollback checkpoints.
+
+## Source of truth and Rojo boundaries
+
+- Choose a clear source-of-truth model before adding automation. For the common partially managed workflow, Git owns code while Studio/Team Create/packages remain authoritative for assets and place content not mapped by Rojo. Do not assume a project is fully managed simply because it has a default.project.json file.
+- Inspect project mappings and verify that every intended instance has one unambiguous path. Check $path/$className mappings, ignored assets, metadata, package links, shared modules and any instances still edited only in Studio.
+- Use Rojo build for a clean, local/CI place artifact. Compare the artifact tree or a known manifest against the expected mapping; do not publish a build that silently omitted unmanaged art, animations, localization or configuration.
+- Separate source files from generated RBXL/RBXM, caches, logs and reports. Use Git LFS or controlled asset storage for large binary source assets, with locking/review where concurrent binary editing can overwrite work.
+- Pin the Rojo CLI/plugin version used by the project and verify Studio plugin compatibility. Do not assume the newest CLI is compatible with an older plugin or project format.
+- Keep a build manifest: source commit, Rojo version, plugin compatibility, project file, target place/universe IDs, mapping summary, asset manifest, environment, build command and output SHA-256.
+
+## GitHub Actions security and supply-chain controls
+
+- Set the workflow default `permissions: contents: read`; grant only the specific job the minimum write scope it needs. Do not grant repository write or id-token permissions to build/test jobs that do not use them.
+- Prefer a workflow dependency lockfile where the repository supports it. Otherwise pin third-party actions to a verified full-length commit SHA; a movable major tag is not immutable. When updating an action, verify the SHA comes from the upstream action repository and record the reviewed version.
+- Review third-party actions and scripts as executable supply-chain dependencies. Restrict allowed actions to the project/org policy, avoid unreviewed marketplace actions, keep tool versions pinned and use dependency review for changed packages.
+- Treat pull-request code, filenames, generated files, issue text and branch contents as untrusted. For fork PRs, do not expose secrets or elevated tokens to code being tested. Never combine a privileged pull_request_target workflow with checkout/execution of an untrusted PR head.
+- Avoid interpolating untrusted PR titles, branch names, commit messages or issue content directly into shell scripts. Pass data through environment variables and quote/validate it.
+- Do not write secrets to artifacts, caches, build logs or generated source. Masking is not a substitute for preventing secret exposure.
+- Use OIDC short-lived credentials when the target service supports it. If Roblox Open Cloud requires an API key, use a dedicated, narrowly scoped key per environment and store it only in the protected release environment; never place it in repo files or pass it to untrusted PR builds.
+- Enable artifact attestations/provenance for distributable release artifacts when useful. Record the repository, workflow, environment, source commit, build toolchain and resulting artifact identity.
+
+## CI, protected environments and publishing boundary
+
+Separate workflows by trust level:
+1. **Pull request:** checkout, lint, type-check, tests, Rojo build, mapping/audit and artifact upload. No Open Cloud publishing credentials, no production secrets, no live mutation.
+2. **Main/dev deployment:** run only after merge to a protected branch and use a dev environment with its own limited credentials; publishing is optional and gated.
+3. **Release candidate:** build once from an immutable commit/tag, run acceptance checks, record checksums and release manifest.
+4. **Production promotion:** promote the exact reviewed artifact, not a rebuilt artifact with possibly different dependencies. Require a protected GitHub Environment with human approval, dedicated production credential and explicit target place/universe allowlist.
+
+- Never infer approval from a tag name, commit message, branch name or successful CI status.
+- Make all publishing explicit and separate from validation. Keep this repository's default workflow non-publishing.
+- Use GitHub Environment protection/reviewers for deployment. Store per-environment secrets only in the environment they authorize.
+- Use concurrency groups for deployments to a particular place/environment so two releases cannot race. Do not cancel an in-progress production release automatically.
+- If using Open Cloud, verify the required universe/places operations and target IDs; use the least privileges needed for the operation. Never assume a credential with broad publish access is safe for a validation job.
+
+## Artifact identity, promotion and rollback
+
+- A release candidate is identified by the commit SHA plus build manifest and artifact checksum. Preserve it in GitHub artifacts or another controlled release store with appropriate retention.
+- Promote the same artifact to test/staging/production. If rebuilding is unavoidable, compare output hashes/manifests and rerun required acceptance checks; never assume matching commit means byte-identical output without evidence.
+- Store a manifest of target place IDs, version IDs, build checks, asset IDs/permissions and any schema/config changes.
+- A rollback should reference the exact previously approved artifact and place/version. Verify that code rollback is compatible with the current player-data schema and content; code rollback cannot automatically reverse a destructive data migration.
+- For schema changes, prefer additive/backward-compatible read paths, staged writes and separate migration execution with approval and recovery snapshot. Never couple production publish to an unreviewed mass data migration.
+- Record release operator/approver, trigger, source commit, artifact checksum, target environment and completion/result for audit. Do not claim Roblox published a build unless the Open Cloud/Studio operation returned success and the place version was read back.
 
 ## Workflow
 1. Identify canonical source versus generated Studio content.
@@ -25,9 +69,16 @@ Keep builds reproducible and least-privileged. Separate validation artifacts fro
 4. Build a deterministic artifact and record commit, toolchain, target place and evidence.
 5. Define staged rollout, owner approval, rollback artifact and data compatibility.
 6. Build from a clean checkout and inspect the artifact.
+7. Verify workflow permissions, action pins/lockfile, fork-PR secret isolation and environment protection.
+8. Prove the production job cannot run from a pull request or unapproved branch; verify it promotes the reviewed artifact to an allowlisted place.
+9. Execute rollback rehearsal on a non-production target and verify player-data/schema compatibility before accepting the release design.
 
 ## Non-negotiable invariants
 - CI must not publish or mutate live places by default.
+- Pull request jobs receive no publishing credentials and cannot execute untrusted PR code with privileged tokens.
+- Publishing occurs only through a protected, explicitly approved release environment.
+- Production promotion uses the exact reviewed artifact or a verified rebuild with matching evidence.
+- Release artifacts have a source commit, manifest and checksum; provenance is retained where supported.
 - Never commit secrets, cookies or player data.
 - Use least privilege and pin third-party tools/actions.
 - Follow the shared ../AGENT_EXECUTION_CONTRACT.md; its rules take precedence over examples.
@@ -59,6 +110,8 @@ Clean build reproduces; checks pass; target is explicit; approval gates and comp
 Use ../templates/BUILD-RELEASE-CHECKLIST.md when a task needs a formal artifact or handoff. Templates are optional aids, never a prerequisite or substitute for implementation.
 
 ## Research and platform baseline
+
+Start with [Roblox Rojo guidance](https://create.roblox.com/docs/projects/rojo) and the [fully managed Rojo CI workflow](https://create.roblox.com/docs/projects/rojo/fully-managed); distinguish partial management from full place-as-code management because source-of-truth, binary asset and release risks differ. For secure automation, follow [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use), [artifact attestations](https://docs.github.com/en/actions/concepts/security/artifact-attestations) and [workflow artifacts](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts). Re-open current docs before updating actions, credentials or Open Cloud permissions. A Git tag, green CI status or uploaded artifact is not publishing approval.
 Start with ../research/README.md, then consult ../research/ROBLOX-PLATFORM-KNOWLEDGE.md and ../research/SKILL-RESEARCH-MATRIX.md. Re-open dynamic Creator Hub references before using APIs, limits or policies that may have changed. Apply general research as a game-specific hypothesis and define how to test it.
 
 ## Output contract

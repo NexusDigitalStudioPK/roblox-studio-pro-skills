@@ -27,7 +27,9 @@ Load only the skills required by the inspected task; combine them when the imple
 | Build a weapon, prop, building, pet, vehicle, skin, or detailed mesh | `../roblox-detailed-modeling/SKILL.md` |
 | HUD, shop, inventory, quest panel, settings, menus, interaction UI | `../roblox-cartoon-ui/SKILL.md` |
 | AI-generated anime 2D/2.5D VFX, sprite sheets, flipbooks, slash/impact/aura artwork and effect assembly | `../roblox-ai-anime-vfx/SKILL.md` (combine with custom VFX for gameplay authority and SFX) |
-| Boss kill feels weak; final-hit feedback, boss death choreography, camera/audio payoff and co-op reward handoff | `../roblox-boss-defeat-game-feel/SKILL.md` (combine with gameplay, animation, VFX, audio and camera specialists) |\n| Loot chest opening, Blender split lid/base, hinge, staged reward reveal and secure loot grant | `../roblox-chest-reward-reveal/SKILL.md` (combine with modeling, animation, VFX, inventory and persistence specialists) |\n| Combat telegraphs, impacts, auras, hatch effects, trails, reward VFX | `../roblox-custom-vfx/SKILL.md` |
+| Boss kill feels weak; final-hit feedback, boss death choreography, camera/audio payoff and co-op reward handoff | `../roblox-boss-defeat-game-feel/SKILL.md` (combine with gameplay, animation, VFX, audio and camera specialists) |
+| Loot chest opening, Blender split lid/base, hinge, staged reward reveal and secure loot grant | `../roblox-chest-reward-reveal/SKILL.md` (combine with modeling, animation, VFX, inventory and persistence specialists) |
+| Combat telegraphs, impacts, auras, hatch effects, trails, reward VFX | `../roblox-custom-vfx/SKILL.md` |
 | Character/prop rigging, animation, retargeting, scripted cutscenes | `../roblox-animation-rig/SKILL.md` |
 | Character abilities, melee combos, sword skills, dashes, projectiles, cooldowns, hitboxes | `../roblox-character-abilities/SKILL.md` (combine with gameplay, animation, VFX and UI specialists) |
 | Core loop, onboarding, rewards, economy, upgrades, quests, mastery, rebirth | `../roblox-progression-builder/SKILL.md` |

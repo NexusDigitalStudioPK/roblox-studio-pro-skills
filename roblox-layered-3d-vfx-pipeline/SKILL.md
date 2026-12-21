@@ -10,6 +10,8 @@ description: >
 
 ## Mission
 
+Read the shared execution rules in ../AGENT_EXECUTION_CONTRACT.md before acting.
+
 Turn a complex reference effect—especially a layered Unreal Engine/Niagara effect—into an original, readable and performant Roblox effect. The output is not a flattened screenshot or an imported Unreal system: it is a documented reconstruction made from Roblox-supported assets and runtime components, with depth, independent motion, controlled transparency, timing, gameplay integration and cleanup.
 
 This skill is informed by YorusDevs' Reel about rebuilding a flat-looking flipbook effect as layered 3D depth and the linked longer tutorial. The public tutorial demonstrates separating effect components/layers, rebuilding selected pieces as 3D geometry, retaining color and shape, and checking the result from more than one camera angle. It is a workflow reference, not a promise that Niagara assets can be imported directly into Roblox.

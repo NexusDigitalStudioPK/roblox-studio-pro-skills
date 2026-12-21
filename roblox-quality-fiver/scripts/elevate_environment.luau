@@ -13,12 +13,19 @@ local TARGET = {
 	OutdoorAmbient = Color3.fromRGB(135, 135, 150),
 }
 
-print("[EnvironmentPolish] Baseline:",
-	"Brightness", Lighting.Brightness,
-	"ClockTime", Lighting.ClockTime,
-	"Exposure", Lighting.ExposureCompensation,
-	"Ambient", Lighting.Ambient,
-	"OutdoorAmbient", Lighting.OutdoorAmbient)
+print(
+	"[EnvironmentPolish] Baseline:",
+	"Brightness",
+	Lighting.Brightness,
+	"ClockTime",
+	Lighting.ClockTime,
+	"Exposure",
+	Lighting.ExposureCompensation,
+	"Ambient",
+	Lighting.Ambient,
+	"OutdoorAmbient",
+	Lighting.OutdoorAmbient
+)
 
 if APPLY_CHANGES then
 	Lighting.Brightness = TARGET.Brightness
@@ -26,7 +33,9 @@ if APPLY_CHANGES then
 	Lighting.ExposureCompensation = TARGET.ExposureCompensation
 	Lighting.Ambient = TARGET.Ambient
 	Lighting.OutdoorAmbient = TARGET.OutdoorAmbient
-	print("[EnvironmentPolish] Applied example values. Review in all map regions and revert if style/readability regresses.")
+	print(
+		"[EnvironmentPolish] Applied example values. Review in all map regions and revert if style/readability regresses."
+	)
 else
 	print("[EnvironmentPolish] Dry run only. Set APPLY_CHANGES=true after approval and baseline capture.")
 end

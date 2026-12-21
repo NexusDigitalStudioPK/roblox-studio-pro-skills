@@ -29,8 +29,14 @@ for _, item in ipairs(lighting:GetChildren()) do
 	end
 end
 
-print(string.format("[READ-ONLY AUDIT] Scanned=%d | Explicit static parts unanchored=%d | Invisible collidable parts=%d",
-	scanned, #unanchoredExplicitStatic, highTransparencyParts))
+print(
+	string.format(
+		"[READ-ONLY AUDIT] Scanned=%d | Explicit static parts unanchored=%d | Invisible collidable parts=%d",
+		scanned,
+		#unanchoredExplicitStatic,
+		highTransparencyParts
+	)
+)
 for _, path in ipairs(unanchoredExplicitStatic) do
 	warn("[REVIEW STATIC PART]", path)
 end

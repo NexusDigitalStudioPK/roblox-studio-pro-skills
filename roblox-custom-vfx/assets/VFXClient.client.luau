@@ -13,8 +13,14 @@ local allowed = {
 }
 
 remote.OnClientEvent:Connect(function(effectId, position, color)
-	if type(effectId) ~= "string" or not allowed[effectId] then return end
-	if typeof(position) ~= "Vector3" then return end
-	if color ~= nil and typeof(color) ~= "Color3" then return end
+	if type(effectId) ~= "string" or not allowed[effectId] then
+		return
+	end
+	if typeof(position) ~= "Vector3" then
+		return
+	end
+	if color ~= nil and typeof(color) ~= "Color3" then
+		return
+	end
 	controller.Play(effectId, position, color)
 end)

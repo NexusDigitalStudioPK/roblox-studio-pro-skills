@@ -36,10 +36,14 @@ function InteractiveGuide.pointTo(character: Model, targetPart: BasePart, color:
 
 	local cleaned = false
 	return function()
-		if cleaned then return end
+		if cleaned then
+			return
+		end
 		cleaned = true
 		for _, object in ipairs({ beam, a0, a1, highlight }) do
-			if object.Parent then object:Destroy() end
+			if object.Parent then
+				object:Destroy()
+			end
 		end
 	end
 end

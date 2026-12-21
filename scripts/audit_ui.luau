@@ -6,7 +6,9 @@ root = root or game:GetService("StarterGui")
 
 local screens, buttons, tinyTargets, longLabels = 0, 0, 0, 0
 for _, item in ipairs(root:GetDescendants()) do
-	if item:IsA("ScreenGui") then screens += 1 end
+	if item:IsA("ScreenGui") then
+		screens += 1
+	end
 	if item:IsA("TextButton") or item:IsA("ImageButton") then
 		buttons += 1
 		if item.AbsoluteSize.X > 0 and (item.AbsoluteSize.X < 32 or item.AbsoluteSize.Y < 32) then
@@ -22,5 +24,13 @@ for _, item in ipairs(root:GetDescendants()) do
 	end
 end
 
-print(string.format("[READ-ONLY UI AUDIT] Root=%s | ScreenGuis=%d Buttons=%d SmallTargets=%d LongTexts=%d",
-	root:GetFullName(), screens, buttons, tinyTargets, longLabels))
+print(
+	string.format(
+		"[READ-ONLY UI AUDIT] Root=%s | ScreenGuis=%d Buttons=%d SmallTargets=%d LongTexts=%d",
+		root:GetFullName(),
+		screens,
+		buttons,
+		tinyTargets,
+		longLabels
+	)
+)

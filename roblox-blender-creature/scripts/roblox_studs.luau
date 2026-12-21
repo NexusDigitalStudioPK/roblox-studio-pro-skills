@@ -45,11 +45,7 @@ if #meshParts == 0 then
 	return
 end
 
-print(string.format(
-	"Roblox Blender Creature: %d MeshPart(s) selected; apply=%s",
-	#meshParts,
-	tostring(APPLY_CHANGES)
-))
+print(string.format("Roblox Blender Creature: %d MeshPart(s) selected; apply=%s", #meshParts, tostring(APPLY_CHANGES)))
 
 if not APPLY_CHANGES then
 	print("DRY RUN ONLY. Review the target, asset ID, and faces before setting APPLY_CHANGES=true.")

@@ -25,9 +25,10 @@ function InteractiveGuide.ShowMarker(position: Vector3, lifetime: number?)
 	marker.Color = Color3.fromRGB(80, 180, 255)
 	marker.Parent = workspace
 
-	local tween = TweenService:Create(marker, TweenInfo.new(0.7, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {
-		Position = marker.Position + Vector3.new(0, 0.65, 0),
-	})
+	local tween =
+		TweenService:Create(marker, TweenInfo.new(0.7, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {
+			Position = marker.Position + Vector3.new(0, 0.65, 0),
+		})
 	tween:Play()
 	task.delay(duration, function()
 		if marker.Parent then

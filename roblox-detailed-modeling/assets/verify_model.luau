@@ -17,8 +17,15 @@ end
 
 local size = getSize(target)
 if size then
-	print(string.format("[MODEL AUDIT] %s | Extents %.3f x %.3f x %.3f studs",
-		target:GetFullName(), size.X, size.Y, size.Z))
+	print(
+		string.format(
+			"[MODEL AUDIT] %s | Extents %.3f x %.3f x %.3f studs",
+			target:GetFullName(),
+			size.X,
+			size.Y,
+			size.Z
+		)
+	)
 else
 	warn("[MODEL AUDIT] Target is not a Model or BasePart:", target.ClassName)
 end
@@ -27,12 +34,19 @@ local partCount, meshCount, attachmentCount, jointCount = 0, 0, 0, 0
 for _, item in ipairs(target:GetDescendants()) do
 	if item:IsA("BasePart") then
 		partCount += 1
-		if item:IsA("MeshPart") then meshCount += 1 end
-		print(string.format(
-			"[PART] %s | Anchored=%s CanCollide=%s CanTouch=%s Massless=%s",
-			item:GetFullName(), tostring(item.Anchored), tostring(item.CanCollide),
-			tostring(item.CanTouch), tostring(item.Massless)
-		))
+		if item:IsA("MeshPart") then
+			meshCount += 1
+		end
+		print(
+			string.format(
+				"[PART] %s | Anchored=%s CanCollide=%s CanTouch=%s Massless=%s",
+				item:GetFullName(),
+				tostring(item.Anchored),
+				tostring(item.CanCollide),
+				tostring(item.CanTouch),
+				tostring(item.Massless)
+			)
+		)
 	elseif item:IsA("Attachment") then
 		attachmentCount += 1
 	elseif item:IsA("JointInstance") or item:IsA("WeldConstraint") then
@@ -59,5 +73,12 @@ if ORIGINAL_NAME then
 	end
 end
 
-print(string.format("[MODEL AUDIT COMPLETE] Parts=%d MeshParts=%d Attachments=%d Joints=%d",
-	partCount, meshCount, attachmentCount, jointCount))
+print(
+	string.format(
+		"[MODEL AUDIT COMPLETE] Parts=%d MeshParts=%d Attachments=%d Joints=%d",
+		partCount,
+		meshCount,
+		attachmentCount,
+		jointCount
+	)
+)

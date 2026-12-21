@@ -11,7 +11,7 @@ local VFXService = {}
 local REMOTE_FOLDER_NAME = "VFXRemotes"
 local REMOTE_NAME = "PlayEffect"
 
-local ALLOWED_EFFECTS: {[string]: boolean} = {
+local ALLOWED_EFFECTS: { [string]: boolean } = {
 	AbilityImpact = true,
 	AbilityCharge = true,
 	LevelUp = true,
@@ -48,7 +48,9 @@ end
 
 local function validVector3(value: any): boolean
 	return typeof(value) == "Vector3"
-		and value.X == value.X and value.Y == value.Y and value.Z == value.Z
+		and value.X == value.X
+		and value.Y == value.Y
+		and value.Z == value.Z
 		and math.abs(value.X) <= MAX_POSITION_MAGNITUDE
 		and math.abs(value.Y) <= MAX_POSITION_MAGNITUDE
 		and math.abs(value.Z) <= MAX_POSITION_MAGNITUDE

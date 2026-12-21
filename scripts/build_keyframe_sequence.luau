@@ -39,5 +39,8 @@ addPose(0.08, 6, Enum.PoseEasingStyle.Cubic)
 addPose(0.28, -98, Enum.PoseEasingStyle.Cubic)
 addPose(0.42, -90, Enum.PoseEasingStyle.Linear)
 sequence.Parent = rig
-print("[KEYFRAME BUILDER] Added editable KeyframeSequence to", rig:GetFullName(),
-	"Use Animation Editor / publishing workflow to create a playable asset.")
+print(
+	"[KEYFRAME BUILDER] Added editable KeyframeSequence to",
+	rig:GetFullName(),
+	"Use Animation Editor / publishing workflow to create a playable asset."
+)

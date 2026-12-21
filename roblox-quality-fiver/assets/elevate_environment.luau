@@ -8,17 +8,20 @@ local DUST_CENTER_PART_NAME = "AmbientLifeAnchor"
 
 local presets = {
 	StylizedDay = {
-		ClockTime = 14.5, Brightness = 2.2,
+		ClockTime = 14.5,
+		Brightness = 2.2,
 		Ambient = Color3.fromRGB(130, 138, 152),
 		OutdoorAmbient = Color3.fromRGB(150, 158, 172),
 	},
 	DungeonNight = {
-		ClockTime = 2.0, Brightness = 1.2,
+		ClockTime = 2.0,
+		Brightness = 1.2,
 		Ambient = Color3.fromRGB(28, 32, 46),
 		OutdoorAmbient = Color3.fromRGB(38, 44, 64),
 	},
 	SciFiNeon = {
-		ClockTime = 20.5, Brightness = 1.6,
+		ClockTime = 20.5,
+		Brightness = 1.6,
 		Ambient = Color3.fromRGB(45, 52, 82),
 		OutdoorAmbient = Color3.fromRGB(65, 75, 110),
 	},
@@ -40,11 +43,17 @@ else
 end
 
 if ADD_AMBIENT_DUST then
-	assert(APPLY_PRESET and CONFIRM_GLOBAL_LIGHTING_CHANGE,
-		"[ENVIRONMENT] Dust requires both explicit apply confirmations.")
+	assert(
+		APPLY_PRESET and CONFIRM_GLOBAL_LIGHTING_CHANGE,
+		"[ENVIRONMENT] Dust requires both explicit apply confirmations."
+	)
 	local anchor = workspace:FindFirstChild(DUST_CENTER_PART_NAME, true)
-	assert(anchor and anchor:IsA("BasePart"),
-		"[ENVIRONMENT] Create/review an existing BasePart named " .. DUST_CENTER_PART_NAME .. " at the intended location.")
+	assert(
+		anchor and anchor:IsA("BasePart"),
+		"[ENVIRONMENT] Create/review an existing BasePart named "
+			.. DUST_CENTER_PART_NAME
+			.. " at the intended location."
+	)
 	if anchor:FindFirstChild("SkillAmbientDust") then
 		warn("[ENVIRONMENT] Dust emitter already exists; skipping duplicate.")
 	else

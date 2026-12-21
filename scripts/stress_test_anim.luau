@@ -3,8 +3,10 @@ local RIG_NAME = "TargetRig"
 local ANIMATION_ID = "" -- set to rbxassetid://<verified numeric ID>
 local PLAY_TIMEOUT_SECONDS = 15
 
-assert(ANIMATION_ID:match("^rbxassetid://%d+$") and ANIMATION_ID ~= "rbxassetid://0",
-	"[ANIMATION TEST] Set a verified, non-zero animation asset ID before running.")
+assert(
+	ANIMATION_ID:match("^rbxassetid://%d+$") and ANIMATION_ID ~= "rbxassetid://0",
+	"[ANIMATION TEST] Set a verified, non-zero animation asset ID before running."
+)
 
 local rig = workspace:FindFirstChild(RIG_NAME, true)
 assert(rig and rig:IsA("Model"), "[ANIMATION TEST] Rig not found: " .. RIG_NAME)
@@ -23,7 +25,9 @@ local function playAndWait(label: string)
 	print("[ANIMATION TEST]", label)
 	track:Play(0.1)
 	local finished = false
-	local connection = track.Stopped:Connect(function() finished = true end)
+	local connection = track.Stopped:Connect(function()
+		finished = true
+	end)
 	local startedAt = os.clock()
 	while not finished and os.clock() - startedAt < PLAY_TIMEOUT_SECONDS do
 		task.wait(0.1)

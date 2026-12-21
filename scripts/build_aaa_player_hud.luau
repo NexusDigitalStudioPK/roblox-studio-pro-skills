@@ -84,4 +84,8 @@ currency.Text = "—"
 currency.Parent = root
 
 gui.Parent = StarterGui
-print("[HUD BUILDER] Created", gui:GetFullName(), "| Install HUDController.client.luau separately using the Studio script editor.")
+print(
+	"[HUD BUILDER] Created",
+	gui:GetFullName(),
+	"| Install HUDController.client.luau separately using the Studio script editor."
+)

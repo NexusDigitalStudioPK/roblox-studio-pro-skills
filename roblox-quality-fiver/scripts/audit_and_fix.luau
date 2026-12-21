@@ -7,7 +7,9 @@ local MAX_REPORTS = 80
 
 local findings = 0
 local function report(message: string, instance: Instance)
-	if findings >= MAX_REPORTS then return end
+	if findings >= MAX_REPORTS then
+		return
+	end
 	findings += 1
 	warn("[QualityAudit] " .. message .. " | " .. instance:GetFullName())
 end
@@ -29,5 +31,7 @@ end
 
 print(string.format("[QualityAudit] Complete. Candidate reports: %d. APPLY_FIXES=%s", findings, tostring(APPLY_FIXES)))
 if APPLY_FIXES then
-	warn("[QualityAudit] No generic fixes are implemented in this template. Add a narrowly scoped, reviewed fix for an explicitly approved target.")
+	warn(
+		"[QualityAudit] No generic fixes are implemented in this template. Add a narrowly scoped, reviewed fix for an explicitly approved target."
+	)
 end

@@ -13,8 +13,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Compile Python scripts
-        run: python -m compileall -q scripts tests
+      - name: Install StyLua
+        run: |
+          curl -fsSL -o /tmp/stylua.zip https://github.com/JohnnyMorganz/StyLua/releases/download/v2.7.0/stylua-linux-x86_64.zip
+          unzip -q /tmp/stylua.zip -d "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Check Luau formatting
+        run: stylua --check .
+      - name: Compile Python scripts and tests
+        run: python -m compileall -q scripts tests roblox-blender-creature/scripts roblox-detailed-modeling/assets roblox-growth-intelligence-agent/tools
       - name: Run Python tests when present
         shell: bash
         run: |

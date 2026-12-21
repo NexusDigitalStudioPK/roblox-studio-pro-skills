@@ -24,7 +24,9 @@ local function makeFolder(): Folder
 end
 
 local function spawnRing(position: Vector3, radius: number)
-	if activeCount >= MAX_ACTIVE_EFFECTS then return end
+	if activeCount >= MAX_ACTIVE_EFFECTS then
+		return
+	end
 	activeCount += 1
 	local part = Instance.new("Part")
 	part.Name = "LocalVFX_ImpactRing"
@@ -54,7 +56,9 @@ local function spawnRing(position: Vector3, radius: number)
 end
 
 local function spawnCharge(position: Vector3)
-	if activeCount >= MAX_ACTIVE_EFFECTS then return end
+	if activeCount >= MAX_ACTIVE_EFFECTS then
+		return
+	end
 	activeCount += 1
 	local orb = Instance.new("Part")
 	orb.Name = "LocalVFX_Charge"
@@ -81,8 +85,12 @@ local function spawnCharge(position: Vector3)
 end
 
 function VFXController.Play(packet: any)
-	if typeof(packet) ~= "table" then return end
-	if typeof(packet.effectId) ~= "string" or typeof(packet.position) ~= "Vector3" then return end
+	if typeof(packet) ~= "table" then
+		return
+	end
+	if typeof(packet.effectId) ~= "string" or typeof(packet.position) ~= "Vector3" then
+		return
+	end
 	if packet.effectId == "AbilityImpact" then
 		local radius = typeof(packet.radius) == "number" and math.clamp(packet.radius, 0, 30) or 6
 		spawnRing(packet.position, radius)

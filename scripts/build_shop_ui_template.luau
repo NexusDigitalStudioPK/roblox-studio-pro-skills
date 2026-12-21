@@ -11,8 +11,10 @@ local StarterGui = game:GetService("StarterGui")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local modules = ReplicatedStorage:FindFirstChild("Modules")
 local factoryModule = modules and modules:FindFirstChild("CartoonUIFactory")
-assert(factoryModule and factoryModule:IsA("ModuleScript"),
-	"Install reviewed CartoonUIFactory ModuleScript in ReplicatedStorage/Modules first.")
+assert(
+	factoryModule and factoryModule:IsA("ModuleScript"),
+	"Install reviewed CartoonUIFactory ModuleScript in ReplicatedStorage/Modules first."
+)
 if StarterGui:FindFirstChild(GUI_NAME) then
 	warn("[SHOP BUILDER] Existing GUI found; refusing to replace it:", GUI_NAME)
 	return
@@ -31,8 +33,7 @@ gui.ResetOnSpawn = false
 gui.DisplayOrder = 20
 gui.Parent = StarterGui
 
-local panel = Factory.CreatePanel(gui, "ShopPanel", UDim2.fromScale(0.72, 0.72),
-	UDim2.fromScale(0.14, 0.14), theme)
+local panel = Factory.CreatePanel(gui, "ShopPanel", UDim2.fromScale(0.72, 0.72), UDim2.fromScale(0.14, 0.14), theme)
 local title = Instance.new("TextLabel")
 title.Name = "Title"
 title.Size = UDim2.new(1, -80, 0, 44)
@@ -47,7 +48,9 @@ title.Parent = panel
 
 local close = Factory.CreateButton(panel, "CloseButton", "Close", UDim2.fromOffset(80, 36), theme)
 close.Position = UDim2.new(1, -100, 0, 14)
-close.Activated:Connect(function() panel.Visible = false end)
+close.Activated:Connect(function()
+	panel.Visible = false
+end)
 
 local body = Instance.new("TextLabel")
 body.Name = "InventoryNotConfigured"

@@ -4,8 +4,8 @@
 -- run once in Studio, inspect Output, then remove the diagnostic script.
 -- It does not anchor, weld, resize, or modify the target.
 
-local TARGET_PATH = {"Workspace", "ImportedAsset"}
-local function resolvePath(path: {string}): Instance?
+local TARGET_PATH = { "Workspace", "ImportedAsset" }
+local function resolvePath(path: { string }): Instance?
 	local current: Instance = game
 	for _, name in ipairs(path) do
 		local nextInstance = current:FindFirstChild(name)
@@ -32,22 +32,40 @@ local function inspect(instance: Instance)
 	for _, descendant in ipairs(instance:GetDescendants()) do
 		if descendant:IsA("BasePart") then
 			parts += 1
-			if descendant:IsA("MeshPart") then meshes += 1 end
-			if descendant.Size.Magnitude <= 0 then warn("[ModelVerify] Non-positive part size:", descendant:GetFullName()) end
+			if descendant:IsA("MeshPart") then
+				meshes += 1
+			end
+			if descendant.Size.Magnitude <= 0 then
+				warn("[ModelVerify] Non-positive part size:", descendant:GetFullName())
+			end
 		elseif descendant:IsA("Attachment") then
 			attachments += 1
 		elseif descendant:IsA("LuaSourceContainer") then
 			scripts += 1
 		end
 	end
-	print(string.format("[ModelVerify] BaseParts=%d MeshParts=%d Attachments=%d Scripts=%d", parts, meshes, attachments, scripts))
-	if parts == 0 then warn("[ModelVerify] No BaseParts found.") end
+	print(
+		string.format(
+			"[ModelVerify] BaseParts=%d MeshParts=%d Attachments=%d Scripts=%d",
+			parts,
+			meshes,
+			attachments,
+			scripts
+		)
+	)
+	if parts == 0 then
+		warn("[ModelVerify] No BaseParts found.")
+	end
 	if instance:IsA("Tool") then
 		print("[ModelVerify] Tool Grip:", instance.Grip)
 		local handle = instance:FindFirstChild("Handle")
-		if not handle or not handle:IsA("BasePart") then warn("[ModelVerify] Tool has no BasePart Handle.") end
+		if not handle or not handle:IsA("BasePart") then
+			warn("[ModelVerify] Tool has no BasePart Handle.")
+		end
 	end
 end
 
 local target = resolvePath(TARGET_PATH)
-if target then inspect(target) end
+if target then
+	inspect(target)
+end

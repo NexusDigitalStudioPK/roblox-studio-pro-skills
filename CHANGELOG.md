@@ -1,0 +1,57 @@
+# Changelog
+
+All notable changes to this project are documented here.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project uses semantic versioning for the skill pack manifest.
+
+## [Unreleased]
+
+### Added
+
+- `roblox-player-communications`, `roblox-data-persistence`,
+  `roblox-matchmaking` and `roblox-localization` specialist skills, routed from
+  the main builder.
+- `manifest.json` catalog (id, version, path, description, dependencies,
+  capabilities) for every skill.
+- `install.ps1` and `install.sh` to install the pack into an agent skills
+  directory.
+- `templates/PLAYTEST-REPORT.md` matching the execution contract's required
+  completion report.
+- Repository governance files: `LICENSE`, `CONTRIBUTING.md`, `SECURITY.md` and
+  this changelog.
+- `.gitignore` covering `__pycache__/`, `*.py[cod]`, `.uv-cache/` and
+  `.DS_Store`.
+- Stronger repository validation tests: Markdown link resolution, backticked
+  path resolution, required skill sections, Roblox docs URL shape and
+  frontmatter/manifest parity.
+
+### Changed
+
+- Consolidated the two overlapping CI workflows into one canonical
+  `.github/workflows/ci.yml` (Python 3.12).
+- Every skill now has a `## Sources` section with official documentation and an
+  `## Acceptance` section with testable criteria.
+- Formatted all Luau templates with StyLua 2.7.0; CI now enforces
+  `stylua --check`.
+
+### Fixed
+
+- Case-sensitive assertion in the specialist-routing test that failed against
+  `roblox-player-communications`.
+- Broken relative paths in `roblox-reel-playbooks/playbooks/RECOMMENDATION-SIGNALS.md`,
+  `roblox-growth-intelligence-agent/workflows/GROWTH-OPERATOR-RUNBOOK.md` and
+  `roblox-growth-intelligence-agent/tools/game_intelligence/README.md`.
+- Malformed playbook link in `roblox-character-abilities/SKILL.md`.
+- Missing templates referenced by `roblox-ai-anime-vfx/templates/README.md`.
+
+## [0.9.0] - 2026-12-21
+
+### Added
+
+- Initial reviewed skill pack: growth intelligence, game builder, AI game
+  development, anime VFX, game polish, progression, gameplay systems, modeling,
+  Blender creatures, cartoon UI, custom VFX, quality audit, animation/rigging,
+  character abilities and Reel playbooks.
+- `AGENT_EXECUTION_CONTRACT.md` defining safe Studio edits, approval gates,
+  persistence rules and completion reporting.

@@ -15,12 +15,16 @@ local healthTween: Tween? = nil
 
 local function bindCharacter(character: Model)
 	local humanoid = character:WaitForChild("Humanoid", 10)
-	if not humanoid or not humanoid:IsA("Humanoid") then return end
+	if not humanoid or not humanoid:IsA("Humanoid") then
+		return
+	end
 	local function update()
 		local maxHealth = math.max(1, humanoid.MaxHealth)
 		local ratio = math.clamp(humanoid.Health / maxHealth, 0, 1)
 		healthLabel.Text = string.format("%d / %d", math.ceil(humanoid.Health), math.ceil(maxHealth))
-		if healthTween then healthTween:Cancel() end
+		if healthTween then
+			healthTween:Cancel()
+		end
 		healthTween = TweenService:Create(healthFill, TweenInfo.new(0.15), {
 			Size = UDim2.fromScale(ratio, 1),
 		})
@@ -49,9 +53,13 @@ local function bindCurrency()
 	update()
 end
 
-if player.Character then task.spawn(bindCharacter, player.Character) end
+if player.Character then
+	task.spawn(bindCharacter, player.Character)
+end
 player.CharacterAdded:Connect(bindCharacter)
 player.ChildAdded:Connect(function(child)
-	if child.Name == "leaderstats" then bindCurrency() end
+	if child.Name == "leaderstats" then
+		bindCurrency()
+	end
 end)
 bindCurrency()

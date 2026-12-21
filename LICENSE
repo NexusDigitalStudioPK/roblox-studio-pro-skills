@@ -1,0 +1,20 @@
+# License
+
+Copyright (c) 2026 NexusDigitalStudioPK. All rights reserved.
+
+No license is granted for this repository as a whole. You may not copy,
+modify, distribute, sublicense or use the contents outside the permissions
+granted by the copyright holder, except as noted below.
+
+## Exceptions and third-party scope
+
+- `roblox-growth-intelligence-agent/` includes its own `LICENSE` (MIT). That
+  license applies to the files in that folder only.
+- `roblox-blender-creature/` includes its own `LICENSE` (MIT). It applies to
+  the adapted Blender/Hunyuan3D helper files in that folder only.
+- Third-party models, dependencies, assets and tools referenced by these
+  skills remain under their own licenses. Hunyuan3D weights, for example, are
+  governed by their own terms.
+
+If you want to use this skill pack outside the terms above, contact the
+repository owner for permission.

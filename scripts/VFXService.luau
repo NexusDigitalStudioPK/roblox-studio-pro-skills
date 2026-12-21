@@ -11,8 +11,12 @@ local ALLOWED = {
 local MAX_COORDINATE = 100000
 
 local function finiteVector3(value: any): boolean
-	if typeof(value) ~= "Vector3" then return false end
-	return value.X == value.X and value.Y == value.Y and value.Z == value.Z
+	if typeof(value) ~= "Vector3" then
+		return false
+	end
+	return value.X == value.X
+		and value.Y == value.Y
+		and value.Z == value.Z
 		and math.abs(value.X) <= MAX_COORDINATE
 		and math.abs(value.Y) <= MAX_COORDINATE
 		and math.abs(value.Z) <= MAX_COORDINATE

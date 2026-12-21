@@ -50,8 +50,12 @@ local function levelUpPulse(position: Vector3, color: Color3)
 end
 
 function VFXController.Play(effectId: string, position: Vector3, color: Color3?)
-	if GuiService.ReducedMotionEnabled then return end
-	if typeof(position) ~= "Vector3" then return end
+	if GuiService.ReducedMotionEnabled then
+		return
+	end
+	if typeof(position) ~= "Vector3" then
+		return
+	end
 	local tint = if typeof(color) == "Color3" then color else Color3.fromRGB(255, 220, 120)
 	if effectId == "ImpactRing" or effectId == "TerritoryCaptured" then
 		impactRing(position, tint)

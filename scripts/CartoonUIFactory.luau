@@ -56,19 +56,33 @@ local function addGlossBar(parent: GuiObject)
 end
 
 function Factory.shake(target: GuiObject)
-	if GuiService.ReducedMotionEnabled then return end
+	if GuiService.ReducedMotionEnabled then
+		return
+	end
 	local origin = target.Position
 	task.spawn(function()
 		for _, dx in ipairs({ -6, 6, -4, 4, 0 }) do
-			if not target.Parent then return end
+			if not target.Parent then
+				return
+			end
 			target.Position = origin + UDim2.fromOffset(dx, 0)
 			task.wait(0.03)
 		end
-		if target.Parent then target.Position = origin end
+		if target.Parent then
+			target.Position = origin
+		end
 	end)
 end
 
-function Factory.createCapButton(parent: Instance, labelText: string, size: UDim2, fill: Color3, lip: Color3, theme: Theme, onClick: () -> ()): TextButton
+function Factory.createCapButton(
+	parent: Instance,
+	labelText: string,
+	size: UDim2,
+	fill: Color3,
+	lip: Color3,
+	theme: Theme,
+	onClick: () -> ()
+): TextButton
 	local ink = theme.Ink or Color3.fromRGB(32, 28, 24)
 	local base = Instance.new("TextButton")
 	base.Name = labelText .. "Btn"
@@ -121,17 +135,36 @@ function Factory.createCapButton(parent: Instance, labelText: string, size: UDim
 		TweenService:Create(cap, info, { Position = UDim2.fromOffset(0, yOffset) }):Play()
 	end
 
-	base.MouseEnter:Connect(function() setVisual(1.04, -1) end)
-	base.MouseLeave:Connect(function() setVisual(1, 0) end)
-	base.MouseButton1Down:Connect(function() setVisual(0.96, 3) end)
-	base.MouseButton1Up:Connect(function() setVisual(1.04, -1) end)
-	base.SelectionGained:Connect(function() setVisual(1.04, -1) end)
-	base.SelectionLost:Connect(function() setVisual(1, 0) end)
+	base.MouseEnter:Connect(function()
+		setVisual(1.04, -1)
+	end)
+	base.MouseLeave:Connect(function()
+		setVisual(1, 0)
+	end)
+	base.MouseButton1Down:Connect(function()
+		setVisual(0.96, 3)
+	end)
+	base.MouseButton1Up:Connect(function()
+		setVisual(1.04, -1)
+	end)
+	base.SelectionGained:Connect(function()
+		setVisual(1.04, -1)
+	end)
+	base.SelectionLost:Connect(function()
+		setVisual(1, 0)
+	end)
 	base.Activated:Connect(onClick)
 	return base
 end
 
-function Factory.createWindow(parent: Instance, name: string, titleText: string, size: UDim2, theme: Theme, onClose: () -> ()): (Frame, Frame)
+function Factory.createWindow(
+	parent: Instance,
+	name: string,
+	titleText: string,
+	size: UDim2,
+	theme: Theme,
+	onClose: () -> ()
+): (Frame, Frame)
 	local ink = theme.Ink or Color3.fromRGB(32, 28, 24)
 	local shadow = Instance.new("Frame")
 	shadow.Name = name .. "_Shadow"
@@ -209,9 +242,13 @@ function Factory.renderModelPreview(viewport: ViewportFrame, modelTemplate: Mode
 	assert(viewport and viewport:IsA("ViewportFrame"), "ViewportFrame required")
 	assert(modelTemplate and modelTemplate:IsA("Model"), "Model template required")
 	local oldWorld = viewport:FindFirstChild("SkillPreviewWorld")
-	if oldWorld and oldWorld:GetAttribute(OWNED_ATTRIBUTE) == true then oldWorld:Destroy() end
+	if oldWorld and oldWorld:GetAttribute(OWNED_ATTRIBUTE) == true then
+		oldWorld:Destroy()
+	end
 	local oldCamera = viewport:FindFirstChild("SkillPreviewCamera")
-	if oldCamera and oldCamera:GetAttribute(OWNED_ATTRIBUTE) == true then oldCamera:Destroy() end
+	if oldCamera and oldCamera:GetAttribute(OWNED_ATTRIBUTE) == true then
+		oldCamera:Destroy()
+	end
 
 	local world = Instance.new("WorldModel")
 	world.Name = "SkillPreviewWorld"
@@ -219,7 +256,7 @@ function Factory.renderModelPreview(viewport: ViewportFrame, modelTemplate: Mode
 	world.Parent = viewport
 	local clone = modelTemplate:Clone()
 	local boundsCFrame, boundsSize = clone:GetBoundingBox()
-	clone:PivotTo(clone:GetPivot() + (-boundsCFrame.Position))
+	clone:PivotTo(clone:GetPivot() + -boundsCFrame.Position)
 	clone.Parent = world
 
 	local maxDim = math.max(boundsSize.X, boundsSize.Y, boundsSize.Z, 0.1)

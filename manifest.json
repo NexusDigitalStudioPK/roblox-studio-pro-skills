@@ -1,0 +1,343 @@
+{
+  "schema": 1,
+  "name": "roblox-studio-pro-skills",
+  "version": "1.0.0",
+  "entrypoint": "AGENT_EXECUTION_CONTRACT.md",
+  "skills": [
+    {
+      "id": "roblox-ai-anime-vfx",
+      "version": "1.0.0",
+      "path": "roblox-ai-anime-vfx",
+      "description": "Creates original anime-inspired 2D and 2.5D visual effects for Roblox using AI-assisted image generation, sprite-sheet planning, flipbooks, layered textures and Studio-native rendering. Covers slashes, impact frames, auras, explosions, lightning, energy waves, elemental effects and ability sequences. Routes secure gameplay triggers and sound to roblox-custom-vfx and the existing builder.",
+      "dependencies": [
+        "AGENT_EXECUTION_CONTRACT.md",
+        "roblox-ai-anime-vfx/templates/anime-attack-impact-frame.md",
+        "roblox-animation-rig/SKILL.md",
+        "roblox-character-abilities/SKILL.md",
+        "roblox-custom-vfx/SKILL.md",
+        "roblox-detailed-modeling/SKILL.md",
+        "roblox-game-builder/SKILL.md",
+        "roblox-gameplay-systems/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp",
+        "image-generation"
+      ]
+    },
+    {
+      "id": "roblox-ai-game-development",
+      "version": "1.0.0",
+      "path": "roblox-ai-game-development",
+      "description": "Plans and builds Roblox experiences with an AI-assisted, milestone-driven workflow: select and configure the agent, establish project context, write a strong game brief, organize files, create concept references, connect approved tools, greybox the core loop, inspect and test every change, checkpoint versions, publish only with approval, and iterate from evidence. Use when starting a Roblox game with AI or restructuring an AI-assisted game-development workflow.",
+      "dependencies": [
+        "AGENT_EXECUTION_CONTRACT.md",
+        "roblox-animation-rig/SKILL.md",
+        "roblox-cartoon-ui/SKILL.md",
+        "roblox-custom-vfx/SKILL.md",
+        "roblox-detailed-modeling/SKILL.md",
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-gameplay-systems/SKILL.md",
+        "roblox-growth-intelligence-agent/SKILL.md",
+        "roblox-progression-builder/SKILL.md",
+        "roblox-quality-fiver/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ]
+    },
+    {
+      "id": "roblox-animation-rig",
+      "version": "1.0.0",
+      "path": "roblox-animation-rig",
+      "description": "Builds and repairs character and prop rigs, R6/R15 animations, Blender FBX retargeting, Motor6D mechanisms, and scripted camera cutscenes. Includes interruption, respawn, and performance testing in Roblox Studio.",
+      "dependencies": [
+        "AGENT_EXECUTION_CONTRACT.md"
+      ],
+      "capabilities": [
+        "studio-mcp",
+        "blender"
+      ]
+    },
+    {
+      "id": "roblox-blender-creature",
+      "version": "1.0.0",
+      "path": "roblox-blender-creature",
+      "description": "Converts a user's reference image into a clean Roblox-ready creature, pet, character, or prop asset through an optional local image-to-3D pipeline, Blender cleanup, inspection, and calibrated FBX export. Use for image-to-3D creature and pet workflows or when the user explicitly requests this Blender creature pipeline.",
+      "dependencies": [],
+      "capabilities": [
+        "studio-mcp",
+        "blender",
+        "local-gpu-model"
+      ]
+    },
+    {
+      "id": "roblox-cartoon-ui",
+      "version": "1.0.0",
+      "path": "roblox-cartoon-ui",
+      "description": "Designs and implements Roblox HUDs, shops, inventories, quest panels, settings, modals, and interactive UI with responsive layouts, accessible input states, gamepad focus, live data wiring, and Studio playtest verification.",
+      "dependencies": [
+        "AGENT_EXECUTION_CONTRACT.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ]
+    },
+    {
+      "id": "roblox-character-abilities",
+      "version": "1.0.0",
+      "path": "roblox-character-abilities",
+      "description": "Designs, implements, animates, and tests complete Roblox character ability systems: melee combos, sword skills, dashes, projectiles, area attacks, hitboxes, cooldowns, animation state machines, combat UI, and cinematic client-side VFX. Use when a user asks to add character skills/abilities or recreate an ability showcase in an existing game.",
+      "dependencies": [
+        "AGENT_EXECUTION_CONTRACT.md",
+        "roblox-animation-rig/SKILL.md",
+        "roblox-cartoon-ui/SKILL.md",
+        "roblox-custom-vfx/SKILL.md",
+        "roblox-detailed-modeling/SKILL.md",
+        "roblox-game-builder/SKILL.md",
+        "roblox-gameplay-systems/SKILL.md",
+        "roblox-quality-fiver/SKILL.md",
+        "roblox-reel-playbooks/playbooks/ABILITY-EXPRESSION-FLIPPING.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ]
+    },
+    {
+      "id": "roblox-custom-vfx",
+      "version": "1.0.0",
+      "path": "roblox-custom-vfx",
+      "description": "Implements gameplay-driven Roblox visual effects such as combat telegraphs, impacts, trails, level-ups, auras, and reveal animations with authoritative server triggers, client-only rendering, motion accessibility, mobile quality scaling, and cleanup tests.",
+      "dependencies": [
+        "AGENT_EXECUTION_CONTRACT.md",
+        "references/vfx-recipes-and-budgets.md",
+        "roblox-ai-anime-vfx/SKILL.md",
+        "roblox-custom-vfx/assets/README.md",
+        "roblox-custom-vfx/assets/VFXClient.client.luau",
+        "roblox-custom-vfx/assets/VFXController.luau",
+        "roblox-custom-vfx/assets/VFXServerBootstrap.server.luau",
+        "roblox-custom-vfx/assets/VFXService.luau"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ]
+    },
+    {
+      "id": "roblox-data-persistence",
+      "version": "1.0.0",
+      "path": "roblox-data-persistence",
+      "description": "Implements and repairs persistent Roblox player data, profile ownership, ordered retries, migrations, shutdown saves and recovery. Use whenever player progress or durable records change.",
+      "dependencies": [
+        "AGENT_EXECUTION_CONTRACT.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ]
+    },
+    {
+      "id": "roblox-detailed-modeling",
+      "version": "1.0.0",
+      "path": "roblox-detailed-modeling",
+      "description": "Creates detailed Roblox 3D models, skins, props, weapons, architecture, pets, and vehicles using Blender bpy/bmesh or Roblox Studio procedural tools. Includes blueprint-first scale, pivots, UV/PBR, export/import, parity, collision, and in-Studio verification.",
+      "dependencies": [
+        "AGENT_EXECUTION_CONTRACT.md",
+        "references/blender-and-studio-pipeline.md",
+        "roblox-blender-creature/SKILL.md",
+        "roblox-detailed-modeling/assets/README.md",
+        "roblox-detailed-modeling/assets/blender_export_fbx.py",
+        "roblox-detailed-modeling/assets/blender_katana_generator.py",
+        "roblox-detailed-modeling/assets/verify_model.luau"
+      ],
+      "capabilities": [
+        "studio-mcp",
+        "blender"
+      ]
+    },
+    {
+      "id": "roblox-game-builder",
+      "version": "1.0.0",
+      "path": "roblox-game-builder",
+      "description": "Implements requested changes in an existing Roblox Studio experience. Inspects the live DataModel, routes work to modeling, UI, VFX, environment, animation, game-polish or progression skills, edits the actual place, playtests, repairs defects, and reports evidence. Use whenever the user asks to build, add, fix, modify, polish, or implement a Roblox game feature.",
+      "dependencies": [
+        "AGENT_EXECUTION_CONTRACT.md",
+        "roblox-ai-anime-vfx/SKILL.md",
+        "roblox-ai-game-development/SKILL.md",
+        "roblox-animation-rig/SKILL.md",
+        "roblox-blender-creature/SKILL.md",
+        "roblox-cartoon-ui/SKILL.md",
+        "roblox-character-abilities/SKILL.md",
+        "roblox-custom-vfx/SKILL.md",
+        "roblox-data-persistence/SKILL.md",
+        "roblox-detailed-modeling/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-gameplay-systems/SKILL.md",
+        "roblox-growth-intelligence-agent/SKILL.md",
+        "roblox-localization/SKILL.md",
+        "roblox-matchmaking/SKILL.md",
+        "roblox-player-communications/SKILL.md",
+        "roblox-progression-builder/SKILL.md",
+        "roblox-quality-fiver/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ]
+    },
+    {
+      "id": "roblox-game-polish",
+      "version": "1.0.0",
+      "path": "roblox-game-polish",
+      "description": "Audits, prioritizes, and implements cohesive Roblox game polish across visual identity, environments, UI/UX, animation, VFX, audio presentation, interaction feedback, onboarding, accessibility, and performance. Use for full-game polish, critique, and finishing passes.",
+      "dependencies": [
+        "AGENT_EXECUTION_CONTRACT.md",
+        "roblox-animation-rig/SKILL.md",
+        "roblox-cartoon-ui/SKILL.md",
+        "roblox-character-abilities/SKILL.md",
+        "roblox-custom-vfx/SKILL.md",
+        "roblox-detailed-modeling/SKILL.md",
+        "roblox-game-builder/SKILL.md",
+        "roblox-gameplay-systems/SKILL.md",
+        "roblox-progression-builder/SKILL.md",
+        "roblox-quality-fiver/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ]
+    },
+    {
+      "id": "roblox-gameplay-systems",
+      "version": "1.0.0",
+      "path": "roblox-gameplay-systems",
+      "description": "Inspects, implements, and tests Roblox gameplay systems in an existing place: round lifecycle, arena entry, territory capture, combat interactions, matchmaking, score, rewards, server/client boundaries, and gameplay feedback. Use when a user asks to add or repair actual game mechanics.",
+      "dependencies": [],
+      "capabilities": [
+        "studio-mcp"
+      ]
+    },
+    {
+      "id": "roblox-growth-intelligence-agent",
+      "version": "1.0.0",
+      "path": "roblox-growth-intelligence-agent",
+      "description": "Research, audit, diagnose, and systematically improve Roblox experiences for discovery, retention, analytics, experiments, and sustainable growth.",
+      "dependencies": [
+        "AGENT_EXECUTION_CONTRACT.md",
+        "roblox-animation-rig/SKILL.md",
+        "roblox-cartoon-ui/SKILL.md",
+        "roblox-custom-vfx/SKILL.md",
+        "roblox-detailed-modeling/SKILL.md",
+        "roblox-game-builder/SKILL.md",
+        "roblox-gameplay-systems/SKILL.md",
+        "roblox-growth-intelligence-agent/docs/BUILD-IMPLEMENTATION-HANDOFF.md",
+        "roblox-growth-intelligence-agent/docs/GAME-INTELLIGENCE-MODULE.md",
+        "roblox-growth-intelligence-agent/docs/ORIGINAL-GAME-CONCEPT.md",
+        "roblox-growth-intelligence-agent/playbooks/DISCOVERY-PACKAGING-PLAYBOOK.md",
+        "roblox-growth-intelligence-agent/playbooks/FAIR-MONETIZATION-PLAYBOOK.md",
+        "roblox-growth-intelligence-agent/playbooks/FIRST-SESSION-ACTIVATION-PLAYBOOK.md",
+        "roblox-growth-intelligence-agent/playbooks/RETENTION-PROGRESSION-PLAYBOOK.md",
+        "roblox-growth-intelligence-agent/tools/game_intelligence/README.md",
+        "roblox-growth-intelligence-agent/workflows/GROWTH-OPERATOR-RUNBOOK.md",
+        "roblox-progression-builder/SKILL.md",
+        "roblox-quality-fiver/SKILL.md",
+        "roblox-reel-playbooks/SKILL.md"
+      ],
+      "capabilities": [
+        "python3",
+        "network-access"
+      ]
+    },
+    {
+      "id": "roblox-localization",
+      "version": "1.0.0",
+      "path": "roblox-localization",
+      "description": "Localizes Roblox UI and gameplay text, manages source strings and translations, and validates locale-specific layouts. Use when adding text, translation, dynamic strings or locale support.",
+      "dependencies": [
+        "AGENT_EXECUTION_CONTRACT.md",
+        "roblox-player-communications/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ]
+    },
+    {
+      "id": "roblox-matchmaking",
+      "version": "1.0.0",
+      "path": "roblox-matchmaking",
+      "description": "Builds Roblox party, queue, match formation and cross-server teleport systems. Use when players are grouped or moved between servers, especially when MemoryStore or reserved servers are involved.",
+      "dependencies": [
+        "AGENT_EXECUTION_CONTRACT.md",
+        "roblox-gameplay-systems/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ]
+    },
+    {
+      "id": "roblox-player-communications",
+      "version": "1.0.0",
+      "path": "roblox-player-communications",
+      "description": "Designs and implements player-to-player communication and player-authored text in Roblox. Use for chat, private/team channels, signs, bulletin boards, pet names, moderation and text permissions.",
+      "dependencies": [
+        "AGENT_EXECUTION_CONTRACT.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ]
+    },
+    {
+      "id": "roblox-progression-builder",
+      "version": "1.0.0",
+      "path": "roblox-progression-builder",
+      "description": "Designs and implements progression systems in an existing Roblox game: first-session activation, core/session loops, upgrades, quests, achievements, mastery, collections, skill ranks, economy pacing, unlocks, and prestige. Use whenever the user asks to improve retention or progression or asks an agent to add meaningful long-term goals. Works with the growth-intelligence companion and Roblox Studio Builder workflow.",
+      "dependencies": [
+        "AGENT_EXECUTION_CONTRACT.md",
+        "roblox-growth-intelligence-agent/docs/PROGRESSION-LOOP-PLAYBOOK.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ]
+    },
+    {
+      "id": "roblox-quality-fiver",
+      "version": "1.0.0",
+      "path": "roblox-quality-fiver",
+      "description": "Audits and polishes an existing Roblox map, environment, lighting, geometry, materials, physics, onboarding, and UI. Uses read-only diagnostics first, then targeted reversible fixes and before/after playtest proof.",
+      "dependencies": [
+        "AGENT_EXECUTION_CONTRACT.md",
+        "references/audit-playbooks.md",
+        "roblox-quality-fiver/assets/InteractiveGuide.luau",
+        "roblox-quality-fiver/assets/README.md",
+        "roblox-quality-fiver/assets/audit_and_fix.luau",
+        "roblox-quality-fiver/assets/elevate_environment.luau"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ]
+    },
+    {
+      "id": "roblox-reel-playbooks",
+      "version": "1.0.0",
+      "path": "roblox-reel-playbooks",
+      "description": "Zero-cost Roblox Studio agent skill for turning creator Reel techniques into verified analytics, onboarding, discovery, content-maturity, pre-roll, Blender props, beginner development, responsive UI, AI-assisted game production, and game-polish workflows.",
+      "dependencies": [
+        "AGENT_EXECUTION_CONTRACT.md",
+        "roblox-ai-anime-vfx/SKILL.md",
+        "roblox-ai-game-development/SKILL.md",
+        "roblox-blender-creature/SKILL.md",
+        "roblox-character-abilities/SKILL.md",
+        "roblox-custom-vfx/SKILL.md",
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-reel-playbooks/playbooks/ABILITY-EXPRESSION-FLIPPING.md",
+        "roblox-reel-playbooks/playbooks/BEFORE-YOU-BUILD.md",
+        "roblox-reel-playbooks/playbooks/BLENDER-HINGED-CHEST.md",
+        "roblox-reel-playbooks/playbooks/CONTENT-MATURITY.md",
+        "roblox-reel-playbooks/playbooks/DISCOVERY-CTR.md",
+        "roblox-reel-playbooks/playbooks/FREE-FIRST-GAME-WORKFLOW.md",
+        "roblox-reel-playbooks/playbooks/FREE-UI-TOOLKIT.md",
+        "roblox-reel-playbooks/playbooks/FUNNEL-ANALYTICS.md",
+        "roblox-reel-playbooks/playbooks/PRE-ROLL-READINESS.md",
+        "roblox-reel-playbooks/playbooks/RECOMMENDATION-SIGNALS.md"
+      ],
+      "capabilities": []
+    }
+  ]
+}

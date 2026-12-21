@@ -582,6 +582,993 @@
         "publish from an untrusted pull request",
         "assume a save-only request is a live publication"
       ]
+    },
+    {
+      "id": "route-pro-developer",
+      "prompt": "Implement or repair a task routed to Unified Pro Developer: Broad or multi-domain tasks.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-pro-developer"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-game-builder",
+      "prompt": "Implement or repair a task routed to Game Builder: Any actual Studio implementation.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-game-builder"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-ai-game-development",
+      "prompt": "Implement or repair a task routed to AI Game Development: New game or vertical slice.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-ai-game-development",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-growth-intelligence-agent",
+      "prompt": "Implement or repair a task routed to Growth Intelligence: Growth strategy and player research.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-growth-intelligence-agent",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-player-analytics",
+      "prompt": "Implement or repair a task routed to Player Analytics: Real player data analysis.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-player-analytics",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-progression-builder",
+      "prompt": "Implement or repair a task routed to Progression Builder: Progression and economy pacing.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-progression-builder",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-gameplay-systems",
+      "prompt": "Implement or repair a task routed to Gameplay Systems: Core rules and game state.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-gameplay-systems",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-character-abilities",
+      "prompt": "Implement or repair a task routed to Character Abilities: Ability implementation.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-character-abilities",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-security-engineer",
+      "prompt": "Implement or repair a task routed to Security Engineer: Remotes, rewards, purchases and data.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-security-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-automated-qa",
+      "prompt": "Implement or repair a task routed to Automated QA: Substantive changes and releases.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-performance-engineer",
+      "prompt": "Implement or repair a task routed to Performance Engineer: Lag, mobile and scale work.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-performance-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-monetization-engineer",
+      "prompt": "Implement or repair a task routed to Monetization Engineer: Passes, products and purchases.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-monetization-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-liveops-manager",
+      "prompt": "Implement or repair a task routed to LiveOps Manager: Events and seasons.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-liveops-manager",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-world-architect",
+      "prompt": "Implement or repair a task routed to World Architect: World layout and maps.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-world-architect",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-cartoon-ui",
+      "prompt": "Implement or repair a task routed to Cartoon UI: Player-facing interface.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-cartoon-ui",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-game-polish",
+      "prompt": "Implement or repair a task routed to Game Polish: Game-wide polish.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-game-polish",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-quality-fiver",
+      "prompt": "Implement or repair a task routed to Quality Fiver: Environment quality.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-quality-fiver",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-detailed-modeling",
+      "prompt": "Implement or repair a task routed to Detailed Modeling: 3D asset creation.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-detailed-modeling",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-blender-creature",
+      "prompt": "Implement or repair a task routed to Blender Creature: Blender asset work.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-blender-creature",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-animation-rig",
+      "prompt": "Implement or repair a task routed to Animation Rig: Rigging and animation.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-animation-rig",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-custom-vfx",
+      "prompt": "Implement or repair a task routed to Custom VFX: Gameplay effects.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-custom-vfx",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-ai-anime-vfx",
+      "prompt": "Implement or repair a task routed to AI Anime VFX: 2D/2.5D effects.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-ai-anime-vfx",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-audio-cinematic-director",
+      "prompt": "Implement or repair a task routed to Audio/Cinematic Director: Audio and cinematics.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-audio-cinematic-director",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-reel-playbooks",
+      "prompt": "Implement or repair a task routed to Reel Playbooks: Creator reference analysis.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-reel-playbooks",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-luau-engineer",
+      "prompt": "Implement or repair a task routed to Luau Systems Engineer: Shared modules, refactors, types and concurrency.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-luau-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-networking-engineer",
+      "prompt": "Implement or repair a task routed to Networking and Replication Engineer: Remote, replication, movement and networking changes.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-networking-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-data-persistence-engineer",
+      "prompt": "Implement or repair a task routed to Data Persistence Engineer: Profiles, saves, schemas, purchases and data migrations.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-data-persistence-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-build-release-engineer",
+      "prompt": "Implement or repair a task routed to Build and Release Engineer: Rojo, source control, CI and release work.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-build-release-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-combat-systems-engineer",
+      "prompt": "Implement or repair a task routed to Combat Systems Engineer: Melee, ranged combat, hitboxes, NPC damage and PvP.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-combat-systems-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-matchmaking-engineer",
+      "prompt": "Implement or repair a task routed to Matchmaking Engineer: Queues, parties, reserved servers and team balancing.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-matchmaking-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-inventory-systems-engineer",
+      "prompt": "Implement or repair a task routed to Inventory Systems Engineer: Inventories, equipment, crafting and trades.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-inventory-systems-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-quest-systems-designer",
+      "prompt": "Implement or repair a task routed to Quest Systems Designer: Tutorial tasks, daily quests, achievements and event objectives.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-quest-systems-designer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-economy-balancer",
+      "prompt": "Implement or repair a task routed to Economy Balancer: Currencies, upgrades, rewards, rebirths and economy inflation.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-economy-balancer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-social-systems-engineer",
+      "prompt": "Implement or repair a task routed to Social Systems Engineer: Parties, groups, invitations and cooperative play.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-social-systems-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-onboarding-designer",
+      "prompt": "Implement or repair a task routed to First-Session Onboarding Designer: New players struggle to understand or start the core loop.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-onboarding-designer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-retention-experiment-designer",
+      "prompt": "Implement or repair a task routed to Retention Experiment Designer: Testing retention, progression, reward cadence or feature changes.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-retention-experiment-designer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-input-accessibility-engineer",
+      "prompt": "Implement or repair a task routed to Input and Accessibility Engineer: Input, camera, accessibility and cross-device work.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-input-accessibility-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-ui-motion-designer",
+      "prompt": "Implement or repair a task routed to UI Motion Designer: UI transitions, tweens, menus and interaction feedback.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-ui-motion-designer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-localization-specialist",
+      "prompt": "Implement or repair a task routed to Localization Specialist: Multiple languages, localization and text overflow.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-localization-specialist",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-discovery-packaging-specialist",
+      "prompt": "Implement or repair a task routed to Discovery Packaging Specialist: Launch packaging, store art and actual click-through diagnosis.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-discovery-packaging-specialist",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-level-design-specialist",
+      "prompt": "Implement or repair a task routed to Level Design Specialist: New arenas, obstacle courses, map flow and spawn layouts.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-level-design-specialist",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-terrain-builder",
+      "prompt": "Implement or repair a task routed to Terrain Builder: Terrain sculpting, landscape repair and biome creation.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-terrain-builder",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-environment-lighting-artist",
+      "prompt": "Implement or repair a task routed to Environment Lighting Artist: Lighting cleanup, day/night mood and environment polish.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-environment-lighting-artist",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-character-artist",
+      "prompt": "Implement or repair a task routed to Character and Creature Artist: Character, pet, enemy and NPC asset creation.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-character-artist",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-asset-pipeline-engineer",
+      "prompt": "Implement or repair a task routed to Asset Pipeline Engineer: Large asset imports and repeatable asset QA.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-asset-pipeline-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-sprite-art-director",
+      "prompt": "Implement or repair a task routed to Sprite and Flipbook Art Director: Sprite sheets, flipbooks, animated UI and 2D effects.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-sprite-art-director",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-vfx-qa-engineer",
+      "prompt": "Implement or repair a task routed to VFX Quality Assurance Engineer: VFX looks weak, cluttered, inconsistent or expensive.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-vfx-qa-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-sfx-designer",
+      "prompt": "Implement or repair a task routed to Sound Effects Designer: Original SFX, combat cues, ambience and audio mix.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-sfx-designer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-cutscene-director",
+      "prompt": "Implement or repair a task routed to Cutscene Director: Intros, dialogue, scripted camera sequences and cutscenes.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-cutscene-director",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-live-incident-responder",
+      "prompt": "Implement or repair a task routed to Live Incident Responder: Crashes, data issues, exploit abuse or broken purchases after release.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-live-incident-responder",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-npc-ai-engineer",
+      "prompt": "Implement or repair a task routed to NPC AI and Navigation Engineer: NPC patrols, chase/flee, companions, pathfinding or crowd behavior.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-npc-ai-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-procedural-content-engineer",
+      "prompt": "Implement or repair a task routed to Procedural Content Engineer: Procedural dungeons, modular maps, replayable encounters or parameterized models.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-procedural-content-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-camera-systems-engineer",
+      "prompt": "Implement or repair a task routed to Camera Systems Engineer: Follow/shoulder/lock-on/top-down/vehicle cameras, camera collision or camera feel.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-camera-systems-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-vehicle-systems-engineer",
+      "prompt": "Implement or repair a task routed to Vehicle Systems Engineer: Vehicle chassis, steering, suspension, propulsion, VehicleSeat, driver lifecycle, replication or physics exploits.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-vehicle-systems-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-player-communication-safety-engineer",
+      "prompt": "Implement or repair a task routed to Player Communication and Safety Engineer: Custom chat, direct/team messages, radios, phones, admin messaging, player-authored public text or chat-policy safety.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-player-communication-safety-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "inspect the current place and relevant architecture",
+        "make the smallest reversible scoped change",
+        "verify normal and invalid/failure behavior"
+      ],
+      "must_not": [
+        "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
     }
   ]
 }

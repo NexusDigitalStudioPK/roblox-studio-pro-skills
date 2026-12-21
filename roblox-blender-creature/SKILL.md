@@ -122,3 +122,32 @@ Use the repository's central [research library](../research/README.md) and [skil
 - MicroProfiler: https://create.roblox.com/docs/performance-optimization/microprofiler; performance optimization: https://create.roblox.com/docs/performance-optimization; Reduced Motion and accessibility must be checked against current API docs.
 
 Apply only the principles relevant to the inspected game. Label observed facts, owner-provided evidence, research findings, hypotheses and unknowns separately. Never invent API names, asset IDs, performance wins, analytics or test results. Repository tests do not substitute for Roblox Studio runtime verification.
+
+## Closed-loop implementation loop
+
+Every implementation or repair in **Blender Creature** must follow this evidence loop:
+
+1. **Baseline:** inspect the actual place, exact scripts/instances, current behavior and relevant console output before editing.
+2. **Generate:** make the smallest reversible change that directly addresses the verified player or system problem.
+3. **Inspect:** read the changed source/hierarchy back and check for duplicates, invalid references, unsafe ownership and cleanup gaps.
+4. **Critique:** separate observation, research, hypothesis and unknown. Identify visual, functional, security, performance and accessibility defects.
+5. **Patch:** repair only the observed defect and preserve the existing architecture, budget and player data.
+6. **Verify:** rerun normal, invalid, interruption, rejoin/respawn and device/performance cases where relevant.
+
+### Correct vs incorrect
+
+- **Correct:** “I inspected `roblox-blender-creature`, found the exact failing path and verified the repair with this evidence.”
+- **Incorrect:** “This should improve the feature” without inspection, test evidence or a verified Studio change.
+- **Correct:** a client requests an allowlisted action and the server owns the consequential outcome.
+- **Incorrect:** a client calculates damage, currency, rewards, purchases or match outcomes and sends the result to the server.
+
+### Failure recovery
+
+- If Studio or a required capability is unavailable, mark the live change **BLOCKED** and provide exact source paths plus the missing capability.
+- If the baseline is unknown, capture or request it instead of inventing measurements or API behavior.
+- If a repair cycle fails after three focused passes, stop and report the exact remaining defect and next safe action.
+
+### Minimum evidence
+
+A completion report must identify the target place, inspected paths, exact changes, validation, playtest evidence, unrun checks, data/purchase/security impact, save/publish state and remaining risks. Repository-only validation does not prove that a live Roblox place changed.
+

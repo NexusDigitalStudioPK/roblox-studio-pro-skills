@@ -52,7 +52,7 @@
     "roblox-vehicle-systems-engineer",
     "roblox-player-communication-safety-engineer"
   ],
-  "target_skill_count": 58,
+  "target_skill_count": 60,
   "minimum_micro_skill_words": 300,
   "repository_gates": [
     "skill_frontmatter",
@@ -328,6 +328,30 @@
       "## Peer skills",
       "## Starter templates",
       "## Sources"
+    ],
+    "roblox-bloxbase-trend-intelligence": [
+      "## Mission",
+      "## Data boundaries and trust model",
+      "## BloxBase research workflow",
+      "## Integration contract",
+      "## Workflow",
+      "## Acceptance",
+      "## Research and platform baseline"
+    ],
+    "roblox-layered-3d-vfx-pipeline": [
+      "## Mission",
+      "## Scope boundaries",
+      "## Required inspection",
+      "## Layer extraction and reconstruction",
+      "## Roblox runtime and gameplay integration",
+      "## Multi-angle visual review",
+      "## Performance and acceptance gates",
+      "## Workflow",
+      "## Non-negotiable invariants",
+      "## Failure modes to catch",
+      "## Collaborating skills",
+      "## Required templates",
+      "## Research and platform baseline"
     ]
   }
 }

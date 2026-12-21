@@ -7,20 +7,23 @@
 - Decision this research supports:
 - Target genre / player segment:
 - Capture timestamp (ISO 8601 + timezone):
-- BloxBase page / chart:
+- BloxBase page / chart (trends / fastest-growing / best-new-games / Up-and-Coming / profile):
 - Exact URL:
 - Sample boundary (e.g. first 20 visible entries):
 - Number of entries inspected:
 - Capture method / browser:
+- Last updated time shown by page:
+- Stats window (live / since date / UTC hourly history / full-day visits):
+- Missing historical fields (e.g. 7-day growth unavailable until enough history):
 - Known limitations:
 
 ## Raw observations
 
-| Rank/position | Game title | Roblox experience URL / ID | Genre label | Displayed players | Like ratio | Age/update label | New badge | BloxBase page URL | Roblox identity verified? |
+| Rank/position | Game title | Roblox experience URL / ID | Genre label | Playing now | Avg players | Peak players | 7-day change | Like ratio | Age | Visits | Favorites | Chart presence/duration | New badge | BloxBase page URL | Roblox identity verified? |
 |---|---|---|---|---:|---:|---|---|---|---|
-| 1 | | | | | | | | | |
-| 2 | | | | | | | | | |
-| 3 | | | | | | | | | |
+| 1 | | | | | | | | | | | | | | | |
+| 2 | | | | | | | | | | | | | | | |
+| 3 | | | | | | | | | | | | | | |
 
 Keep raw displayed values. Mark missing values UNKNOWN; do not estimate.
 

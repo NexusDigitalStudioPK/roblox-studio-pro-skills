@@ -78,6 +78,8 @@ Use [`docs/QUICKSTART.md`](docs/QUICKSTART.md) for installation, validation and 
 | `roblox-camera-systems-engineer` | [Open skill](roblox-camera-systems-engineer/SKILL.md) | Gameplay camera modes, collision, transitions and player comfort |
 | `roblox-vehicle-systems-engineer` | [Open skill](roblox-vehicle-systems-engineer/SKILL.md) | Vehicle assemblies, constraints, handling, cross-device controls and secure physics |
 | `roblox-player-communication-safety-engineer` | [Open skill](roblox-player-communication-safety-engineer/SKILL.md) | TextChatService, filtered player text, privacy-aware messaging and safety QA |
+| `roblox-bloxbase-trend-intelligence` | [Open skill](roblox-bloxbase-trend-intelligence/SKILL.md) | BloxBase trend snapshots, Roblox cross-validation and free-template audits |
+| `roblox-layered-3d-vfx-pipeline` | [Open skill](roblox-layered-3d-vfx-pipeline/SKILL.md) | Layered 3D VFX reconstruction, Roblox asset assembly and multi-angle performance QA |
 
 ## Skill quality and ongoing research
 
@@ -164,17 +166,3 @@ Example:
 ```bash
 python scripts/build_skill_subset.py --pack physics-and-3d-world --output dist/physics-world --zip
 ```
-
-
-## New production specialists
-
-- [BloxBase Trend Intelligence](roblox-bloxbase-trend-intelligence/SKILL.md) — dated trend snapshots, Roblox cross-validation and free-template security/rights audits. Read-only; no undocumented API assumptions.
-- [Layered 3D VFX Pipeline](roblox-layered-3d-vfx-pipeline/SKILL.md) — reconstructs layered 3D effects from references or Unreal/Niagara sources into Roblox-ready assets with depth, runtime safety and multi-angle QA.
-- [BloxBase integration notes](integrations/bloxbase/README.md) — what is confirmed, what is not, and the read-only workflow.
-
-
-## New production specialists
-
-- [BloxBase Trend Intelligence](roblox-bloxbase-trend-intelligence/SKILL.md) — dated trend snapshots, Roblox cross-validation and free-template security/rights audits. Read-only; no undocumented API assumptions.
-- [Layered 3D VFX Pipeline](roblox-layered-3d-vfx-pipeline/SKILL.md) — reconstructs layered 3D effects from references or Unreal/Niagara sources into Roblox-ready assets with depth, runtime safety and multi-angle QA.
-- [BloxBase integration notes](integrations/bloxbase/README.md) — what is confirmed, what is not, and the read-only workflow.

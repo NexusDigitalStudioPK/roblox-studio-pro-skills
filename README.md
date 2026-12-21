@@ -50,6 +50,8 @@ Read `AGENT_EXECUTION_CONTRACT.md` before Studio edits. It defines tool discover
 | `roblox-animation-rig` | R6/R15/prop rigging, animation, retargeting, cutscenes and stress tests |
 | `roblox-character-abilities` | Character skills, melee combos, server-validated hitboxes, cooldowns, ability UI, animation and combat VFX |
 | `roblox-reel-playbooks` | Unified zero-cost creator-Reel workflows: eight RFY signals, funnel analytics, pre-build planning, free first-game workflow, free responsive UI toolkit, maturity audit, pre-roll readiness, discovery CTR, Blender hinged props, and game-polish routing |
+| `roblox-bloxbot-desktop` | Diagnose BloxBot Windows startup failures and safely sync the user's Roblox skills, growth-intelligence and Sculta repositories |
+| `roblox-bloxbot-desktop` | Diagnose BloxBot Windows startup failures and safely sync the user's Roblox skills, growth-intelligence and Sculta repositories |
 
 ## One integrated workflow
 
@@ -115,6 +117,8 @@ skills/
   roblox-animation-rig/SKILL.md
   roblox-character-abilities/SKILL.md
   roblox-reel-playbooks/SKILL.md
+  roblox-bloxbot-desktop/SKILL.md
+  roblox-bloxbot-desktop/SKILL.md
 ```
 
 An agent that supports a skill registry should load skills from its configured skill roots. Do not assume a sibling path exists after skill folders have been installed separately.
@@ -157,3 +161,10 @@ stylua --check .
 ```
 
 Luau scripts still require Roblox Studio validation. Blender scripts still require Blender execution; Python compilation alone does not validate Blender runtime behavior.
+
+
+## BloxBot desktop support
+
+The roblox-bloxbot-desktop skill diagnoses Windows launch failures and maps the three Nexus-owned Roblox repositories into BloxBot without replacing legacy skills. It includes a non-destructive PowerShell diagnostic at roblox-bloxbot-desktop/scripts/diagnose-bloxbot.ps1 and an additive installer at roblox-bloxbot-desktop/scripts/install-roblox-repo-skills.ps1. Run it against the extracted BloxBot.exe when the app shows a loading cursor but no window. See roblox-bloxbot-desktop/references/repo-map.md for source ownership and integration boundaries.
+
+Add roblox-bloxbot-desktop/SKILL.md to the configured skills root.

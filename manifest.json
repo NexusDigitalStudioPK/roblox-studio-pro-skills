@@ -102,6 +102,29 @@
       }
     },
     {
+      "id": "roblox-ai-vfx-effect-forge",
+      "version": "1.0.0",
+      "path": "roblox-ai-vfx-effect-forge",
+      "description": "Turns a visual-effects idea or reference into original AI-assisted Roblox VFX through effect briefs, prompt-directed artwork, procedural fallbacks, layered Studio assembly, iterative visual critique, safe gameplay integration, and performance verification.",
+      "dependencies": [
+        "roblox-ai-anime-vfx/SKILL.md",
+        "roblox-custom-vfx/SKILL.md",
+        "roblox-game-builder/SKILL.md",
+        "roblox-performance-optimization/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
       "id": "roblox-analytics-instrumentation",
       "version": "1.0.0",
       "path": "roblox-analytics-instrumentation",

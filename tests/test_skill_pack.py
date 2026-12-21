@@ -55,6 +55,7 @@ class SkillPackTests(unittest.TestCase):
             "roblox-procedural-environment-lookdev/SKILL.md",
             "roblox-spellcraft-game-feel/SKILL.md",
             "roblox-dash-game-feel/SKILL.md",
+            "scripts/DashPresentationController.luau",
             "templates/PROCEDURAL-ENVIRONMENT-ART-BRIEF.md",
             "templates/ENVIRONMENT-RENDERING-MAPPING-MATRIX.md",
             "templates/FOLIAGE-AND-ENVIRONMENT-LOD-PLAN.md",

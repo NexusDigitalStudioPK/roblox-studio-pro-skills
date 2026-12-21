@@ -219,3 +219,8 @@ Use the shared research library and specialist evidence matrix. Re-check these o
 - Creator reference: https://www.instagram.com/reel/DhM8iCeN-4o/
 
 The source Reel's ten labels are evidence of a Three.js look-development demonstration. Roblox Creator Hub defines what can run in the actual Roblox client.
+
+
+## Shared execution contract and research
+
+Read the shared [Agent Execution Contract](../AGENT_EXECUTION_CONTRACT.md) before implementation. Use the [research index](../research/README.md) and [specialist research matrix](../research/SKILL-RESEARCH-MATRIX.md) for platform-specific evidence; re-check current Creator Hub documentation when implementing.

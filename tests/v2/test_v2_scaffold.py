@@ -190,13 +190,13 @@ class V2ScaffoldTests(unittest.TestCase):
         bot = (ROOT / "roblox-growth-intelligence-agent/BLOXBOT-INSTRUCTIONS.md").read_text(encoding="utf-8")
         orchestrator = (ROOT / "roblox-pro-developer/SKILL.md").read_text(encoding="utf-8")
         integration = (ROOT / "docs/BLOXBOT-INTEGRATION.md").read_text(encoding="utf-8")
-        self.assertEqual(58, len(catalog["skills"]))
-        self.assertEqual(26, len(packs["packs"]))
+        self.assertEqual(60, len(catalog["skills"]))
+        self.assertEqual(28, len(packs["packs"]))
         self.assertEqual(
             set(packs["baseline_skills"]),
             set(catalog["core_skills"]),
         )
-        self.assertIn("58-skill system", bot)
+        self.assertIn("60-skill system", bot)
         self.assertIn("roblox-pro-developer/SKILL.md", bot)
         self.assertIn("configs/skill-catalog.json", bot)
         self.assertIn("nontrivial implementation", orchestrator.lower())
@@ -228,3 +228,30 @@ class V2ScaffoldTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_bloxbase_and_layered_vfx_specialists_are_operational_and_registered(self) -> None:
+        catalog = json.loads((ROOT / "configs/skill-catalog.json").read_text(encoding="utf-8"))
+        packs = json.loads((ROOT / "configs/skill-packs.json").read_text(encoding="utf-8"))
+        router = (ROOT / "SKILL_ROUTER.md").read_text(encoding="utf-8")
+        self.assertEqual(60, len(catalog["skills"]))
+        self.assertEqual(28, len(packs["packs"]))
+        for slug, sections, templates in [
+            ("roblox-bloxbase-trend-intelligence",
+             ["## Data boundaries and trust model", "## BloxBase research workflow", "## Integration contract", "## Acceptance"],
+             ["BLOXBASE-TREND-RESEARCH.md", "BLOXBASE-TEMPLATE-AUDIT.md"]),
+            ("roblox-layered-3d-vfx-pipeline",
+             ["## Layer extraction and reconstruction", "## Roblox runtime and gameplay integration", "## Multi-angle visual review", "## Performance and acceptance gates"],
+             ["LAYERED-VFX-LAYER-INVENTORY.md", "LAYERED-VFX-IMPORT-CHECKLIST.md", "LAYERED-VFX-REVIEW-MATRIX.md"]),
+        ]:
+            content = (ROOT / slug / "SKILL.md").read_text(encoding="utf-8")
+            for section in sections:
+                self.assertIn(section, content)
+            for template in templates:
+                self.assertGreater((ROOT / "templates" / template).stat().st_size, 100)
+                self.assertIn(template, (ROOT / "templates/README.md").read_text(encoding="utf-8"))
+            self.assertIn(f"{slug}/SKILL.md", router)
+        bloxbase = (ROOT / "integrations/bloxbase/README.md").read_text(encoding="utf-8")
+        self.assertIn("do not document a supported developer API", bloxbase)
+        self.assertIn("read-only", bloxbase.lower())
+        self.assertIn("free templates", bloxbase.lower())

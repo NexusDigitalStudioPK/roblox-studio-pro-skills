@@ -171,3 +171,10 @@ python scripts/build_skill_subset.py --pack physics-and-3d-world --output dist/p
 - [BloxBase Trend Intelligence](roblox-bloxbase-trend-intelligence/SKILL.md) — dated trend snapshots, Roblox cross-validation and free-template security/rights audits. Read-only; no undocumented API assumptions.
 - [Layered 3D VFX Pipeline](roblox-layered-3d-vfx-pipeline/SKILL.md) — reconstructs layered 3D effects from references or Unreal/Niagara sources into Roblox-ready assets with depth, runtime safety and multi-angle QA.
 - [BloxBase integration notes](integrations/bloxbase/README.md) — what is confirmed, what is not, and the read-only workflow.
+
+
+## New production specialists
+
+- [BloxBase Trend Intelligence](roblox-bloxbase-trend-intelligence/SKILL.md) — dated trend snapshots, Roblox cross-validation and free-template security/rights audits. Read-only; no undocumented API assumptions.
+- [Layered 3D VFX Pipeline](roblox-layered-3d-vfx-pipeline/SKILL.md) — reconstructs layered 3D effects from references or Unreal/Niagara sources into Roblox-ready assets with depth, runtime safety and multi-angle QA.
+- [BloxBase integration notes](integrations/bloxbase/README.md) — what is confirmed, what is not, and the read-only workflow.

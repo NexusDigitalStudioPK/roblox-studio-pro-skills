@@ -195,6 +195,13 @@ An effect is not complete merely because an AI image exists. It is complete only
 - Reduced Motion, low-quality settings and cleanup are tested.
 - The final report separates verified results from assumptions and blockers.
 
+## Research and platform baseline
+
+- Read `../research/README.md` and `../research/SKILL-RESEARCH-MATRIX.md` for shared evidence and source-quality rules.
+- Verify current ParticleEmitter, Beam, Trail, TweenService, texture import and Studio MCP behavior against the official Creator Hub before implementation.
+- Use `../references/vfx-recipes-and-budgets.md` as a starting point, then profile the actual place. Do not treat example budgets as universal limits.
+- The source Reel is a creative reference only; the accessible caption is not evidence of exact tools or implementation details.
+
 ## Sources
 
 - Creator reference: https://www.instagram.com/reel/Dfp-ayBl5fw/

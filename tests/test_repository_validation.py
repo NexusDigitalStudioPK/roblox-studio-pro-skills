@@ -143,6 +143,12 @@ class RepositoryValidationTests(unittest.TestCase):
                 self.assertRegex(entry["version"], r"^\d+\.\d+\.\d+$")
                 self.assertIsInstance(entry["dependencies"], list)
                 self.assertIsInstance(entry["capabilities"], list)
+                contract = entry.get("contract")
+                self.assertIsInstance(contract, dict)
+                self.assertIn(contract.get("status"), {"stable", "experimental"})
+                for flag in ("server_authority", "studio_required", "evidence_required"):
+                    self.assertIsInstance(contract.get(flag), bool)
+                self.assertGreaterEqual(contract.get("minimum_sources", 0), 1)
                 self.assertIn(f"`{name}`", readme)
 
 

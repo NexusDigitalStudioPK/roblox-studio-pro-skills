@@ -9,6 +9,8 @@ and this project uses semantic versioning for the skill pack manifest.
 
 ### Added
 
+- Manifest `contract` metadata per skill: server authority, Studio requirement, evidence requirement and source floor.
+- Validator now checks contract metadata and manifest skill-pack version.
 - Standalone `scripts/release_check.py` aggregator for local release validation.
 - `docs/RELEASE-CHECKLIST.md` for publishing and installer verification.
 - CI now runs the complete release check in addition to tests and Luau formatting.

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "roblox-studio-pro-skills",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "entrypoint": "AGENT_EXECUTION_CONTRACT.md",
   "skills": [
     {
@@ -22,7 +22,14 @@
       "capabilities": [
         "studio-mcp",
         "image-generation"
-      ]
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 2,
+        "status": "stable"
+      }
     },
     {
       "id": "roblox-ai-game-development",
@@ -45,7 +52,14 @@
       ],
       "capabilities": [
         "studio-mcp"
-      ]
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": false,
+        "evidence_required": true,
+        "minimum_sources": 3,
+        "status": "stable"
+      }
     },
     {
       "id": "roblox-animation-rig",
@@ -61,7 +75,14 @@
       "capabilities": [
         "studio-mcp",
         "blender"
-      ]
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 2,
+        "status": "stable"
+      }
     },
     {
       "id": "roblox-blender-creature",
@@ -78,7 +99,14 @@
         "studio-mcp",
         "blender",
         "local-gpu-model"
-      ]
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": false,
+        "evidence_required": true,
+        "minimum_sources": 2,
+        "status": "stable"
+      }
     },
     {
       "id": "roblox-cartoon-ui",
@@ -93,7 +121,14 @@
       ],
       "capabilities": [
         "studio-mcp"
-      ]
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
     },
     {
       "id": "roblox-character-abilities",
@@ -114,7 +149,14 @@
       ],
       "capabilities": [
         "studio-mcp"
-      ]
+      ],
+      "contract": {
+        "server_authority": true,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 2,
+        "status": "stable"
+      }
     },
     {
       "id": "roblox-custom-vfx",
@@ -136,7 +178,14 @@
       ],
       "capabilities": [
         "studio-mcp"
-      ]
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 2,
+        "status": "stable"
+      }
     },
     {
       "id": "roblox-data-persistence",
@@ -152,7 +201,14 @@
       ],
       "capabilities": [
         "studio-mcp"
-      ]
+      ],
+      "contract": {
+        "server_authority": true,
+        "studio_required": false,
+        "evidence_required": true,
+        "minimum_sources": 3,
+        "status": "stable"
+      }
     },
     {
       "id": "roblox-detailed-modeling",
@@ -173,7 +229,14 @@
       "capabilities": [
         "studio-mcp",
         "blender"
-      ]
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 2,
+        "status": "stable"
+      }
     },
     {
       "id": "roblox-game-builder",
@@ -207,7 +270,14 @@
       ],
       "capabilities": [
         "studio-mcp"
-      ]
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 3,
+        "status": "stable"
+      }
     },
     {
       "id": "roblox-game-polish",
@@ -229,7 +299,14 @@
       ],
       "capabilities": [
         "studio-mcp"
-      ]
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 2,
+        "status": "stable"
+      }
     },
     {
       "id": "roblox-gameplay-systems",
@@ -245,7 +322,14 @@
       ],
       "capabilities": [
         "studio-mcp"
-      ]
+      ],
+      "contract": {
+        "server_authority": true,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 2,
+        "status": "stable"
+      }
     },
     {
       "id": "roblox-growth-intelligence-agent",
@@ -278,7 +362,14 @@
       "capabilities": [
         "python3",
         "network-access"
-      ]
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": false,
+        "evidence_required": true,
+        "minimum_sources": 8,
+        "status": "stable"
+      }
     },
     {
       "id": "roblox-input-systems",
@@ -294,7 +385,14 @@
       ],
       "capabilities": [
         "studio-mcp"
-      ]
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 2,
+        "status": "stable"
+      }
     },
     {
       "id": "roblox-localization",
@@ -310,7 +408,14 @@
       ],
       "capabilities": [
         "studio-mcp"
-      ]
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 4,
+        "status": "stable"
+      }
     },
     {
       "id": "roblox-matchmaking",
@@ -326,7 +431,14 @@
       ],
       "capabilities": [
         "studio-mcp"
-      ]
+      ],
+      "contract": {
+        "server_authority": true,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 3,
+        "status": "stable"
+      }
     },
     {
       "id": "roblox-networking-security",
@@ -342,7 +454,14 @@
       ],
       "capabilities": [
         "studio-mcp"
-      ]
+      ],
+      "contract": {
+        "server_authority": true,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 2,
+        "status": "stable"
+      }
     },
     {
       "id": "roblox-performance-optimization",
@@ -358,7 +477,14 @@
       ],
       "capabilities": [
         "studio-mcp"
-      ]
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 2,
+        "status": "stable"
+      }
     },
     {
       "id": "roblox-player-communications",
@@ -374,7 +500,14 @@
       ],
       "capabilities": [
         "studio-mcp"
-      ]
+      ],
+      "contract": {
+        "server_authority": true,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 3,
+        "status": "stable"
+      }
     },
     {
       "id": "roblox-progression-builder",
@@ -391,7 +524,14 @@
       ],
       "capabilities": [
         "studio-mcp"
-      ]
+      ],
+      "contract": {
+        "server_authority": true,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 2,
+        "status": "stable"
+      }
     },
     {
       "id": "roblox-publishing-release",
@@ -406,7 +546,14 @@
       ],
       "capabilities": [
         "studio-mcp"
-      ]
+      ],
+      "contract": {
+        "server_authority": true,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 3,
+        "status": "stable"
+      }
     },
     {
       "id": "roblox-quality-fiver",
@@ -426,7 +573,14 @@
       ],
       "capabilities": [
         "studio-mcp"
-      ]
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 2,
+        "status": "stable"
+      }
     },
     {
       "id": "roblox-reel-playbooks",
@@ -454,7 +608,14 @@
         "roblox-reel-playbooks/playbooks/PRE-ROLL-READINESS.md",
         "roblox-reel-playbooks/playbooks/RECOMMENDATION-SIGNALS.md"
       ],
-      "capabilities": []
+      "capabilities": [],
+      "contract": {
+        "server_authority": false,
+        "studio_required": false,
+        "evidence_required": true,
+        "minimum_sources": 2,
+        "status": "stable"
+      }
     },
     {
       "id": "roblox-testing-qa",
@@ -470,7 +631,14 @@
       ],
       "capabilities": [
         "studio-mcp"
-      ]
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": false,
+        "evidence_required": true,
+        "minimum_sources": 2,
+        "status": "stable"
+      }
     }
   ]
 }

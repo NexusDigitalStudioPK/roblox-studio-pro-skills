@@ -121,3 +121,9 @@ Fill templates with observed facts and real evidence. Mark missing measurements 
 - DASH-FEEL-TUNING-SHEET.md — movement mechanics, latency, collision, displacement and server movement limits.
 - DASH-PRESENTATION-MATRIX.md — input, pose, launch, travel, camera, VFX and SFX cues.
 - DASH-MULTIPLAYER-PERFORMANCE-QA.md — afterimage/transparency limits, simultaneous player load and cancellation cleanup.
+
+
+## Procedural environment lookdev
+- PROCEDURAL-ENVIRONMENT-ART-BRIEF.md — biome identity, camera composition, materials, water/atmosphere and target-device requirements.
+- ENVIRONMENT-RENDERING-MAPPING-MATRIX.md — Roblox-native support/approximations for WebGL/Three.js render techniques.
+- FOLIAGE-AND-ENVIRONMENT-LOD-PLAN.md — deterministic foliage density, slope/material filters, LOD and performance controls.

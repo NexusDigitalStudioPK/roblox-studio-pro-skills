@@ -98,3 +98,13 @@ Fill templates with observed facts and real evidence. Mark missing measurements 
 - LAYERED-VFX-LAYER-INVENTORY.md — per-layer purpose, geometry, material, depth, timing and runtime ownership.
 - LAYERED-VFX-IMPORT-CHECKLIST.md — Blender/export/Studio import and runtime checks.
 - LAYERED-VFX-REVIEW-MATRIX.md — multi-angle, device, lifecycle and measured performance review.
+
+
+## BloxBase research
+- BLOXBASE-TREND-RESEARCH.md — dated competitor/trend snapshot, evidence ledger and testable hypotheses.
+- BLOXBASE-TEMPLATE-AUDIT.md — security, rights, architecture and compatibility review for free templates only.
+
+## Layered 3D VFX production
+- LAYERED-VFX-LAYER-INVENTORY.md — per-layer purpose, geometry, material, depth, timing and runtime ownership.
+- LAYERED-VFX-IMPORT-CHECKLIST.md — Blender/export/Studio import and runtime checks.
+- LAYERED-VFX-REVIEW-MATRIX.md — multi-angle, device, lifecycle and measured performance review.

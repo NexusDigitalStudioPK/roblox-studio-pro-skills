@@ -108,3 +108,16 @@ Fill templates with observed facts and real evidence. Mark missing measurements 
 - LAYERED-VFX-LAYER-INVENTORY.md — per-layer purpose, geometry, material, depth, timing and runtime ownership.
 - LAYERED-VFX-IMPORT-CHECKLIST.md — Blender/export/Studio import and runtime checks.
 - LAYERED-VFX-REVIEW-MATRIX.md — multi-angle, device, lifecycle and measured performance review.
+
+
+## Environment, spellcraft and dash
+
+- PROCEDURAL-ENVIRONMENT-ART-BRIEF.md — biome identity, camera composition, materials, water/atmosphere and target-device constraints.
+- ENVIRONMENT-RENDERING-MAPPING-MATRIX.md — Roblox equivalents/approximations for displacement, triplanar mapping, foliage, IBL, soft shadows, AO, water flow, fog, rays and bloom.
+- FOLIAGE-AND-ENVIRONMENT-LOD-PLAN.md — deterministic scatter, slope/material filters, LOD, density, collision and performance.
+- SPELL-ABILITY-BEAT-SHEET.md — cast, windup, charge, release, travel, impact, target reaction and recovery.
+- SPELL-HIT-CONTRACT-AND-STATE-MACHINE.md — server-validated cast/impact identity, transitions, cancellation and deduplication.
+- SPELL-AREA-DENIAL-AND-REACTION-QA.md — target reaction priority, persistent-zone rules and multiplayer QA.
+- DASH-FEEL-TUNING-SHEET.md — movement mechanics, latency, collision, displacement and server movement limits.
+- DASH-PRESENTATION-MATRIX.md — input, pose, launch, travel, camera, VFX and SFX cues.
+- DASH-MULTIPLAYER-PERFORMANCE-QA.md — afterimage/transparency limits, simultaneous player load and cancellation cleanup.

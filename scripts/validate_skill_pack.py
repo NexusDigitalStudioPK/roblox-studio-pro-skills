@@ -50,8 +50,8 @@ def validate() -> list[str]:
             errors.append("manifest has duplicate skill IDs")
 
         actual_folders = {p.parent.name for p in skill_files()}
-        if len(actual_folders) != 56:
-            errors.append(f"expected 56 skills, found {len(actual_folders)}")
+        if len(actual_folders) != 58:
+            errors.append(f"expected 58 skills, found {len(actual_folders)}")
         if set(manifest_by_id) != actual_folders:
             missing = sorted(actual_folders - set(manifest_by_id))
             extra = sorted(set(manifest_by_id) - actual_folders)

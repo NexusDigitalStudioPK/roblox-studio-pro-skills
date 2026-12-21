@@ -42,7 +42,14 @@ class SkillPackTests(unittest.TestCase):
 
     def test_referenced_skill_files_exist(self):
         required = [
-            "roblox-ai-vfx-effect-forge/SKILL.md",\n            "roblox-boss-defeat-game-feel/SKILL.md",\n            "roblox-boss-defeat-game-feel/templates/boss-defeat-beat-sheet.md",\n            "roblox-boss-defeat-game-feel/templates/boss-defeat-test-matrix.md",\n            "roblox-chest-reward-reveal/SKILL.md",\n            "roblox-chest-reward-reveal/templates/chest-asset-and-rig-checklist.md",\n            "roblox-chest-reward-reveal/templates/chest-reveal-sequence.md",\n            "roblox-chest-reward-reveal/templates/chest-interaction-test-matrix.md",\n            "roblox-game-builder/SKILL.md",
+            "roblox-ai-vfx-effect-forge/SKILL.md",
+            "roblox-boss-defeat-game-feel/SKILL.md",
+            "roblox-boss-defeat-game-feel/templates/boss-defeat-beat-sheet.md",
+            "roblox-boss-defeat-game-feel/templates/boss-defeat-test-matrix.md",
+            "roblox-chest-reward-reveal/SKILL.md",
+            "roblox-chest-reward-reveal/templates/chest-asset-and-rig-checklist.md",
+            "roblox-chest-reward-reveal/templates/chest-reveal-sequence.md",
+            "roblox-chest-reward-reveal/templates/chest-interaction-test-matrix.md",
             "roblox-npc-ai-engineer/SKILL.md",
             "roblox-procedural-content-engineer/SKILL.md",
             "roblox-camera-systems-engineer/SKILL.md",

@@ -28,7 +28,8 @@ Read `AGENT_EXECUTION_CONTRACT.md` before Studio edits. It defines tool discover
 |---|---|
 | `roblox-growth-intelligence-agent` | Concept research, discovery, competitor audits, launch readiness, retention, economy/monetization health, social/co-op design, Creator Analytics and experiments |
 | `roblox-game-builder` | Main Studio implementation orchestrator: inspect → plan → edit → playtest → verify |
-| `roblox-ai-vfx-effect-forge` | Style-agnostic AI-assisted VFX pipeline: effect briefs, prompt-directed artwork, procedural fallback, layered Studio assembly, screenshot critique, iteration and QA |\n| `roblox-ai-anime-vfx` | AI-assisted 2D/2.5D anime VFX art-to-Roblox pipeline: transparent artwork, sprite sheets, flipbooks, layered effects, SFX/gameplay sync, accessibility and cleanup |
+| `roblox-ai-vfx-effect-forge` | Style-agnostic AI-assisted VFX pipeline: effect briefs, prompt-directed artwork, procedural fallback, layered Studio assembly, screenshot critique, iteration and QA |
+| `roblox-ai-anime-vfx` | AI-assisted 2D/2.5D anime VFX art-to-Roblox pipeline: transparent artwork, sprite sheets, flipbooks, layered effects, SFX/gameplay sync, accessibility and cleanup |
 | `roblox-ai-game-development` | 12-stage AI-assisted production workflow: project context, game brief, organization, concept, integrations, greybox-first development, QA, checkpoints, safe publishing and iteration |
 | `roblox-game-polish` | Full-game polish and critique across presentation, game feel, UI/UX, environment, VFX/audio, accessibility and performance |
 | `roblox-progression-builder` | First-session activation, core loops, upgrades, quests, mastery, collections, economy and progression |
@@ -94,7 +95,8 @@ skills/
   roblox-growth-intelligence-agent/SKILL.md
   roblox-game-builder/SKILL.md
   roblox-ai-game-development/SKILL.md
-  roblox-ai-vfx-effect-forge/SKILL.md\n  roblox-ai-anime-vfx/SKILL.md
+  roblox-ai-vfx-effect-forge/SKILL.md
+  roblox-ai-anime-vfx/SKILL.md
   roblox-game-polish/SKILL.md
   roblox-progression-builder/SKILL.md
   roblox-gameplay-systems/SKILL.md
@@ -164,7 +166,8 @@ Luau scripts still require Roblox Studio validation. Blender scripts still requi
 |---|---|
 | `roblox-accessibility` | Audits Roblox experiences for contrast, text scaling, reduced motion, remappable input and assistive presentation. Use for unusable UI or inaccessible feedback. |
 | `roblox-admin-systems` | Implements server-owned Roblox admin commands and staff panels with allowlists, audit logs and rate limits. Use for unsafe commands or admins granted client trust. |
-| `roblox-ai-vfx-effect-forge` | Turns ideas and references into original AI-assisted Roblox VFX with procedural fallbacks, iterative visual critique, safe runtime integration and QA. |\n| `roblox-ai-anime-vfx` | Creates original anime-inspired 2D and 2.5D visual effects for Roblox using AI-assisted image generation, sprite-sheet planning, flipbooks, layered textures and Studio-native rendering. Covers slashes, impact frames, auras, explosions, lightning, energy waves, elemental effects and ability sequences. Routes secure gameplay triggers and sound to roblox-custom-vfx and the existing builder. |
+| `roblox-ai-vfx-effect-forge` | Turns ideas and references into original AI-assisted Roblox VFX with procedural fallbacks, iterative visual critique, safe runtime integration and QA. |
+| `roblox-ai-anime-vfx` | Creates original anime-inspired 2D and 2.5D visual effects for Roblox using AI-assisted image generation, sprite-sheet planning, flipbooks, layered textures and Studio-native rendering. Covers slashes, impact frames, auras, explosions, lightning, energy waves, elemental effects and ability sequences. Routes secure gameplay triggers and sound to roblox-custom-vfx and the existing builder. |
 | `roblox-ai-game-development` | Plans and builds Roblox experiences with an AI-assisted, milestone-driven workflow: select and configure the agent, establish project context, write a strong game brief, organize files, create concept references, connect approved tools, greybox the core loop, inspect and test every change, checkpoint versions, publish only with approval, and iterate from evidence. Use when starting a Roblox game with AI or restructuring an AI-assisted game-development workflow. |
 | `roblox-analytics-instrumentation` | Defines and implements Roblox AnalyticsService events, funnel stages, session schema and privacy-safe telemetry. Use for missing data or dashboards that cannot answer a question. |
 | `roblox-animation-rig` | Builds and repairs character and prop rigs, R6/R15 animations, Blender FBX retargeting, Motor6D mechanisms, and scripted camera cutscenes. Includes interruption, respawn, and performance testing in Roblox Studio. |

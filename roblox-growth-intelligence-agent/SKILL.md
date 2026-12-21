@@ -205,3 +205,8 @@ Use the repository's central [research library](../research/README.md) and [skil
 - experiments: https://create.roblox.com/docs/production/experiments
 
 Apply only what fits the inspected project. Separate verified facts, observations, research findings, hypotheses and unknowns. Never invent APIs, asset IDs, analytics, performance wins or test outcomes. CI is not proof of in-Studio correctness.
+
+
+## BloxBase research integration
+
+When a task requires current market or competitor research, load ../roblox-bloxbase-trend-intelligence/SKILL.md and use ../integrations/bloxbase/README.md. Capture a timestamped sample from BloxBase public trend/game pages, validate each shortlisted experience on Roblox, and label facts, observations, hypotheses and unknowns. BloxBase is not first-party analytics and no public API is assumed. Do not infer retention, revenue or algorithmic causality from displayed player counts. Use only free templates and audit a disposable copy before adapting any source. Use Creator Analytics for the user's own game.

@@ -1,6 +1,6 @@
-# Roblox Studio Pro — 58-Skill Unified Developer Brain
+# Roblox Studio Pro — 60-Skill Unified Developer Brain
 
-A single repository for an AI-assisted Roblox development team. It combines 58 focused skills, shared execution rules, research, production templates, helper scripts, examples, CI and tests. Start with roblox-pro-developer; the builder owns actual Studio changes and QA verifies substantive work.
+A single repository for an AI-assisted Roblox development team. It combines 60 focused skills, shared execution rules, research, production templates, helper scripts, examples, CI and tests. Start with roblox-pro-developer; the builder owns actual Studio changes and QA verifies substantive work.
 
 ## Start with the Quickstart
 
@@ -78,6 +78,8 @@ Use [`docs/QUICKSTART.md`](docs/QUICKSTART.md) for installation, validation and 
 | `roblox-camera-systems-engineer` | [Open skill](roblox-camera-systems-engineer/SKILL.md) | Gameplay camera modes, collision, transitions and player comfort |
 | `roblox-vehicle-systems-engineer` | [Open skill](roblox-vehicle-systems-engineer/SKILL.md) | Vehicle assemblies, constraints, handling, cross-device controls and secure physics |
 | `roblox-player-communication-safety-engineer` | [Open skill](roblox-player-communication-safety-engineer/SKILL.md) | TextChatService, filtered player text, privacy-aware messaging and safety QA |
+| `roblox-bloxbase-trend-intelligence` | [Open skill](roblox-bloxbase-trend-intelligence/SKILL.md) | BloxBase trend snapshots, Roblox cross-validation and free-template audits |
+| `roblox-layered-3d-vfx-pipeline` | [Open skill](roblox-layered-3d-vfx-pipeline/SKILL.md) | Layered 3D VFX reconstruction, Roblox asset assembly and multi-angle performance QA |
 
 ## Skill quality and ongoing research
 

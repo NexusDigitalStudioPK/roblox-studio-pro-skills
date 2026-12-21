@@ -93,3 +93,9 @@ Use the repository's central [research library](../research/README.md) and [skil
 - treat creator content as a hypothesis, not authoritative Roblox documentation.
 
 Apply only what fits the inspected project. Separate verified facts, observations, research findings, hypotheses and unknowns. Never invent APIs, asset IDs, analytics, performance wins or test outcomes. CI is not proof of in-Studio correctness.
+
+
+## New reference routes
+
+- **BloxBase trend research / template evaluation:** load ../roblox-bloxbase-trend-intelligence/SKILL.md; use dated read-only snapshots, Roblox cross-validation and the free-template audit. Do not invent a BloxBase API or purchase anything.
+- **Layered 3D VFX / Niagara-to-Roblox reconstruction:** load ../roblox-layered-3d-vfx-pipeline/SKILL.md; inventory layers, choose 2D/3D/procedural representations, rebuild assets and test depth from multiple camera angles.

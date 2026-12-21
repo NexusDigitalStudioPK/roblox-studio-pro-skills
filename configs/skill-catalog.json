@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "target_skill_count": 58,
+  "target_skill_count": 60,
   "core_skills": [
     "roblox-pro-developer",
     "roblox-game-builder",
@@ -101,6 +101,24 @@
       "trigger": "Blender asset work.",
       "depends_on": [],
       "template_paths": []
+    },
+    {
+      "slug": "roblox-bloxbase-trend-intelligence",
+      "title": "BloxBase Trend Intelligence",
+      "category": "growth",
+      "description": "Dated BloxBase trend research, Roblox cross-validation and security/rights audit of free starter templates; read-only, $0-only and no undocumented API assumptions.",
+      "trigger": "Research current Roblox trend lists, competitor games, BloxBase game pages or audit a free BloxBase template.",
+      "depends_on": [
+        "roblox-growth-intelligence-agent",
+        "roblox-player-analytics",
+        "roblox-discovery-packaging-specialist",
+        "roblox-security-engineer",
+        "roblox-automated-qa"
+      ],
+      "template_paths": [
+        "templates/BLOXBASE-TREND-RESEARCH.md",
+        "templates/BLOXBASE-TEMPLATE-AUDIT.md"
+      ]
     },
     {
       "slug": "roblox-boss-defeat-game-feel",
@@ -370,6 +388,29 @@
       ],
       "template_paths": [
         "templates/INVENTORY-ITEM-SCHEMA.md"
+      ]
+    },
+    {
+      "slug": "roblox-layered-3d-vfx-pipeline",
+      "title": "Layered 3D VFX Pipeline",
+      "category": "presentation",
+      "description": "Reconstructs layered reference or Unreal/Niagara effects as original Roblox meshes, textures, particles, beams and trails with depth, timing, cleanup and multi-angle performance QA.",
+      "trigger": "Convert flat flipbooks or Unreal/Niagara references into layered 3D Roblox VFX, or audit a complex effect's asset pipeline.",
+      "depends_on": [
+        "roblox-ai-vfx-effect-forge",
+        "roblox-custom-vfx",
+        "roblox-detailed-modeling",
+        "roblox-asset-pipeline-engineer",
+        "roblox-sprite-art-director",
+        "roblox-vfx-qa-engineer",
+        "roblox-performance-engineer",
+        "roblox-security-engineer",
+        "roblox-game-builder"
+      ],
+      "template_paths": [
+        "templates/LAYERED-VFX-LAYER-INVENTORY.md",
+        "templates/LAYERED-VFX-IMPORT-CHECKLIST.md",
+        "templates/LAYERED-VFX-REVIEW-MATRIX.md"
       ]
     },
     {

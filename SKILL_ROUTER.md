@@ -1,4 +1,4 @@
-# Skill Router — Roblox Studio Pro (58-skill edition)
+# Skill Router — Roblox Studio Pro (60-skill edition)
 
 Use roblox-pro-developer as the entry point for broad tasks. For focused work, load the core baseline plus the smallest sufficient specialist set. Read research/README.md for the shared research foundation. The canonical registry and packs are in configs/skill-catalog.json and configs/skill-packs.json.
 
@@ -173,3 +173,37 @@ The responsibilities are deliberately separated: NPC AI owns decision/navigation
 | Player-authored public text (signs, pet names, labels, bulletin boards) | `roblox-player-communication-safety-engineer/SKILL.md` | Security, Localization, UI, Automated QA |
 
 Do not route a rapid back-and-forth messaging feature to Social Systems alone. Social Systems owns membership; Communication Safety owns platform chat classification and filtering boundaries.
+
+
+## BloxBase trend research and free-template audit
+
+| User task | Load first | Add when relevant |
+|---|---|---|
+| Current Roblox trend discovery, competitor sample, BloxBase game pages or free BloxBase template evaluation | `roblox-bloxbase-trend-intelligence/SKILL.md` | Growth Intelligence, Player Analytics, Discovery Packaging, Security and Automated QA |
+
+BloxBase is a third-party research source. Record dated observations and validate game identity on Roblox. Do not infer retention or revenue from displayed players, do not buy paid products, and do not invent a BloxBase API. See `integrations/bloxbase/README.md`.
+
+## Layered 3D VFX reconstruction
+
+| User task | Load first | Add when relevant |
+|---|---|---|
+| Turn a flat flipbook or Unreal/Niagara reference into layered 3D Roblox effects | `roblox-layered-3d-vfx-pipeline/SKILL.md` | AI VFX Effect Forge, Custom VFX, Detailed Modeling, Asset Pipeline, Sprite Art, VFX QA, Performance, Security and Game Builder |
+
+Niagara systems/material graphs do not run in Roblox. Reconstruct their visual intent with supported assets and runtime components; validate depth, transparency sorting, multi-angle readability, cleanup and worst-case performance.
+
+
+## BloxBase trend research and free-template audit
+
+| User task | Load first | Add when relevant |
+|---|---|---|
+| Current Roblox trend discovery, competitor sample, BloxBase game pages or free BloxBase template evaluation | roblox-bloxbase-trend-intelligence/SKILL.md | Growth Intelligence, Player Analytics, Discovery Packaging, Security and Automated QA |
+
+BloxBase is a third-party research source. Record dated observations and validate game identity on Roblox. Do not infer retention or revenue from displayed players, do not buy paid products, and do not invent a BloxBase API. See integrations/bloxbase/README.md.
+
+## Layered 3D VFX reconstruction
+
+| User task | Load first | Add when relevant |
+|---|---|---|
+| Turn a flat flipbook or Unreal/Niagara reference into layered 3D Roblox effects | roblox-layered-3d-vfx-pipeline/SKILL.md | AI VFX Effect Forge, Custom VFX, Detailed Modeling, Asset Pipeline, Sprite Art, VFX QA, Performance, Security and Game Builder |
+
+Niagara systems/material graphs do not run in Roblox. Reconstruct their visual intent with supported assets and runtime components; validate depth, transparency sorting, multi-angle readability, cleanup and worst-case performance.

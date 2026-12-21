@@ -9,6 +9,12 @@ and this project uses semantic versioning for the skill pack manifest.
 
 ### Added
 
+- Standalone `scripts/validate_skill_pack.py` validator with human and JSON output.
+- `.stylua.toml` for consistent Luau formatting.
+- `docs/QUICKSTART.md` for installation, validation and common skill routes.
+- Peer-skill and starter-template coverage across all 24 skills.
+- Reviewed starter modules for persistence, matchmaking, communications, localization, remote guards, input, pooling and testing.
+
 - `roblox-player-communications`, `roblox-data-persistence`,
   `roblox-matchmaking` and `roblox-localization` specialist skills, routed from
   the main builder.

@@ -89,7 +89,18 @@ class RepositoryValidationTests(unittest.TestCase):
                 self.assertIn("## Sources", text)
                 self.assertRegex(text, r"(?m)^## Acceptance")
 
-    def test_roblox_docs_urls_well_formed(self):
+    def test_standalone_validator_passes(self):
+        import subprocess
+        import sys
+
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "validate_skill_pack.py")],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
         failures = []
         for path in markdown_files():
             text = path.read_text(encoding="utf-8")

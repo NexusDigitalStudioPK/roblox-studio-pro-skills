@@ -2,7 +2,9 @@
 
 A unified, action-oriented skill collection for researching, building, modifying, testing, and growing real Roblox Studio experiences. This is the single repository for growth intelligence, game building, game polish, AI-assisted production, and zero-cost Reel playbooks; you do not need to install or synchronize a second repository.
 
-## Start here
+## Start with the Quickstart
+
+Use [`docs/QUICKSTART.md`](docs/QUICKSTART.md) for installation, validation and the shortest implementation routes.
 
 **For requests to build, add, fix, improve, or implement an existing Roblox game, start with `roblox-game-builder/SKILL.md`.**
 
@@ -147,6 +149,7 @@ The original growth toolkit is included under `roblox-growth-intelligence-agent/
 Run from the repository root:
 
 ```bash
+python scripts/validate_skill_pack.py
 python -m unittest discover -s tests -v
 python -m compileall -q scripts roblox-growth-intelligence-agent/tools
 stylua --check .

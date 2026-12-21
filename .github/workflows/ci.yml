@@ -21,7 +21,8 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Check Luau formatting
         run: stylua --check .
-      - name: Compile Python scripts and tests
+      - name: Validate skill pack structure
+        run: python scripts/validate_skill_pack.py
         run: python -m compileall -q scripts tests roblox-blender-creature/scripts roblox-detailed-modeling/assets roblox-growth-intelligence-agent/tools
       - name: Run Python tests when present
         shell: bash

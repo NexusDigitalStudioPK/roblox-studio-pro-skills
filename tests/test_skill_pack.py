@@ -153,6 +153,11 @@ class SkillPackTests(unittest.TestCase):
             "roblox-data-persistence": "Player profiles, save failures",
             "roblox-matchmaking": "Cross-server queues, parties",
             "roblox-localization": "UI/game text translation",
+            "roblox-networking-security": "Remotes, exploit attempts",
+            "roblox-input-systems": "Input bindings",
+            "roblox-performance-optimization": "Low FPS",
+            "roblox-testing-qa": "Test plans",
+            "roblox-publishing-release": "Release, publish",
         }
         for folder, route in expected.items():
             with self.subTest(skill=folder):

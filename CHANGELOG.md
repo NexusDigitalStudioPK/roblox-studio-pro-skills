@@ -12,6 +12,9 @@ and this project uses semantic versioning for the skill pack manifest.
 - `roblox-player-communications`, `roblox-data-persistence`,
   `roblox-matchmaking` and `roblox-localization` specialist skills, routed from
   the main builder.
+- `roblox-networking-security`, `roblox-input-systems`,
+  `roblox-performance-optimization`, `roblox-testing-qa` and
+  `roblox-publishing-release` specialist skills, routed from the main builder.
 - `manifest.json` catalog (id, version, path, description, dependencies,
   capabilities) for every skill.
 - `install.ps1` and `install.sh` to install the pack into an agent skills

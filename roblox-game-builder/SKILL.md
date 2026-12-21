@@ -36,6 +36,11 @@ Load only the skills required by the inspected task; combine them when the imple
 | Player profiles, save failures, session locks, schema migrations | `../roblox-data-persistence/SKILL.md` |
 | Chat, player-authored signs/names, communication permissions or moderation | `../roblox-player-communications/SKILL.md` |
 | UI/game text translation, locale behavior, translated dynamic strings | `../roblox-localization/SKILL.md` |
+| Remotes, exploit attempts, rate limits, hit validation, client trust | `../roblox-networking-security/SKILL.md` |
+| Input bindings, gamepad/touch parity, rebinding, deadzones | `../roblox-input-systems/SKILL.md` |
+| Low FPS, stutter, memory growth, mobile budgets | `../roblox-performance-optimization/SKILL.md` |
+| Test plans, regression checks, multiplayer/device QA | `../roblox-testing-qa/SKILL.md` |
+| Release, publish, store page, products/passes, rollback | `../roblox-publishing-release/SKILL.md` |
 | Game concept, discovery, retention, analytics, monetization diagnosis | `../roblox-growth-intelligence-agent/SKILL.md` |
 
 Do not load every skill for every request. If a change spans multiple domains, identify dependencies and execute in order (for example: inspect combat/character state → implement server-authoritative ability and hit resolution → add animation → add client-only VFX → wire input/UI → playtest).

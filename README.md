@@ -35,6 +35,11 @@ Read `AGENT_EXECUTION_CONTRACT.md` before Studio edits. It defines tool discover
 | `roblox-data-persistence` | DataStore profile lifecycle, session ownership, ordered retries, schema migration and recovery |
 | `roblox-matchmaking` | Cross-server queues, MemoryStore coordination, idempotent match formation and teleport recovery |
 | `roblox-localization` | Source-string capture, reviewed translations, dynamic content, locale QA and safe player text boundaries |
+| `roblox-networking-security` | Remotes, server authority, payload validation, rate limits, hit validation and exploit resistance |
+| `roblox-input-systems` | Cross-platform input, action bindings, deadzones, buffering, touch controls and rebinding |
+| `roblox-performance-optimization` | Measurement-led profiling and fixes for FPS, stutter, memory, draw calls and mobile budgets |
+| `roblox-testing-qa` | Test plans, unit/integration/multiplayer/device QA, evidence and release gates |
+| `roblox-publishing-release` | Versioning, staging, store page, products/passes, analytics, rollback and post-launch monitoring |
 | `roblox-detailed-modeling` | 3D props, weapons, skins, buildings, pets, vehicles; includes Blender blockout/export and read-only Studio verification templates |
 | `roblox-blender-creature` | Reference-image-to-3D creature, pet and organic prop pipeline with optional local Hunyuan3D, Blender cleanup and calibrated Studio export |
 | `roblox-cartoon-ui` | HUDs, shops, inventory, quest panels, responsive UI and accessibility |
@@ -95,6 +100,11 @@ skills/
   roblox-data-persistence/SKILL.md
   roblox-matchmaking/SKILL.md
   roblox-localization/SKILL.md
+  roblox-networking-security/SKILL.md
+  roblox-input-systems/SKILL.md
+  roblox-performance-optimization/SKILL.md
+  roblox-testing-qa/SKILL.md
+  roblox-publishing-release/SKILL.md
   roblox-detailed-modeling/SKILL.md
   roblox-blender-creature/SKILL.md
   roblox-cartoon-ui/SKILL.md

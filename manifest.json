@@ -172,11 +172,16 @@
         "roblox-game-polish/SKILL.md",
         "roblox-gameplay-systems/SKILL.md",
         "roblox-growth-intelligence-agent/SKILL.md",
+        "roblox-input-systems/SKILL.md",
         "roblox-localization/SKILL.md",
         "roblox-matchmaking/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-performance-optimization/SKILL.md",
         "roblox-player-communications/SKILL.md",
         "roblox-progression-builder/SKILL.md",
-        "roblox-quality-fiver/SKILL.md"
+        "roblox-publishing-release/SKILL.md",
+        "roblox-quality-fiver/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
       ],
       "capabilities": [
         "studio-mcp"
@@ -245,6 +250,18 @@
       ]
     },
     {
+      "id": "roblox-input-systems",
+      "version": "1.0.0",
+      "path": "roblox-input-systems",
+      "description": "Implements cross-platform Roblox input: ContextActionService and UserInputService bindings, action priorities, gamepad deadzones, mobile touch controls, input buffering, rebinding with conflict checks and focus handling. Use for controller support, a rebind menu, drifting sticks, dropped presses or touch buttons that overlap movement.",
+      "dependencies": [
+        "AGENT_EXECUTION_CONTRACT.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ]
+    },
+    {
       "id": "roblox-localization",
       "version": "1.0.0",
       "path": "roblox-localization",
@@ -271,6 +288,30 @@
       ]
     },
     {
+      "id": "roblox-networking-security",
+      "version": "1.0.0",
+      "path": "roblox-networking-security",
+      "description": "Designs and hardens Roblox client-server communication: RemoteEvents and RemoteFunctions, server authority, payload validation, per-player rate limits, hit validation, replication budgets and exploit resistance. Use when adding remotes, reviewing a trust boundary, or when an exploiter can spam, spoof or grant themselves outcomes.",
+      "dependencies": [
+        "AGENT_EXECUTION_CONTRACT.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ]
+    },
+    {
+      "id": "roblox-performance-optimization",
+      "version": "1.0.0",
+      "path": "roblox-performance-optimization",
+      "description": "Profiles and fixes Roblox frame-rate and memory problems by measurement: CPU vs GPU bound, MicroProfiler, draw calls, part and instance counts, streaming, overdraw, GC spikes, connection leaks and pooling, with mobile budgets. Use for low FPS, stutter, a first-use hitch, or before claiming an optimization.",
+      "dependencies": [
+        "AGENT_EXECUTION_CONTRACT.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ]
+    },
+    {
       "id": "roblox-player-communications",
       "version": "1.0.0",
       "path": "roblox-player-communications",
@@ -290,6 +331,19 @@
       "dependencies": [
         "AGENT_EXECUTION_CONTRACT.md",
         "roblox-growth-intelligence-agent/docs/PROGRESSION-LOOP-PLAYBOOK.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ]
+    },
+    {
+      "id": "roblox-publishing-release",
+      "version": "1.0.0",
+      "path": "roblox-publishing-release",
+      "description": "Prepares and checks Roblox releases: versioning and changelogs, saved checkpoint vs published place, private test places, staged rollout and audience, store metadata and assets, Developer Products and Game Passes, analytics instrumentation, rollback and post-launch monitoring. Use when publishing an experience or preparing a store page.",
+      "dependencies": [
+        "AGENT_EXECUTION_CONTRACT.md",
+        "roblox-testing-qa/SKILL.md"
       ],
       "capabilities": [
         "studio-mcp"
@@ -338,6 +392,19 @@
         "roblox-reel-playbooks/playbooks/RECOMMENDATION-SIGNALS.md"
       ],
       "capabilities": []
+    },
+    {
+      "id": "roblox-testing-qa",
+      "version": "1.0.0",
+      "path": "roblox-testing-qa",
+      "description": "Plans and runs Roblox QA: pure-module unit tests, Studio Play and Run modes, multiplayer client/server matrices, device and input coverage, console-log checks, regression records and evidence-based release gates. Use when a change needs proof before shipping, or a bug needs a minimal reproduction.",
+      "dependencies": [
+        "AGENT_EXECUTION_CONTRACT.md",
+        "roblox-performance-optimization/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ]
     }
   ]
 }

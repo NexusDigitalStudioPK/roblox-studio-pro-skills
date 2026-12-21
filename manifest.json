@@ -215,7 +215,7 @@
       "id": "roblox-boss-defeat-game-feel",
       "version": "1.0.0",
       "path": "roblox-boss-defeat-game-feel",
-      "description": "Designs and implements satisfying Roblox boss-defeat moments: final-hit confirmation, boss reaction, death choreography, camera/audio/VFX timing, authoritative reward handoff, co-op synchronization, accessibility and multiplayer QA.",
+      "description": "Designs and implements satisfying, readable boss-defeat moments in Roblox combat: final-hit confirmation, boss reaction, hit-stop alternatives, camera/audio/VFX timing, death choreography, reward handoff, multiplayer synchronization and performance QA.",
       "dependencies": [
         "roblox-game-builder/SKILL.md",
         "roblox-gameplay-systems/SKILL.md",
@@ -311,7 +311,7 @@
       "id": "roblox-chest-reward-reveal",
       "version": "1.0.0",
       "path": "roblox-chest-reward-reveal",
-      "description": "Builds Roblox loot-chest opening and reward-reveal sequences: Blender split-mesh props, hinge pivots, UV/material setup, HingeConstraint or Motor6D animation, staged reward visuals, marker-synchronized VFX/audio, server-owned loot grants and multiplayer QA.",
+      "description": "Builds satisfying Roblox loot-chest opening and reward-reveal sequences, including Blender split-mesh props, hinge pivots, UV/material setup, Studio animation or HingeConstraint motion, inner reward staging, light/particle reveal, server-owned loot grants, animation-marker synchronization and multiplayer QA.",
       "dependencies": [
         "roblox-game-builder/SKILL.md",
         "roblox-detailed-modeling/SKILL.md",

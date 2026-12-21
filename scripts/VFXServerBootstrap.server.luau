@@ -6,4 +6,6 @@ local serviceModule = modules:WaitForChild("VFXService")
 assert(serviceModule:IsA("ModuleScript"), "VFXService must be a ModuleScript")
 local VFXService = require(serviceModule)
 VFXService.Init()
-print("[VFX] GameplayVFX RemoteEvent initialized. Gameplay callers must validate outcomes before broadcasting.")
+print(
+    "[VFX] GameplayVFX RemoteEvent initialized. Gameplay callers must validate outcomes before broadcasting."
+)

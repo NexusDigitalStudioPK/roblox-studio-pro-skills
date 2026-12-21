@@ -9,12 +9,12 @@ local folder = ReplicatedStorage:WaitForChild("VFXRemotes")
 local event = folder:WaitForChild("PlayEffect") :: RemoteEvent
 
 event.OnClientEvent:Connect(function(packet)
-	-- Respect reduced motion where supported; retain essential gameplay telegraphs.
-	local ok, reducedMotion = pcall(function()
-		return game:GetService("GuiService").ReducedMotionEnabled
-	end)
-	if ok and reducedMotion == true and packet.effectId ~= "AbilityImpact" then
-		return
-	end
-	VFXController.Play(packet)
+    -- Respect reduced motion where supported; retain essential gameplay telegraphs.
+    local ok, reducedMotion = pcall(function()
+        return game:GetService("GuiService").ReducedMotionEnabled
+    end)
+    if ok and reducedMotion == true and packet.effectId ~= "AbilityImpact" then
+        return
+    end
+    VFXController.Play(packet)
 end)

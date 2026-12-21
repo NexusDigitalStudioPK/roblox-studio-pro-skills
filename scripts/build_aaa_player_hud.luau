@@ -3,14 +3,14 @@ local APPLY_CHANGES = false
 local GUI_NAME = "NexusStarterHUD"
 
 if not APPLY_CHANGES then
-	print("[HUD BUILDER] Dry run. Review target hierarchy, then set APPLY_CHANGES=true to create.")
-	return
+    print("[HUD BUILDER] Dry run. Review target hierarchy, then set APPLY_CHANGES=true to create.")
+    return
 end
 
 local StarterGui = game:GetService("StarterGui")
 if StarterGui:FindFirstChild(GUI_NAME) then
-	warn("[HUD BUILDER] GUI already exists; refusing to replace it:", GUI_NAME)
-	return
+    warn("[HUD BUILDER] GUI already exists; refusing to replace it:", GUI_NAME)
+    return
 end
 
 local gui = Instance.new("ScreenGui")
@@ -38,26 +38,26 @@ sizeConstraint.MaxSize = Vector2.new(360, 96)
 sizeConstraint.Parent = root
 
 local function makeBar(name: string, top: number, height: number, fillColor: Color3)
-	local track = Instance.new("Frame")
-	track.Name = name .. "Track"
-	track.Position = UDim2.fromOffset(12, top)
-	track.Size = UDim2.new(1, -24, 0, height)
-	track.BackgroundColor3 = Color3.fromRGB(8, 10, 14)
-	track.BorderSizePixel = 0
-	track.Parent = root
-	local trackCorner = Instance.new("UICorner")
-	trackCorner.CornerRadius = UDim.new(0, 6)
-	trackCorner.Parent = track
-	local fill = Instance.new("Frame")
-	fill.Name = "Fill"
-	fill.Size = UDim2.fromScale(1, 1)
-	fill.BackgroundColor3 = fillColor
-	fill.BorderSizePixel = 0
-	fill.Parent = track
-	local fillCorner = Instance.new("UICorner")
-	fillCorner.CornerRadius = UDim.new(0, 6)
-	fillCorner.Parent = fill
-	return track
+    local track = Instance.new("Frame")
+    track.Name = name .. "Track"
+    track.Position = UDim2.fromOffset(12, top)
+    track.Size = UDim2.new(1, -24, 0, height)
+    track.BackgroundColor3 = Color3.fromRGB(8, 10, 14)
+    track.BorderSizePixel = 0
+    track.Parent = root
+    local trackCorner = Instance.new("UICorner")
+    trackCorner.CornerRadius = UDim.new(0, 6)
+    trackCorner.Parent = track
+    local fill = Instance.new("Frame")
+    fill.Name = "Fill"
+    fill.Size = UDim2.fromScale(1, 1)
+    fill.BackgroundColor3 = fillColor
+    fill.BorderSizePixel = 0
+    fill.Parent = track
+    local fillCorner = Instance.new("UICorner")
+    fillCorner.CornerRadius = UDim.new(0, 6)
+    fillCorner.Parent = fill
+    return track
 end
 
 local hpTrack = makeBar("Health", 12, 20, Color3.fromRGB(65, 210, 110))
@@ -85,7 +85,7 @@ currency.Parent = root
 
 gui.Parent = StarterGui
 print(
-	"[HUD BUILDER] Created",
-	gui:GetFullName(),
-	"| Install HUDController.client.luau separately using the Studio script editor."
+    "[HUD BUILDER] Created",
+    gui:GetFullName(),
+    "| Install HUDController.client.luau separately using the Studio script editor."
 )

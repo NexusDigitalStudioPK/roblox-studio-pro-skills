@@ -81,6 +81,10 @@ Use [`docs/QUICKSTART.md`](docs/QUICKSTART.md) for installation, validation and 
 | `roblox-bloxbase-trend-intelligence` | [Open skill](roblox-bloxbase-trend-intelligence/SKILL.md) | BloxBase trend snapshots, Roblox cross-validation and free-template audits |
 | `roblox-layered-3d-vfx-pipeline` | [Open skill](roblox-layered-3d-vfx-pipeline/SKILL.md) | Layered 3D VFX reconstruction, Roblox asset assembly and multi-angle performance QA |
 
+| `roblox-procedural-environment-lookdev` | [Open skill](roblox-procedural-environment-lookdev/SKILL.md) | Procedural floating islands, forests, waterfalls, foliage and environment look-development mapped to Roblox-supported terrain, materials, lighting, atmosphere and post effects. |
+| `roblox-spellcraft-game-feel` | [Open skill](roblox-spellcraft-game-feel/SKILL.md) | Magic casting, charge commitment, telegraphs, server-confirmed impacts, target reactions, persistent spell zones and audiovisual presentation. |
+| `roblox-dash-game-feel` | [Open skill](roblox-dash-game-feel/SKILL.md) | Responsive dash/dodge feel through movement tuning, animation timing, afterimages, speed lines, camera response, audio and transparency/performance profiling. |
+
 ## Skill quality and ongoing research
 
 New specialists are admitted only for distinct ownership boundaries. Review and refine existing skills when Roblox APIs/policies change, tests fail, or real project work exposes a gap. See [the skill quality and research standard](docs/SKILL-QUALITY-AND-RESEARCH-STANDARD.md).

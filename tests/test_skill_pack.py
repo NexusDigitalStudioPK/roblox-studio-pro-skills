@@ -35,7 +35,7 @@ class SkillPackTests(unittest.TestCase):
     def test_new_skills_are_registered_in_router_and_research_matrix(self):
         router = (ROOT / "SKILL_ROUTER.md").read_text(encoding="utf-8")
         matrix = (ROOT / "research/SKILL-RESEARCH-MATRIX.md").read_text(encoding="utf-8")
-        for slug in ("roblox-npc-ai-engineer", "roblox-procedural-content-engineer", "roblox-camera-systems-engineer", "roblox-vehicle-systems-engineer", "roblox-player-communication-safety-engineer", "roblox-ai-vfx-effect-forge", "roblox-boss-defeat-game-feel", "roblox-chest-reward-reveal", "roblox-bloxbase-trend-intelligence", "roblox-layered-3d-vfx-pipeline"):
+        for slug in ("roblox-npc-ai-engineer", "roblox-procedural-content-engineer", "roblox-camera-systems-engineer", "roblox-vehicle-systems-engineer", "roblox-player-communication-safety-engineer", "roblox-ai-vfx-effect-forge", "roblox-boss-defeat-game-feel", "roblox-chest-reward-reveal", "roblox-bloxbase-trend-intelligence", "roblox-layered-3d-vfx-pipeline", "roblox-procedural-environment-lookdev", "roblox-spellcraft-game-feel", "roblox-dash-game-feel"):
             with self.subTest(skill=slug):
                 self.assertIn(slug + "/SKILL.md", router)
                 self.assertIn(slug, matrix)
@@ -52,6 +52,19 @@ class SkillPackTests(unittest.TestCase):
             "roblox-chest-reward-reveal/templates/chest-interaction-test-matrix.md",
             "roblox-bloxbase-trend-intelligence/SKILL.md",
             "roblox-layered-3d-vfx-pipeline/SKILL.md",
+            "roblox-procedural-environment-lookdev/SKILL.md",
+            "roblox-spellcraft-game-feel/SKILL.md",
+            "roblox-dash-game-feel/SKILL.md",
+            "scripts/DashPresentationController.luau",
+            "templates/PROCEDURAL-ENVIRONMENT-ART-BRIEF.md",
+            "templates/ENVIRONMENT-RENDERING-MAPPING-MATRIX.md",
+            "templates/FOLIAGE-AND-ENVIRONMENT-LOD-PLAN.md",
+            "templates/SPELL-ABILITY-BEAT-SHEET.md",
+            "templates/SPELL-HIT-CONTRACT-AND-STATE-MACHINE.md",
+            "templates/SPELL-AREA-DENIAL-AND-REACTION-QA.md",
+            "templates/DASH-FEEL-TUNING-SHEET.md",
+            "templates/DASH-PRESENTATION-MATRIX.md",
+            "templates/DASH-MULTIPLAYER-PERFORMANCE-QA.md",
             "integrations/bloxbase/README.md",
             "templates/BLOXBASE-TREND-RESEARCH.md",
             "templates/BLOXBASE-TEMPLATE-AUDIT.md",

@@ -130,16 +130,22 @@ Lead with **CHANGED** or **BLOCKED**. For completed implementation, report:
 For live-game tasks, a recommendation is not the deliverable. The changed and verified game is.
 
 
-## Unified Roblox Pro Developer brain — 60 skills
+## Unified Roblox Pro Developer brain — 63 skills
 
-This 60-skill system is the single source of truth. The main entry skill is `roblox-pro-developer/SKILL.md`; the task map is `SKILL_ROUTER.md`; the machine-readable registry is `configs/skill-catalog.json`; and ready-made subsets live in `configs/skill-packs.json`.
+This 63-skill system is the single source of truth. The main entry skill is `roblox-pro-developer/SKILL.md`; the task map is `SKILL_ROUTER.md`; the machine-readable registry is `configs/skill-catalog.json`; and ready-made subsets live in `configs/skill-packs.json`.
 
-The pack contains 60 skills: 32 existing core/domain skills and 28 focused specialists. The 28 focused additions cover Luau architecture, networking, persistence, build/release, combat, matchmaking, inventory, quests, economy balancing, social systems, onboarding, retention experiments, accessibility, UI motion, localization, discovery packaging, level design, terrain, lighting, character art, asset pipelines, sprites, VFX QA, SFX, cutscenes and incident response.
+The pack contains 63 skills: 32 existing core/domain skills and 28 focused specialists. The 31 focused additions cover Luau architecture, networking, persistence, build/release, combat, matchmaking, inventory, quests, economy balancing, social systems, onboarding, retention experiments, accessibility, UI motion, localization, discovery packaging, level design, terrain, lighting, character art, asset pipelines, sprites, VFX QA, SFX, cutscenes, incident response, procedural environment lookdev, spellcraft game feel and dash/movement game feel.
 
-Load the core baseline and the smallest task-specific set. Do not load all 60 for routine work. Use the dependency metadata and bundle generator to avoid missing required specialists while keeping the context focused.
+Load the core baseline and the smallest task-specific set. Do not load all 63 for routine work. Use the dependency metadata and bundle generator to avoid missing required specialists while keeping the context focused.
 
 A repository checkout does not automatically register skills or connect Roblox Studio. Confirm both the skill loader and actual write-capable Studio MCP connection in the active BloxBot session before claiming a live game edit.
 
 
 ### BloxBase research
 For trend discovery and free-template evaluation, load roblox-bloxbase-trend-intelligence/SKILL.md. Use public pages read-only, timestamp every snapshot, validate games on Roblox, exclude paid products, and never invent undocumented API access. BloxBase competitor metrics do not replace Creator Analytics for the user's own experience.
+
+
+### New creator-reference specialists
+- Procedural islands/forest/terrain/material/lighting work: load `roblox-procedural-environment-lookdev/SKILL.md`. Use actual Roblox-supported equivalents and explicit limitations for WebGL techniques.
+- Spell impact/casting/persistent magic: load `roblox-spellcraft-game-feel/SKILL.md`. Hit confirmation and target reactions must follow the real server impact event, not a guessed animation timestamp.
+- Dash/dodge that feels fast: load `roblox-dash-game-feel/SKILL.md`. Tune movement and presentation separately; profile afterimages/transparency and restore camera state on every cancellation.

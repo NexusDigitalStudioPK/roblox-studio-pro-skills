@@ -99,3 +99,10 @@ Apply only what fits the inspected project. Separate verified facts, observation
 
 - **BloxBase trend research / template evaluation:** load ../roblox-bloxbase-trend-intelligence/SKILL.md; use dated read-only snapshots, Roblox cross-validation and the free-template audit. Do not invent a BloxBase API or purchase anything.
 - **Layered 3D VFX / Niagara-to-Roblox reconstruction:** load ../roblox-layered-3d-vfx-pipeline/SKILL.md; inventory layers, choose 2D/3D/procedural representations, rebuild assets and test depth from multiple camera angles.
+
+
+## Additional creator reference routes
+
+- **Procedural island/lookdev reference:** load `../roblox-procedural-environment-lookdev/SKILL.md` for the ten technique mapping and Roblox-native/approximate alternatives. Do not claim the accessible Instagram page exposed all on-screen steps.
+- **Juicy spell impact:** load `../roblox-spellcraft-game-feel/SKILL.md`. Use hit-confirmed events for target reactions; spell animation markers remain presentation cues only.
+- **Fast dash feel:** load `../roblox-dash-game-feel/SKILL.md`. Separate input/movement tuning from visual speed cues, and measure transparent-afterimage/render cost in realistic multiplayer.

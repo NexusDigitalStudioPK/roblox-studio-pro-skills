@@ -52,7 +52,7 @@
     "roblox-vehicle-systems-engineer",
     "roblox-player-communication-safety-engineer"
   ],
-  "target_skill_count": 60,
+  "target_skill_count": 63,
   "minimum_micro_skill_words": 300,
   "repository_gates": [
     "skill_frontmatter",
@@ -350,6 +350,53 @@
       "## Non-negotiable invariants",
       "## Failure modes to catch",
       "## Collaborating skills",
+      "## Required templates",
+      "## Research and platform baseline"
+    ],
+    "roblox-procedural-environment-lookdev": [
+      "## Mission",
+      "## When to load",
+      "## Ownership and boundaries",
+      "## Required inspection",
+      "## The ten rendering techniques, translated correctly",
+      "## Coherence before effects",
+      "## Procedural generation and foliage rules",
+      "## Performance and acceptance",
+      "## Workflow",
+      "## Non-negotiable invariants",
+      "## Failure modes to catch",
+      "## Required templates and helper",
+      "## Research and platform baseline"
+    ],
+    "roblox-spellcraft-game-feel": [
+      "## Mission",
+      "## When to load",
+      "## Ownership and trust boundaries",
+      "## Required spell beat model",
+      "## Animation markers versus authoritative hit events",
+      "## State machine and failure handling",
+      "## Target reactions that feel connected",
+      "## Persistent spells and area denial",
+      "## Balance and counterplay",
+      "## Workflow",
+      "## Non-negotiable invariants",
+      "## Failure modes to catch",
+      "## Required templates",
+      "## Research and platform baseline"
+    ],
+    "roblox-dash-game-feel": [
+      "## Mission",
+      "## When to load",
+      "## Ownership and boundaries",
+      "## First diagnose mechanics separately from presentation",
+      "## Dash beat model",
+      "## Movement tuning contract",
+      "## Presentation techniques and Roblox mapping",
+      "## Networking, cancellation and state recovery",
+      "## Performance and QA gates",
+      "## Workflow",
+      "## Non-negotiable invariants",
+      "## Failure modes to catch",
       "## Required templates",
       "## Research and platform baseline"
     ]

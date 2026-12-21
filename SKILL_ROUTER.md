@@ -207,3 +207,28 @@ BloxBase is a third-party research source. Record dated observations and validat
 | Turn a flat flipbook or Unreal/Niagara reference into layered 3D Roblox effects | roblox-layered-3d-vfx-pipeline/SKILL.md | AI VFX Effect Forge, Custom VFX, Detailed Modeling, Asset Pipeline, Sprite Art, VFX QA, Performance, Security and Game Builder |
 
 Niagara systems/material graphs do not run in Roblox. Reconstruct their visual intent with supported assets and runtime components; validate depth, transparency sorting, multi-angle readability, cleanup and worst-case performance.
+
+
+## Procedural environment lookdev
+
+| User task | Load first | Add when relevant |
+|---|---|---|
+| Procedural floating island, cliff, forest, waterfall, biome, foliage scatter, PBR terrain or atmosphere polish | `roblox-procedural-environment-lookdev/SKILL.md` | Terrain Builder, Procedural Content Engineer, World Architect, Environment Lighting Artist, Detailed Modeling, Asset Pipeline, Performance and VFX QA |
+
+Translate Three.js/WebGL techniques into actual Roblox capabilities. Bake generic triplanar projection offline where needed; use TerrainDetail for surface normal/material detail, not silhouette displacement; use Atmosphere, Beams, ParticleEmitters, supported Lighting properties and bounded geometry. Do not claim arbitrary GPU instancing, PCSS kernels, programmable height fog or true volumetric scattering unless Roblox documentation confirms them.
+
+## Spellcraft and magic impact design
+
+| User task | Load first | Add when relevant |
+|---|---|---|
+| Spell casting, charge-up, projectile impact, target reaction, elemental status, persistent wall/pool/zone or magical ability feel | `roblox-spellcraft-game-feel/SKILL.md` | Character Abilities, Combat Systems, Networking, Security, Animation Rig, Custom VFX, SFX, VFX QA, Performance and Automated QA |
+
+Animation markers may trigger caster presentation but do not prove a target was hit. Drive target reaction, damage and status from the server-confirmed impact result; make casts/impacts/zone ticks idempotent and bounded.
+
+## Dash and movement game feel
+
+| User task | Load first | Add when relevant |
+|---|---|---|
+| Dash/dodge feels like ice skating, burst movement needs speed feedback, afterimages/camera lag/speed lines need tuning or transparency cost needs profiling | `roblox-dash-game-feel/SKILL.md` | Character Abilities, Networking, Security, Animation Rig, Custom VFX, SFX, Camera Systems, Performance, VFX QA and Automated QA |
+
+Tune input response, duration, acceleration and displacement separately from presentation. Keep local cosmetic prediction distinct from server-validated movement. Profile afterimages and transparent layers under simultaneous-player/mobile conditions; always restore camera and visual state on cancellation, death and respawn.

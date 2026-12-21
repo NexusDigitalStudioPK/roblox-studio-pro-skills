@@ -15,6 +15,7 @@ jobs:
           python-version: "3.12"
       - name: Install StyLua
         run: |
+          mkdir -p "$HOME/.local/bin"
           curl -fsSL -o /tmp/stylua.zip https://github.com/JohnnyMorganz/StyLua/releases/download/v2.7.0/stylua-linux-x86_64.zip
           unzip -q /tmp/stylua.zip -d "$HOME/.local/bin"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"

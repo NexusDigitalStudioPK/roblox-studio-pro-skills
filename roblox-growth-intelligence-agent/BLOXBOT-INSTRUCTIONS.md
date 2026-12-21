@@ -74,7 +74,7 @@ Then:
 
 If write tools exist but a specific action fails, report the exact tool error and attempt a safe, supported alternative once.
 
-## 6. Skill routing — 55-skill system
+## 6. Skill routing — 58-skill system
 
 Start every request with `roblox-pro-developer/SKILL.md`. It is the single orchestrator for the repository.
 

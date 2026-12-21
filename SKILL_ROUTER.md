@@ -1,4 +1,4 @@
-# Skill Router — Roblox Studio Pro (55-skill edition)
+# Skill Router — Roblox Studio Pro (58-skill edition)
 
 Use roblox-pro-developer as the entry point for broad tasks. For focused work, load the core baseline plus the smallest sufficient specialist set. Read research/README.md for the shared research foundation. The canonical registry and packs are in configs/skill-catalog.json and configs/skill-packs.json.
 
@@ -36,6 +36,7 @@ Use roblox-pro-developer as the entry point for broad tasks. For focused work, l
 | [roblox-gameplay-systems](roblox-gameplay-systems/SKILL.md) | Core rules and game state. |
 | [roblox-character-abilities](roblox-character-abilities/SKILL.md) | Ability implementation. |
 | [roblox-combat-systems-engineer](roblox-combat-systems-engineer/SKILL.md) | Melee, ranged combat, hitboxes, NPC damage and PvP. |
+| [roblox-boss-defeat-game-feel](roblox-boss-defeat-game-feel/SKILL.md) | Boss defeat payoff, final-hit readability, death choreography and secure co-op reward handoff. |
 | [roblox-matchmaking-engineer](roblox-matchmaking-engineer/SKILL.md) | Queues, parties, reserved servers and team balancing. |
 | [roblox-inventory-systems-engineer](roblox-inventory-systems-engineer/SKILL.md) | Inventories, equipment, crafting and trades. |
 | [roblox-quest-systems-designer](roblox-quest-systems-designer/SKILL.md) | Tutorial tasks, daily quests, achievements and event objectives. |
@@ -100,6 +101,8 @@ Use roblox-pro-developer as the entry point for broad tasks. For focused work, l
 | [roblox-animation-rig](roblox-animation-rig/SKILL.md) | Rigging and animation. |
 | [roblox-custom-vfx](roblox-custom-vfx/SKILL.md) | Gameplay effects. |
 | [roblox-ai-anime-vfx](roblox-ai-anime-vfx/SKILL.md) | 2D/2.5D effects. |
+| [roblox-ai-vfx-effect-forge](roblox-ai-vfx-effect-forge/SKILL.md) | AI-assisted VFX art direction, asset validation, Studio assembly and visual iteration. |
+| [roblox-chest-reward-reveal](roblox-chest-reward-reveal/SKILL.md) | Blender chest prop, hinge/animation, reward staging and secure loot reveal. |
 | [roblox-audio-cinematic-director](roblox-audio-cinematic-director/SKILL.md) | Audio and cinematics. |
 | [roblox-sprite-art-director](roblox-sprite-art-director/SKILL.md) | Sprite sheets, flipbooks, animated UI and 2D effects. |
 | [roblox-vfx-qa-engineer](roblox-vfx-qa-engineer/SKILL.md) | VFX looks weak, cluttered, inconsistent or expensive. |
@@ -140,6 +143,9 @@ Default budget is $0 / 0 Robux. Do not use paid assets, plugins, services or cre
 | Procedural terrain, biomes, heightmaps, caves, water or traversal | `roblox-terrain-builder/SKILL.md` | `roblox-world-architect`, `roblox-level-design-specialist`, `roblox-performance-engineer` |
 | Blender-to-Studio 3D props, characters, vehicles, weapons or environment meshes | `roblox-detailed-modeling/SKILL.md` | `roblox-blender-creature`, `roblox-character-artist`, `roblox-asset-pipeline-engineer`, Animation Rig |
 | UI windows, overlays, modal stacks, focus, responsive panels or multi-window state | `roblox-cartoon-ui/SKILL.md` | `roblox-ui-motion-designer`, `roblox-input-accessibility-engineer`, Localization |
+| Boss death payoff, final-hit feedback, death choreography and reward handoff | `roblox-boss-defeat-game-feel/SKILL.md` | Combat Systems, Animation Rig, Custom VFX, Audio/Cinematic Director, Camera, Security and Automated QA |
+| Loot chest, hinged lid, staged reward reveal and server-owned loot claim | `roblox-chest-reward-reveal/SKILL.md` | Detailed Modeling, Animation Rig, Custom VFX, Audio/Cinematic Director, Inventory, Persistence, Security and Automated QA |
+| AI-assisted VFX art-to-Studio workflow | `roblox-ai-vfx-effect-forge/SKILL.md` | Custom VFX, VFX QA, Sprite Art Director and Performance |
 | Generate/inspect/revise VFX and SFX | `roblox-custom-vfx/SKILL.md` | `roblox-vfx-qa-engineer`, `roblox-sfx-designer`, Sprite Art Director, Performance |
 
 For physics and 3D-world work, consult `research/PHYSICS-TERRAIN-3D-WORLD.md` and use the matching templates. Roblox uses its own rigid-body physics engine. Jolt is a separate C++ library and is not a supported drop-in Luau runtime replacement; do not invent a Jolt Roblox service or API.

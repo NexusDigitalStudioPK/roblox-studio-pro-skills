@@ -221,6 +221,13 @@ Do not claim performance improvement without comparable profiling.
 - `../references/vfx-recipes-and-budgets.md` — existing VFX budgets and cleanup recipes.
 - `../AGENT_EXECUTION_CONTRACT.md` — required Studio execution contract.
 
+## Research and platform baseline
+
+- Read `../research/README.md` and `../research/SKILL-RESEARCH-MATRIX.md`; use current Creator Hub documentation for animation markers, Camera, audio, RemoteEvents and cleanup.
+- Use `../templates/COMBAT-TUNING-SHEET.md`, `../templates/ANIMATION-BEAT-SHEET.csv`, `../templates/VFX-REVIEW-LOOP.md` and `../templates/AUDIO-CINEMATIC-CUE-SHEET.csv` where they fit the existing project.
+- Treat the Reel caption and comments as creative hypotheses, not verified technical instructions or guaranteed game-feel rules.
+- Confirm all timing, API behavior and performance budgets in the target Studio experience.
+
 ## Sources
 
 - Creator reference: https://www.instagram.com/reel/DesK-ImRqfA/

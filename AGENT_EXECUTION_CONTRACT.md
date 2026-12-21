@@ -10,6 +10,19 @@ Do not stop after giving a diagnosis or code snippet when the connected Roblox S
 
 If the user asks only for ideas, research, or a plan, do not edit the place.
 
+## 1A. Action is the deliverable
+
+An explicit request to build, add, fix, modify, polish or implement authorizes small, reversible, in-scope edits after target verification and inspection. Do not ask the user to repeat that authorization.
+
+- A multi-script feature is not automatically a broad/destructive change. Break it into ordered, reversible edits and implement them.
+- Keep routine planning internal. Do not create or fill a template, write a roadmap, or return a plan instead of performing the requested change.
+- A read-only tool call is not an implementation. Identify and use a real write-capable Studio operation from the active tool catalogue.
+- After writing, read back the changed path/instance and verify the new state. Then run the relevant test.
+- If the active session exposes only read tools, or the target Studio cannot be reached, report the exact capability/connection blocker and provide a complete, path-specific patch where possible.
+- Never claim a Studio edit, test, save or publish based only on generated code or a proposed operation.
+
+Templates are optional helpers. They are not gates or prerequisites for routine implementation.
+
 ## 2. Discover the actual tool surface
 
 Use only tools actually exposed by the current agent session. Tool names and schemas can change between Studio releases and clients. Never invent a tool, parameter, or successful action.
@@ -42,7 +55,7 @@ Follow this sequence for every substantive implementation:
 
 ## 4. Approval boundaries
 
-Proceed without an extra confirmation for a clearly requested, small, reversible, in-scope code/UI adjustment after inspection.
+Proceed without an extra confirmation for clearly requested, small, reversible, in-scope code/UI adjustments after inspection. Do not classify a feature as destructive merely because it touches several scripts; split it into safe steps. Keep plans/templates internal unless the user requests documentation.
 
 Get explicit approval before:
 - Publishing or releasing a live experience.
@@ -102,6 +115,20 @@ If Studio is not connected, the correct place is not open, or a required operati
 - Continue useful work that can be done in the repository: create/update Luau scripts, skill docs, configuration, checklists, and exact installation paths.
 - Mark the live Studio change as BLOCKED and tell the user the exact action needed to connect/unlock the missing capability.
 - Do not silently replace an implementation request with a vague strategy.
+
+## 9A. Context, code and token efficiency
+
+- Read `CREATOR_PREFERENCES.md` when present and follow only confirmed preferences; do not invent a palette, genre, camera style or audio mood.
+- Load the minimum sufficient skills and dependencies for the task. Do not preload all 50 skills for routine work.
+- Inspect only relevant files and bounded code ranges first. Expand inspection only when dependency tracing or correctness requires it.
+- Reuse existing services, modules, assets and helpers. Prefer a focused patch to a full-file rewrite.
+- Avoid duplicate abstractions, wrapper layers, remotes, connections, UI controllers, assets and configuration.
+- Prefer built-in Roblox APIs and existing repository utilities over custom frameworks.
+- Write readable, typed Luau where appropriate. Do not code-golf, remove safety checks or compress names merely to reduce tokens.
+- Add comments for non-obvious invariants and platform traps; do not narrate every line.
+- Keep generated code proportional to the requirement. Do not create scaffolding, reports or templates when the actual task can be completed directly.
+- Keep research, logs and final reports concise while retaining source links, test evidence and critical risks.
+- Token savings never override correctness, security, accessibility or maintainability.
 
 ## 10. Required completion report
 

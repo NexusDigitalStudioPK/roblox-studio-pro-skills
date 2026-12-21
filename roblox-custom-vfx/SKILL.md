@@ -75,7 +75,7 @@ Own both visual effects and sound design. Build a cohesive timed performance, no
 ### Quality bar and workflow
 Every finished ability needs a readable silhouette, anticipation → charge → release → impact → aftermath → cleanup, layered visual motion, synchronized sound, gameplay readability, quality/accessibility tiers, and tested cleanup. Target polished anime action-RPG presentation: controlled palette, strong shape language, purposeful motion, satisfying impact, brief memorable aftermath.
 
-Before editing: read `../AGENT_EXECUTION_CONTRACT.md`; identify the correct Studio instance; inspect ability/combat scripts, animation markers, attachments, existing VFX/SFX folders, remotes, SoundGroups, camera controller, volume/quality settings, and cleanup patterns. Reuse existing modules/assets; avoid duplicate controllers/remotes. Write an effect brief covering theme, gameplay trigger/radius/duration, palette/contrast, shape/motion, beat sheet, camera, animation markers, SFX stack, replication scope, quality tiers, reduced-motion path, and asset provenance.
+Before editing: read `../AGENT_EXECUTION_CONTRACT.md`; identify the correct Studio instance; inspect ability/combat scripts, animation markers, attachments, existing VFX/SFX folders, remotes, SoundGroups, camera controller, volume/quality settings, and cleanup patterns. Reuse existing modules/assets; avoid duplicate controllers/remotes. Fill `../templates/VFX-SFX-CUE-SHEET.csv` for each effect (beats, gameplay trigger, animation marker, visual/audio layers, quality tier, cleanup and provenance). Use `../templates/ANIMATION-BEAT-SHEET.csv` when animation timing or cancellation matters, and `../templates/ASSET-PROVENANCE-REGISTER.csv` for new imagery, meshes, animation or audio. Write an effect brief covering theme, gameplay trigger/radius/duration, palette/contrast, shape/motion, beat sheet, camera, animation markers, SFX stack, replication scope, quality tiers, reduced-motion path, and asset provenance.
 
 ### Layered VFX
 Use `ParticleEmitter` for petals/sparks/embers/dust/motes/smoke; tune lifetime, rate, speed, spread, drag, acceleration, size/transparency/color, rotation. Use `Beam` + `Attachment` for curved ribbons/arcs; `Trail` + attachments for weapon/dash streaks during the active animation window; meshes/parts for hero crescents, rings, sigils, petals, shockwaves, branches and ground accents; TweenService for controlled motion/fades. Lights/highlights are brief accents; centralize camera effects. Build hero shape + supporting motion + fine detail + optional environment response + finishing accent. Each layer needs a distinct job/timing/scale. Avoid one-emitter effects, endless spam, uniform rings, excessive transparent overdraw, opaque overlays, rapid flicker and white flashes. Cosmetic movement uses local clones/dedicated rigs, never a live replicated gameplay model. Temporary parts normally stay anchored, non-colliding/non-touching/non-querying and shadow-free. Use Debris or bounded pools.
@@ -105,26 +105,17 @@ Test start/release/hit/miss/cancel/interruption; telegraph vs hitbox timing; coo
 ## AI-generated anime 2D / 2.5D artwork integration
 
 For original AI-assisted hand-drawn slashes, impact frames, aura sheets, elemental bursts, lightning, energy waves or other frame-based anime art, load `../roblox-ai-anime-vfx/SKILL.md`. That specialist owns the artwork brief, transparent source generation, sprite-sheet validation, flipbook/GUI representation and art-to-Roblox assembly. This skill remains canonical for gameplay authority, allowlisted effect broadcasts, sound architecture, accessibility, performance budgets and cleanup. Do not duplicate the VFX remote/controller architecture; inspect and extend the existing system.
-## Acceptance checks
 
-- Server gameplay validates the action before any VFX broadcast; clients render cosmetics only.
-- Remote payloads are typed, bounded and allowlisted.
-- Effect radius, lifetime, particle count, lights and concurrent effects are capped, and reduced motion is respected.
-- Cleanup is proven after the maximum lifetime; no effect instances remain.
-- No VFX path grants damage, currency, loot, unlocks or purchase success.
 
-## Peer skills
+## Research and platform baseline
 
-- `../roblox-character-abilities/SKILL.md` — routed specialist dependency.
-- `../roblox-animation-rig/SKILL.md` — routed specialist dependency.
-- `../roblox-ai-anime-vfx/SKILL.md` — routed specialist dependency.
-- `../roblox-performance-optimization/SKILL.md` — routed specialist dependency.
+Use the repository's central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the shared evidence index. Re-check current Creator Hub documentation before using changing APIs or platform policy; source notes explain scope and limitations. Do not treat general game research as a guaranteed Roblox outcome. This specialist's relevant official references:
+- Studio MCP: https://create.roblox.com/docs/studio/mcp; Luau typing: https://create.roblox.com/docs/luau/type-checking; security boundary: https://create.roblox.com/docs/scripting/security/client-server-boundary; DataStore: https://create.roblox.com/docs/cloud-services/data-stores/best-practices
+- Onboarding/FTUE: https://create.roblox.com/docs/production/game-design/onboarding; experiments: https://create.roblox.com/docs/production/experiments; data and security architecture: https://create.roblox.com/docs/scripting/security/security-tactics
+- Luau/Animator API must be checked in current Creator Hub: https://create.roblox.com/docs/reference/engine/classes/Animator; performance profiling: https://create.roblox.com/docs/performance-optimization/microprofiler
+- Roblox performance optimization: https://create.roblox.com/docs/performance-optimization; streaming semantics: https://create.roblox.com/docs/workspace/streaming; use project-specific mesh and memory budgets, not invented universal triangle limits.
+- Onboarding/FTUE: https://create.roblox.com/docs/production/game-design/onboarding; cross-platform input: https://create.roblox.com/docs/input; gamepad input: https://create.roblox.com/docs/input/gamepad
+- Security tactics: https://create.roblox.com/docs/scripting/security/security-tactics; client-server boundary: https://create.roblox.com/docs/scripting/security/client-server-boundary; server authority: https://create.roblox.com/docs/projects/server-authority; physics ownership: https://create.roblox.com/docs/physics/network-ownership
+- MicroProfiler: https://create.roblox.com/docs/performance-optimization/microprofiler; performance optimization: https://create.roblox.com/docs/performance-optimization; Reduced Motion and accessibility must be checked against current API docs.
 
-## Starter templates
-
-- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
-
-## Sources
-
-- Roblox 3D art documentation: https://create.roblox.com/docs/art
-- Roblox Beam reference: https://create.roblox.com/docs/reference/engine/classes/Beam
+Apply only the principles relevant to the inspected game. Label observed facts, owner-provided evidence, research findings, hypotheses and unknowns separately. Never invent API names, asset IDs, performance wins, analytics or test results. Repository tests do not substitute for Roblox Studio runtime verification.

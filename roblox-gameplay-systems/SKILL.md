@@ -25,6 +25,9 @@ Trace the exact server event that confirms each gameplay outcome. Never assume t
 
 ## 2. Define behavior and state machine
 
+Before implementation, use `../templates/FEATURE-IMPLEMENTATION-PLAN.md` to scope exact paths and invariants. Record every client request in `../templates/REMOTE-CONTRACT.md`; use `../templates/DATA-SCHEMA-MIGRATION.md` if permanent player data changes. Keep the current server/profile architecture—these templates are specifications, not a reason to install duplicate frameworks.
+
+
 Before coding, write the state model and invariants. For a round-based arena, example states may include Waiting, Countdown, Active, Intermission, and Shutdown; choose names/transitions from the existing system.
 
 For territory capture define ownership, contesting, neutralization, decay/hold timing, eligibility, tie behavior, and what happens when owner/player leaves. Define anti-farming and no-progress/no-op behavior.
@@ -56,6 +59,9 @@ When growth agent recommends a gameplay fix, translate it into:
 
 ## 5. Test
 
+Record applicable scenarios in `../templates/QA-TEST-MATRIX.csv` and summarize verified changes with `../templates/CHANGE-REPORT.md`.
+
+
 Use actual Studio Play mode and, where available, multiple clients. Test:
 - Normal path and state transition boundaries.
 - Simultaneous capture/score/win event attempts.
@@ -67,29 +73,35 @@ Use actual Studio Play mode and, where available, multiple clients. Test:
 
 Never invent player count, retention or CCU metrics. If live multiplayer test is unavailable, state the limitation and test isolated server/client logic as far as the tools permit.
 
+## Specialist routing and ownership
+
+- Load `../roblox-npc-ai-engineer/SKILL.md` for NPC perception, patrol/chase/flee state machines, navigation, pathfinding and stuck recovery. NPC AI requests attacks from the shared combat resolver; it must not duplicate damage, team or hit validation.
+- Load `../roblox-procedural-content-engineer/SKILL.md` for reproducible generation of rooms, arenas, encounter placement or other generated content; this skill owns runtime gameplay rules and state, not general generation strategy.
+- Load `../roblox-camera-systems-engineer/SKILL.md` for reusable gameplay camera modes; this skill defines mechanics and hit validation, not local camera ownership.
+- Load `../roblox-vehicle-systems-engineer/SKILL.md` for vehicle assemblies, controls, handling, occupants and physics ownership; this skill continues to own race/delivery rules, objectives and reward decisions.
+
 ## Completion report
 
 List existing scripts inspected, exact scripts/instances changed, new scripts/modules/remotes, invariants implemented, server/client responsibilities, tests actually run, console output findings, save/data effect, and remaining unknowns. Save a place version after significant changes; never publish without approval.
-## Acceptance checks
 
-- The round/state lifecycle defines entry, exit and cleanup for every state.
-- Scoring, rewards and damage are server-owned and idempotent.
-- Remotes validate type, range, rate, ownership and timing.
-- Round end, player leave, respawn and reconnect paths are playtested.
-- No client can choose rewards, currency amounts or arbitrary server actions.
 
-## Peer skills
+## Research and platform baseline
 
-- `../roblox-character-abilities/SKILL.md` — routed specialist dependency.
-- `../roblox-networking-security/SKILL.md` — routed specialist dependency.
-- `../roblox-matchmaking/SKILL.md` — routed specialist dependency.
-- `../roblox-testing-qa/SKILL.md` — routed specialist dependency.
+Use the repository's central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the shared evidence index. Re-check current Creator Hub documentation before using changing APIs or platform policy. Research findings are design inputs, not guarantees of Roblox-specific outcomes. Relevant sources:
+- Security tactics: https://create.roblox.com/docs/scripting/security/security-tactics
+- client-server boundary: https://create.roblox.com/docs/scripting/security/client-server-boundary
+- server authority: https://create.roblox.com/docs/projects/server-authority
+- DataStore best practices: https://create.roblox.com/docs/cloud-services/data-stores/best-practices
 
-## Starter templates
+Apply only what fits the inspected project. Separate verified facts, observations, research findings, hypotheses and unknowns. Never invent APIs, asset IDs, analytics, performance wins or test outcomes. CI is not proof of in-Studio correctness.
 
-- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
 
-## Sources
+## Required task contract
 
-- Roblox scripting documentation: https://create.roblox.com/docs/scripting
-- Roblox client-server boundary guidance: https://create.roblox.com/docs/scripting/security/client-server-boundary
+Before implementation, capture: target place/version, requested player outcome, existing state owner and remote path, relevant persistence/economy dependencies, available Studio operations, and explicit constraints. Return a scoped change plan, affected files/instances, tests and unchanged areas. Definition of done: server/client authority is clear, success and denial states are observable, repeated/concurrent requests do not duplicate rewards or state changes, and each unrun Studio check is marked NOT RUN. Failure cases must include invalid payload, stale state, disconnect/respawn and duplicate request where applicable.
+
+### Example prompt and expected result
+
+**Prompt:** “Add a short capture cooldown to the existing territory feature if repeat capture is currently possible. Keep ownership and rewards server-side. Do not change territory rules.”
+
+**Expected result:** inspect current code first; report a no-op if it is already safe; otherwise identify the smallest server-owned change, deterministic tests for normal/repeat/malformed/concurrent requests, actual command/output, and separate Studio multiplayer checks. Do not invent a successful live playtest.

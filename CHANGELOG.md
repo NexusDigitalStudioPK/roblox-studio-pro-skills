@@ -1,73 +1,116 @@
 # Changelog
 
-All notable changes to this project are documented here.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project uses semantic versioning for the skill pack manifest.
+All notable skill-pack changes are recorded here. Game changes belong here only when the target game and implementation are verified.
 
 ## [Unreleased]
 
-### Added
-
-- Expanded the pack to 55 specialist skills across production, security, UX, systems, growth and publishing.
-- Manifest `contract` metadata per skill: server authority, Studio requirement, evidence requirement and source floor.
-- Validator now checks contract metadata and manifest skill-pack version.
-- Standalone `scripts/release_check.py` aggregator for local release validation.
-- `docs/RELEASE-CHECKLIST.md` for publishing and installer verification.
-- CI now runs the complete release check in addition to tests and Luau formatting.
-- Skill pack manifest bumped to `2.0.0` for the 55-skill expansion.
-- Standalone `scripts/validate_skill_pack.py` validator with human and JSON output.
-- `.stylua.toml` for consistent Luau formatting.
-- `docs/QUICKSTART.md` for installation, validation and common skill routes.
-- Peer-skill and starter-template coverage across all 55 skills.
-- Reviewed starter modules for persistence, matchmaking, communications, localization, remote guards, input, pooling and testing.
-
-- `roblox-player-communications`, `roblox-data-persistence`,
-  `roblox-matchmaking` and `roblox-localization` specialist skills, routed from
-  the main builder.
-- `roblox-networking-security`, `roblox-input-systems`,
-  `roblox-performance-optimization`, `roblox-testing-qa` and
-  `roblox-publishing-release` specialist skills, routed from the main builder.
-- `manifest.json` catalog (id, version, path, description, dependencies,
-  capabilities) for every skill.
-- `install.ps1` and `install.sh` to install the pack into an agent skills
-  directory.
-- `templates/PLAYTEST-REPORT.md` matching the execution contract's required
-  completion report.
-- Repository governance files: `LICENSE`, `CONTRIBUTING.md`, `SECURITY.md` and
-  this changelog.
-- `.gitignore` covering `__pycache__/`, `*.py[cod]`, `.uv-cache/` and
-  `.DS_Store`.
-- Stronger repository validation tests: Markdown link resolution, backticked
-  path resolution, required skill sections, Roblox docs URL shape and
-  frontmatter/manifest parity.
-
-### Changed
-
-- Consolidated the two overlapping CI workflows into one canonical
-  `.github/workflows/ci.yml` (Python 3.12).
-- Every skill now has a `## Sources` section with official documentation and an
-  `## Acceptance` section with testable criteria.
-- Formatted all Luau templates with StyLua 2.7.0; CI now enforces
-  `stylua --check`.
-
-### Fixed
-
-- Case-sensitive assertion in the specialist-routing test that failed against
-  `roblox-player-communications`.
-- Broken relative paths in `roblox-reel-playbooks/playbooks/RECOMMENDATION-SIGNALS.md`,
-  `roblox-growth-intelligence-agent/workflows/GROWTH-OPERATOR-RUNBOOK.md` and
-  `roblox-growth-intelligence-agent/tools/game_intelligence/README.md`.
-- Malformed playbook link in `roblox-character-abilities/SKILL.md`.
-- Missing templates referenced by `roblox-ai-anime-vfx/templates/README.md`.
-
-## [0.9.0] - 2026-12-21
+### Improved
+- Added client-specific subset install guidance, Studio troubleshooting and a model-behavior eval protocol; expanded task contracts/examples for gameplay, builder, performance, monetization, persistence and UI, with section gates. Documented the pinned Rojo/StyLua/Selene/Luau checks and clarified that Wally, Rokit, luau-lsp and a Luau unit-test runner are not configured here.
+- Added safe specialist scaffolding and documented the research, review, registry, routing and test steps required before a new skill is ready.
+- Expanded asset import/provenance, VFX comparison, onboarding funnels, discovery creative tests, retention experiment validity and server-authoritative combat playbooks.
+- Added section-level quality gates and current Creator Hub source links for the six strengthened specialists.
+- Expanded incident response, character production, typed Luau architecture, cutscene cleanup, level blockouts and cross-device accessibility, with enforced section gates and source links.
+- Added a tested/unverified compatibility matrix, a non-claiming sample session, Open Cloud secret/publish guardrails, and adaptive UI plus animation handoff checklists.
+- Corrected stale skill counts/edition headers; confirmed the README has one gameplay-systems table row. Kept the root license reserved because the imported archive's redistribution rights remain unverified.
 
 ### Added
+- Central orchestrator, router, planner and evidence-based decision engine.
+- Agent operating instructions, project-state template, task queue and rollback protocol.
+- Eight specialist skills: security, automated QA, player analytics, monetization, world design, performance, LiveOps and audio/cinematics.
+- Security/test checklists, reusable templates, zero-budget and quality configuration.
+- Repository validators, audit helper and GitHub Actions validation.
 
-- Initial reviewed skill pack: growth intelligence, game builder, AI game
-  development, anime VFX, game polish, progression, gameplay systems, modeling,
-  Blender creatures, cartoon UI, custom VFX, quality audit, animation/rigging,
-  character abilities and Reel playbooks.
-- `AGENT_EXECUTION_CONTRACT.md` defining safe Studio edits, approval gates,
-  persistence rules and completion reporting.
+### Preserved
+- Existing builder, growth, progression, gameplay, ability, UI, VFX, modeling, animation, quality and Reel playbook skills.
+- Existing execution contract, scripts, references, tests and workflow.
+
+### Scope note
+This release changes the skill repository. It does not edit a live Roblox experience or prove runtime behavior.
+
+
+### Hardening pass
+- Preserved the existing `roblox-quality-fiver` skill identity and routed the expanded QA specialist separately as `roblox-automated-qa`.
+- Added folder/frontmatter alignment and duplicate README skill-row validation.
+- Added explicit MCP prompt-injection/untrusted-place-data rules and concrete place version rollback steps.
+- Added RemoteEvent validation, server-owned movement/rewards, DataStore retries/session-locking and BindToClose requirements.
+- Added paid-random-item odds and PolicyService checks, dark-pattern prohibitions and per-user trade restrictions.
+- Added performance budget guidance for streaming, instances, mesh complexity, particles and mobile devices.
+- Added StyLua, Selene, Luau strict helper checks, Rojo demo build and separate Blender headless smoke workflow.
+- Added example demo, before/after remote hardening sample, routing eval prompts, contributor/security/licensing notes and issue templates.
+
+### Release status
+- This branch is a draft pull request; no v2 release tag or GitHub Release has been created. Follow docs/RELEASE-PROCESS.md after merge.
+
+
+### Latest mainline integration
+- Retained the VFX + SFX specialist and bundled server/client starter scripts and reference recipes.
+- Added Blender modeling/export and read-only verification helpers to the modeling specialist.
+- Added growth playbooks for discovery packaging, first-session activation, retention/progression and fair monetization, plus launch readiness, retention/session quality, monetization/economy health and social/cooperation references.
+- Retained quality environment diagnostics and reversible polish assets under `roblox-quality-fiver/`; no duplicate quality-audit skill folder is included.
+
+### Continued 50-skill expansion
+- Added a confirmed creator-preference memory profile and update protocol; unspecified creative details remain UNKNOWN.
+- Added token/context-efficiency rules that favor focused inspection, minimum skill loading and small reusable edits without code-golf or weaker safety.
+- Added the twentieth task pack, `physics-and-3d-world`, and its recursive skill dependencies.
+- Added a typed Luau window manager for registered ScreenGuis, stack order, focus restoration and Escape handling; existing UI is never cleared or replaced.
+- Added physics/Jolt compatibility, terrain, collision, Blender import and procedural-world research, plus new UI-window and physics templates.
+- Extended the research matrix and sound-design evidence with current source limitations.
+- Repository validation passed: 63 Python tests, all skill/pack/config and 23 routing checks, Luau formatting/lint/type checks, Rojo demo build and Blender workflow. No live Studio place was modified or tested.
+
+### GitHub Actions Node.js 24 runtime migration
+- Updated all workflow references from `actions/checkout@v4` to `actions/checkout@v7`.
+- Updated all workflow references from `actions/setup-python@v5` to `actions/setup-python@v7`.
+- Updated the demo artifact upload from `actions/upload-artifact@v4` to `actions/upload-artifact@v7`.
+- Retained existing workflow inputs and artifact archive defaults; CI reruns verify behavior on the hosted runner.
+
+
+### Specialist expansion and quality hardening
+- Added dedicated NPC AI/navigation, procedural content generation and gameplay camera systems skills after auditing the existing skill ownership boundaries.
+- Added Roblox Creator Hub research for PathfindingService, pathfinding modifiers/links, streaming, ProceduralModel generation/sandboxing, camera and input systems; added peer-reviewed pathfinding/PCG evidence with scope limitations.
+- Added three specialist implementation/spec templates and three focused task packs; expanded the library to 53 skills and 23 packs.
+- Tightened Input and Accessibility routing so general input/accessibility does not duplicate custom camera-controller ownership.
+- Added specialist section requirements to the skill validator and tests that keep the new skills, catalog, routing, research and bundles synchronized.
+- Added the skill quality/research maintenance standard. It defines evidence-led review triggers and distinguishes structural checks from human and live Studio validation.
+
+
+### Vehicle systems specialist
+- Added a dedicated Vehicle Systems Engineer for cars, boats, aircraft and rideable machines, with explicit boundaries between vehicle physics, gameplay outcomes, input, camera, security and performance.
+- Added Creator Hub research for assemblies, mechanical/mover constraints, HingeConstraint, VehicleSeat topology limitations and network-ownership security.
+- Added a vehicle-system design template and a vehicles-and-physics subset pack; expanded the library to 54 skills and 24 packs.
+- Extended routing evaluations and cross-linked gameplay, world/character/camera collaborators where their ownership boundaries meet vehicle work.
+
+
+### Communication safety and persistence/matchmaking refinement
+- Added Player Communication and Safety Engineer after reviewing current Roblox Chat System Guidelines. It separates TextChatService chat flows from filtered non-chat player-authored text and forbids unsafe fallback behavior.
+- Added Communication Safety evidence note and review template, integrated routing, and strengthened Social Systems ownership boundaries.
+- Deepened Data Persistence with stable-key/size guidance, in-memory profiles, serialized retries, session ownership tokens, migration recovery and fail-closed load behavior.
+- Deepened Matchmaking with MemoryStoreQueue invisibility/duplicate-processing semantics, idempotent match claims, current TeleportAsync guidance and partial-party recovery.
+- Deepened Localization with Automatic Text Capture limits, manual-translation preservation, LocalizationTable runtime constraints and asynchronous translator lifecycle.
+
+
+### Economy, audio and release discipline refinements
+- Expanded SFX design with current Audio object graphs, 2D/3D audience scoping, AudioDeviceOutput privacy behavior, emitter/listener parenting, asset privacy and concurrent mix budgets.
+- Expanded Economy Balancer with source/sink/stock equations, reproducible cohort simulation, fixed-seed holdout validation, sensitivity analysis, exploit loops and approved staged tuning.
+- Expanded Build and Release with partial/full Rojo source-of-truth boundaries, fork-PR secret isolation, action lockfile/SHA pinning, least privilege, protected environments, artifact provenance and same-artifact promotion.
+- Added quality-standard section gates, phrase-level regression checks and updated research matrix/platform notes.
+
+
+### Monetization receipt and analytics experiment hardening
+- Expanded monetization guidance for cross-server concurrent ProcessReceipt execution, PurchaseId durability, out-of-order pending receipts, no time-based retries and unresolved acknowledgement recovery.
+- Expanded analytics guidance for current event-name/custom-field limits, server-only published event logging, recurring funnelSessionId behavior, experiment MDE/rollout/duration, staged configs and exposure-versus-assignment.
+- Added quality-standard headings and regression phrases for both high-risk specialists; updated the research matrix and official platform knowledge index.
+
+
+### Inventory, quest and progression transaction hardening
+- Expanded Inventory Systems with server-owned OperationIds, conservation invariants, stable item instance identity, cross-profile trade escrow/journals, recoverable world-drop claims and failure injection requirements.
+- Expanded Quest Systems with trusted server EventIds, replay-deduplicated progress, idempotent reward claims, UTC period IDs, catalog migration and cross-system reward recovery.
+- Connected Progression Builder to the existing Quest, Inventory, Economy, Persistence, Monetization and Security owners so it does not create competing reward/transaction handlers.
+- Added specialist section gates and tests for the new transaction semantics; updated research matrix and platform knowledge on one-key versus multi-profile transaction boundaries.
+
+
+### Shared progression transactions and LiveOps configuration
+- Added inventory OperationId/conservation rules, trade escrow/journal lifecycle, world-drop recovery and failure-injection requirements.
+- Added quest EventId replay protection, idempotent reward claims, UTC period IDs and catalog migration compatibility.
+- Connected Progression Builder and LiveOps to existing Quest, Inventory, Economy, Persistence, Monetization and Security ownership instead of parallel reward handlers.
+- LiveOps now documents staged Experience Configs, safe fallback defaults, conditional rule order, rollout/kill-switch behavior and preservation of existing claim history.
+- Added specialist quality gates and domain-specific regression phrases for inventory, quests, progression and LiveOps.

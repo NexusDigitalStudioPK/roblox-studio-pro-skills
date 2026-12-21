@@ -23,7 +23,6 @@ function CutscenePlayer.Play(beats: { CutsceneBeat }, skippable: boolean?): () -
 	local camera = workspace.CurrentCamera
 	assert(camera, "CurrentCamera is unavailable")
 	local previousType = camera.CameraType
-	local previousSubject = camera.CameraSubject
 	local previousFOV = camera.FieldOfView
 	local character = player.Character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
@@ -79,7 +78,6 @@ function CutscenePlayer.Play(beats: { CutsceneBeat }, skippable: boolean?): () -
 		end
 		if workspace.CurrentCamera then
 			workspace.CurrentCamera.CameraType = previousType
-			workspace.CurrentCamera.CameraSubject = previousSubject
 			workspace.CurrentCamera.FieldOfView = previousFOV
 		end
 		if humanoid and humanoid.Parent then

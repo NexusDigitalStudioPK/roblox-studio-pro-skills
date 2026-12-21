@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible bug in a skill, script, example or validation tool.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Include the affected file or skill and the actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Load skill... 2. Run validation..."
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Commit or tag
+      placeholder: "v2-upgrade @ commit SHA"
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and logs
+      description: Roblox Studio version, agent/client, OS, tool versions and sanitized logs.

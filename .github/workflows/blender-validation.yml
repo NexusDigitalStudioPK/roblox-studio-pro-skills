@@ -1,0 +1,38 @@
+name: Blender script validation
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/blender_*.py"
+      - "scripts/blender_smoke.py"
+      - "roblox-blender-creature/scripts/*.py"
+      - "roblox-detailed-modeling/scripts/*.py"
+      - "roblox-detailed-modeling/assets/*.py"
+      - ".github/workflows/blender-validation.yml"
+  push:
+    branches: [main, v2-upgrade]
+    paths:
+      - "scripts/blender_*.py"
+      - "scripts/blender_smoke.py"
+      - "roblox-blender-creature/scripts/*.py"
+      - "roblox-detailed-modeling/scripts/*.py"
+      - "roblox-detailed-modeling/assets/*.py"
+      - ".github/workflows/blender-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  blender-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check Python syntax and Blender imports
+        run: python scripts/check_blender_scripts.py
+      - name: Install Blender runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+      - name: Import Blender scripts in headless Blender without running builders
+        run: blender --background --factory-startup --python scripts/blender_smoke.py

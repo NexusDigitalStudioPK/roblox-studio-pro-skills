@@ -80,25 +80,25 @@ Do not auto-weld or alter anchored/collision settings across every descendant. I
 
 ### Model visual gate
 Inspect at least three views where relevant: full silhouette beside the real rig/reference, three-quarter view, and grip/attachment/detail close-up. Test import, equip, collision and interaction in Play mode. Fix observed defects; do not claim quality solely from a generated mesh or source code.
-## Acceptance checks
 
-- Blueprint, silhouette and shape language are planned before modeling.
-- UVs, materials and PBR textures are verified on the exported asset.
-- Skin parity and the model visual gate pass before the asset is declared complete.
-- Import, equip, collision and interaction are tested in Play mode.
-- Export scale and orientation are verified in Studio; no placeholder asset IDs are shipped.
 
-## Peer skills
+## Research and platform baseline
 
-- `../roblox-animation-rig/SKILL.md` — routed specialist dependency.
-- `../roblox-blender-creature/SKILL.md` — routed specialist dependency.
-- `../roblox-quality-fiver/SKILL.md` — routed specialist dependency.
+Use the repository's central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the shared evidence index. Re-check current Creator Hub documentation before using changing APIs or platform policy. Research findings are design inputs, not guarantees of Roblox-specific outcomes. Relevant sources:
+- Performance optimization: https://create.roblox.com/docs/performance-optimization
+- MicroProfiler: https://create.roblox.com/docs/performance-optimization/microprofiler
+- use provenance/asset-rights records and verify import behavior in current Studio.
 
-## Starter templates
+Apply only what fits the inspected project. Separate verified facts, observations, research findings, hypotheses and unknowns. Never invent APIs, asset IDs, analytics, performance wins or test outcomes. CI is not proof of in-Studio correctness.
 
-- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
+## Production-ready mesh handoff
 
-## Sources
+- Keep a documented real-world-to-studs scale, origin/pivot, forward/up axes, naming and attachment convention. Apply transforms before export where the rig/animation workflow permits.
+- Separate render geometry from collision intent. Use simple collision proxies for ordinary props; reserve high-fidelity collision decomposition for objects whose gameplay truly requires it.
+- Check topology, normals, UVs, texture/material count, PBR maps, transparency, skin weights, rig hierarchy and animation export before importing.
+- Use supported Studio Importer formats (.fbx, .gltf/.glb or .obj as appropriate); inspect the import preview and every warning rather than assuming parity with Blender.
+- Choose `RenderFidelity` and `CollisionFidelity` intentionally. Precise collision generally has a higher compute cost; test contact, doorways, cavities and moving-object behavior in Studio.
+- Keep high-detail source files in the external art pipeline and import only game-ready assets into the place. Track source file, version, license/provenance and Roblox asset ID in the asset register.
+- Do not invent universal triangle, texture-size or memory budgets. Measure the actual asset family on the weakest supported device and with the target number of simultaneous objects.
 
-- Roblox 3D art documentation: https://create.roblox.com/docs/art
-- Roblox modeling documentation: https://create.roblox.com/docs/art/modeling
+See `../research/PHYSICS-TERRAIN-3D-WORLD.md` and `../templates/ASSET-IMPORT-CHECKLIST.md` for current source and handoff criteria.

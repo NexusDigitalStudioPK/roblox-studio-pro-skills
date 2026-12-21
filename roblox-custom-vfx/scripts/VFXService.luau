@@ -20,7 +20,6 @@ local ALLOWED_EFFECTS: { [string]: boolean } = {
 
 local MAX_POSITION_MAGNITUDE = 100000
 local MAX_RADIUS = 250
-local MAX_PAYLOAD_KEYS = 8
 
 local remote: RemoteEvent? = nil
 

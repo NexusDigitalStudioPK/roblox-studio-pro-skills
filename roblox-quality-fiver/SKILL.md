@@ -6,11 +6,14 @@ description: >
   before/after playtest proof.
 ---
 
-# Roblox Quality Fiver
+# Environment Quality Audit
 
 Read `../AGENT_EXECUTION_CONTRACT.md`. This skill improves the actual place, but it must not apply generic global presets or mass property changes without inspecting the game's design and dependencies.
 
 ## Workflow
+
+Record audit cases and fixes in `../templates/QA-TEST-MATRIX.csv`; use `../templates/RELEASE-READINESS.md` for a complete pre-release pass and `../templates/CHANGE-REPORT.md` for evidence. These are reporting tools, not permission to publish or apply broad edits.
+
 
 1. Capture a baseline in the open Studio place. Verify target map and important play paths.
 2. Audit Workspace, Lighting, StarterGui, ReplicatedStorage, and relevant scripts. Inspect moving assemblies, constraints, physics, collision, terrain, and gameplay volumes before flagging any part.
@@ -61,25 +64,14 @@ Prefer a contextual guide tied to the actual next action. The guide must be dism
 
 ### Apply gate
 A user request to polish the map authorizes only small, reversible and clearly scoped fixes after inspection. Broad anchoring/collision changes, Lighting presets, mass material changes, terrain/map redesign or disabling existing UI require explicit approval. The audit script must remain read-only; apply logic must be separate and target-path allowlisted.
-## Acceptance checks
 
-- The audit defaults to read-only; apply requires an explicit opt-in and allowlisted target paths.
-- Findings are categorized and backed by screenshot or console evidence.
-- Environment polish is scoped and never mass-edits Lighting, anchoring or materials without approval.
-- Before/after verification is captured, and no unmeasured improvement is claimed.
-- The completion report lists what was saved versus published.
 
-## Peer skills
+## Research and platform baseline
 
-- `../roblox-game-polish/SKILL.md` — routed specialist dependency.
-- `../roblox-detailed-modeling/SKILL.md` — routed specialist dependency.
-- `../roblox-performance-optimization/SKILL.md` — routed specialist dependency.
+Use the repository's central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the shared evidence index. Re-check current Creator Hub documentation before using changing APIs or platform policy. Research findings are design inputs, not guarantees of Roblox-specific outcomes. Relevant sources:
+- Performance optimization: https://create.roblox.com/docs/performance-optimization
+- MicroProfiler: https://create.roblox.com/docs/performance-optimization/microprofiler
+- onboarding: https://create.roblox.com/docs/production/game-design/onboarding
+- cross-platform input: https://create.roblox.com/docs/input
 
-## Starter templates
-
-- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
-
-## Sources
-
-- Roblox 3D art documentation: https://create.roblox.com/docs/art
-- Roblox performance optimization documentation: https://create.roblox.com/docs/performance-optimization
+Apply only what fits the inspected project. Separate verified facts, observations, research findings, hypotheses and unknowns. Never invent APIs, asset IDs, analytics, performance wins or test outcomes. CI is not proof of in-Studio correctness.

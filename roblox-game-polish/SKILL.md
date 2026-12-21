@@ -200,26 +200,13 @@ retention, CCU, discovery or revenue improvements.
 - **Saved/published:** distinguish saved place version from published release.
 - **Remaining:** untested devices, unresolved findings and blockers.
 - **Budget:** confirm $0 / 0 Robux and disclose any unavoidable owner action.
-## Acceptance checks
 
-- Findings are labeled FACT, OBSERVATION, HYPOTHESIS or STYLE PREFERENCE.
-- Changes are scoped, reversible and preserve the game's established identity.
-- Discovery-page/CTR work stays separate from in-game polish.
-- Accessibility (reduced motion, contrast, input parity) and performance budgets are respected.
-- No improvement is claimed without the corresponding test or measurement.
 
-## Peer skills
+## Research and platform baseline
 
-- `../roblox-quality-fiver/SKILL.md` — routed specialist dependency.
-- `../roblox-cartoon-ui/SKILL.md` — routed specialist dependency.
-- `../roblox-custom-vfx/SKILL.md` — routed specialist dependency.
-- `../roblox-performance-optimization/SKILL.md` — routed specialist dependency.
+Use the repository's central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the shared evidence index. Re-check current Creator Hub documentation before using changing APIs or platform policy. Research findings are design inputs, not guarantees of Roblox-specific outcomes. Relevant sources:
+- Onboarding/FTUE: https://create.roblox.com/docs/production/game-design/onboarding
+- MicroProfiler: https://create.roblox.com/docs/performance-optimization/microprofiler
+- cross-platform input: https://create.roblox.com/docs/input
 
-## Starter templates
-
-- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
-
-## Sources
-
-- Roblox UI documentation: https://create.roblox.com/docs/ui
-- Roblox performance optimization documentation: https://create.roblox.com/docs/performance-optimization
+Apply only what fits the inspected project. Separate verified facts, observations, research findings, hypotheses and unknowns. Never invent APIs, asset IDs, analytics, performance wins or test outcomes. CI is not proof of in-Studio correctness.

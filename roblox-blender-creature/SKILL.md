@@ -108,25 +108,17 @@ Report:
 - Visual/functional tests actually run.
 - Whether the .blend was saved, the asset was imported, or the place was published.
 - Cost: confirm no unapproved downloads, paid services, or Robux were used.
-## Acceptance checks
 
-- The prerequisite and cost gate is checked (Blender, GPU, optional local model) before generation.
-- The reference image is inspected and the intended silhouette/proportions are documented.
-- Blender cleanup is non-destructive and keeps the original .blend source.
-- Export uses verified scale and orientation, and the Studio import is inspected for missing materials or parts.
-- The quality gate and completion report are produced; no paid asset or service is used.
 
-## Peer skills
+## Research and platform baseline
 
-- `../roblox-detailed-modeling/SKILL.md` — routed specialist dependency.
-- `../roblox-animation-rig/SKILL.md` — routed specialist dependency.
-- `../roblox-quality-fiver/SKILL.md` — routed specialist dependency.
+Use the repository's central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the shared evidence index. Re-check current Creator Hub documentation before using changing APIs or platform policy; source notes explain scope and limitations. Do not treat general game research as a guaranteed Roblox outcome. This specialist's relevant official references:
+- Studio MCP: https://create.roblox.com/docs/studio/mcp; Luau typing: https://create.roblox.com/docs/luau/type-checking; security boundary: https://create.roblox.com/docs/scripting/security/client-server-boundary; DataStore: https://create.roblox.com/docs/cloud-services/data-stores/best-practices
+- Onboarding/FTUE: https://create.roblox.com/docs/production/game-design/onboarding; experiments: https://create.roblox.com/docs/production/experiments; data and security architecture: https://create.roblox.com/docs/scripting/security/security-tactics
+- Luau/Animator API must be checked in current Creator Hub: https://create.roblox.com/docs/reference/engine/classes/Animator; performance profiling: https://create.roblox.com/docs/performance-optimization/microprofiler
+- Roblox performance optimization: https://create.roblox.com/docs/performance-optimization; streaming semantics: https://create.roblox.com/docs/workspace/streaming; use project-specific mesh and memory budgets, not invented universal triangle limits.
+- Onboarding/FTUE: https://create.roblox.com/docs/production/game-design/onboarding; cross-platform input: https://create.roblox.com/docs/input; gamepad input: https://create.roblox.com/docs/input/gamepad
+- Security tactics: https://create.roblox.com/docs/scripting/security/security-tactics; client-server boundary: https://create.roblox.com/docs/scripting/security/client-server-boundary; server authority: https://create.roblox.com/docs/projects/server-authority; physics ownership: https://create.roblox.com/docs/physics/network-ownership
+- MicroProfiler: https://create.roblox.com/docs/performance-optimization/microprofiler; performance optimization: https://create.roblox.com/docs/performance-optimization; Reduced Motion and accessibility must be checked against current API docs.
 
-## Starter templates
-
-- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
-
-## Sources
-
-- Roblox 3D art documentation: https://create.roblox.com/docs/art
-- Roblox modeling documentation: https://create.roblox.com/docs/art/modeling
+Apply only the principles relevant to the inspected game. Label observed facts, owner-provided evidence, research findings, hypotheses and unknowns separately. Never invent API names, asset IDs, performance wins, analytics or test results. Repository tests do not substitute for Roblox Studio runtime verification.

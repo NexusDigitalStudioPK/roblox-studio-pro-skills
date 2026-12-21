@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "status": "template_only_not_measured",
+  "target_devices": ["low_end_mobile", "mid_range_mobile", "desktop"],
+  "budgets": {
+    "frame_time_ms": null,
+    "client_memory_mb": null,
+    "server_frame_time_ms": null,
+    "workspace_instances_by_zone": null,
+    "visible_mesh_complexity_by_asset_class": null,
+    "simultaneous_particle_emitters_by_effect_class": null,
+    "replication_bandwidth": null
+  },
+  "measurement_requirements": {
+    "record_device_and_graphics_level": true,
+    "record_player_count_and_scene": true,
+    "compare_same_scenario_before_after": true,
+    "test_physical_mobile_device_when_possible": true,
+    "verify_streaming_behavior": true
+  },
+  "notes": [
+    "Set thresholds from the target game and measured devices; do not copy universal numbers.",
+    "StreamingEnabled is a Studio place setting and must not be blindly changed at runtime.",
+    "Use quality tiers and cleanup for transient VFX."
+  ]
+}

@@ -57,25 +57,40 @@ Inspect the actual rig hierarchy and animation ownership. Use a mapping referenc
 
 ### Stress and cleanup gate
 Test full playback, early interruption, rapid re-trigger, death/respawn and player departure. Cutscenes must restore CameraType, CameraSubject, FieldOfView, movement, input, UI and post-processing even when a callback errors or the player skips. Capture the result and inspect console output.
-## Acceptance checks
 
-- Animations load through an Animator, never deprecated `Humanoid:LoadAnimation`.
-- Camera type, subject, FOV, movement, input and post-processing are restored after skip, error, death, respawn and departure.
-- No duplicate Animator objects or unbounded stacked animation tracks remain.
-- Animation asset IDs stay explicit placeholders until verified in the target experience.
-- Stress tests cover full playback, early interruption, rapid re-trigger and respawn.
 
-## Peer skills
+## Research and platform baseline
 
-- `../roblox-character-abilities/SKILL.md` — routed specialist dependency.
-- `../roblox-custom-vfx/SKILL.md` — routed specialist dependency.
-- `../roblox-detailed-modeling/SKILL.md` — routed specialist dependency.
+Use the repository's central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the shared evidence index. Re-check current Creator Hub documentation before using changing APIs or platform policy; source notes explain scope and limitations. Do not treat general game research as a guaranteed Roblox outcome. This specialist's relevant official references:
+- Studio MCP: https://create.roblox.com/docs/studio/mcp; Luau typing: https://create.roblox.com/docs/luau/type-checking; security boundary: https://create.roblox.com/docs/scripting/security/client-server-boundary; DataStore: https://create.roblox.com/docs/cloud-services/data-stores/best-practices
+- Onboarding/FTUE: https://create.roblox.com/docs/production/game-design/onboarding; experiments: https://create.roblox.com/docs/production/experiments; data and security architecture: https://create.roblox.com/docs/scripting/security/security-tactics
+- Luau/Animator API must be checked in current Creator Hub: https://create.roblox.com/docs/reference/engine/classes/Animator; performance profiling: https://create.roblox.com/docs/performance-optimization/microprofiler
+- Roblox performance optimization: https://create.roblox.com/docs/performance-optimization; streaming semantics: https://create.roblox.com/docs/workspace/streaming; use project-specific mesh and memory budgets, not invented universal triangle limits.
+- Onboarding/FTUE: https://create.roblox.com/docs/production/game-design/onboarding; cross-platform input: https://create.roblox.com/docs/input; gamepad input: https://create.roblox.com/docs/input/gamepad
+- Security tactics: https://create.roblox.com/docs/scripting/security/security-tactics; client-server boundary: https://create.roblox.com/docs/scripting/security/client-server-boundary; server authority: https://create.roblox.com/docs/projects/server-authority; physics ownership: https://create.roblox.com/docs/physics/network-ownership
+- MicroProfiler: https://create.roblox.com/docs/performance-optimization/microprofiler; performance optimization: https://create.roblox.com/docs/performance-optimization; Reduced Motion and accessibility must be checked against current API docs.
 
-## Starter templates
+Apply only the principles relevant to the inspected game. Label observed facts, owner-provided evidence, research findings, hypotheses and unknowns separately. Never invent API names, asset IDs, performance wins, analytics or test results. Repository tests do not substitute for Roblox Studio runtime verification.
 
-- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
+## Animation Editor and external authoring handoff
 
-## Sources
+Use Studio's Animation Editor as the baseline handoff because it is available in the Roblox toolchain. If the project already uses an external plugin such as Moon Animator, treat it as an optional authoring dependency: verify the installed version, owner/license, rig compatibility and export result; do not require a paid or unknown-cost plugin under the $0 default.
 
-- Roblox animation documentation: https://create.roblox.com/docs/animation
-- Roblox AnimationController reference: https://create.roblox.com/docs/reference/engine/classes/AnimationController
+Every animation handoff should include:
+- Rig contract: R6/R15/custom type, hierarchy/joint names, scale, neutral pose and root-motion owner.
+- Clip ID/name, intended owner/permissions, loop/priority, duration and start/end pose expectation.
+- Timeline notes for anticipation, action, recovery and exact marker names/times used by gameplay or audio.
+- Required animation weight/blend behavior and which other tracks must stop/fade.
+- Export/import format, source project path and a known-good test place/version.
+- Evidence: Studio preview, runtime Animator playback, marker receipt and interruption/respawn cleanup.
+
+Do not let an animation marker decide damage, rewards or other server-owned gameplay. Before publishing/uploading a clip, verify the correct creator/group ownership and permissions and obtain required user approval.
+
+### Handoff verification
+1. Open the receiving rig and confirm the exact joint/bone hierarchy; repair the rig contract before retargeting.
+2. Preview in Animation Editor (or the existing authorized external workflow), then import/play through the actual Animator.
+3. Confirm clip permission and asset ID in the target experience rather than copying an ID from another creator context.
+4. Test blend/priority with the real locomotion/combat tracks, markers at expected times, interruption, death/respawn and repeated playback.
+5. Save the editable source and a concise change note; record plugin/version when external authoring was used.
+
+Definition of done: a teammate can identify the intended rig, clip/version, marker contract, ownership, import steps and cleanup behavior without guessing.

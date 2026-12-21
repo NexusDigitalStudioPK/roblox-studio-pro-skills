@@ -1,219 +1,163 @@
-# Roblox Studio Pro Skills
+# Roblox Studio Pro — 55-Skill Unified Developer Brain
 
-A unified, action-oriented skill collection for researching, building, modifying, testing, and growing real Roblox Studio experiences. This is the single repository for growth intelligence, game building, game polish, AI-assisted production, and zero-cost Reel playbooks; you do not need to install or synchronize a second repository.
+A single repository for an AI-assisted Roblox development team. It combines 55 focused skills, shared execution rules, research, production templates, helper scripts, examples, CI and tests. Start with roblox-pro-developer; the builder owns actual Studio changes and QA verifies substantive work.
 
 ## Start with the Quickstart
 
 Use [`docs/QUICKSTART.md`](docs/QUICKSTART.md) for installation, validation and the shortest implementation routes.
 
-**For requests to build, add, fix, improve, or implement an existing Roblox game, start with `roblox-game-builder/SKILL.md`.**
-
-For starting a game from an idea with an AI agent, or establishing a complete AI-assisted production workflow, load `roblox-ai-game-development/SKILL.md`. It follows 12 stages from AI/tool selection and project briefing through greyboxing, validation, versioning, safe publishing, and evidence-led iteration; it hands actual Studio implementation to the builder and existing specialists.
-
-For AI-generated anime-style 2D/2.5D combat artwork, sprite sheets, flipbooks, slashes, impact frames, auras and energy effects, use `roblox-ai-anime-vfx/SKILL.md`; it integrates with the canonical VFX/SFX system.
-
-For a broad presentation/feel pass or a structured critique of an existing game, use `roblox-game-polish/SKILL.md`; it routes implementation to the existing specialists without imposing a generic art style.
-
-For reference-image-to-creature/pet modelling with Blender, use `roblox-blender-creature/SKILL.md`; it is an optional local pipeline and checks GPU/model prerequisites before generation.
-
-For growth research (concept, discovery, competitor analysis, analytics, retention, economy, and experiments), start with `roblox-growth-intelligence-agent/SKILL.md`. When implementation is requested, the growth skill hands its prioritized recommendation to the builder and specialist skills.
-
-For techniques collected from creator Reels (funnel analytics, content maturity, pre-roll readiness, discovery CTR, Blender hinged props, and game polish), load `roblox-reel-playbooks/SKILL.md`. It routes into the existing builder/specialists and keeps all Reel playbooks in this same repository.
-
-Read `AGENT_EXECUTION_CONTRACT.md` before Studio edits. It defines tool discovery, `studio_id` use, safe edits, approval boundaries, persistence, playtesting, and completion reporting.
+- Existing game: Pro Developer → Game Builder → relevant specialists → Automated QA.
+- New game: Pro Developer + AI Game Development + Game Builder + selected gameplay/world/UI skills.
+- Ready-made subset: python scripts/build_skill_subset.py --list-packs then --pack <id>.
+- Operating rules: AGENTS.md, AGENT_EXECUTION_CONTRACT.md and SKILL_ROUTER.md.
+- Research: research/README.md.
+- Compatibility, client install paths, troubleshooting and tested boundaries: [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
+- Project terms and contribution steps: [LICENSING.md](LICENSING.md), [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md).
+- Reproducible sample task: [docs/DEMO-SESSION.md](docs/DEMO-SESSION.md).
+- Skill behavior evaluation protocol: [docs/EVAL-PROTOCOL.md](docs/EVAL-PROTOCOL.md) (manual model/client runs are not claimed by CI).
 
 ## Skills included
 
-| Skill | Focus |
-|---|---|
-| `roblox-growth-intelligence-agent` | Concept research, discovery, competitor audits, launch readiness, retention, economy/monetization health, social/co-op design, Creator Analytics and experiments |
-| `roblox-game-builder` | Main Studio implementation orchestrator: inspect → plan → edit → playtest → verify |
-| `roblox-ai-anime-vfx` | AI-assisted 2D/2.5D anime VFX art-to-Roblox pipeline: transparent artwork, sprite sheets, flipbooks, layered effects, SFX/gameplay sync, accessibility and cleanup |
-| `roblox-ai-game-development` | 12-stage AI-assisted production workflow: project context, game brief, organization, concept, integrations, greybox-first development, QA, checkpoints, safe publishing and iteration |
-| `roblox-game-polish` | Full-game polish and critique across presentation, game feel, UI/UX, environment, VFX/audio, accessibility and performance |
-| `roblox-progression-builder` | First-session activation, core loops, upgrades, quests, mastery, collections, economy and progression |
-| `roblox-gameplay-systems` | Round lifecycle, territory capture, combat, matchmaking, scoring, rewards and server/client gameplay |
-| `roblox-player-communications` | TextChatService, filtered player-authored text, communication permissions, moderation and rate limits |
-| `roblox-data-persistence` | DataStore profile lifecycle, session ownership, ordered retries, schema migration and recovery |
-| `roblox-matchmaking` | Cross-server queues, MemoryStore coordination, idempotent match formation and teleport recovery |
-| `roblox-localization` | Source-string capture, reviewed translations, dynamic content, locale QA and safe player text boundaries |
-| `roblox-networking-security` | Remotes, server authority, payload validation, rate limits, hit validation and exploit resistance |
-| `roblox-input-systems` | Cross-platform input, action bindings, deadzones, buffering, touch controls and rebinding |
-| `roblox-performance-optimization` | Measurement-led profiling and fixes for FPS, stutter, memory, draw calls and mobile budgets |
-| `roblox-testing-qa` | Test plans, unit/integration/multiplayer/device QA, evidence and release gates |
-| `roblox-publishing-release` | Versioning, staging, store page, products/passes, analytics, rollback and post-launch monitoring |
-| `roblox-detailed-modeling` | 3D props, weapons, skins, buildings, pets, vehicles; includes Blender blockout/export and read-only Studio verification templates |
-| `roblox-blender-creature` | Reference-image-to-3D creature, pet and organic prop pipeline with optional local Hunyuan3D, Blender cleanup and calibrated Studio export |
-| `roblox-cartoon-ui` | HUDs, shops, inventory, quest panels, responsive UI and accessibility |
-| `roblox-custom-vfx` | Master VFX + SFX production with server/client starter scripts, effect recipes, audio stacks, animation sync, performance and accessibility |
-| `roblox-quality-fiver` | Read-only audit, opt-in environment polish, local guide marker and geometry/material/lighting verification |
-| `roblox-animation-rig` | R6/R15/prop rigging, animation, retargeting, cutscenes and stress tests |
-| `roblox-character-abilities` | Character skills, melee combos, server-validated hitboxes, cooldowns, ability UI, animation and combat VFX |
-| `roblox-reel-playbooks` | Unified zero-cost creator-Reel workflows: eight RFY signals, funnel analytics, pre-build planning, free first-game workflow, free responsive UI toolkit, maturity audit, pre-roll readiness, discovery CTR, Blender hinged props, and game-polish routing |
+| Skill ID | Manifest | Focus |
+|---|---|---|
+| `roblox-pro-developer` | [Open skill](roblox-pro-developer/SKILL.md) | Whole-project orchestration and specialist routing |
+| `roblox-game-builder` | [Open skill](roblox-game-builder/SKILL.md) | Inspect, edit, verify, playtest and save the actual Studio place |
+| `roblox-ai-game-development` | [Open skill](roblox-ai-game-development/SKILL.md) | Milestone-driven development from idea to tested release |
+| `roblox-growth-intelligence-agent` | [Open skill](roblox-growth-intelligence-agent/SKILL.md) | Discovery, competitor research and retention diagnosis |
+| `roblox-player-analytics` | [Open skill](roblox-player-analytics/SKILL.md) | Metric definitions, funnels, cohorts and experiments |
+| `roblox-progression-builder` | [Open skill](roblox-progression-builder/SKILL.md) | Core loops, onboarding, quests, upgrades and mastery |
+| `roblox-gameplay-systems` | [Open skill](roblox-gameplay-systems/SKILL.md) | Combat, territory, rounds, matchmaking and rewards |
+| `roblox-character-abilities` | [Open skill](roblox-character-abilities/SKILL.md) | Abilities, combos, hitboxes, projectiles and cooldowns |
+| `roblox-security-engineer` | [Open skill](roblox-security-engineer/SKILL.md) | Server authority, remote validation and exploit resistance |
+| `roblox-automated-qa` | [Open skill](roblox-automated-qa/SKILL.md) | Functional, integration, regression, persistence and multiplayer tests |
+| `roblox-performance-engineer` | [Open skill](roblox-performance-engineer/SKILL.md) | Profiling, memory, replication, streaming and mobile performance |
+| `roblox-monetization-engineer` | [Open skill](roblox-monetization-engineer/SKILL.md) | Secure purchases, receipts, entitlements and fairness |
+| `roblox-liveops-manager` | [Open skill](roblox-liveops-manager/SKILL.md) | Events, cadence, resets and return loops |
+| `roblox-world-architect` | [Open skill](roblox-world-architect/SKILL.md) | Maps, routes, arenas, landmarks and spatial onboarding |
+| `roblox-cartoon-ui` | [Open skill](roblox-cartoon-ui/SKILL.md) | HUD, shops, inventory, menus, quests and responsive UI |
+| `roblox-game-polish` | [Open skill](roblox-game-polish/SKILL.md) | Whole-game feel, presentation and player quality |
+| `roblox-quality-fiver` | [Open skill](roblox-quality-fiver/SKILL.md) | Environment Quality Audit: lighting, materials and map polish |
+| `roblox-detailed-modeling` | [Open skill](roblox-detailed-modeling/SKILL.md) | Props, weapons, buildings, vehicles, pets and meshes |
+| `roblox-blender-creature` | [Open skill](roblox-blender-creature/SKILL.md) | Optional local creature/pet modeling pipeline |
+| `roblox-animation-rig` | [Open skill](roblox-animation-rig/SKILL.md) | Rigs, animation, retargeting and cutscenes |
+| `roblox-custom-vfx` | [Open skill](roblox-custom-vfx/SKILL.md) | Gameplay VFX/SFX architecture, readable feedback and cleanup |
+| `roblox-ai-anime-vfx` | [Open skill](roblox-ai-anime-vfx/SKILL.md) | Original 2D/2.5D art, spritesheets and flipbooks |
+| `roblox-audio-cinematic-director` | [Open skill](roblox-audio-cinematic-director/SKILL.md) | Sound design, cues, camera and cinematic sequences |
+| `roblox-reel-playbooks` | [Open skill](roblox-reel-playbooks/SKILL.md) | Turn creator techniques into original, verifiable improvements |
+| `roblox-luau-engineer` | [Open skill](roblox-luau-engineer/SKILL.md) | Maintainable Luau modules, typed contracts and runtime architecture |
+| `roblox-networking-engineer` | [Open skill](roblox-networking-engineer/SKILL.md) | Secure remotes, replication strategy, ownership and latency-tolerant multiplayer synchronization |
+| `roblox-data-persistence-engineer` | [Open skill](roblox-data-persistence-engineer/SKILL.md) | Safe player-data schemas, save lifecycle, migrations and recovery |
+| `roblox-build-release-engineer` | [Open skill](roblox-build-release-engineer/SKILL.md) | Reproducible Roblox builds, CI, staged releases and rollback |
+| `roblox-combat-systems-engineer` | [Open skill](roblox-combat-systems-engineer/SKILL.md) | Server-authoritative combat, hit detection, damage and latency-aware fairness |
+| `roblox-matchmaking-engineer` | [Open skill](roblox-matchmaking-engineer/SKILL.md) | Fair queues, parties, team assignment and cross-server matching |
+| `roblox-inventory-systems-engineer` | [Open skill](roblox-inventory-systems-engineer/SKILL.md) | Secure item ownership, equipment, stacking, crafting, drops and trading |
+| `roblox-quest-systems-designer` | [Open skill](roblox-quest-systems-designer/SKILL.md) | Quest definitions, progress tracking, claim states and daily resets |
+| `roblox-economy-balancer` | [Open skill](roblox-economy-balancer/SKILL.md) | Currency sources and sinks, upgrade curves, prices and progression simulations |
+| `roblox-social-systems-engineer` | [Open skill](roblox-social-systems-engineer/SKILL.md) | Parties, guilds, co-op and friend flows with consent and privacy |
+| `roblox-onboarding-designer` | [Open skill](roblox-onboarding-designer/SKILL.md) | First-time activation, low-friction guidance and measurable onboarding |
+| `roblox-retention-experiment-designer` | [Open skill](roblox-retention-experiment-designer/SKILL.md) | Controlled retention experiments with cohorts, metrics and guardrails |
+| `roblox-input-accessibility-engineer` | [Open skill](roblox-input-accessibility-engineer/SKILL.md) | Accessible controls and readable feedback across keyboard, mouse, touch and gamepad |
+| `roblox-ui-motion-designer` | [Open skill](roblox-ui-motion-designer/SKILL.md) | Purposeful UI transitions and microinteractions that remain accessible and performant |
+| `roblox-localization-specialist` | [Open skill](roblox-localization-specialist/SKILL.md) | Multilingual text, fonts, cultural context and localized QA |
+| `roblox-discovery-packaging-specialist` | [Open skill](roblox-discovery-packaging-specialist/SKILL.md) | Game title, icon, thumbnails and description with honest creative testing |
+| `roblox-level-design-specialist` | [Open skill](roblox-level-design-specialist/SKILL.md) | Playable blockouts, fair routes, readable objectives and traversal |
+| `roblox-terrain-builder` | [Open skill](roblox-terrain-builder/SKILL.md) | Performant terrain, biome transitions, materials, water and navigation |
+| `roblox-environment-lighting-artist` | [Open skill](roblox-environment-lighting-artist/SKILL.md) | Coherent lighting, atmosphere and post-processing with gameplay readability |
+| `roblox-character-artist` | [Open skill](roblox-character-artist/SKILL.md) | Roblox-ready characters, pets and NPCs with strong silhouettes and rig compatibility |
+| `roblox-asset-pipeline-engineer` | [Open skill](roblox-asset-pipeline-engineer/SKILL.md) | Asset provenance, import settings, naming, collision and versioned packaging |
+| `roblox-sprite-art-director` | [Open skill](roblox-sprite-art-director/SKILL.md) | Consistent spritesheets, flipbooks and 2D assets with frame and import QA |
+| `roblox-vfx-qa-engineer` | [Open skill](roblox-vfx-qa-engineer/SKILL.md) | Closed-loop VFX critique, patching and comparable re-rendering |
+| `roblox-sfx-designer` | [Open skill](roblox-sfx-designer/SKILL.md) | Rights-safe sound effects, spatial audio, mix and accessibility |
+| `roblox-cutscene-director` | [Open skill](roblox-cutscene-director/SKILL.md) | Camera and character sequences with interruption safety and player-control restoration |
+| `roblox-live-incident-responder` | [Open skill](roblox-live-incident-responder/SKILL.md) | Production incident triage, containment, evidence preservation and safe rollback |
+| `roblox-npc-ai-engineer` | [Open skill](roblox-npc-ai-engineer/SKILL.md) | NPC perception, behavior states, pathfinding and scalable navigation |
+| `roblox-procedural-content-engineer` | [Open skill](roblox-procedural-content-engineer/SKILL.md) | Seeded, constraint-checked maps, dungeons, encounters and parameterized models |
+| `roblox-camera-systems-engineer` | [Open skill](roblox-camera-systems-engineer/SKILL.md) | Gameplay camera modes, collision, transitions and player comfort |
+| `roblox-vehicle-systems-engineer` | [Open skill](roblox-vehicle-systems-engineer/SKILL.md) | Vehicle assemblies, constraints, handling, cross-device controls and secure physics |
+| `roblox-player-communication-safety-engineer` | [Open skill](roblox-player-communication-safety-engineer/SKILL.md) | TextChatService, filtered player text, privacy-aware messaging and safety QA |
 
-## One integrated workflow
+## Skill quality and ongoing research
 
-1. **Understand the game and player problem.** Use the growth skill's runbook, current Roblox Creator Hub sources, public game evidence and owner-provided analytics. Label facts, observations, research, hypotheses and unknowns.
-2. **Prioritize a measurable change.** State the player friction, intended behavior, evidence, expected outcome, primary metric, guardrail, effort, risk and rollback.
-3. **Inspect the live Studio place.** The builder verifies the actual DataModel, scripts, persistence, UI, remotes, current behavior and target `studio_id`.
-4. **Implement the change.** Route to gameplay, progression, UI, VFX, modeling, animation, game-polish or QA specialists. Make the smallest reversible change that addresses the bottleneck.
-5. **Playtest and repair.** Exercise the actual feature, inspect screenshots and console output, repair observed defects and report what was verified.
-6. **Measure and learn.** Compare valid cohorts and guardrails. Never claim a retention, CCU, discovery, revenue or conversion lift without measured evidence.
+New specialists are admitted only for distinct ownership boundaries. Review and refine existing skills when Roblox APIs/policies change, tests fail, or real project work exposes a gap. See [the skill quality and research standard](docs/SKILL-QUALITY-AND-RESEARCH-STANDARD.md).
 
-A growth recommendation is not an implementation. When the user explicitly requests a build/change and Studio tools are connected, the agent must act rather than stop at generic advice. When Studio is unavailable, report the exact blocker and do not claim the live game changed.
+## One integrated system
 
-## Integrated growth tools and references
+## Skill subsets and packs
 
-The integrated growth skill includes a read-only public experience collector in `roblox-growth-intelligence-agent/tools/game_intelligence/`, a zero-dependency progression economy simulator in `roblox-growth-intelligence-agent/tools/progression_intelligence/`, discovery/research references, audit/analytics/experiment workflows, templates, and BloxBot persistent instructions.
-
-Four focused growth playbooks cover discovery packaging, first-session activation, retention/progression health, and fair monetization under `roblox-growth-intelligence-agent/playbooks/`.
-
-Run Python utilities from the growth skill folder, not the repository root. They require Python 3.10+ and no third-party runtime packages. Public metadata is not private Creator Analytics; simulation results depend entirely on supplied assumptions.
-
-## Install
-
-Use the install script instead of copying folders by hand. It reads `manifest.json` and installs every skill plus `AGENT_EXECUTION_CONTRACT.md`, `scripts/`, `references/` and `docs/` so relative references keep resolving.
-
-```powershell
-# Windows PowerShell; default target is ~/.config/opencode/skills
-./install.ps1
-./install.ps1 -Target "C:\path\to\skills" -Force
-# If PowerShell blocks the script: powershell -ExecutionPolicy Bypass -File ./install.ps1
-```
+Curated packs cover new games, gameplay features, combat, multiplayer, data/inventory/quests, progression/economy, onboarding/retention, world/level design, UI/accessibility, asset pipelines, VFX/audio, cinematics, monetization/LiveOps, performance, security, release/incident and discovery/growth. Each automatically includes the core baseline and recursive dependencies.
 
 ```bash
-# macOS / Linux
-./install.sh                       # default: ~/.config/opencode/skills
-./install.sh /path/to/skills --force
+python scripts/build_skill_subset.py --list-packs
+python scripts/build_skill_subset.py --pack combat-and-abilities --output dist/combat-team --zip
+python scripts/build_skill_subset.py --skills roblox-terrain-builder,roblox-environment-lighting-artist --output dist/environment-team
 ```
 
-Manual layout if you prefer copying:
+The subset builder carries shared contracts, research, references, templates, configs, helper scripts and a filtered router. The full-studio-team pack is for broad audits, not default agent loading.
 
-```text
-skills/
-  roblox-growth-intelligence-agent/SKILL.md
-  roblox-game-builder/SKILL.md
-  roblox-ai-game-development/SKILL.md
-  roblox-ai-anime-vfx/SKILL.md
-  roblox-game-polish/SKILL.md
-  roblox-progression-builder/SKILL.md
-  roblox-gameplay-systems/SKILL.md
-  roblox-player-communications/SKILL.md
-  roblox-data-persistence/SKILL.md
-  roblox-matchmaking/SKILL.md
-  roblox-localization/SKILL.md
-  roblox-networking-security/SKILL.md
-  roblox-input-systems/SKILL.md
-  roblox-performance-optimization/SKILL.md
-  roblox-testing-qa/SKILL.md
-  roblox-publishing-release/SKILL.md
-  roblox-detailed-modeling/SKILL.md
-  roblox-blender-creature/SKILL.md
-  roblox-cartoon-ui/SKILL.md
-  roblox-custom-vfx/SKILL.md
-  roblox-quality-fiver/SKILL.md
-  roblox-animation-rig/SKILL.md
-  roblox-character-abilities/SKILL.md
-  roblox-reel-playbooks/SKILL.md
-```
+## Unified operating loop
 
-An agent that supports a skill registry should load skills from its configured skill roots. Do not assume a sibling path exists after skill folders have been installed separately.
+1. Understand the player outcome and constraints.
+2. Inspect the actual target place, systems and tool capabilities.
+3. Route to only the required specialists.
+4. Research current APIs/policy and label evidence where relevant.
+5. Implement scoped, reversible changes through real Studio write tools.
+6. Read back edits, validate, playtest and repair.
+7. Save a checkpoint; do not publish without approval.
+8. Report paths, tests, unrun checks, data impact and risks.
 
-## Studio MCP connection
+## Shared resources
 
-Enable the official Roblox Studio MCP in Studio under Assistant → … → Manage MCP Servers → Enable Studio as MCP server. Each Studio operation must target the correct returned Studio instance.
+- configs/skill-catalog.json — canonical registry of exactly 55 skills and dependencies.
+- configs/skill-packs.json — ready-made subsets.
+- scripts/build_skill_subset.py — focused bundle generator.
+- templates/README.md — specialist and project template index.
+- research/ — game-design research, Roblox platform references and skill evidence matrix.
+- core/ — orchestration, execution, memory and quality gates.
+- docs/BLOXBOT-INTEGRATION.md — installing and checking the 50-skill system in BloxBot.
+- scripts/, examples/ and tests/ — helpers, examples and validation.
 
-Official setup: https://create.roblox.com/docs/studio/mcp
+## BloxBot and Studio activation
 
-If Studio is not connected or a required tool is missing, do not pretend to have changed the game. Provide exact repository code/paths and state the live-game blocker.
+A Git checkout does not automatically activate skills. Configure BloxBot skill roots/registry to load this repository or a generated subset while preserving relative folders. Use roblox-growth-intelligence-agent/BLOXBOT-INSTRUCTIONS.md for compact persistent instructions. For actual game edits, connect supported Roblox Studio MCP and confirm read and write operations exist. This repo is the knowledge pack, not a live Studio connection.
 
-## Safety and $0 budget
+### Separate PR #8 integration
 
-- Default development/asset/marketing budget: **$0 / 0 Robux**.
-- No fake visits, bots, click farms, paid assets/plugins, ads or services.
-- Preserve the current game's architecture and player data.
-- Server owns rewards, damage, inventory, purchases and progression; clients only request/display.
-- Scripts under `scripts/` are reviewed starter templates, not blind commands.
-- Save checkpoints before substantial edits. Never publish without explicit approval.
-- Do not run global Lighting, anchoring, UI replacement or data migration changes without inspecting impact.
-- No guaranteed growth, virality, CCU, retention, Home placement or revenue claims.
+The additive BloxBot desktop integration is kept outside the canonical 55-skill registry under `integrations/bloxbot-desktop/`. It contains an integration skill, repository map, diagnostics and additive installer scripts. It is not counted as a Roblox specialist skill and does not replace the canonical 55-skill catalog.
 
-## Source archive review and license scope
+## Zero-budget and safety defaults
 
-The owner-supplied 27-file builder archive was reviewed; useful modeling, UI, VFX, environment and animation techniques were incorporated. Unsafe global scene/GUI/physics operations were replaced with scoped, dry-run or read-only variants. See `docs/SUPPLIED-SOURCE-PACK-REVIEW.md`.
+- Default budget: $0 and 0 Robux. Unknown-cost services are not free by assumption.
+- No paid assets/plugins/services unless owner changes budget and approves.
+- Server owns damage, currency, XP, inventory, ownership, rewards, purchases and trades.
+- Preserve current persistence and player progress; never silently reset or migrate live data.
+- Publishing, destructive replacement, production data operations and live monetization changes require explicit approval.
+- Never invent asset/product IDs, metrics, API methods, Studio results or tests.
+- No bots, fake visits, click farms, misleading store art or guaranteed discovery claims.
+- Repository CI is not proof the live game ran in Studio.
 
-The original growth toolkit is included under `roblox-growth-intelligence-agent/`. Its nested `LICENSE` applies to files in that growth skill folder. The nested MIT license in `roblox-blender-creature/` applies only to its adapted Blender/Hunyuan3D helper files. Hunyuan3D weights and third-party dependencies remain under their own licenses. No blanket open-source license is declared for the rest of this repository.
-
-## Quality checks
-
-Run from the repository root:
+## Validation
 
 ```bash
 python scripts/validate_skill_pack.py
 python scripts/release_check.py
 python -m unittest discover -s tests -v
-python -m compileall -q scripts roblox-growth-intelligence-agent/tools
-stylua --check .
+python scripts/validate_skills.py
+python scripts/validate_evals.py
+python scripts/check_links.py
+python scripts/audit_project.py
+python scripts/check_blender_scripts.py
 ```
 
-Luau scripts still require Roblox Studio validation. Blender scripts still require Blender execution; Python compilation alone does not validate Blender runtime behavior.
+## Creator preferences, efficient changes and advanced systems
 
-## Specialized 55-skill catalog
+- `CREATOR_PREFERENCES.md` stores confirmed preferences only: $0 / 0 Robux, action-first implementation when real write tools are available, lean readable code, low-token skill loading, researched knowledge and polished 3D/UI/VFX/SFX. Unknown art direction remains unspecified.
+- `core/memory/creator-preferences.md` defines safe update rules and avoids raw chat history or personal data.
+- `scripts/UIWindowManager.luau` provides a reusable registered-window stack with focus restoration, Escape handling and ScreenGui display-order management. See `templates/UI-WINDOW-SYSTEM-SPEC.md`.
+- `physics-and-3d-world` is a new task pack for Roblox-native physics, network ownership, procedural terrain, 3D assets, performance and QA.
+- Jolt Physics is documented as an external C++ prototyping library, not a drop-in Roblox/Luau runtime replacement. Roblox runtime physics uses the native engine and supported constraints.
+- `research/PHYSICS-TERRAIN-3D-WORLD.md` consolidates current Creator Hub references, Jolt compatibility boundaries, terrain voxels, Blender import, collision and current research evidence.
 
-| Skill | Focus |
-|---|---|
-| `roblox-accessibility` | Audits Roblox experiences for contrast, text scaling, reduced motion, remappable input and assistive presentation. Use for unusable UI or inaccessible feedback. |
-| `roblox-admin-systems` | Implements server-owned Roblox admin commands and staff panels with allowlists, audit logs and rate limits. Use for unsafe commands or admins granted client trust. |
-| `roblox-ai-anime-vfx` | Creates original anime-inspired 2D and 2.5D visual effects for Roblox using AI-assisted image generation, sprite-sheet planning, flipbooks, layered textures and Studio-native rendering. Covers slashes, impact frames, auras, explosions, lightning, energy waves, elemental effects and ability sequences. Routes secure gameplay triggers and sound to roblox-custom-vfx and the existing builder. |
-| `roblox-ai-game-development` | Plans and builds Roblox experiences with an AI-assisted, milestone-driven workflow: select and configure the agent, establish project context, write a strong game brief, organize files, create concept references, connect approved tools, greybox the core loop, inspect and test every change, checkpoint versions, publish only with approval, and iterate from evidence. Use when starting a Roblox game with AI or restructuring an AI-assisted game-development workflow. |
-| `roblox-analytics-instrumentation` | Defines and implements Roblox AnalyticsService events, funnel stages, session schema and privacy-safe telemetry. Use for missing data or dashboards that cannot answer a question. |
-| `roblox-animation-rig` | Builds and repairs character and prop rigs, R6/R15 animations, Blender FBX retargeting, Motor6D mechanisms, and scripted camera cutscenes. Includes interruption, respawn, and performance testing in Roblox Studio. |
-| `roblox-audio-design` | Builds Roblox audio architecture: SoundGroups, buses, volumes, ducking, adaptive music, SFX variation, streaming and accessibility. Use for loud/unbalanced audio, repetitive sounds or missing cues. |
-| `roblox-blender-creature` | Converts a user's reference image into a clean Roblox-ready creature, pet, character, or prop asset through an optional local image-to-3D pipeline, Blender cleanup, inspection, and calibrated FBX export. Use for image-to-3D creature and pet workflows or when the user explicitly requests this Blender creature pipeline. |
-| `roblox-camera-systems` | Builds and tunes Roblox cameras: follow, orbit, first-person, top-down, split-screen, camera shake, wall clipping and frame-rate-safe smoothing. Use for camera lag, clipping, switching or cutscene control. |
-| `roblox-cartoon-ui` | Designs and implements Roblox HUDs, shops, inventories, quest panels, settings, modals, and interactive UI with responsive layouts, accessible input states, gamepad focus, live data wiring, and Studio playtest verification. |
-| `roblox-character-abilities` | Designs, implements, animates, and tests complete Roblox character ability systems: melee combos, sword skills, dashes, projectiles, area attacks, hitboxes, cooldowns, animation state machines, combat UI, and cinematic client-side VFX. Use when a user asks to add character skills/abilities or recreate an ability showcase in an existing game. |
-| `roblox-competitive-anti-cheat` | Builds competitive integrity: server authority, lag compensation, replay-safe scoring and exploit telemetry. Use for unfair wins or unverifiable combat claims. |
-| `roblox-content-safety` | Hardens Roblox experiences against unsafe or unmoderated user content, prompt injection, asset misuse and policy violations. Use for AI, chat, signs or generated assets. |
-| `roblox-crafting-systems` | Builds recipes, material consumption, durability and crafting stations with server validation. Use for duplicate rewards or lost materials. |
-| `roblox-custom-vfx` | Implements gameplay-driven Roblox visual effects such as combat telegraphs, impacts, trails, level-ups, auras, and reveal animations with authoritative server triggers, client-only rendering, motion accessibility, mobile quality scaling, and cleanup tests. |
-| `roblox-data-persistence` | Implements and repairs persistent Roblox player data, profile ownership, ordered retries, migrations, shutdown saves and recovery. Use whenever player progress or durable records change. |
-| `roblox-detailed-modeling` | Creates detailed Roblox 3D models, skins, props, weapons, architecture, pets, and vehicles using Blender bpy/bmesh or Roblox Studio procedural tools. Includes blueprint-first scale, pivots, UV/PBR, export/import, parity, collision, and in-Studio verification. |
-| `roblox-economy-security` | Audits and hardens Roblox economies: sources, sinks, inflation, receipts, duplicate grants and conservation invariants. Use for exploit gains or broken balances. |
-| `roblox-fishing-systems` | Builds fishing interactions, timing, rarity, inventory, catches and server validation. Use for duplicate fish or unfair rates. |
-| `roblox-game-builder` | Implements requested changes in an existing Roblox Studio experience. Inspects the live DataModel, routes work to modeling, UI, VFX, environment, animation, game-polish or progression skills, edits the actual place, playtests, repairs defects, and reports evidence. Use whenever the user asks to build, add, fix, modify, polish, or implement a Roblox game feature. |
-| `roblox-game-polish` | Audits, prioritizes, and implements cohesive Roblox game polish across visual identity, environments, UI/UX, animation, VFX, audio presentation, interaction feedback, onboarding, accessibility, and performance. Use for full-game polish, critique, and finishing passes. |
-| `roblox-gameplay-systems` | Inspects, implements, and tests Roblox gameplay systems in an existing place: round lifecycle, arena entry, territory capture, combat interactions, matchmaking, score, rewards, server/client boundaries, and gameplay feedback. Use when a user asks to add or repair actual game mechanics. |
-| `roblox-growth-intelligence-agent` | Research, audit, diagnose, and systematically improve Roblox experiences for discovery, retention, analytics, experiments, and sustainable growth. |
-| `roblox-input-systems` | Implements cross-platform Roblox input: ContextActionService and UserInputService bindings, action priorities, gamepad deadzones, mobile touch controls, input buffering, rebinding with conflict checks and focus handling. Use for controller support, a rebind menu, drifting sticks, dropped presses or touch buttons that overlap movement. |
-| `roblox-inventory-trading` | Builds inventory, equipment and player trading systems with ownership, idempotency and rollback safety. Use for duplicated items or lost trades. |
-| `roblox-liveops` | Creates safe Roblox live-operations: feature flags, events, schedules, limited-time items and incident rollback. Use for risky live updates or stuck events. |
-| `roblox-localization` | Localizes Roblox UI and gameplay text, manages source strings and translations, and validates locale-specific layouts. Use when adding text, translation, dynamic strings or locale support. |
-| `roblox-marketplace-ugc` | Prepares Roblox marketplace assets and UGC experiences: meshes, texture budgets, naming, upload constraints and store metadata. Use for asset readiness or marketplace submission. |
-| `roblox-matchmaking` | Builds Roblox party, queue, match formation and cross-server teleport systems. Use when players are grouped or moved between servers, especially when MemoryStore or reserved servers are involved. |
-| `roblox-mobile-optimization` | Optimizes Roblox experiences for phones: touch targets, safe areas, memory, draw calls and reduced effects. Use for mobile clipping or low FPS. |
-| `roblox-moderation-tools` | Adds Roblox moderation controls: reports, blocks, audit logs, scope limits and staff workflows. Use for abusive text, disruptive players or unsafe admin tools. |
-| `roblox-monetization-systems` | Implements GamePasses, Developer Products, purchase receipts and fair economy presentation. Use for duplicate grants, receipt failures or unclear purchase UI. |
-| `roblox-networking-security` | Designs and hardens Roblox client-server communication: RemoteEvents and RemoteFunctions, server authority, payload validation, per-player rate limits, hit validation, replication budgets and exploit resistance. Use when adding remotes, reviewing a trust boundary, or when an exploiter can spam, spoof or grant themselves outcomes. |
-| `roblox-npc-ai` | Builds server-authoritative Roblox NPCs: state machines, perception, attack behavior, spawning and combat reactions. Use for idle, patrol, chase, flee or stuck NPC behavior. |
-| `roblox-obby-systems` | Builds obby checkpoints, moving hazards, respawn, races and stage progression. Use for unfair stages or broken checkpoints. |
-| `roblox-pathfinding` | Implements Roblox PathfindingService navigation, waypoints, obstacles, agents and recovery. Use for stuck, slow or unrealistic NPC paths. |
-| `roblox-performance-optimization` | Profiles and fixes Roblox frame-rate and memory problems by measurement: CPU vs GPU bound, MicroProfiler, draw calls, part and instance counts, streaming, overdraw, GC spikes, connection leaks and pooling, with mobile budgets. Use for low FPS, stutter, a first-use hitch, or before claiming an optimization. |
-| `roblox-pet-systems` | Builds pet following, adoption, inventory, upgrades and cosmetic replication. Use for pets drifting, duplicating or granting stats insecurely. |
-| `roblox-physics-tuning` | Tunes Roblox 2D/3D physics: collision groups, assembly ownership, constraints, damping, raycasts and fast-object tunnelling. Use for jitter, floaty motion, unreliable touch or collision bugs. |
-| `roblox-player-communications` | Designs and implements player-to-player communication and player-authored text in Roblox. Use for chat, private/team channels, signs, bulletin boards, pet names, moderation and text permissions. |
-| `roblox-procedural-generation` | Adds deterministic seeded Roblox procedural content: terrain chunks, dungeons, loot layouts and replayable maps. Use for broken seeds or unbounded generated work. |
-| `roblox-progression-builder` | Designs and implements progression systems in an existing Roblox game: first-session activation, core/session loops, upgrades, quests, achievements, mastery, collections, skill ranks, economy pacing, unlocks, and prestige. Use whenever the user asks to improve retention or progression or asks an agent to add meaningful long-term goals. Works with the growth-intelligence companion and Roblox Studio Builder workflow. |
-| `roblox-publishing-release` | Prepares and checks Roblox releases: versioning and changelogs, saved checkpoint vs published place, private test places, staged rollout and audience, store metadata and assets, Developer Products and Game Passes, analytics instrumentation, rollback and post-launch monitoring. Use when publishing an experience or preparing a store page. |
-| `roblox-quality-fiver` | Audits and polishes an existing Roblox map, environment, lighting, geometry, materials, physics, onboarding, and UI. Uses read-only diagnostics first, then targeted reversible fixes and before/after playtest proof. |
-| `roblox-reel-playbooks` | Zero-cost Roblox Studio agent skill for turning creator Reel techniques into verified analytics, onboarding, discovery, content-maturity, pre-roll, Blender props, beginner development, responsive UI, AI-assisted game production, and game-polish workflows. |
-| `roblox-roguelike-systems` | Builds runs, permadeath, meta-progression, daily seeds and power choices. Use for unfair runs or broken run/meta saves. |
-| `roblox-social-communities` | Builds Roblox clans, teams, friends, parties and social presence without unsafe profile claims. Use for broken groups or duplicated invitations. |
-| `roblox-store-page` | Creates accurate Roblox experience store pages: titles, descriptions, genres, tags, screenshots and localization. Use for weak discovery presentation or unsupported claims. |
-| `roblox-streaming-world` | Takes large Roblox worlds through streaming, spawn, streaming radius, persistent systems and server handoff. Use for missing distant assets or streaming glitches. |
-| `roblox-terrain-world` | Designs and implements Roblox Terrain, water, biomes, streams and environment composition. Use for flat or repetitive worlds, terrain bugs or large-world streaming. |
-| `roblox-testing-qa` | Plans and runs Roblox QA: pure-module unit tests, Studio Play and Run modes, multiplayer client/server matrices, device and input coverage, console-log checks, regression records and evidence-based release gates. Use when a change needs proof before shipping, or a bug needs a minimal reproduction. |
-| `roblox-thumbnail-art` | Plans and verifies Roblox thumbnails and icons using real gameplay, readability and platform-safe composition. Use for fake screenshots or unreadable thumbnails. |
-| `roblox-tower-defense` | Builds Roblox tower defense waves, paths, targeting, upgrades and enemy counters. Use for impossible/easy waves or dominant towers. |
-| `roblox-tycoon-systems` | Builds Roblox tycoon loops: droppers, collectors, purchases, unlocks and offline progression. Use for duplicate income or broken upgrades. |
-| `roblox-vehicle-systems` | Builds Roblox vehicles, constraints, camera, ownership, input and network ownership. Use for floaty vehicles, jitter or remote-control exploits. |
+Example:
+```bash
+python scripts/build_skill_subset.py --pack physics-and-3d-world --output dist/physics-world --zip
+```

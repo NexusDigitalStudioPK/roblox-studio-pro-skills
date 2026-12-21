@@ -81,24 +81,15 @@ Load only the relevant files from `playbooks/`. For holistic quality/presentatio
 - Data/persistence/monetization impact.
 - Saved vs published state.
 - $0 cost audit.
-## Acceptance checks
 
-- Every playbook distinguishes observed evidence from interpretation.
-- All recommendations respect the $0 / 0 Robux policy.
-- Playbooks route to the existing builder and specialists instead of duplicating them.
-- The completion report names the playbooks used, what was verified and what was not.
 
-## Peer skills
+## Research and platform baseline
 
-- `../roblox-growth-intelligence-agent/SKILL.md` — routed specialist dependency.
-- `../roblox-game-builder/SKILL.md` — routed specialist dependency.
-- `../roblox-game-polish/SKILL.md` — routed specialist dependency.
+Use the repository's central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the shared evidence index. Re-check current Creator Hub documentation before using changing APIs or platform policy. Research findings are design inputs, not guarantees of Roblox-specific outcomes. Relevant sources:
+- Analytics: https://create.roblox.com/docs/production/analytics
+- experiments: https://create.roblox.com/docs/production/experiments
+- onboarding: https://create.roblox.com/docs/production/game-design/onboarding
+- monetization policy: https://create.roblox.com/docs/production/monetization
+- treat creator content as a hypothesis, not authoritative Roblox documentation.
 
-## Starter templates
-
-- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
-
-## Sources
-
-- Roblox discovery documentation: https://create.roblox.com/docs/discovery
-- Roblox analytics documentation: https://create.roblox.com/docs/production/analytics
+Apply only what fits the inspected project. Separate verified facts, observations, research findings, hypotheses and unknowns. Never invent APIs, asset IDs, analytics, performance wins or test outcomes. CI is not proof of in-Studio correctness.

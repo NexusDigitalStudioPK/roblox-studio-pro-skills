@@ -1,0 +1,4 @@
+﻿interface:
+  display_name: "BloxBot Desktop Diagnostics"
+  short_description: "Diagnose BloxBot startup and connect Roblox repos"
+  default_prompt: "Diagnose my BloxBot desktop startup failure and integrate my Roblox skills, growth, and Sculta repositories safely."

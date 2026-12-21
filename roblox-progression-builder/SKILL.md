@@ -19,6 +19,10 @@ Read:
 - `../roblox-growth-intelligence-agent/docs/PROGRESSION-LOOP-PLAYBOOK.md`
 - The current game's own save/economy/round/quest scripts.
 
+## Workflow
+
+Execute the following implementation phases in order, preserving the existing project architecture and player data.
+
 ## Phase 1 — Inspect the actual game
 
 Use the available Studio MCP read tools to inspect:
@@ -30,6 +34,9 @@ Use the available Studio MCP read tools to inspect:
 Create an Existing / Missing / Risk matrix. Do not assume the project is a simulator, clicker, or RPG. Do not add duplicate currencies, quest frameworks, remotes, UIs, or save systems.
 
 ## Phase 2 — Design the connected player journey
+
+Use `../templates/PROGRESSION-DESIGN.md` to record first-session, session, short-, medium- and long-term goals, exact triggers, rewards and pacing. Use `../templates/MONETIZATION-CATALOG.csv` only when the game already has products or paid entitlements; do not create a shop just because a template exists.
+
 
 Choose the fewest loops that create a complete experience:
 
@@ -70,13 +77,30 @@ Do not use the synthetic example values as recommendations. Simulator warnings a
 
 Every upgrade must have a clear, noticeable effect and a meaningful trade-off. Preserve a viable non-paying path and a satisfying game without Robux.
 
+Before adding or changing remotes, record the request schema and validation in `../templates/REMOTE-CONTRACT.md`. If a save field or profile shape changes, complete `../templates/DATA-SCHEMA-MIGRATION.md` first and reuse the existing profile library.
+
+## Shared transaction ownership
+
+Progression is the orchestrator for player goals and pacing, not a second owner of inventory, quests, persistence, purchases or currency.
+
+- Route quest definitions/progress/reset/claims to ../roblox-quest-systems-designer/SKILL.md.
+- Route item ownership, crafting, stack operations, drops and trades to ../roblox-inventory-systems-engineer/SKILL.md.
+- Route currency sources/sinks, inflation and repeatable economy simulation to ../roblox-economy-balancer/SKILL.md.
+- Route all permanent profile schema/save/lock/recovery work to ../roblox-data-persistence-engineer/SKILL.md.
+- Route developer-product/pass/subscription receipts and paid-random-item policy to ../roblox-monetization-engineer/SKILL.md.
+- Route cross-domain trust validation and replay/race testing to ../roblox-security-engineer/SKILL.md.
+
+Use one server-domain event contract and one existing player profile owner. Each progress event carries a stable server-generated EventId; processors deduplicate replay. Each reward claim/upgrade/craft grant has a stable OperationId and a durable outcome record. A retry after disconnect, lost response or uncertain save must resolve the existing operation instead of granting again.
+
+Do not assume separate profile, inventory and currency DataStore keys commit atomically. Use the existing transaction/journal service for cross-resource grants or split a compound reward into individually recoverable operations. If the project lacks a safe transaction boundary, do not ship a feature whose correctness depends on it.
+
 ## Phase 5 — Implement the server-authoritative pipeline
 
 Use the existing architecture and this conceptual event flow:
 
 Validated gameplay outcome → typed server domain event → prerequisite/progress evaluation → idempotent reward transaction → existing profile save queue → client presentation update → analytics event.
 
-Server owns currency, XP, quest completion, claims, unlocks, purchases, inventory ownership, and prestige. Clients only display progress and request actions. Validate type, size, permission, distance, timing, state, cooldown, ownership, and rate limits. Never trust client-supplied reward amounts or progression claims.
+Server owns currency, XP, quest completion, claims, unlocks, purchases, inventory ownership, and prestige. Domain specialists own their respective mutations; Progression Builder defines the player journey and coordinates them without duplicate reward handlers. Clients only display progress and request actions. Validate type, size, permission, distance, timing, state, cooldown, ownership, and rate limits. Never trust client-supplied reward amounts or progression claims.
 
 Do not yield inside a DataStore UpdateAsync transform. Follow the existing persistence library's locking and retry contract. Version schema changes and maintain backwards compatibility. Test retries, rejoin, concurrent claims, player leave, server shutdown, and save failure. Never test destructive migrations against production data.
 
@@ -99,27 +123,18 @@ Record source checks, playtest screenshots, console output, and remaining unknow
 
 ## Required output
 
+Use `../templates/CHANGE-REPORT.md` for the final evidence report and `../templates/QA-TEST-MATRIX.csv` for test results. A filled design is not proof that the live system was implemented.
+
+
 Show the current architecture map, selected progression loops and rationale, milestone/reward table, economy sources/sinks, implementation paths changed, save/schema impact, security checks, analytics, playtest results, and rollback path. Then give the user a clear summary of actual completed changes, not a generic roadmap.
-## Acceptance checks
 
-- First-session activation and the core loop are defined before upgrades, quests or mastery.
-- Progression data is exact (costs, rates, sources and sinks) and simulated or documented.
-- Rewards, purchases and unlocks are server-authoritative and idempotent.
-- The UI reflects authoritative state; the client cannot grant progression.
-- The loop is tested for dead ends, economy inflation and pay-to-win pressure.
 
-## Peer skills
+## Research and platform baseline
 
-- `../roblox-data-persistence/SKILL.md` — routed specialist dependency.
-- `../roblox-publishing-release/SKILL.md` — routed specialist dependency.
-- `../roblox-growth-intelligence-agent/SKILL.md` — routed specialist dependency.
-- `../roblox-testing-qa/SKILL.md` — routed specialist dependency.
+Use the repository's central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the shared evidence index. Re-check current Creator Hub documentation before using changing APIs or platform policy. Research findings are design inputs, not guarantees of Roblox-specific outcomes. Relevant sources:
+- Onboarding: https://create.roblox.com/docs/production/game-design/onboarding
+- funnel events: https://create.roblox.com/docs/production/analytics/funnel-events
+- DataStore best practices: https://create.roblox.com/docs/cloud-services/data-stores/best-practices
+- SDT/game motivation literature is summarized with limitations in ../research/GAME-DESIGN-RESEARCH.md
 
-## Starter templates
-
-- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
-
-## Sources
-
-- Roblox game design documentation: https://create.roblox.com/docs/production/game-design
-- Roblox monetization documentation: https://create.roblox.com/docs/production/monetization
+Apply only what fits the inspected project. Separate verified facts, observations, research findings, hypotheses and unknowns. Never invent APIs, asset IDs, analytics, performance wins or test outcomes. CI is not proof of in-Studio correctness.

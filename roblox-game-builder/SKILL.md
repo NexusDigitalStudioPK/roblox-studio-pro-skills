@@ -32,47 +32,22 @@ Load only the skills required by the inspected task; combine them when the imple
 | Character abilities, melee combos, sword skills, dashes, projectiles, cooldowns, hitboxes | `../roblox-character-abilities/SKILL.md` (combine with gameplay, animation, VFX and UI specialists) |
 | Core loop, onboarding, rewards, economy, upgrades, quests, mastery, rebirth | `../roblox-progression-builder/SKILL.md` |
 | Rounds, territory capture, combat, matchmaking, score, reward events | `../roblox-gameplay-systems/SKILL.md` |
-| Cross-server queues, parties, reservations, teleport recovery | `../roblox-matchmaking/SKILL.md` (combine with gameplay systems) |
-| Player profiles, save failures, session locks, schema migrations | `../roblox-data-persistence/SKILL.md` |
-| Chat, player-authored signs/names, communication permissions or moderation | `../roblox-player-communications/SKILL.md` |
-| UI/game text translation, locale behavior, translated dynamic strings | `../roblox-localization/SKILL.md` |
-| Remotes, exploit attempts, rate limits, hit validation, client trust | `../roblox-networking-security/SKILL.md` |
-| Input bindings, gamepad/touch parity, rebinding, deadzones | `../roblox-input-systems/SKILL.md` |
-| Low FPS, stutter, memory growth, mobile budgets | `../roblox-performance-optimization/SKILL.md` |
-| Test plans, regression checks, multiplayer/device QA | `../roblox-testing-qa/SKILL.md` |
-| Release, publish, store page, products/passes, rollback | `../roblox-publishing-release/SKILL.md` |
-| Camera follow/orbit/first-person/cutscenes | `../roblox-camera-systems/SKILL.md` |
-| Physics, constraints, collision groups or tunnelling | `../roblox-physics-tuning/SKILL.md` |
-| Sound, music, ducking or audio buses | `../roblox-audio-design/SKILL.md` |
-| NPC patrol/chase/flee or state machine AI | `../roblox-npc-ai/SKILL.md` and `../roblox-pathfinding/SKILL.md` |
-| Large worlds, Terrain or streaming | `../roblox-terrain-world/SKILL.md` or `../roblox-streaming-world/SKILL.md` |
-| Procedural maps, seeds or generated loot | `../roblox-procedural-generation/SKILL.md` |
-| Funnel/telemetry schema | `../roblox-analytics-instrumentation/SKILL.md` |
-| Purchases, GamePasses or receipts | `../roblox-monetization-systems/SKILL.md` |
-| Marketplace/UGC assets | `../roblox-marketplace-ugc/SKILL.md` |
-| Reports, blocks or moderation UI | `../roblox-moderation-tools/SKILL.md` |
-| Staff/admin commands | `../roblox-admin-systems/SKILL.md` |
-| Inventory, equipment or player trading | `../roblox-inventory-trading/SKILL.md` |
-| Crafting or material recipes | `../roblox-crafting-systems/SKILL.md` |
-| Vehicles or network-owned assemblies | `../roblox-vehicle-systems/SKILL.md` |
-| Pets or cosmetic followers | `../roblox-pet-systems/SKILL.md` |
-| Tycoon loops or droppers | `../roblox-tycoon-systems/SKILL.md` |
-| Obstacles, checkpoints or obbies | `../roblox-obby-systems/SKILL.md` |
-| Fishing or catch rarity | `../roblox-fishing-systems/SKILL.md` |
-| Tower defense waves/towers | `../roblox-tower-defense/SKILL.md` |
-| Runs, permadeath or meta progression | `../roblox-roguelike-systems/SKILL.md` |
-| Clans, parties or social presence | `../roblox-social-communities/SKILL.md` |
-| Store copy/title/metadata | `../roblox-store-page/SKILL.md` |
-| Icon/thumbnail composition | `../roblox-thumbnail-art/SKILL.md` |
-| Accessibility audit | `../roblox-accessibility/SKILL.md` |
-| Mobile/touch optimization | `../roblox-mobile-optimization/SKILL.md` |
-| Live events, flags or rollback | `../roblox-liveops/SKILL.md` |
-| Economy exploitation/inflation | `../roblox-economy-security/SKILL.md` |
-| AI/player content safety | `../roblox-content-safety/SKILL.md` |
-| Competitive integrity/anti-cheat | `../roblox-competitive-anti-cheat/SKILL.md` |
+| NPC patrols, enemy brains, companions, pathfinding, navigation failures or crowd movement | `../roblox-npc-ai-engineer/SKILL.md` (combine with gameplay/combat, networking, security and performance as needed) |
+| Procedural dungeons, modular arenas, encounter/prop placement, seeded maps or parameterized models | `../roblox-procedural-content-engineer/SKILL.md` (combine with terrain/level/world/asset pipeline by content type) |
+| Custom chat, direct/team messaging, radios/phones, admin messaging, player-authored public text or TextChatService/UGC filtering | `../roblox-player-communication-safety-engineer/SKILL.md` (combine with Social, Security, UI, Localization and QA as needed) |
+| Player-operated cars, boats, aircraft, vehicle chassis, steering, suspension, VehicleSeat, or vehicle physics ownership | `../roblox-vehicle-systems-engineer/SKILL.md` (combine with gameplay/networking/security/input/camera/performance as needed) |
+| Gameplay camera modes, follow/shoulder/lock-on, camera collision, FOV or shake | `../roblox-camera-systems-engineer/SKILL.md` (combine with input/accessibility; use Cutscene Director for authored cinematic sequences) |
 | Game concept, discovery, retention, analytics, monetization diagnosis | `../roblox-growth-intelligence-agent/SKILL.md` |
 
 Do not load every skill for every request. If a change spans multiple domains, identify dependencies and execute in order (for example: inspect combat/character state → implement server-authoritative ability and hit resolution → add animation → add client-only VFX → wire input/UI → playtest).
+
+## Templates are optional — execution comes first
+
+The files under `../templates/` are optional working aids, not a mandatory pre-edit gate. Do not create or fill planning documents for routine fixes. For a small scoped request, use a short internal plan and proceed directly from inspection to the actual Studio edit. For multi-system work, use only the relevant template when it materially improves safety or the user asked for a written artifact.
+
+**Never substitute a template, plan, proposal, code snippet or repository-only documentation for the requested in-game change.** Templates must not delay or block implementation.
+
+Optional references when they genuinely help: `../templates/FEATURE-IMPLEMENTATION-PLAN.md`, `../templates/REMOTE-CONTRACT.md`, `../templates/DATA-SCHEMA-MIGRATION.md`, `../templates/QA-TEST-MATRIX.csv` and `../templates/CHANGE-REPORT.md`. Do not fill these out for a routine change or treat them as prerequisites.
 
 ## Mandatory workflow
 
@@ -80,8 +55,8 @@ Do not load every skill for every request. If a change spans multiple domains, i
 2. Use the official Studio MCP to discover the live place and correct `studio_id`. Verify that the target place is correct.
 3. Inspect the actual DataModel, existing scripts, remote interfaces, attributes, tags, UI, saving, and relevant runtime behavior. Do not assume a model's or script's name.
 4. Capture a baseline and create a save/version checkpoint for substantial edits.
-5. Produce an implementation map with exact instance paths and a small ordered change list. For normal scoped implementation requests, continue into edits; do not stop at the plan.
-6. Apply the change through existing architecture. Read and adapt the template scripts; do not execute example code blindly.
+5. Make a brief internal implementation map with exact instance paths and dependencies. Do not write a planning file unless requested or genuinely required. For normal scoped implementation requests, continue into edits immediately; a plan-only response is a failure.
+6. Apply the change through existing architecture using an actual write-capable Studio tool discovered in the live session. Read and adapt template scripts; do not execute example code blindly. If no write-capable tool exists, report the exact blocker and provide an exact source patch rather than pretending to edit.
 7. Create required ModuleScripts/LocalScripts through the correct script-editing API. Never write to `Script.Source` from ordinary runtime Luau; use the Studio script editor/MCP editing tool.
 8. Run source validation and inspect the resulting hierarchy for duplicates and broken `WaitForChild`/require paths.
 9. Playtest the actual feature. Check normal, failure, rejoin, mobile, and exploit-related cases where relevant. Capture evidence and inspect console output.
@@ -113,28 +88,27 @@ For the territory/arena game, inspect the existing JOIN ARENA → first territor
 
 ## Completion rule
 
+For an explicit implementation request, do not stop at inspection, a design, or generated code while a write-capable Studio tool is available. Perform the edit, read the changed source/instances back, and test the result. If no write-capable Studio tool exists, report the exact missing capability as BLOCKED and provide exact paths plus a ready-to-apply patch.
+
 Report what was actually changed and tested. A code edit is not a successful implementation until the feature runs in Studio and the intended behavior is observed. If Studio cannot be accessed, state that the repository skill/code work is complete but live-game implementation remains blocked.
-## Acceptance checks
 
-- Implementation requests do not stop at advice when the required Studio tools are available.
-- The target `studio_id` and place are confirmed before any Studio edit.
-- The smallest reversible change is made, and unrelated systems stay untouched.
-- The change is playtested, and defects are repaired or reported as blockers.
-- The completion report separates saved checkpoints from published changes.
 
-## Peer skills
+## Research and platform baseline
 
-- `../roblox-ai-game-development/SKILL.md` — routed specialist dependency.
-- `../roblox-gameplay-systems/SKILL.md` — routed specialist dependency.
-- `../roblox-game-polish/SKILL.md` — routed specialist dependency.
-- `../roblox-testing-qa/SKILL.md` — routed specialist dependency.
+Use the repository's central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the shared evidence index. Re-check current Creator Hub documentation before using changing APIs or platform policy; source notes explain scope and limitations. Do not treat general game research as a guaranteed Roblox outcome. This specialist's relevant official references:
+- Studio MCP: https://create.roblox.com/docs/studio/mcp; Luau typing: https://create.roblox.com/docs/luau/type-checking; security boundary: https://create.roblox.com/docs/scripting/security/client-server-boundary; DataStore: https://create.roblox.com/docs/cloud-services/data-stores/best-practices
+- Onboarding/FTUE: https://create.roblox.com/docs/production/game-design/onboarding; experiments: https://create.roblox.com/docs/production/experiments; data and security architecture: https://create.roblox.com/docs/scripting/security/security-tactics
+- Luau/Animator API must be checked in current Creator Hub: https://create.roblox.com/docs/reference/engine/classes/Animator; performance profiling: https://create.roblox.com/docs/performance-optimization/microprofiler
+- Roblox performance optimization: https://create.roblox.com/docs/performance-optimization; streaming semantics: https://create.roblox.com/docs/workspace/streaming; use project-specific mesh and memory budgets, not invented universal triangle limits.
+- Onboarding/FTUE: https://create.roblox.com/docs/production/game-design/onboarding; cross-platform input: https://create.roblox.com/docs/input; gamepad input: https://create.roblox.com/docs/input/gamepad
+- Security tactics: https://create.roblox.com/docs/scripting/security/security-tactics; client-server boundary: https://create.roblox.com/docs/scripting/security/client-server-boundary; server authority: https://create.roblox.com/docs/projects/server-authority; physics ownership: https://create.roblox.com/docs/physics/network-ownership
+- MicroProfiler: https://create.roblox.com/docs/performance-optimization/microprofiler; performance optimization: https://create.roblox.com/docs/performance-optimization; Reduced Motion and accessibility must be checked against current API docs.
 
-## Starter templates
+Apply only the principles relevant to the inspected game. Label observed facts, owner-provided evidence, research findings, hypotheses and unknowns separately. Never invent API names, asset IDs, performance wins, analytics or test results. Repository tests do not substitute for Roblox Studio runtime verification.
 
-- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
 
-## Sources
+## Example prompt and expected evidence
 
-- Roblox Studio documentation: https://create.roblox.com/docs/studio
-- Roblox Studio MCP documentation: https://create.roblox.com/docs/studio/mcp
-- Roblox scripting documentation: https://create.roblox.com/docs/scripting
+**Prompt:** “Add a reversible low-risk UI improvement to the current place and verify it without publishing.”
+
+**Expected result:** confirm place/session identity and current hierarchy before editing; state the exact instance/script change and checkpoint; read it back; run the available focused test and Studio scenario; report saved state only if the save tool returned success. Mark unavailable MCP/device checks NOT RUN. Do not interpret a generated Rojo artifact as a live-place edit.

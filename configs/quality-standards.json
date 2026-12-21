@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "required_skill_frontmatter": [
+    "name",
+    "description"
+  ],
+  "required_v2_skill_sections": [
+    "## Mission",
+    "## Workflow"
+  ],
+  "minimum_v2_skill_words": 120,
+  "required_new_v2_skills": [
+    "roblox-security-engineer",
+    "roblox-automated-qa",
+    "roblox-player-analytics",
+    "roblox-monetization-engineer",
+    "roblox-world-architect",
+    "roblox-performance-engineer",
+    "roblox-liveops-manager",
+    "roblox-audio-cinematic-director"
+  ],
+  "required_micro_skills": [
+    "roblox-luau-engineer",
+    "roblox-networking-engineer",
+    "roblox-data-persistence-engineer",
+    "roblox-build-release-engineer",
+    "roblox-combat-systems-engineer",
+    "roblox-matchmaking-engineer",
+    "roblox-inventory-systems-engineer",
+    "roblox-quest-systems-designer",
+    "roblox-economy-balancer",
+    "roblox-social-systems-engineer",
+    "roblox-onboarding-designer",
+    "roblox-retention-experiment-designer",
+    "roblox-input-accessibility-engineer",
+    "roblox-ui-motion-designer",
+    "roblox-localization-specialist",
+    "roblox-discovery-packaging-specialist",
+    "roblox-level-design-specialist",
+    "roblox-terrain-builder",
+    "roblox-environment-lighting-artist",
+    "roblox-character-artist",
+    "roblox-asset-pipeline-engineer",
+    "roblox-sprite-art-director",
+    "roblox-vfx-qa-engineer",
+    "roblox-sfx-designer",
+    "roblox-cutscene-director",
+    "roblox-live-incident-responder",
+    "roblox-npc-ai-engineer",
+    "roblox-procedural-content-engineer",
+    "roblox-camera-systems-engineer",
+    "roblox-vehicle-systems-engineer",
+    "roblox-player-communication-safety-engineer"
+  ],
+  "target_skill_count": 55,
+  "minimum_micro_skill_words": 300,
+  "repository_gates": [
+    "skill_frontmatter",
+    "skill_catalog",
+    "skill_packs",
+    "subset_builder",
+    "json_configuration",
+    "readme_local_links",
+    "python_unit_tests"
+  ],
+  "runtime_validation_required_for_game_claims": true,
+  "tests_must_distinguish_not_run": true,
+  "required_specialist_skill_sections": {
+    "roblox-npc-ai-engineer": [
+      "## Mission",
+      "## When to load",
+      "## Scope boundaries",
+      "## Required inspection",
+      "## Architecture and state ownership",
+      "## Navigation engineering",
+      "## Performance and scaling",
+      "## Workflow",
+      "## Non-negotiable invariants",
+      "## Failure modes to catch",
+      "## Acceptance gates",
+      "## Collaborating skills",
+      "## Research and platform baseline",
+      "## Output contract"
+    ],
+    "roblox-procedural-content-engineer": [
+      "## Mission",
+      "## When to load",
+      "## Scope boundaries",
+      "## Required inspection",
+      "## Generation architecture",
+      "## Determinism, constraints and safety",
+      "## Roblox ProceduralModel boundary",
+      "## Evaluation: quality, diversity and controllability",
+      "## Workflow",
+      "## Non-negotiable invariants",
+      "## Failure modes to catch",
+      "## Acceptance gates",
+      "## Collaborating skills",
+      "## Research and platform baseline",
+      "## Output contract"
+    ],
+    "roblox-camera-systems-engineer": [
+      "## Mission",
+      "## When to load",
+      "## Scope boundaries",
+      "## Required inspection",
+      "## Camera architecture",
+      "## Camera collision and motion",
+      "## Cross-device and comfort",
+      "## Workflow",
+      "## Non-negotiable invariants",
+      "## Failure modes to catch",
+      "## Acceptance gates",
+      "## Collaborating skills",
+      "## Research and platform baseline",
+      "## Output contract"
+    ],
+    "roblox-vehicle-systems-engineer": [
+      "## Mission",
+      "## When to load",
+      "## Scope boundaries",
+      "## Required inspection",
+      "## Physics and assembly architecture",
+      "## VehicleSeat and custom controls",
+      "## Network ownership, trust and multiplayer",
+      "## Handling, feel and performance",
+      "## Workflow",
+      "## Non-negotiable invariants",
+      "## Failure modes to catch",
+      "## Acceptance gates",
+      "## Collaborating skills",
+      "## Required template",
+      "## Research and platform baseline",
+      "## Output contract"
+    ],
+    "roblox-player-communication-safety-engineer": [
+      "## Mission",
+      "## When to load",
+      "## Scope boundaries",
+      "## Required inspection",
+      "## Communication classification",
+      "## TextChatService implementation",
+      "## Safe non-chat text pipeline",
+      "## Privacy, moderation and reporting",
+      "## Abuse and privacy threat model",
+      "## Workflow",
+      "## Non-negotiable invariants",
+      "## Failure modes to catch",
+      "## Acceptance gates",
+      "## Collaborating skills",
+      "## Required template",
+      "## Research and platform baseline",
+      "## Output contract"
+    ],
+    "roblox-data-persistence-engineer": [
+      "## Required task contract and example"
+    ],
+    "roblox-matchmaking-engineer": [
+      "## Cross-server queue protocol",
+      "## Match formation and fairness",
+      "## Teleport and reserved-server lifecycle"
+    ],
+    "roblox-social-systems-engineer": [
+      "## Membership and invitation state",
+      "## Cross-server, persistence and privacy",
+      "## Communication and text boundary"
+    ],
+    "roblox-localization-specialist": [
+      "## LocalizationTable and translator lifecycle",
+      "## Automatic text capture and translation",
+      "## Locale QA matrix"
+    ],
+    "roblox-ui-motion-designer": [
+      "## Motion architecture, ownership and cancellation",
+      "## Safe areas, text size and reduced motion"
+    ],
+    "roblox-sprite-art-director": [
+      "## Atlas and ParticleEmitter flipbook contract",
+      "## Runtime and memory budget"
+    ],
+    "roblox-environment-lighting-artist": [
+      "## Lighting and post-processing ownership",
+      "## Lighting review matrix"
+    ],
+    "roblox-sfx-designer": [
+      "## Audio object graph and audience ownership",
+      "## Mix, concurrency and masking budget",
+      "## Audio asset rights and readiness",
+      "## Spatial and perceptual QA matrix"
+    ],
+    "roblox-economy-balancer": [
+      "## Economy model and invariants",
+      "## Reproducible simulation protocol",
+      "## Economy pressure and exploit analysis",
+      "## Controlled tuning and rollout"
+    ],
+    "roblox-build-release-engineer": [
+      "## Open Cloud automation boundary",
+      "## Acceptance checks"
+    ],
+    "roblox-monetization-engineer": [
+      "## Required task contract and example"
+    ],
+    "roblox-player-analytics": [
+      "## Analytics instrumentation schema and platform constraints",
+      "## Experiment configuration and decision protocol"
+    ],
+    "roblox-inventory-systems-engineer": [
+      "## Transaction model, operation identity and conservation",
+      "## Trades, drops and cross-profile transactions",
+      "## Crafting, stack and equipment rules"
+    ],
+    "roblox-quest-systems-designer": [
+      "## Event identity, deduplication and state transitions",
+      "## Reward transaction and claim protocol",
+      "## Daily/weekly/event period semantics",
+      "## Catalog migration and reward compatibility"
+    ],
+    "roblox-progression-builder": [
+      "## Shared transaction ownership"
+    ],
+    "roblox-liveops-manager": [
+      "## Experience Configs and staged event operations",
+      "## Shared reward, progress and analytics ownership"
+    ],
+    "roblox-asset-pipeline-engineer": [
+      "## Practical implementation playbook",
+      "## Failure recovery",
+      "## Acceptance tests"
+    ],
+    "roblox-vfx-qa-engineer": [
+      "## Practical implementation playbook",
+      "## Failure recovery",
+      "## Acceptance tests"
+    ],
+    "roblox-onboarding-designer": [
+      "## Practical first-session playbook",
+      "## Failure recovery",
+      "## Acceptance tests"
+    ],
+    "roblox-discovery-packaging-specialist": [
+      "## Practical creative workflow",
+      "## Failure recovery",
+      "## Acceptance tests"
+    ],
+    "roblox-retention-experiment-designer": [
+      "## Practical experiment protocol",
+      "## Failure recovery",
+      "## Acceptance tests"
+    ],
+    "roblox-combat-systems-engineer": [
+      "## Practical attack contract",
+      "## Latency, fairness and lifecycle",
+      "## Failure and exploit test matrix",
+      "## Acceptance tests"
+    ],
+    "roblox-live-incident-responder": [
+      "## Incident response runbook",
+      "## Recovery acceptance checks"
+    ],
+    "roblox-character-artist": [
+      "## Character production playbook",
+      "## Failure recovery",
+      "## Acceptance tests"
+    ],
+    "roblox-luau-engineer": [
+      "## Engineering workflow",
+      "## Acceptance tests"
+    ],
+    "roblox-cutscene-director": [
+      "## Cutscene lifecycle contract",
+      "## Failure and restoration",
+      "## Acceptance tests"
+    ],
+    "roblox-level-design-specialist": [
+      "## Blockout and playability procedure",
+      "## Failure recovery",
+      "## Acceptance tests"
+    ],
+    "roblox-input-accessibility-engineer": [
+      "## Input action and access procedure",
+      "## Failure recovery",
+      "## Acceptance tests"
+    ],
+    "roblox-cartoon-ui": [
+      "## Required task contract and example"
+    ],
+    "roblox-animation-rig": [
+      "## Animation Editor and external authoring handoff",
+      "### Handoff verification"
+    ],
+    "roblox-gameplay-systems": [
+      "## Required task contract",
+      "### Example prompt and expected result"
+    ],
+    "roblox-game-builder": [
+      "## Example prompt and expected evidence"
+    ],
+    "roblox-performance-engineer": [
+      "## Required task contract and example"
+    ]
+  }
+}

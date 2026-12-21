@@ -212,6 +212,33 @@
       }
     },
     {
+      "id": "roblox-boss-defeat-game-feel",
+      "version": "1.0.0",
+      "path": "roblox-boss-defeat-game-feel",
+      "description": "Designs and implements satisfying Roblox boss-defeat moments: final-hit confirmation, boss reaction, death choreography, camera/audio/VFX timing, authoritative reward handoff, co-op synchronization, accessibility and multiplayer QA.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-gameplay-systems/SKILL.md",
+        "roblox-character-abilities/SKILL.md",
+        "roblox-animation-rig/SKILL.md",
+        "roblox-custom-vfx/SKILL.md",
+        "roblox-audio-design/SKILL.md",
+        "roblox-camera-systems/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": true,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
       "id": "roblox-camera-systems",
       "version": "1.0.0",
       "path": "roblox-camera-systems",
@@ -268,6 +295,34 @@
         "roblox-gameplay-systems/SKILL.md",
         "roblox-networking-security/SKILL.md",
         "roblox-quality-fiver/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": true,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-chest-reward-reveal",
+      "version": "1.0.0",
+      "path": "roblox-chest-reward-reveal",
+      "description": "Builds Roblox loot-chest opening and reward-reveal sequences: Blender split-mesh props, hinge pivots, UV/material setup, HingeConstraint or Motor6D animation, staged reward visuals, marker-synchronized VFX/audio, server-owned loot grants and multiplayer QA.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-detailed-modeling/SKILL.md",
+        "roblox-animation-rig/SKILL.md",
+        "roblox-custom-vfx/SKILL.md",
+        "roblox-audio-design/SKILL.md",
+        "roblox-progression-builder/SKILL.md",
+        "roblox-inventory-trading/SKILL.md",
+        "roblox-data-persistence/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
       ],
       "capabilities": [
         "studio-mcp"

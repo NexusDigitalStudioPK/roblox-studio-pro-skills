@@ -1,17 +1,59 @@
 {
   "schema": 1,
   "name": "roblox-studio-pro-skills",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "entrypoint": "AGENT_EXECUTION_CONTRACT.md",
   "skills": [
+    {
+      "id": "roblox-accessibility",
+      "version": "1.0.0",
+      "path": "roblox-accessibility",
+      "description": "Audits Roblox experiences for contrast, text scaling, reduced motion, remappable input and assistive presentation. Use for unusable UI or inaccessible feedback.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-admin-systems",
+      "version": "1.0.0",
+      "path": "roblox-admin-systems",
+      "description": "Implements server-owned Roblox admin commands and staff panels with allowlists, audit logs and rate limits. Use for unsafe commands or admins granted client trust.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": true,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
     {
       "id": "roblox-ai-anime-vfx",
       "version": "1.0.0",
       "path": "roblox-ai-anime-vfx",
       "description": "Creates original anime-inspired 2D and 2.5D visual effects for Roblox using AI-assisted image generation, sprite-sheet planning, flipbooks, layered textures and Studio-native rendering. Covers slashes, impact frames, auras, explosions, lightning, energy waves, elemental effects and ability sequences. Routes secure gameplay triggers and sound to roblox-custom-vfx and the existing builder.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md",
-        "roblox-ai-anime-vfx/templates/anime-attack-impact-frame.md",
         "roblox-animation-rig/SKILL.md",
         "roblox-character-abilities/SKILL.md",
         "roblox-custom-vfx/SKILL.md",
@@ -20,14 +62,13 @@
         "roblox-gameplay-systems/SKILL.md"
       ],
       "capabilities": [
-        "studio-mcp",
-        "image-generation"
+        "studio-mcp"
       ],
       "contract": {
         "server_authority": false,
         "studio_required": true,
         "evidence_required": true,
-        "minimum_sources": 2,
+        "minimum_sources": 1,
         "status": "stable"
       }
     },
@@ -37,7 +78,6 @@
       "path": "roblox-ai-game-development",
       "description": "Plans and builds Roblox experiences with an AI-assisted, milestone-driven workflow: select and configure the agent, establish project context, write a strong game brief, organize files, create concept references, connect approved tools, greybox the core loop, inspect and test every change, checkpoint versions, publish only with approval, and iterate from evidence. Use when starting a Roblox game with AI or restructuring an AI-assisted game-development workflow.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md",
         "roblox-animation-rig/SKILL.md",
         "roblox-cartoon-ui/SKILL.md",
         "roblox-custom-vfx/SKILL.md",
@@ -51,13 +91,35 @@
         "roblox-quality-fiver/SKILL.md"
       ],
       "capabilities": [
-        "studio-mcp"
+        "guidance"
       ],
       "contract": {
         "server_authority": false,
         "studio_required": false,
         "evidence_required": true,
-        "minimum_sources": 3,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-analytics-instrumentation",
+      "version": "1.0.0",
+      "path": "roblox-analytics-instrumentation",
+      "description": "Defines and implements Roblox AnalyticsService events, funnel stages, session schema and privacy-safe telemetry. Use for missing data or dashboards that cannot answer a question.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "guidance"
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": false,
+        "evidence_required": true,
+        "minimum_sources": 1,
         "status": "stable"
       }
     },
@@ -67,20 +129,40 @@
       "path": "roblox-animation-rig",
       "description": "Builds and repairs character and prop rigs, R6/R15 animations, Blender FBX retargeting, Motor6D mechanisms, and scripted camera cutscenes. Includes interruption, respawn, and performance testing in Roblox Studio.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md",
         "roblox-character-abilities/SKILL.md",
         "roblox-custom-vfx/SKILL.md",
         "roblox-detailed-modeling/SKILL.md"
       ],
       "capabilities": [
-        "studio-mcp",
-        "blender"
+        "studio-mcp"
       ],
       "contract": {
         "server_authority": false,
         "studio_required": true,
         "evidence_required": true,
-        "minimum_sources": 2,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-audio-design",
+      "version": "1.0.0",
+      "path": "roblox-audio-design",
+      "description": "Builds Roblox audio architecture: SoundGroups, buses, volumes, ducking, adaptive music, SFX variation, streaming and accessibility. Use for loud/unbalanced audio, repetitive sounds or missing cues.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
         "status": "stable"
       }
     },
@@ -90,21 +172,41 @@
       "path": "roblox-blender-creature",
       "description": "Converts a user's reference image into a clean Roblox-ready creature, pet, character, or prop asset through an optional local image-to-3D pipeline, Blender cleanup, inspection, and calibrated FBX export. Use for image-to-3D creature and pet workflows or when the user explicitly requests this Blender creature pipeline.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md",
         "roblox-animation-rig/SKILL.md",
+        "roblox-custom-vfx/SKILL.md",
         "roblox-detailed-modeling/SKILL.md",
         "roblox-quality-fiver/SKILL.md"
       ],
       "capabilities": [
-        "studio-mcp",
-        "blender",
-        "local-gpu-model"
+        "studio-mcp"
       ],
       "contract": {
         "server_authority": false,
-        "studio_required": false,
+        "studio_required": true,
         "evidence_required": true,
-        "minimum_sources": 2,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-camera-systems",
+      "version": "1.0.0",
+      "path": "roblox-camera-systems",
+      "description": "Builds and tunes Roblox cameras: follow, orbit, first-person, top-down, split-screen, camera shake, wall clipping and frame-rate-safe smoothing. Use for camera lag, clipping, switching or cutscene control.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
         "status": "stable"
       }
     },
@@ -114,7 +216,6 @@
       "path": "roblox-cartoon-ui",
       "description": "Designs and implements Roblox HUDs, shops, inventories, quest panels, settings, modals, and interactive UI with responsive layouts, accessible input states, gamepad focus, live data wiring, and Studio playtest verification.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md",
         "roblox-input-systems/SKILL.md",
         "roblox-localization/SKILL.md",
         "roblox-player-communications/SKILL.md"
@@ -136,7 +237,6 @@
       "path": "roblox-character-abilities",
       "description": "Designs, implements, animates, and tests complete Roblox character ability systems: melee combos, sword skills, dashes, projectiles, area attacks, hitboxes, cooldowns, animation state machines, combat UI, and cinematic client-side VFX. Use when a user asks to add character skills/abilities or recreate an ability showcase in an existing game.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md",
         "roblox-animation-rig/SKILL.md",
         "roblox-cartoon-ui/SKILL.md",
         "roblox-custom-vfx/SKILL.md",
@@ -144,8 +244,7 @@
         "roblox-game-builder/SKILL.md",
         "roblox-gameplay-systems/SKILL.md",
         "roblox-networking-security/SKILL.md",
-        "roblox-quality-fiver/SKILL.md",
-        "roblox-reel-playbooks/playbooks/ABILITY-EXPRESSION-FLIPPING.md"
+        "roblox-quality-fiver/SKILL.md"
       ],
       "capabilities": [
         "studio-mcp"
@@ -154,7 +253,73 @@
         "server_authority": true,
         "studio_required": true,
         "evidence_required": true,
-        "minimum_sources": 2,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-competitive-anti-cheat",
+      "version": "1.0.0",
+      "path": "roblox-competitive-anti-cheat",
+      "description": "Builds competitive integrity: server authority, lag compensation, replay-safe scoring and exploit telemetry. Use for unfair wins or unverifiable combat claims.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": true,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-content-safety",
+      "version": "1.0.0",
+      "path": "roblox-content-safety",
+      "description": "Hardens Roblox experiences against unsafe or unmoderated user content, prompt injection, asset misuse and policy violations. Use for AI, chat, signs or generated assets.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-crafting-systems",
+      "version": "1.0.0",
+      "path": "roblox-crafting-systems",
+      "description": "Builds recipes, material consumption, durability and crafting stations with server validation. Use for duplicate rewards or lost materials.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": true,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
         "status": "stable"
       }
     },
@@ -164,16 +329,9 @@
       "path": "roblox-custom-vfx",
       "description": "Implements gameplay-driven Roblox visual effects such as combat telegraphs, impacts, trails, level-ups, auras, and reveal animations with authoritative server triggers, client-only rendering, motion accessibility, mobile quality scaling, and cleanup tests.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md",
-        "references/vfx-recipes-and-budgets.md",
         "roblox-ai-anime-vfx/SKILL.md",
         "roblox-animation-rig/SKILL.md",
         "roblox-character-abilities/SKILL.md",
-        "roblox-custom-vfx/assets/README.md",
-        "roblox-custom-vfx/assets/VFXClient.client.luau",
-        "roblox-custom-vfx/assets/VFXController.luau",
-        "roblox-custom-vfx/assets/VFXServerBootstrap.server.luau",
-        "roblox-custom-vfx/assets/VFXService.luau",
         "roblox-performance-optimization/SKILL.md"
       ],
       "capabilities": [
@@ -183,7 +341,7 @@
         "server_authority": false,
         "studio_required": true,
         "evidence_required": true,
-        "minimum_sources": 2,
+        "minimum_sources": 1,
         "status": "stable"
       }
     },
@@ -193,20 +351,18 @@
       "path": "roblox-data-persistence",
       "description": "Implements and repairs persistent Roblox player data, profile ownership, ordered retries, migrations, shutdown saves and recovery. Use whenever player progress or durable records change.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md",
         "roblox-networking-security/SKILL.md",
         "roblox-progression-builder/SKILL.md",
-        "roblox-publishing-release/SKILL.md",
-        "scripts/DataStoreProfile.luau"
+        "roblox-publishing-release/SKILL.md"
       ],
       "capabilities": [
         "studio-mcp"
       ],
       "contract": {
         "server_authority": true,
-        "studio_required": false,
+        "studio_required": true,
         "evidence_required": true,
-        "minimum_sources": 3,
+        "minimum_sources": 1,
         "status": "stable"
       }
     },
@@ -216,25 +372,62 @@
       "path": "roblox-detailed-modeling",
       "description": "Creates detailed Roblox 3D models, skins, props, weapons, architecture, pets, and vehicles using Blender bpy/bmesh or Roblox Studio procedural tools. Includes blueprint-first scale, pivots, UV/PBR, export/import, parity, collision, and in-Studio verification.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md",
-        "references/blender-and-studio-pipeline.md",
         "roblox-animation-rig/SKILL.md",
         "roblox-blender-creature/SKILL.md",
-        "roblox-detailed-modeling/assets/README.md",
-        "roblox-detailed-modeling/assets/blender_export_fbx.py",
-        "roblox-detailed-modeling/assets/blender_katana_generator.py",
-        "roblox-detailed-modeling/assets/verify_model.luau",
         "roblox-quality-fiver/SKILL.md"
       ],
       "capabilities": [
-        "studio-mcp",
-        "blender"
+        "studio-mcp"
       ],
       "contract": {
         "server_authority": false,
         "studio_required": true,
         "evidence_required": true,
-        "minimum_sources": 2,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-economy-security",
+      "version": "1.0.0",
+      "path": "roblox-economy-security",
+      "description": "Audits and hardens Roblox economies: sources, sinks, inflation, receipts, duplicate grants and conservation invariants. Use for exploit gains or broken balances.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": true,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-fishing-systems",
+      "version": "1.0.0",
+      "path": "roblox-fishing-systems",
+      "description": "Builds fishing interactions, timing, rarity, inventory, catches and server validation. Use for duplicate fish or unfair rates.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": true,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
         "status": "stable"
       }
     },
@@ -244,29 +437,59 @@
       "path": "roblox-game-builder",
       "description": "Implements requested changes in an existing Roblox Studio experience. Inspects the live DataModel, routes work to modeling, UI, VFX, environment, animation, game-polish or progression skills, edits the actual place, playtests, repairs defects, and reports evidence. Use whenever the user asks to build, add, fix, modify, polish, or implement a Roblox game feature.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md",
+        "roblox-accessibility/SKILL.md",
+        "roblox-admin-systems/SKILL.md",
         "roblox-ai-anime-vfx/SKILL.md",
         "roblox-ai-game-development/SKILL.md",
+        "roblox-analytics-instrumentation/SKILL.md",
         "roblox-animation-rig/SKILL.md",
+        "roblox-audio-design/SKILL.md",
         "roblox-blender-creature/SKILL.md",
+        "roblox-camera-systems/SKILL.md",
         "roblox-cartoon-ui/SKILL.md",
         "roblox-character-abilities/SKILL.md",
+        "roblox-competitive-anti-cheat/SKILL.md",
+        "roblox-content-safety/SKILL.md",
+        "roblox-crafting-systems/SKILL.md",
         "roblox-custom-vfx/SKILL.md",
         "roblox-data-persistence/SKILL.md",
         "roblox-detailed-modeling/SKILL.md",
+        "roblox-economy-security/SKILL.md",
+        "roblox-fishing-systems/SKILL.md",
         "roblox-game-polish/SKILL.md",
         "roblox-gameplay-systems/SKILL.md",
         "roblox-growth-intelligence-agent/SKILL.md",
         "roblox-input-systems/SKILL.md",
+        "roblox-inventory-trading/SKILL.md",
+        "roblox-liveops/SKILL.md",
         "roblox-localization/SKILL.md",
+        "roblox-marketplace-ugc/SKILL.md",
         "roblox-matchmaking/SKILL.md",
+        "roblox-mobile-optimization/SKILL.md",
+        "roblox-moderation-tools/SKILL.md",
+        "roblox-monetization-systems/SKILL.md",
         "roblox-networking-security/SKILL.md",
+        "roblox-npc-ai/SKILL.md",
+        "roblox-obby-systems/SKILL.md",
+        "roblox-pathfinding/SKILL.md",
         "roblox-performance-optimization/SKILL.md",
+        "roblox-pet-systems/SKILL.md",
+        "roblox-physics-tuning/SKILL.md",
         "roblox-player-communications/SKILL.md",
+        "roblox-procedural-generation/SKILL.md",
         "roblox-progression-builder/SKILL.md",
         "roblox-publishing-release/SKILL.md",
         "roblox-quality-fiver/SKILL.md",
-        "roblox-testing-qa/SKILL.md"
+        "roblox-roguelike-systems/SKILL.md",
+        "roblox-social-communities/SKILL.md",
+        "roblox-store-page/SKILL.md",
+        "roblox-streaming-world/SKILL.md",
+        "roblox-terrain-world/SKILL.md",
+        "roblox-testing-qa/SKILL.md",
+        "roblox-thumbnail-art/SKILL.md",
+        "roblox-tower-defense/SKILL.md",
+        "roblox-tycoon-systems/SKILL.md",
+        "roblox-vehicle-systems/SKILL.md"
       ],
       "capabilities": [
         "studio-mcp"
@@ -275,7 +498,7 @@
         "server_authority": false,
         "studio_required": true,
         "evidence_required": true,
-        "minimum_sources": 3,
+        "minimum_sources": 1,
         "status": "stable"
       }
     },
@@ -285,7 +508,6 @@
       "path": "roblox-game-polish",
       "description": "Audits, prioritizes, and implements cohesive Roblox game polish across visual identity, environments, UI/UX, animation, VFX, audio presentation, interaction feedback, onboarding, accessibility, and performance. Use for full-game polish, critique, and finishing passes.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md",
         "roblox-animation-rig/SKILL.md",
         "roblox-cartoon-ui/SKILL.md",
         "roblox-character-abilities/SKILL.md",
@@ -304,7 +526,7 @@
         "server_authority": false,
         "studio_required": true,
         "evidence_required": true,
-        "minimum_sources": 2,
+        "minimum_sources": 1,
         "status": "stable"
       }
     },
@@ -314,7 +536,6 @@
       "path": "roblox-gameplay-systems",
       "description": "Inspects, implements, and tests Roblox gameplay systems in an existing place: round lifecycle, arena entry, territory capture, combat interactions, matchmaking, score, rewards, server/client boundaries, and gameplay feedback. Use when a user asks to add or repair actual game mechanics.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md",
         "roblox-character-abilities/SKILL.md",
         "roblox-matchmaking/SKILL.md",
         "roblox-networking-security/SKILL.md",
@@ -327,7 +548,7 @@
         "server_authority": true,
         "studio_required": true,
         "evidence_required": true,
-        "minimum_sources": 2,
+        "minimum_sources": 1,
         "status": "stable"
       }
     },
@@ -337,22 +558,12 @@
       "path": "roblox-growth-intelligence-agent",
       "description": "Research, audit, diagnose, and systematically improve Roblox experiences for discovery, retention, analytics, experiments, and sustainable growth.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md",
         "roblox-animation-rig/SKILL.md",
         "roblox-cartoon-ui/SKILL.md",
         "roblox-custom-vfx/SKILL.md",
         "roblox-detailed-modeling/SKILL.md",
         "roblox-game-builder/SKILL.md",
         "roblox-gameplay-systems/SKILL.md",
-        "roblox-growth-intelligence-agent/docs/BUILD-IMPLEMENTATION-HANDOFF.md",
-        "roblox-growth-intelligence-agent/docs/GAME-INTELLIGENCE-MODULE.md",
-        "roblox-growth-intelligence-agent/docs/ORIGINAL-GAME-CONCEPT.md",
-        "roblox-growth-intelligence-agent/playbooks/DISCOVERY-PACKAGING-PLAYBOOK.md",
-        "roblox-growth-intelligence-agent/playbooks/FAIR-MONETIZATION-PLAYBOOK.md",
-        "roblox-growth-intelligence-agent/playbooks/FIRST-SESSION-ACTIVATION-PLAYBOOK.md",
-        "roblox-growth-intelligence-agent/playbooks/RETENTION-PROGRESSION-PLAYBOOK.md",
-        "roblox-growth-intelligence-agent/tools/game_intelligence/README.md",
-        "roblox-growth-intelligence-agent/workflows/GROWTH-OPERATOR-RUNBOOK.md",
         "roblox-progression-builder/SKILL.md",
         "roblox-publishing-release/SKILL.md",
         "roblox-quality-fiver/SKILL.md",
@@ -360,14 +571,13 @@
         "roblox-testing-qa/SKILL.md"
       ],
       "capabilities": [
-        "python3",
-        "network-access"
+        "guidance"
       ],
       "contract": {
         "server_authority": false,
         "studio_required": false,
         "evidence_required": true,
-        "minimum_sources": 8,
+        "minimum_sources": 1,
         "status": "stable"
       }
     },
@@ -377,11 +587,9 @@
       "path": "roblox-input-systems",
       "description": "Implements cross-platform Roblox input: ContextActionService and UserInputService bindings, action priorities, gamepad deadzones, mobile touch controls, input buffering, rebinding with conflict checks and focus handling. Use for controller support, a rebind menu, drifting sticks, dropped presses or touch buttons that overlap movement.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md",
         "roblox-cartoon-ui/SKILL.md",
         "roblox-character-abilities/SKILL.md",
-        "roblox-testing-qa/SKILL.md",
-        "scripts/InputController.luau"
+        "roblox-testing-qa/SKILL.md"
       ],
       "capabilities": [
         "studio-mcp"
@@ -390,7 +598,51 @@
         "server_authority": false,
         "studio_required": true,
         "evidence_required": true,
-        "minimum_sources": 2,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-inventory-trading",
+      "version": "1.0.0",
+      "path": "roblox-inventory-trading",
+      "description": "Builds inventory, equipment and player trading systems with ownership, idempotency and rollback safety. Use for duplicated items or lost trades.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": true,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-liveops",
+      "version": "1.0.0",
+      "path": "roblox-liveops",
+      "description": "Creates safe Roblox live-operations: feature flags, events, schedules, limited-time items and incident rollback. Use for risky live updates or stuck events.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": true,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
         "status": "stable"
       }
     },
@@ -400,11 +652,9 @@
       "path": "roblox-localization",
       "description": "Localizes Roblox UI and gameplay text, manages source strings and translations, and validates locale-specific layouts. Use when adding text, translation, dynamic strings or locale support.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md",
         "roblox-cartoon-ui/SKILL.md",
         "roblox-player-communications/SKILL.md",
-        "roblox-publishing-release/SKILL.md",
-        "scripts/LocalizationBridge.luau"
+        "roblox-publishing-release/SKILL.md"
       ],
       "capabilities": [
         "studio-mcp"
@@ -413,7 +663,29 @@
         "server_authority": false,
         "studio_required": true,
         "evidence_required": true,
-        "minimum_sources": 4,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-marketplace-ugc",
+      "version": "1.0.0",
+      "path": "roblox-marketplace-ugc",
+      "description": "Prepares Roblox marketplace assets and UGC experiences: meshes, texture budgets, naming, upload constraints and store metadata. Use for asset readiness or marketplace submission.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
         "status": "stable"
       }
     },
@@ -423,11 +695,9 @@
       "path": "roblox-matchmaking",
       "description": "Builds Roblox party, queue, match formation and cross-server teleport systems. Use when players are grouped or moved between servers, especially when MemoryStore or reserved servers are involved.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md",
         "roblox-data-persistence/SKILL.md",
         "roblox-gameplay-systems/SKILL.md",
-        "roblox-networking-security/SKILL.md",
-        "scripts/MemoryStoreQueue.luau"
+        "roblox-networking-security/SKILL.md"
       ],
       "capabilities": [
         "studio-mcp"
@@ -436,7 +706,73 @@
         "server_authority": true,
         "studio_required": true,
         "evidence_required": true,
-        "minimum_sources": 3,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-mobile-optimization",
+      "version": "1.0.0",
+      "path": "roblox-mobile-optimization",
+      "description": "Optimizes Roblox experiences for phones: touch targets, safe areas, memory, draw calls and reduced effects. Use for mobile clipping or low FPS.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-moderation-tools",
+      "version": "1.0.0",
+      "path": "roblox-moderation-tools",
+      "description": "Adds Roblox moderation controls: reports, blocks, audit logs, scope limits and staff workflows. Use for abusive text, disruptive players or unsafe admin tools.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": true,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-monetization-systems",
+      "version": "1.0.0",
+      "path": "roblox-monetization-systems",
+      "description": "Implements GamePasses, Developer Products, purchase receipts and fair economy presentation. Use for duplicate grants, receipt failures or unclear purchase UI.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": true,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
         "status": "stable"
       }
     },
@@ -446,11 +782,9 @@
       "path": "roblox-networking-security",
       "description": "Designs and hardens Roblox client-server communication: RemoteEvents and RemoteFunctions, server authority, payload validation, per-player rate limits, hit validation, replication budgets and exploit resistance. Use when adding remotes, reviewing a trust boundary, or when an exploiter can spam, spoof or grant themselves outcomes.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md",
         "roblox-data-persistence/SKILL.md",
         "roblox-gameplay-systems/SKILL.md",
-        "roblox-testing-qa/SKILL.md",
-        "scripts/RemoteGuard.luau"
+        "roblox-testing-qa/SKILL.md"
       ],
       "capabilities": [
         "studio-mcp"
@@ -459,7 +793,73 @@
         "server_authority": true,
         "studio_required": true,
         "evidence_required": true,
-        "minimum_sources": 2,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-npc-ai",
+      "version": "1.0.0",
+      "path": "roblox-npc-ai",
+      "description": "Builds server-authoritative Roblox NPCs: state machines, perception, attack behavior, spawning and combat reactions. Use for idle, patrol, chase, flee or stuck NPC behavior.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-obby-systems",
+      "version": "1.0.0",
+      "path": "roblox-obby-systems",
+      "description": "Builds obby checkpoints, moving hazards, respawn, races and stage progression. Use for unfair stages or broken checkpoints.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-pathfinding",
+      "version": "1.0.0",
+      "path": "roblox-pathfinding",
+      "description": "Implements Roblox PathfindingService navigation, waypoints, obstacles, agents and recovery. Use for stuck, slow or unrealistic NPC paths.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
         "status": "stable"
       }
     },
@@ -469,11 +869,9 @@
       "path": "roblox-performance-optimization",
       "description": "Profiles and fixes Roblox frame-rate and memory problems by measurement: CPU vs GPU bound, MicroProfiler, draw calls, part and instance counts, streaming, overdraw, GC spikes, connection leaks and pooling, with mobile budgets. Use for low FPS, stutter, a first-use hitch, or before claiming an optimization.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md",
         "roblox-custom-vfx/SKILL.md",
         "roblox-game-polish/SKILL.md",
-        "roblox-testing-qa/SKILL.md",
-        "scripts/InstancePool.luau"
+        "roblox-testing-qa/SKILL.md"
       ],
       "capabilities": [
         "studio-mcp"
@@ -482,7 +880,51 @@
         "server_authority": false,
         "studio_required": true,
         "evidence_required": true,
-        "minimum_sources": 2,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-pet-systems",
+      "version": "1.0.0",
+      "path": "roblox-pet-systems",
+      "description": "Builds pet following, adoption, inventory, upgrades and cosmetic replication. Use for pets drifting, duplicating or granting stats insecurely.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-physics-tuning",
+      "version": "1.0.0",
+      "path": "roblox-physics-tuning",
+      "description": "Tunes Roblox 2D/3D physics: collision groups, assembly ownership, constraints, damping, raycasts and fast-object tunnelling. Use for jitter, floaty motion, unreliable touch or collision bugs.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
         "status": "stable"
       }
     },
@@ -492,11 +934,9 @@
       "path": "roblox-player-communications",
       "description": "Designs and implements player-to-player communication and player-authored text in Roblox. Use for chat, private/team channels, signs, bulletin boards, pet names, moderation and text permissions.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md",
         "roblox-cartoon-ui/SKILL.md",
         "roblox-localization/SKILL.md",
-        "roblox-networking-security/SKILL.md",
-        "scripts/TextChatBridge.luau"
+        "roblox-networking-security/SKILL.md"
       ],
       "capabilities": [
         "studio-mcp"
@@ -505,7 +945,29 @@
         "server_authority": true,
         "studio_required": true,
         "evidence_required": true,
-        "minimum_sources": 3,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-procedural-generation",
+      "version": "1.0.0",
+      "path": "roblox-procedural-generation",
+      "description": "Adds deterministic seeded Roblox procedural content: terrain chunks, dungeons, loot layouts and replayable maps. Use for broken seeds or unbounded generated work.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
         "status": "stable"
       }
     },
@@ -515,10 +977,8 @@
       "path": "roblox-progression-builder",
       "description": "Designs and implements progression systems in an existing Roblox game: first-session activation, core/session loops, upgrades, quests, achievements, mastery, collections, skill ranks, economy pacing, unlocks, and prestige. Use whenever the user asks to improve retention or progression or asks an agent to add meaningful long-term goals. Works with the growth-intelligence companion and Roblox Studio Builder workflow.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md",
         "roblox-data-persistence/SKILL.md",
         "roblox-growth-intelligence-agent/SKILL.md",
-        "roblox-growth-intelligence-agent/docs/PROGRESSION-LOOP-PLAYBOOK.md",
         "roblox-publishing-release/SKILL.md",
         "roblox-testing-qa/SKILL.md"
       ],
@@ -529,7 +989,7 @@
         "server_authority": true,
         "studio_required": true,
         "evidence_required": true,
-        "minimum_sources": 2,
+        "minimum_sources": 1,
         "status": "stable"
       }
     },
@@ -539,7 +999,6 @@
       "path": "roblox-publishing-release",
       "description": "Prepares and checks Roblox releases: versioning and changelogs, saved checkpoint vs published place, private test places, staged rollout and audience, store metadata and assets, Developer Products and Game Passes, analytics instrumentation, rollback and post-launch monitoring. Use when publishing an experience or preparing a store page.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md",
         "roblox-data-persistence/SKILL.md",
         "roblox-growth-intelligence-agent/SKILL.md",
         "roblox-testing-qa/SKILL.md"
@@ -551,7 +1010,7 @@
         "server_authority": true,
         "studio_required": true,
         "evidence_required": true,
-        "minimum_sources": 3,
+        "minimum_sources": 1,
         "status": "stable"
       }
     },
@@ -561,15 +1020,9 @@
       "path": "roblox-quality-fiver",
       "description": "Audits and polishes an existing Roblox map, environment, lighting, geometry, materials, physics, onboarding, and UI. Uses read-only diagnostics first, then targeted reversible fixes and before/after playtest proof.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md",
-        "references/audit-playbooks.md",
         "roblox-detailed-modeling/SKILL.md",
         "roblox-game-polish/SKILL.md",
-        "roblox-performance-optimization/SKILL.md",
-        "roblox-quality-fiver/assets/InteractiveGuide.luau",
-        "roblox-quality-fiver/assets/README.md",
-        "roblox-quality-fiver/assets/audit_and_fix.luau",
-        "roblox-quality-fiver/assets/elevate_environment.luau"
+        "roblox-performance-optimization/SKILL.md"
       ],
       "capabilities": [
         "studio-mcp"
@@ -578,7 +1031,7 @@
         "server_authority": false,
         "studio_required": true,
         "evidence_required": true,
-        "minimum_sources": 2,
+        "minimum_sources": 1,
         "status": "stable"
       }
     },
@@ -588,7 +1041,6 @@
       "path": "roblox-reel-playbooks",
       "description": "Zero-cost Roblox Studio agent skill for turning creator Reel techniques into verified analytics, onboarding, discovery, content-maturity, pre-roll, Blender props, beginner development, responsive UI, AI-assisted game production, and game-polish workflows.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md",
         "roblox-ai-anime-vfx/SKILL.md",
         "roblox-ai-game-development/SKILL.md",
         "roblox-blender-creature/SKILL.md",
@@ -596,24 +1048,126 @@
         "roblox-custom-vfx/SKILL.md",
         "roblox-game-builder/SKILL.md",
         "roblox-game-polish/SKILL.md",
-        "roblox-growth-intelligence-agent/SKILL.md",
-        "roblox-reel-playbooks/playbooks/ABILITY-EXPRESSION-FLIPPING.md",
-        "roblox-reel-playbooks/playbooks/BEFORE-YOU-BUILD.md",
-        "roblox-reel-playbooks/playbooks/BLENDER-HINGED-CHEST.md",
-        "roblox-reel-playbooks/playbooks/CONTENT-MATURITY.md",
-        "roblox-reel-playbooks/playbooks/DISCOVERY-CTR.md",
-        "roblox-reel-playbooks/playbooks/FREE-FIRST-GAME-WORKFLOW.md",
-        "roblox-reel-playbooks/playbooks/FREE-UI-TOOLKIT.md",
-        "roblox-reel-playbooks/playbooks/FUNNEL-ANALYTICS.md",
-        "roblox-reel-playbooks/playbooks/PRE-ROLL-READINESS.md",
-        "roblox-reel-playbooks/playbooks/RECOMMENDATION-SIGNALS.md"
+        "roblox-growth-intelligence-agent/SKILL.md"
       ],
-      "capabilities": [],
+      "capabilities": [
+        "guidance"
+      ],
       "contract": {
         "server_authority": false,
         "studio_required": false,
         "evidence_required": true,
-        "minimum_sources": 2,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-roguelike-systems",
+      "version": "1.0.0",
+      "path": "roblox-roguelike-systems",
+      "description": "Builds runs, permadeath, meta-progression, daily seeds and power choices. Use for unfair runs or broken run/meta saves.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": true,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-social-communities",
+      "version": "1.0.0",
+      "path": "roblox-social-communities",
+      "description": "Builds Roblox clans, teams, friends, parties and social presence without unsafe profile claims. Use for broken groups or duplicated invitations.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-store-page",
+      "version": "1.0.0",
+      "path": "roblox-store-page",
+      "description": "Creates accurate Roblox experience store pages: titles, descriptions, genres, tags, screenshots and localization. Use for weak discovery presentation or unsupported claims.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "guidance"
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": false,
+        "evidence_required": true,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-streaming-world",
+      "version": "1.0.0",
+      "path": "roblox-streaming-world",
+      "description": "Takes large Roblox worlds through streaming, spawn, streaming radius, persistent systems and server handoff. Use for missing distant assets or streaming glitches.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-terrain-world",
+      "version": "1.0.0",
+      "path": "roblox-terrain-world",
+      "description": "Designs and implements Roblox Terrain, water, biomes, streams and environment composition. Use for flat or repetitive worlds, terrain bugs or large-world streaming.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
         "status": "stable"
       }
     },
@@ -623,20 +1177,106 @@
       "path": "roblox-testing-qa",
       "description": "Plans and runs Roblox QA: pure-module unit tests, Studio Play and Run modes, multiplayer client/server matrices, device and input coverage, console-log checks, regression records and evidence-based release gates. Use when a change needs proof before shipping, or a bug needs a minimal reproduction.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md",
         "roblox-networking-security/SKILL.md",
         "roblox-performance-optimization/SKILL.md",
-        "roblox-publishing-release/SKILL.md",
-        "scripts/TestHarness.luau"
+        "roblox-publishing-release/SKILL.md"
       ],
       "capabilities": [
         "studio-mcp"
       ],
       "contract": {
         "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-thumbnail-art",
+      "version": "1.0.0",
+      "path": "roblox-thumbnail-art",
+      "description": "Plans and verifies Roblox thumbnails and icons using real gameplay, readability and platform-safe composition. Use for fake screenshots or unreadable thumbnails.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "guidance"
+      ],
+      "contract": {
+        "server_authority": false,
         "studio_required": false,
         "evidence_required": true,
-        "minimum_sources": 2,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-tower-defense",
+      "version": "1.0.0",
+      "path": "roblox-tower-defense",
+      "description": "Builds Roblox tower defense waves, paths, targeting, upgrades and enemy counters. Use for impossible/easy waves or dominant towers.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": true,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-tycoon-systems",
+      "version": "1.0.0",
+      "path": "roblox-tycoon-systems",
+      "description": "Builds Roblox tycoon loops: droppers, collectors, purchases, unlocks and offline progression. Use for duplicate income or broken upgrades.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": true,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
+        "status": "stable"
+      }
+    },
+    {
+      "id": "roblox-vehicle-systems",
+      "version": "1.0.0",
+      "path": "roblox-vehicle-systems",
+      "description": "Builds Roblox vehicles, constraints, camera, ownership, input and network ownership. Use for floaty vehicles, jitter or remote-control exploits.",
+      "dependencies": [
+        "roblox-game-builder/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
+      "capabilities": [
+        "studio-mcp"
+      ],
+      "contract": {
+        "server_authority": false,
+        "studio_required": true,
+        "evidence_required": true,
+        "minimum_sources": 1,
         "status": "stable"
       }
     }

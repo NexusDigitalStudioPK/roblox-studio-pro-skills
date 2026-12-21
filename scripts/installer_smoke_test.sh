@@ -8,8 +8,8 @@ trap 'rm -rf "$TARGET"' EXIT
 bash "$ROOT/install.sh" "$TARGET" >/dev/null
 
 FIRST_COUNT="$(find "$TARGET" -mindepth 1 -maxdepth 1 -type d -name 'roblox-*' | wc -l | tr -d ' ')"
-if [[ "$FIRST_COUNT" != "24" ]]; then
-  echo "Installer smoke test failed: expected 24 skills, got $FIRST_COUNT" >&2
+if [[ "$FIRST_COUNT" != "55" ]]; then
+  echo "Installer smoke test failed: expected 55 skills, got $FIRST_COUNT" >&2
   exit 1
 fi
 
@@ -22,9 +22,9 @@ done
 
 bash "$ROOT/install.sh" "$TARGET" --force >/dev/null
 FORCE_COUNT="$(find "$TARGET" -mindepth 1 -maxdepth 1 -type d -name 'roblox-*' | wc -l | tr -d ' ')"
-if [[ "$FORCE_COUNT" != "24" ]]; then
-  echo "Installer force smoke test failed: expected 24 skills, got $FORCE_COUNT" >&2
+if [[ "$FORCE_COUNT" != "55" ]]; then
+  echo "Installer force smoke test failed: expected 55 skills, got $FORCE_COUNT" >&2
   exit 1
 fi
 
-echo "Installer smoke test passed: 24 skills and shared files; clean and force installs verified."
+echo "Installer smoke test passed: 55 skills and shared files; clean and force installs verified."

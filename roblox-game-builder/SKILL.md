@@ -41,6 +41,35 @@ Load only the skills required by the inspected task; combine them when the imple
 | Low FPS, stutter, memory growth, mobile budgets | `../roblox-performance-optimization/SKILL.md` |
 | Test plans, regression checks, multiplayer/device QA | `../roblox-testing-qa/SKILL.md` |
 | Release, publish, store page, products/passes, rollback | `../roblox-publishing-release/SKILL.md` |
+| Camera follow/orbit/first-person/cutscenes | `../roblox-camera-systems/SKILL.md` |
+| Physics, constraints, collision groups or tunnelling | `../roblox-physics-tuning/SKILL.md` |
+| Sound, music, ducking or audio buses | `../roblox-audio-design/SKILL.md` |
+| NPC patrol/chase/flee or state machine AI | `../roblox-npc-ai/SKILL.md` and `../roblox-pathfinding/SKILL.md` |
+| Large worlds, Terrain or streaming | `../roblox-terrain-world/SKILL.md` or `../roblox-streaming-world/SKILL.md` |
+| Procedural maps, seeds or generated loot | `../roblox-procedural-generation/SKILL.md` |
+| Funnel/telemetry schema | `../roblox-analytics-instrumentation/SKILL.md` |
+| Purchases, GamePasses or receipts | `../roblox-monetization-systems/SKILL.md` |
+| Marketplace/UGC assets | `../roblox-marketplace-ugc/SKILL.md` |
+| Reports, blocks or moderation UI | `../roblox-moderation-tools/SKILL.md` |
+| Staff/admin commands | `../roblox-admin-systems/SKILL.md` |
+| Inventory, equipment or player trading | `../roblox-inventory-trading/SKILL.md` |
+| Crafting or material recipes | `../roblox-crafting-systems/SKILL.md` |
+| Vehicles or network-owned assemblies | `../roblox-vehicle-systems/SKILL.md` |
+| Pets or cosmetic followers | `../roblox-pet-systems/SKILL.md` |
+| Tycoon loops or droppers | `../roblox-tycoon-systems/SKILL.md` |
+| Obstacles, checkpoints or obbies | `../roblox-obby-systems/SKILL.md` |
+| Fishing or catch rarity | `../roblox-fishing-systems/SKILL.md` |
+| Tower defense waves/towers | `../roblox-tower-defense/SKILL.md` |
+| Runs, permadeath or meta progression | `../roblox-roguelike-systems/SKILL.md` |
+| Clans, parties or social presence | `../roblox-social-communities/SKILL.md` |
+| Store copy/title/metadata | `../roblox-store-page/SKILL.md` |
+| Icon/thumbnail composition | `../roblox-thumbnail-art/SKILL.md` |
+| Accessibility audit | `../roblox-accessibility/SKILL.md` |
+| Mobile/touch optimization | `../roblox-mobile-optimization/SKILL.md` |
+| Live events, flags or rollback | `../roblox-liveops/SKILL.md` |
+| Economy exploitation/inflation | `../roblox-economy-security/SKILL.md` |
+| AI/player content safety | `../roblox-content-safety/SKILL.md` |
+| Competitive integrity/anti-cheat | `../roblox-competitive-anti-cheat/SKILL.md` |
 | Game concept, discovery, retention, analytics, monetization diagnosis | `../roblox-growth-intelligence-agent/SKILL.md` |
 
 Do not load every skill for every request. If a change spans multiple domains, identify dependencies and execute in order (for example: inspect combat/character state → implement server-authoritative ability and hit resolution → add animation → add client-only VFX → wire input/UI → playtest).

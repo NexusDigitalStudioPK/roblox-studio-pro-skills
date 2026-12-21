@@ -9,16 +9,17 @@ and this project uses semantic versioning for the skill pack manifest.
 
 ### Added
 
+- Expanded the pack to 55 specialist skills across production, security, UX, systems, growth and publishing.
 - Manifest `contract` metadata per skill: server authority, Studio requirement, evidence requirement and source floor.
 - Validator now checks contract metadata and manifest skill-pack version.
 - Standalone `scripts/release_check.py` aggregator for local release validation.
 - `docs/RELEASE-CHECKLIST.md` for publishing and installer verification.
 - CI now runs the complete release check in addition to tests and Luau formatting.
-- Skill pack manifest bumped to `1.1.0`.
+- Skill pack manifest bumped to `2.0.0` for the 55-skill expansion.
 - Standalone `scripts/validate_skill_pack.py` validator with human and JSON output.
 - `.stylua.toml` for consistent Luau formatting.
 - `docs/QUICKSTART.md` for installation, validation and common skill routes.
-- Peer-skill and starter-template coverage across all 24 skills.
+- Peer-skill and starter-template coverage across all 55 skills.
 - Reviewed starter modules for persistence, matchmaking, communications, localization, remote guards, input, pooling and testing.
 
 - `roblox-player-communications`, `roblox-data-persistence`,

@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class SkillPackTests(unittest.TestCase):
     def test_every_skill_has_valid_basic_frontmatter(self):
         skill_files = sorted(ROOT.glob("roblox-*/SKILL.md"))
-        self.assertGreaterEqual(len(skill_files), 10)
+        self.assertEqual(len(skill_files), 55)
         names = []
         for path in skill_files:
             text = path.read_text(encoding="utf-8")

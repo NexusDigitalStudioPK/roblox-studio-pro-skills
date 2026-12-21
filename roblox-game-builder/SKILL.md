@@ -93,6 +93,17 @@ Report what was actually changed and tested. A code edit is not a successful imp
 - The change is playtested, and defects are repaired or reported as blockers.
 - The completion report separates saved checkpoints from published changes.
 
+## Peer skills
+
+- `../roblox-ai-game-development/SKILL.md` — routed specialist dependency.
+- `../roblox-gameplay-systems/SKILL.md` — routed specialist dependency.
+- `../roblox-game-polish/SKILL.md` — routed specialist dependency.
+- `../roblox-testing-qa/SKILL.md` — routed specialist dependency.
+
+## Starter templates
+
+- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
+
 ## Sources
 
 - Roblox Studio documentation: https://create.roblox.com/docs/studio

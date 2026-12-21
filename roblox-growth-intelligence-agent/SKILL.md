@@ -201,6 +201,17 @@ When auditing maturity, do not evade Roblox review or misrepresent content. When
 - Public metadata is never presented as private Creator Analytics.
 - The deliverable prioritizes one bottleneck and includes an experiment plan.
 
+## Peer skills
+
+- `../roblox-progression-builder/SKILL.md` — routed specialist dependency.
+- `../roblox-game-builder/SKILL.md` — routed specialist dependency.
+- `../roblox-publishing-release/SKILL.md` — routed specialist dependency.
+- `../roblox-testing-qa/SKILL.md` — routed specialist dependency.
+
+## Starter templates
+
+- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
+
 ## Sources
 
 - Roblox discovery documentation: https://create.roblox.com/docs/discovery

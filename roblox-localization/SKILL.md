@@ -25,6 +25,16 @@ Captured game UI text and player-entered text have different rules. Never add pl
 
 For each supported locale, inspect menus, HUD, shops, quests, errors and dynamic messages with short and long values. Test missing translation fallback, placeholder integrity, number/date/currency formatting, truncation, clipping, overlap, text scaling and glyph rendering. Check RTL behavior when that locale is supported. Verify source changes do not silently invalidate translation keys or produce ambiguous duplicate sources.
 
+## Peer skills
+
+- `../roblox-player-communications/SKILL.md` — chat, signs, pet names and moderation boundaries.
+- `../roblox-cartoon-ui/SKILL.md` — UI layout, automatic sizing, wrapping and text scaling.
+- `../roblox-publishing-release/SKILL.md` — store page metadata and localized experience assets.
+
+## Starter templates
+
+- `../scripts/LocalizationBridge.luau` — dynamic localization helper and LocalizationTable fallback module.
+
 ## Acceptance checks
 
 - New user-facing strings have stable keys/source/context and a defined translation review state.

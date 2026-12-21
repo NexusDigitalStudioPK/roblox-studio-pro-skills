@@ -88,6 +88,16 @@ Inspect at least three views where relevant: full silhouette beside the real rig
 - Import, equip, collision and interaction are tested in Play mode.
 - Export scale and orientation are verified in Studio; no placeholder asset IDs are shipped.
 
+## Peer skills
+
+- `../roblox-animation-rig/SKILL.md` — routed specialist dependency.
+- `../roblox-blender-creature/SKILL.md` — routed specialist dependency.
+- `../roblox-quality-fiver/SKILL.md` — routed specialist dependency.
+
+## Starter templates
+
+- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
+
 ## Sources
 
 - Roblox 3D art documentation: https://create.roblox.com/docs/art

@@ -32,6 +32,16 @@ Read `../AGENT_EXECUTION_CONTRACT.md`. Inspect the game's current profile librar
 - Record profile state transitions and operational errors without logging secrets or unnecessary personal data.
 - Verify conservation invariants for currency/items before and after retries and migration.
 
+## Peer skills
+
+- `../roblox-progression-builder/SKILL.md` — progression loops, economy balance and data structures.
+- `../roblox-publishing-release/SKILL.md` — product receipts, purchase safety and staging.
+- `../roblox-networking-security/SKILL.md` — server authority and payload validation.
+
+## Starter templates
+
+- `../scripts/DataStoreProfile.luau` — session-locked DataStore profile module.
+
 ## Acceptance checks
 
 - At most one active writer owns a profile key; stale ownership cannot overwrite newer data.

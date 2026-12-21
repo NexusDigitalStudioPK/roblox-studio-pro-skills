@@ -208,6 +208,17 @@ retention, CCU, discovery or revenue improvements.
 - Accessibility (reduced motion, contrast, input parity) and performance budgets are respected.
 - No improvement is claimed without the corresponding test or measurement.
 
+## Peer skills
+
+- `../roblox-quality-fiver/SKILL.md` — routed specialist dependency.
+- `../roblox-cartoon-ui/SKILL.md` — routed specialist dependency.
+- `../roblox-custom-vfx/SKILL.md` — routed specialist dependency.
+- `../roblox-performance-optimization/SKILL.md` — routed specialist dependency.
+
+## Starter templates
+
+- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
+
 ## Sources
 
 - Roblox UI documentation: https://create.roblox.com/docs/ui

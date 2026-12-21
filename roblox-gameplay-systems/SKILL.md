@@ -78,6 +78,17 @@ List existing scripts inspected, exact scripts/instances changed, new scripts/mo
 - Round end, player leave, respawn and reconnect paths are playtested.
 - No client can choose rewards, currency amounts or arbitrary server actions.
 
+## Peer skills
+
+- `../roblox-character-abilities/SKILL.md` — routed specialist dependency.
+- `../roblox-networking-security/SKILL.md` — routed specialist dependency.
+- `../roblox-matchmaking/SKILL.md` — routed specialist dependency.
+- `../roblox-testing-qa/SKILL.md` — routed specialist dependency.
+
+## Starter templates
+
+- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
+
 ## Sources
 
 - Roblox scripting documentation: https://create.roblox.com/docs/scripting

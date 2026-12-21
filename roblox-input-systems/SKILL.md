@@ -98,6 +98,16 @@ end
 - Keyboard, gamepad and touch are each tested or marked NOT TESTED.
 - Bindings are cleaned up on close/respawn, and rebinding detects conflicts.
 
+## Peer skills
+
+- `../roblox-cartoon-ui/SKILL.md` — routed specialist dependency.
+- `../roblox-character-abilities/SKILL.md` — routed specialist dependency.
+- `../roblox-testing-qa/SKILL.md` — routed specialist dependency.
+
+## Starter templates
+
+- `../scripts/InputController.luau` — cross-platform action binding and buffered input starter.
+
 ## Sources
 
 - Roblox input documentation: https://create.roblox.com/docs/input

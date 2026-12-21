@@ -116,6 +116,16 @@ Report:
 - Export uses verified scale and orientation, and the Studio import is inspected for missing materials or parts.
 - The quality gate and completion report are produced; no paid asset or service is used.
 
+## Peer skills
+
+- `../roblox-detailed-modeling/SKILL.md` — routed specialist dependency.
+- `../roblox-animation-rig/SKILL.md` — routed specialist dependency.
+- `../roblox-quality-fiver/SKILL.md` — routed specialist dependency.
+
+## Starter templates
+
+- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
+
 ## Sources
 
 - Roblox 3D art documentation: https://create.roblox.com/docs/art

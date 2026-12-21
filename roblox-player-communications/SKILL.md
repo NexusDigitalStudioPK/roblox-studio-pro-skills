@@ -25,6 +25,16 @@ Read `../AGENT_EXECUTION_CONTRACT.md` and inspect the live chat configuration, U
 5. Make moderation actions auditable and scoped. Support the platform's report/block controls; avoid exposing private moderation notes or raw text to unrelated users.
 6. Test supported account/permission combinations, filtering failure, rapid edits, disconnects and persistence. Verify no raw text is rendered or logged unintentionally.
 
+## Peer skills
+
+- `../roblox-networking-security/SKILL.md` — remote validation and payload rate limits.
+- `../roblox-localization/SKILL.md` — dynamic strings, translated UI and LocalizationTables.
+- `../roblox-cartoon-ui/SKILL.md` — responsive text panels and contrast standards.
+
+## Starter templates
+
+- `../scripts/TextChatBridge.luau` — TextChatService channels and safe TextService filtering bridge.
+
 ## Acceptance checks
 
 - All conversational paths route through `TextChatService`; no custom RemoteEvent relays user chat text.

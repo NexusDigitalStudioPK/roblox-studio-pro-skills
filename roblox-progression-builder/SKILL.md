@@ -108,6 +108,17 @@ Show the current architecture map, selected progression loops and rationale, mil
 - The UI reflects authoritative state; the client cannot grant progression.
 - The loop is tested for dead ends, economy inflation and pay-to-win pressure.
 
+## Peer skills
+
+- `../roblox-data-persistence/SKILL.md` — routed specialist dependency.
+- `../roblox-publishing-release/SKILL.md` — routed specialist dependency.
+- `../roblox-growth-intelligence-agent/SKILL.md` — routed specialist dependency.
+- `../roblox-testing-qa/SKILL.md` — routed specialist dependency.
+
+## Starter templates
+
+- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
+
 ## Sources
 
 - Roblox game design documentation: https://create.roblox.com/docs/production/game-design

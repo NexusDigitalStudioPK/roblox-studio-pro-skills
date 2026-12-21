@@ -40,6 +40,7 @@
         "roblox-gameplay-systems/SKILL.md",
         "roblox-growth-intelligence-agent/SKILL.md",
         "roblox-progression-builder/SKILL.md",
+        "roblox-publishing-release/SKILL.md",
         "roblox-quality-fiver/SKILL.md"
       ],
       "capabilities": [
@@ -52,7 +53,10 @@
       "path": "roblox-animation-rig",
       "description": "Builds and repairs character and prop rigs, R6/R15 animations, Blender FBX retargeting, Motor6D mechanisms, and scripted camera cutscenes. Includes interruption, respawn, and performance testing in Roblox Studio.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md"
+        "AGENT_EXECUTION_CONTRACT.md",
+        "roblox-character-abilities/SKILL.md",
+        "roblox-custom-vfx/SKILL.md",
+        "roblox-detailed-modeling/SKILL.md"
       ],
       "capabilities": [
         "studio-mcp",
@@ -64,7 +68,12 @@
       "version": "1.0.0",
       "path": "roblox-blender-creature",
       "description": "Converts a user's reference image into a clean Roblox-ready creature, pet, character, or prop asset through an optional local image-to-3D pipeline, Blender cleanup, inspection, and calibrated FBX export. Use for image-to-3D creature and pet workflows or when the user explicitly requests this Blender creature pipeline.",
-      "dependencies": [],
+      "dependencies": [
+        "AGENT_EXECUTION_CONTRACT.md",
+        "roblox-animation-rig/SKILL.md",
+        "roblox-detailed-modeling/SKILL.md",
+        "roblox-quality-fiver/SKILL.md"
+      ],
       "capabilities": [
         "studio-mcp",
         "blender",
@@ -77,7 +86,10 @@
       "path": "roblox-cartoon-ui",
       "description": "Designs and implements Roblox HUDs, shops, inventories, quest panels, settings, modals, and interactive UI with responsive layouts, accessible input states, gamepad focus, live data wiring, and Studio playtest verification.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md"
+        "AGENT_EXECUTION_CONTRACT.md",
+        "roblox-input-systems/SKILL.md",
+        "roblox-localization/SKILL.md",
+        "roblox-player-communications/SKILL.md"
       ],
       "capabilities": [
         "studio-mcp"
@@ -96,6 +108,7 @@
         "roblox-detailed-modeling/SKILL.md",
         "roblox-game-builder/SKILL.md",
         "roblox-gameplay-systems/SKILL.md",
+        "roblox-networking-security/SKILL.md",
         "roblox-quality-fiver/SKILL.md",
         "roblox-reel-playbooks/playbooks/ABILITY-EXPRESSION-FLIPPING.md"
       ],
@@ -112,11 +125,14 @@
         "AGENT_EXECUTION_CONTRACT.md",
         "references/vfx-recipes-and-budgets.md",
         "roblox-ai-anime-vfx/SKILL.md",
+        "roblox-animation-rig/SKILL.md",
+        "roblox-character-abilities/SKILL.md",
         "roblox-custom-vfx/assets/README.md",
         "roblox-custom-vfx/assets/VFXClient.client.luau",
         "roblox-custom-vfx/assets/VFXController.luau",
         "roblox-custom-vfx/assets/VFXServerBootstrap.server.luau",
-        "roblox-custom-vfx/assets/VFXService.luau"
+        "roblox-custom-vfx/assets/VFXService.luau",
+        "roblox-performance-optimization/SKILL.md"
       ],
       "capabilities": [
         "studio-mcp"
@@ -128,7 +144,11 @@
       "path": "roblox-data-persistence",
       "description": "Implements and repairs persistent Roblox player data, profile ownership, ordered retries, migrations, shutdown saves and recovery. Use whenever player progress or durable records change.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md"
+        "AGENT_EXECUTION_CONTRACT.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-progression-builder/SKILL.md",
+        "roblox-publishing-release/SKILL.md",
+        "scripts/DataStoreProfile.luau"
       ],
       "capabilities": [
         "studio-mcp"
@@ -142,11 +162,13 @@
       "dependencies": [
         "AGENT_EXECUTION_CONTRACT.md",
         "references/blender-and-studio-pipeline.md",
+        "roblox-animation-rig/SKILL.md",
         "roblox-blender-creature/SKILL.md",
         "roblox-detailed-modeling/assets/README.md",
         "roblox-detailed-modeling/assets/blender_export_fbx.py",
         "roblox-detailed-modeling/assets/blender_katana_generator.py",
-        "roblox-detailed-modeling/assets/verify_model.luau"
+        "roblox-detailed-modeling/assets/verify_model.luau",
+        "roblox-quality-fiver/SKILL.md"
       ],
       "capabilities": [
         "studio-mcp",
@@ -201,6 +223,7 @@
         "roblox-detailed-modeling/SKILL.md",
         "roblox-game-builder/SKILL.md",
         "roblox-gameplay-systems/SKILL.md",
+        "roblox-performance-optimization/SKILL.md",
         "roblox-progression-builder/SKILL.md",
         "roblox-quality-fiver/SKILL.md"
       ],
@@ -213,7 +236,13 @@
       "version": "1.0.0",
       "path": "roblox-gameplay-systems",
       "description": "Inspects, implements, and tests Roblox gameplay systems in an existing place: round lifecycle, arena entry, territory capture, combat interactions, matchmaking, score, rewards, server/client boundaries, and gameplay feedback. Use when a user asks to add or repair actual game mechanics.",
-      "dependencies": [],
+      "dependencies": [
+        "AGENT_EXECUTION_CONTRACT.md",
+        "roblox-character-abilities/SKILL.md",
+        "roblox-matchmaking/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
+      ],
       "capabilities": [
         "studio-mcp"
       ]
@@ -241,8 +270,10 @@
         "roblox-growth-intelligence-agent/tools/game_intelligence/README.md",
         "roblox-growth-intelligence-agent/workflows/GROWTH-OPERATOR-RUNBOOK.md",
         "roblox-progression-builder/SKILL.md",
+        "roblox-publishing-release/SKILL.md",
         "roblox-quality-fiver/SKILL.md",
-        "roblox-reel-playbooks/SKILL.md"
+        "roblox-reel-playbooks/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
       ],
       "capabilities": [
         "python3",
@@ -255,7 +286,11 @@
       "path": "roblox-input-systems",
       "description": "Implements cross-platform Roblox input: ContextActionService and UserInputService bindings, action priorities, gamepad deadzones, mobile touch controls, input buffering, rebinding with conflict checks and focus handling. Use for controller support, a rebind menu, drifting sticks, dropped presses or touch buttons that overlap movement.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md"
+        "AGENT_EXECUTION_CONTRACT.md",
+        "roblox-cartoon-ui/SKILL.md",
+        "roblox-character-abilities/SKILL.md",
+        "roblox-testing-qa/SKILL.md",
+        "scripts/InputController.luau"
       ],
       "capabilities": [
         "studio-mcp"
@@ -268,7 +303,10 @@
       "description": "Localizes Roblox UI and gameplay text, manages source strings and translations, and validates locale-specific layouts. Use when adding text, translation, dynamic strings or locale support.",
       "dependencies": [
         "AGENT_EXECUTION_CONTRACT.md",
-        "roblox-player-communications/SKILL.md"
+        "roblox-cartoon-ui/SKILL.md",
+        "roblox-player-communications/SKILL.md",
+        "roblox-publishing-release/SKILL.md",
+        "scripts/LocalizationBridge.luau"
       ],
       "capabilities": [
         "studio-mcp"
@@ -281,7 +319,10 @@
       "description": "Builds Roblox party, queue, match formation and cross-server teleport systems. Use when players are grouped or moved between servers, especially when MemoryStore or reserved servers are involved.",
       "dependencies": [
         "AGENT_EXECUTION_CONTRACT.md",
-        "roblox-gameplay-systems/SKILL.md"
+        "roblox-data-persistence/SKILL.md",
+        "roblox-gameplay-systems/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "scripts/MemoryStoreQueue.luau"
       ],
       "capabilities": [
         "studio-mcp"
@@ -293,7 +334,11 @@
       "path": "roblox-networking-security",
       "description": "Designs and hardens Roblox client-server communication: RemoteEvents and RemoteFunctions, server authority, payload validation, per-player rate limits, hit validation, replication budgets and exploit resistance. Use when adding remotes, reviewing a trust boundary, or when an exploiter can spam, spoof or grant themselves outcomes.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md"
+        "AGENT_EXECUTION_CONTRACT.md",
+        "roblox-data-persistence/SKILL.md",
+        "roblox-gameplay-systems/SKILL.md",
+        "roblox-testing-qa/SKILL.md",
+        "scripts/RemoteGuard.luau"
       ],
       "capabilities": [
         "studio-mcp"
@@ -305,7 +350,11 @@
       "path": "roblox-performance-optimization",
       "description": "Profiles and fixes Roblox frame-rate and memory problems by measurement: CPU vs GPU bound, MicroProfiler, draw calls, part and instance counts, streaming, overdraw, GC spikes, connection leaks and pooling, with mobile budgets. Use for low FPS, stutter, a first-use hitch, or before claiming an optimization.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md"
+        "AGENT_EXECUTION_CONTRACT.md",
+        "roblox-custom-vfx/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-testing-qa/SKILL.md",
+        "scripts/InstancePool.luau"
       ],
       "capabilities": [
         "studio-mcp"
@@ -317,7 +366,11 @@
       "path": "roblox-player-communications",
       "description": "Designs and implements player-to-player communication and player-authored text in Roblox. Use for chat, private/team channels, signs, bulletin boards, pet names, moderation and text permissions.",
       "dependencies": [
-        "AGENT_EXECUTION_CONTRACT.md"
+        "AGENT_EXECUTION_CONTRACT.md",
+        "roblox-cartoon-ui/SKILL.md",
+        "roblox-localization/SKILL.md",
+        "roblox-networking-security/SKILL.md",
+        "scripts/TextChatBridge.luau"
       ],
       "capabilities": [
         "studio-mcp"
@@ -330,7 +383,11 @@
       "description": "Designs and implements progression systems in an existing Roblox game: first-session activation, core/session loops, upgrades, quests, achievements, mastery, collections, skill ranks, economy pacing, unlocks, and prestige. Use whenever the user asks to improve retention or progression or asks an agent to add meaningful long-term goals. Works with the growth-intelligence companion and Roblox Studio Builder workflow.",
       "dependencies": [
         "AGENT_EXECUTION_CONTRACT.md",
-        "roblox-growth-intelligence-agent/docs/PROGRESSION-LOOP-PLAYBOOK.md"
+        "roblox-data-persistence/SKILL.md",
+        "roblox-growth-intelligence-agent/SKILL.md",
+        "roblox-growth-intelligence-agent/docs/PROGRESSION-LOOP-PLAYBOOK.md",
+        "roblox-publishing-release/SKILL.md",
+        "roblox-testing-qa/SKILL.md"
       ],
       "capabilities": [
         "studio-mcp"
@@ -343,6 +400,8 @@
       "description": "Prepares and checks Roblox releases: versioning and changelogs, saved checkpoint vs published place, private test places, staged rollout and audience, store metadata and assets, Developer Products and Game Passes, analytics instrumentation, rollback and post-launch monitoring. Use when publishing an experience or preparing a store page.",
       "dependencies": [
         "AGENT_EXECUTION_CONTRACT.md",
+        "roblox-data-persistence/SKILL.md",
+        "roblox-growth-intelligence-agent/SKILL.md",
         "roblox-testing-qa/SKILL.md"
       ],
       "capabilities": [
@@ -357,6 +416,9 @@
       "dependencies": [
         "AGENT_EXECUTION_CONTRACT.md",
         "references/audit-playbooks.md",
+        "roblox-detailed-modeling/SKILL.md",
+        "roblox-game-polish/SKILL.md",
+        "roblox-performance-optimization/SKILL.md",
         "roblox-quality-fiver/assets/InteractiveGuide.luau",
         "roblox-quality-fiver/assets/README.md",
         "roblox-quality-fiver/assets/audit_and_fix.luau",
@@ -380,6 +442,7 @@
         "roblox-custom-vfx/SKILL.md",
         "roblox-game-builder/SKILL.md",
         "roblox-game-polish/SKILL.md",
+        "roblox-growth-intelligence-agent/SKILL.md",
         "roblox-reel-playbooks/playbooks/ABILITY-EXPRESSION-FLIPPING.md",
         "roblox-reel-playbooks/playbooks/BEFORE-YOU-BUILD.md",
         "roblox-reel-playbooks/playbooks/BLENDER-HINGED-CHEST.md",
@@ -400,7 +463,10 @@
       "description": "Plans and runs Roblox QA: pure-module unit tests, Studio Play and Run modes, multiplayer client/server matrices, device and input coverage, console-log checks, regression records and evidence-based release gates. Use when a change needs proof before shipping, or a bug needs a minimal reproduction.",
       "dependencies": [
         "AGENT_EXECUTION_CONTRACT.md",
-        "roblox-performance-optimization/SKILL.md"
+        "roblox-networking-security/SKILL.md",
+        "roblox-performance-optimization/SKILL.md",
+        "roblox-publishing-release/SKILL.md",
+        "scripts/TestHarness.luau"
       ],
       "capabilities": [
         "studio-mcp"

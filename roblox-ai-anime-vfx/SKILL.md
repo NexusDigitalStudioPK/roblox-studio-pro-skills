@@ -234,6 +234,16 @@ Do not say an effect is finished because an image exists. It is finished only wh
 - Sprite sheets and flipbooks are validated frame-by-frame for timing and seams in Studio.
 - Cleanup is proven after the maximum lifetime, and reduced-motion behavior is verified.
 
+## Peer skills
+
+- `../roblox-custom-vfx/SKILL.md` — routed specialist dependency.
+- `../roblox-character-abilities/SKILL.md` — routed specialist dependency.
+- `../roblox-animation-rig/SKILL.md` — routed specialist dependency.
+
+## Starter templates
+
+- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
+
 ## Sources
 
 - Roblox 3D art documentation: https://create.roblox.com/docs/art

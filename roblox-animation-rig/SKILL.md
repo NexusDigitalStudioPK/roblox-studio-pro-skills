@@ -65,6 +65,16 @@ Test full playback, early interruption, rapid re-trigger, death/respawn and play
 - Animation asset IDs stay explicit placeholders until verified in the target experience.
 - Stress tests cover full playback, early interruption, rapid re-trigger and respawn.
 
+## Peer skills
+
+- `../roblox-character-abilities/SKILL.md` — routed specialist dependency.
+- `../roblox-custom-vfx/SKILL.md` — routed specialist dependency.
+- `../roblox-detailed-modeling/SKILL.md` — routed specialist dependency.
+
+## Starter templates
+
+- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
+
 ## Sources
 
 - Roblox animation documentation: https://create.roblox.com/docs/animation

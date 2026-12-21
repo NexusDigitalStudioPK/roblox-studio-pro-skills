@@ -88,6 +88,16 @@ Load only the relevant files from `playbooks/`. For holistic quality/presentatio
 - Playbooks route to the existing builder and specialists instead of duplicating them.
 - The completion report names the playbooks used, what was verified and what was not.
 
+## Peer skills
+
+- `../roblox-growth-intelligence-agent/SKILL.md` — routed specialist dependency.
+- `../roblox-game-builder/SKILL.md` — routed specialist dependency.
+- `../roblox-game-polish/SKILL.md` — routed specialist dependency.
+
+## Starter templates
+
+- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
+
 ## Sources
 
 - Roblox discovery documentation: https://create.roblox.com/docs/discovery

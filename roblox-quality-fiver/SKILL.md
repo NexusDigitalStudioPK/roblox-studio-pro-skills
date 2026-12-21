@@ -69,6 +69,16 @@ A user request to polish the map authorizes only small, reversible and clearly s
 - Before/after verification is captured, and no unmeasured improvement is claimed.
 - The completion report lists what was saved versus published.
 
+## Peer skills
+
+- `../roblox-game-polish/SKILL.md` — routed specialist dependency.
+- `../roblox-detailed-modeling/SKILL.md` — routed specialist dependency.
+- `../roblox-performance-optimization/SKILL.md` — routed specialist dependency.
+
+## Starter templates
+
+- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
+
 ## Sources
 
 - Roblox 3D art documentation: https://create.roblox.com/docs/art

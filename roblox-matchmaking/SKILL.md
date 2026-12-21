@@ -32,6 +32,16 @@ Define explicit states (for example queued, reserved, teleporting, matched, canc
 
 Test single and full parties, duplicate queue delivery, simultaneous match builders, cancellation during reservation, partial group teleport failure, disconnect/rejoin, expired tickets, low population, invalid payloads, service throttling and destination rejection. Use isolated test places and report any platform limitation; do not claim cross-server behavior from a single-server test.
 
+## Peer skills
+
+- `../roblox-gameplay-systems/SKILL.md` — round lifecycle, combat scoring and server-authoritative matches.
+- `../roblox-networking-security/SKILL.md` — server authority and payload validation.
+- `../roblox-data-persistence/SKILL.md` — durable profile persistence and session locks.
+
+## Starter templates
+
+- `../scripts/MemoryStoreQueue.luau` — MemoryStore matchmaking queue and teleport module.
+
 ## Acceptance checks
 
 - Each player belongs to no more than one live ticket/match; duplicate processing cannot create duplicate matches.

@@ -104,6 +104,16 @@ end)
 - Mobile/low-end behavior is considered and tested where possible.
 - The report separates measured improvements from expectations.
 
+## Peer skills
+
+- `../roblox-game-polish/SKILL.md` — routed specialist dependency.
+- `../roblox-custom-vfx/SKILL.md` — routed specialist dependency.
+- `../roblox-testing-qa/SKILL.md` — routed specialist dependency.
+
+## Starter templates
+
+- `../scripts/InstancePool.luau` — bounded object pooling starter.
+
 ## Sources
 
 - Roblox performance optimization documentation: https://create.roblox.com/docs/performance-optimization

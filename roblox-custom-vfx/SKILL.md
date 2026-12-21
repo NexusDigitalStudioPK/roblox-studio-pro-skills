@@ -113,6 +113,17 @@ For original AI-assisted hand-drawn slashes, impact frames, aura sheets, element
 - Cleanup is proven after the maximum lifetime; no effect instances remain.
 - No VFX path grants damage, currency, loot, unlocks or purchase success.
 
+## Peer skills
+
+- `../roblox-character-abilities/SKILL.md` — routed specialist dependency.
+- `../roblox-animation-rig/SKILL.md` — routed specialist dependency.
+- `../roblox-ai-anime-vfx/SKILL.md` — routed specialist dependency.
+- `../roblox-performance-optimization/SKILL.md` — routed specialist dependency.
+
+## Starter templates
+
+- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
+
 ## Sources
 
 - Roblox 3D art documentation: https://create.roblox.com/docs/art

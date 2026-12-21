@@ -75,6 +75,16 @@ Never grant on the client, never trust a client "purchase succeeded" remote, and
 - A rollback plan and post-release monitoring window exist.
 - Store metadata is accurate and contains no fabricated claims.
 
+## Peer skills
+
+- `../roblox-data-persistence/SKILL.md` — routed specialist dependency.
+- `../roblox-growth-intelligence-agent/SKILL.md` — routed specialist dependency.
+- `../roblox-testing-qa/SKILL.md` — routed specialist dependency.
+
+## Starter templates
+
+- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
+
 ## Sources
 
 - Roblox Studio documentation: https://create.roblox.com/docs/studio

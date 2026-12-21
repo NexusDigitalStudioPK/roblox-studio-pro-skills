@@ -79,6 +79,12 @@ class RepositoryValidationTests(unittest.TestCase):
         for path in sorted(ROOT.glob("roblox-*/SKILL.md")):
             text = path.read_text(encoding="utf-8")
             with self.subTest(skill=path.parent.name):
+                self.assertIn("## Peer skills", text)
+                self.assertIn("## Starter templates", text)
+
+        for path in sorted(ROOT.glob("roblox-*/SKILL.md")):
+            text = path.read_text(encoding="utf-8")
+            with self.subTest(skill=path.parent.name):
                 self.assertIn("AGENT_EXECUTION_CONTRACT.md", text)
                 self.assertIn("## Sources", text)
                 self.assertRegex(text, r"(?m)^## Acceptance")

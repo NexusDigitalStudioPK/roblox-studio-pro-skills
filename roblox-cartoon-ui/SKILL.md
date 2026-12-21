@@ -76,6 +76,16 @@ Treat these as representative test cases, not a claim that all devices or viewpo
 - Touch (375x667), desktop (1920x1080) and gamepad are verified, or explicitly marked untested.
 - No `rbxassetid://0`, placeholder prices or fabricated item data is shipped.
 
+## Peer skills
+
+- `../roblox-localization/SKILL.md` — routed specialist dependency.
+- `../roblox-player-communications/SKILL.md` — routed specialist dependency.
+- `../roblox-input-systems/SKILL.md` — routed specialist dependency.
+
+## Starter templates
+
+- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
+
 ## Sources
 
 - Roblox UI documentation: https://create.roblox.com/docs/ui

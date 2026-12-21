@@ -258,6 +258,17 @@ Source inspiration: YorusDevs, “FULL AI GUIDE to make a ROBLOX game or ANY GAM
 - The core loop is greyboxed and validated before content generation.
 - Publishing happens only with explicit approval and a documented rollback path.
 
+## Peer skills
+
+- `../roblox-game-builder/SKILL.md` — routed specialist dependency.
+- `../roblox-gameplay-systems/SKILL.md` — routed specialist dependency.
+- `../roblox-game-polish/SKILL.md` — routed specialist dependency.
+- `../roblox-publishing-release/SKILL.md` — routed specialist dependency.
+
+## Starter templates
+
+- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
+
 ## Sources
 
 - Roblox Studio documentation: https://create.roblox.com/docs/studio

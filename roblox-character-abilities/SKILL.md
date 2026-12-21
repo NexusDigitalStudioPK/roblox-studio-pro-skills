@@ -276,6 +276,17 @@ Implement one original contextual transformation at a time:
 - Add readable telegraphs, success/failure feedback, mobile/controller access, and cleanup on interruption/respawn.
 - Prefer tactical side-grades and mastery of varied use over damage inflation or pay-to-win upgrades.
 - Test trigger-window boundaries, malformed/replayed requests, invalid targets, interruption, multiplayer and device input.
+## Peer skills
+
+- `../roblox-gameplay-systems/SKILL.md` — routed specialist dependency.
+- `../roblox-animation-rig/SKILL.md` — routed specialist dependency.
+- `../roblox-custom-vfx/SKILL.md` — routed specialist dependency.
+- `../roblox-networking-security/SKILL.md` — routed specialist dependency.
+
+## Starter templates
+
+- `../AGENT_EXECUTION_CONTRACT.md` — required execution, safety and completion contract.
+
 ## Sources
 
 - Roblox scripting documentation: https://create.roblox.com/docs/scripting

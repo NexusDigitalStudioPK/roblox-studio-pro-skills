@@ -124,6 +124,16 @@ return RemoteGuard
 | Call from wrong state (dead/stunned) | Rejected |
 | Inspect client for secrets | Nothing sensitive replicated |
 
+## Peer skills
+
+- `../roblox-gameplay-systems/SKILL.md` — combat state machines, hit validation and server authority.
+- `../roblox-data-persistence/SKILL.md` — durable profile persistence and session lock integrity.
+- `../roblox-testing-qa/SKILL.md` — multiplayer exploit testing and assertion harnesses.
+
+## Starter templates
+
+- `../scripts/RemoteGuard.luau` — payload type validation and rate limiting guard module.
+
 ## Acceptance checks
 
 - Every remote handler validates type, bounds, allowlist, rate, state and server-computed outcome.

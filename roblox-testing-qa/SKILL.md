@@ -93,6 +93,16 @@ return Harness
 - No production player data is touched by destructive tests.
 - The completion report separates verified results from assumptions.
 
+## Peer skills
+
+- `../roblox-networking-security/SKILL.md` — routed specialist dependency.
+- `../roblox-performance-optimization/SKILL.md` — routed specialist dependency.
+- `../roblox-publishing-release/SKILL.md` — routed specialist dependency.
+
+## Starter templates
+
+- `../scripts/TestHarness.luau` — dependency-free Luau assertions and test summary.
+
 ## Sources
 
 - Roblox Studio documentation: https://create.roblox.com/docs/studio

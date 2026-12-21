@@ -52,7 +52,7 @@
     "roblox-vehicle-systems-engineer",
     "roblox-player-communication-safety-engineer"
   ],
-  "target_skill_count": 55,
+  "target_skill_count": 58,
   "minimum_micro_skill_words": 300,
   "repository_gates": [
     "skill_frontmatter",
@@ -298,6 +298,36 @@
     ],
     "roblox-performance-engineer": [
       "## Required task contract and example"
+    ],
+    "roblox-ai-vfx-effect-forge": [
+      "## Mission",
+      "## Workflow",
+      "## Acceptance",
+      "## Peer skills",
+      "## Starter templates",
+      "## Sources"
+    ],
+    "roblox-boss-defeat-game-feel": [
+      "## Mission",
+      "## Phase A — Inspect the current encounter",
+      "## Phase B — Design the payoff",
+      "## Phase C — Implement safely",
+      "## Phase D — Multiplayer, edge cases and QA",
+      "## Acceptance",
+      "## Peer skills",
+      "## Starter templates",
+      "## Sources"
+    ],
+    "roblox-chest-reward-reveal": [
+      "## Mission",
+      "## Stage 1 — Inspect and choose the chest state model",
+      "## Stage 2 — Build the prop in Blender",
+      "## Stage 3 — Choose one Roblox opening mechanism",
+      "## Stage 7 — Implement secure interaction and claim lifecycle",
+      "## Acceptance",
+      "## Peer skills",
+      "## Starter templates",
+      "## Sources"
     ]
   }
 }

@@ -10,6 +10,8 @@ description: >
 
 ## Mission
 
+Read the shared execution rules in ../AGENT_EXECUTION_CONTRACT.md before acting.
+
 Use BloxBase as a research and discovery input for Roblox development—not as an oracle, an official Roblox analytics API, or a substitute for the creator's own game telemetry. Produce a dated, source-linked market brief that helps the team choose what to prototype, which loops to inspect, and whether a free starter template is worth auditing.
 
 BloxBase currently presents public trending-game discovery, game pages/statistics, and free/paid Roblox Studio templates. Its public homepage describes trend data as live and highlights smaller games on Roblox's Up-and-Coming and Top Trending charts. The visible catalogue includes free templates and paid products. The public site does not document a developer API in the sources inspected for this skill. Therefore, use its public website through an approved browser/research tool; do not invent endpoints, SDKs, authentication scopes, or automated write access.

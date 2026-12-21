@@ -108,3 +108,15 @@ Report:
 - Visual/functional tests actually run.
 - Whether the .blend was saved, the asset was imported, or the place was published.
 - Cost: confirm no unapproved downloads, paid services, or Robux were used.
+## Acceptance checks
+
+- The prerequisite and cost gate is checked (Blender, GPU, optional local model) before generation.
+- The reference image is inspected and the intended silhouette/proportions are documented.
+- Blender cleanup is non-destructive and keeps the original .blend source.
+- Export uses verified scale and orientation, and the Studio import is inspected for missing materials or parts.
+- The quality gate and completion report are produced; no paid asset or service is used.
+
+## Sources
+
+- Roblox 3D art documentation: https://create.roblox.com/docs/art
+- Roblox modeling documentation: https://create.roblox.com/docs/art/modeling

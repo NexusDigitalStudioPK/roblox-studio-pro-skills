@@ -200,3 +200,15 @@ retention, CCU, discovery or revenue improvements.
 - **Saved/published:** distinguish saved place version from published release.
 - **Remaining:** untested devices, unresolved findings and blockers.
 - **Budget:** confirm $0 / 0 Robux and disclose any unavoidable owner action.
+## Acceptance checks
+
+- Findings are labeled FACT, OBSERVATION, HYPOTHESIS or STYLE PREFERENCE.
+- Changes are scoped, reversible and preserve the game's established identity.
+- Discovery-page/CTR work stays separate from in-game polish.
+- Accessibility (reduced motion, contrast, input parity) and performance budgets are respected.
+- No improvement is claimed without the corresponding test or measurement.
+
+## Sources
+
+- Roblox UI documentation: https://create.roblox.com/docs/ui
+- Roblox performance optimization documentation: https://create.roblox.com/docs/performance-optimization

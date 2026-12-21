@@ -32,6 +32,10 @@ Load only the skills required by the inspected task; combine them when the imple
 | Character abilities, melee combos, sword skills, dashes, projectiles, cooldowns, hitboxes | `../roblox-character-abilities/SKILL.md` (combine with gameplay, animation, VFX and UI specialists) |
 | Core loop, onboarding, rewards, economy, upgrades, quests, mastery, rebirth | `../roblox-progression-builder/SKILL.md` |
 | Rounds, territory capture, combat, matchmaking, score, reward events | `../roblox-gameplay-systems/SKILL.md` |
+| Cross-server queues, parties, reservations, teleport recovery | `../roblox-matchmaking/SKILL.md` (combine with gameplay systems) |
+| Player profiles, save failures, session locks, schema migrations | `../roblox-data-persistence/SKILL.md` |
+| Chat, player-authored signs/names, communication permissions or moderation | `../roblox-player-communications/SKILL.md` |
+| UI/game text translation, locale behavior, translated dynamic strings | `../roblox-localization/SKILL.md` |
 | Game concept, discovery, retention, analytics, monetization diagnosis | `../roblox-growth-intelligence-agent/SKILL.md` |
 
 Do not load every skill for every request. If a change spans multiple domains, identify dependencies and execute in order (for example: inspect combat/character state → implement server-authoritative ability and hit resolution → add animation → add client-only VFX → wire input/UI → playtest).
@@ -76,3 +80,16 @@ For the territory/arena game, inspect the existing JOIN ARENA → first territor
 ## Completion rule
 
 Report what was actually changed and tested. A code edit is not a successful implementation until the feature runs in Studio and the intended behavior is observed. If Studio cannot be accessed, state that the repository skill/code work is complete but live-game implementation remains blocked.
+## Acceptance checks
+
+- Implementation requests do not stop at advice when the required Studio tools are available.
+- The target `studio_id` and place are confirmed before any Studio edit.
+- The smallest reversible change is made, and unrelated systems stay untouched.
+- The change is playtested, and defects are repaired or reported as blockers.
+- The completion report separates saved checkpoints from published changes.
+
+## Sources
+
+- Roblox Studio documentation: https://create.roblox.com/docs/studio
+- Roblox Studio MCP documentation: https://create.roblox.com/docs/studio/mcp
+- Roblox scripting documentation: https://create.roblox.com/docs/scripting

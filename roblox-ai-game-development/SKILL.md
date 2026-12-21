@@ -250,3 +250,16 @@ For every milestone, return:
 ## Source and provenance
 
 Source inspiration: YorusDevs, “FULL AI GUIDE to make a ROBLOX game or ANY GAME (no experience needed),” public YouTube tutorial: https://youtu.be/1ooI4ouMFbs. The creator's chapter headings identify the 12-stage sequence. This skill's Roblox-specific safety, architecture, test and approval rules are original integration guidance for this repository.
+## Acceptance checks
+
+- All 12 stages are applied in order, each producing an explicit artifact or checkpoint.
+- No stage claims a capability that was not verified in the actual tool.
+- Credentials and keys are never written into project files or replicated content.
+- The core loop is greyboxed and validated before content generation.
+- Publishing happens only with explicit approval and a documented rollback path.
+
+## Sources
+
+- Roblox Studio documentation: https://create.roblox.com/docs/studio
+- Roblox Studio MCP documentation: https://create.roblox.com/docs/studio/mcp
+- Roblox scripting documentation: https://create.roblox.com/docs/scripting

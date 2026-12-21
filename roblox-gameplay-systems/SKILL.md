@@ -70,3 +70,15 @@ Never invent player count, retention or CCU metrics. If live multiplayer test is
 ## Completion report
 
 List existing scripts inspected, exact scripts/instances changed, new scripts/modules/remotes, invariants implemented, server/client responsibilities, tests actually run, console output findings, save/data effect, and remaining unknowns. Save a place version after significant changes; never publish without approval.
+## Acceptance checks
+
+- The round/state lifecycle defines entry, exit and cleanup for every state.
+- Scoring, rewards and damage are server-owned and idempotent.
+- Remotes validate type, range, rate, ownership and timing.
+- Round end, player leave, respawn and reconnect paths are playtested.
+- No client can choose rewards, currency amounts or arbitrary server actions.
+
+## Sources
+
+- Roblox scripting documentation: https://create.roblox.com/docs/scripting
+- Roblox client-server boundary guidance: https://create.roblox.com/docs/scripting/security/client-server-boundary

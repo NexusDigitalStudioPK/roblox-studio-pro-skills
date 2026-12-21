@@ -100,3 +100,15 @@ Record source checks, playtest screenshots, console output, and remaining unknow
 ## Required output
 
 Show the current architecture map, selected progression loops and rationale, milestone/reward table, economy sources/sinks, implementation paths changed, save/schema impact, security checks, analytics, playtest results, and rollback path. Then give the user a clear summary of actual completed changes, not a generic roadmap.
+## Acceptance checks
+
+- First-session activation and the core loop are defined before upgrades, quests or mastery.
+- Progression data is exact (costs, rates, sources and sinks) and simulated or documented.
+- Rewards, purchases and unlocks are server-authoritative and idempotent.
+- The UI reflects authoritative state; the client cannot grant progression.
+- The loop is tested for dead ends, economy inflation and pay-to-win pressure.
+
+## Sources
+
+- Roblox game design documentation: https://create.roblox.com/docs/production/game-design
+- Roblox monetization documentation: https://create.roblox.com/docs/production/monetization

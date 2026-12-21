@@ -146,6 +146,36 @@ class SkillPackTests(unittest.TestCase):
         self.assertIn("Evidence boundary for the source Reel", polish)
         self.assertIn("AGENT_EXECUTION_CONTRACT.md", polish)
 
+    def test_specialist_routing_and_platform_safety_boundaries(self):
+        builder = (ROOT / "roblox-game-builder/SKILL.md").read_text(encoding="utf-8")
+        expected = {
+            "roblox-player-communications": "Chat, player-authored signs/names",
+            "roblox-data-persistence": "Player profiles, save failures",
+            "roblox-matchmaking": "Cross-server queues, parties",
+            "roblox-localization": "UI/game text translation",
+        }
+        for folder, route in expected.items():
+            with self.subTest(skill=folder):
+                self.assertIn(f"../{folder}/SKILL.md", builder)
+                skill = (ROOT / folder / "SKILL.md").read_text(encoding="utf-8")
+                self.assertIn("AGENT_EXECUTION_CONTRACT.md", skill)
+                self.assertIn("## Sources", skill)
+                self.assertIn("https://create.roblox.com/docs/", skill)
+                self.assertIn(route, builder)
+
+        communications = (ROOT / "roblox-player-communications/SKILL.md").read_text(encoding="utf-8")
+        persistence = (ROOT / "roblox-data-persistence/SKILL.md").read_text(encoding="utf-8")
+        matchmaking = (ROOT / "roblox-matchmaking/SKILL.md").read_text(encoding="utf-8")
+        localization = (ROOT / "roblox-localization/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("one minute per player", communications)
+        self.assertIn("fail closed", communications.lower())
+        self.assertIn("Serialize writes per key", persistence)
+        self.assertIn("unknown outcome", persistence)
+        self.assertIn("at-least-once", matchmaking)
+        self.assertIn("TeleportInitFailed", matchmaking)
+        self.assertIn("LocalizationTable", localization)
+        self.assertIn("Player-authored text", localization)
+
     def test_mutating_templates_default_to_safe_mode(self):
         environment = (ROOT / "scripts/elevate_environment.luau").read_text(encoding="utf-8")
         hud = (ROOT / "scripts/build_aaa_player_hud.luau").read_text(encoding="utf-8")

@@ -43,4 +43,4 @@ The output includes the collection timestamp, input, place/universe identifiers 
 - Image URLs are references only. The tool does not download or republish assets.
 - Respect Roblox Terms, rate limits, and applicable laws. Keep request volume low.
 
-See `docs/GAME-INTELLIGENCE-MODULE.md` for the collection model and safe interpretation rules.
+See `../../docs/GAME-INTELLIGENCE-MODULE.md` for the collection model and safe interpretation rules.

@@ -80,3 +80,15 @@ Do not auto-weld or alter anchored/collision settings across every descendant. I
 
 ### Model visual gate
 Inspect at least three views where relevant: full silhouette beside the real rig/reference, three-quarter view, and grip/attachment/detail close-up. Test import, equip, collision and interaction in Play mode. Fix observed defects; do not claim quality solely from a generated mesh or source code.
+## Acceptance checks
+
+- Blueprint, silhouette and shape language are planned before modeling.
+- UVs, materials and PBR textures are verified on the exported asset.
+- Skin parity and the model visual gate pass before the asset is declared complete.
+- Import, equip, collision and interaction are tested in Play mode.
+- Export scale and orientation are verified in Studio; no placeholder asset IDs are shipped.
+
+## Sources
+
+- Roblox 3D art documentation: https://create.roblox.com/docs/art
+- Roblox modeling documentation: https://create.roblox.com/docs/art/modeling

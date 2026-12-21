@@ -105,3 +105,15 @@ Test start/release/hit/miss/cancel/interruption; telegraph vs hitbox timing; coo
 ## AI-generated anime 2D / 2.5D artwork integration
 
 For original AI-assisted hand-drawn slashes, impact frames, aura sheets, elemental bursts, lightning, energy waves or other frame-based anime art, load `../roblox-ai-anime-vfx/SKILL.md`. That specialist owns the artwork brief, transparent source generation, sprite-sheet validation, flipbook/GUI representation and art-to-Roblox assembly. This skill remains canonical for gameplay authority, allowlisted effect broadcasts, sound architecture, accessibility, performance budgets and cleanup. Do not duplicate the VFX remote/controller architecture; inspect and extend the existing system.
+## Acceptance checks
+
+- Server gameplay validates the action before any VFX broadcast; clients render cosmetics only.
+- Remote payloads are typed, bounded and allowlisted.
+- Effect radius, lifetime, particle count, lights and concurrent effects are capped, and reduced motion is respected.
+- Cleanup is proven after the maximum lifetime; no effect instances remain.
+- No VFX path grants damage, currency, loot, unlocks or purchase success.
+
+## Sources
+
+- Roblox 3D art documentation: https://create.roblox.com/docs/art
+- Roblox Beam reference: https://create.roblox.com/docs/reference/engine/classes/Beam

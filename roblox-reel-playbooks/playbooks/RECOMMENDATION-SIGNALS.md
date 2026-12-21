@@ -48,7 +48,7 @@ These are not eight equal weights, and there is no public numeric formula. Do no
 3. Compare against Roblox's own relevant benchmark group only as diagnostic context.
 4. Choose the highest-priority weak signal and trace the player journey that produces it.
 5. Write one falsifiable hypothesis, a scoped change, primary metric, guardrail, sample rationale and rollback.
-6. Implement through `../roblox-game-builder/SKILL.md` and the relevant specialist skill only when requested/authorized.
+6. Implement through `../../roblox-game-builder/SKILL.md` and the relevant specialist skill only when requested/authorized.
 7. Compare equivalent RFY cohorts after enough data accumulates. Mark tiny samples inconclusive.
 8. Report measured results, uncertainty and non-game factors.
 

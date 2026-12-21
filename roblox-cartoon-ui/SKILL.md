@@ -68,3 +68,14 @@ When opening a modal, remember GuiService.SelectedObject, move focus to its firs
 - Desktop around 1920×1080: panels respect UISizeConstraint/MaxSize and do not stretch awkwardly.
 - Gamepad: D-pad/stick can reach every control, selection is visible, and Back/Close restores focus.
 Treat these as representative test cases, not a claim that all devices or viewports have been tested.
+## Acceptance checks
+
+- Every interactive control has the seven interaction states, including disabled with an explanation.
+- Modal gamepad focus enters the modal and is restored on close.
+- The UI never decides currency, ownership, purchase success or reward eligibility.
+- Touch (375x667), desktop (1920x1080) and gamepad are verified, or explicitly marked untested.
+- No `rbxassetid://0`, placeholder prices or fabricated item data is shipped.
+
+## Sources
+
+- Roblox UI documentation: https://create.roblox.com/docs/ui

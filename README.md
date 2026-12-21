@@ -31,6 +31,10 @@ Read `AGENT_EXECUTION_CONTRACT.md` before Studio edits. It defines tool discover
 | `roblox-game-polish` | Full-game polish and critique across presentation, game feel, UI/UX, environment, VFX/audio, accessibility and performance |
 | `roblox-progression-builder` | First-session activation, core loops, upgrades, quests, mastery, collections, economy and progression |
 | `roblox-gameplay-systems` | Round lifecycle, territory capture, combat, matchmaking, scoring, rewards and server/client gameplay |
+| `roblox-player-communications` | TextChatService, filtered player-authored text, communication permissions, moderation and rate limits |
+| `roblox-data-persistence` | DataStore profile lifecycle, session ownership, ordered retries, schema migration and recovery |
+| `roblox-matchmaking` | Cross-server queues, MemoryStore coordination, idempotent match formation and teleport recovery |
+| `roblox-localization` | Source-string capture, reviewed translations, dynamic content, locale QA and safe player text boundaries |
 | `roblox-detailed-modeling` | 3D props, weapons, skins, buildings, pets, vehicles; includes Blender blockout/export and read-only Studio verification templates |
 | `roblox-blender-creature` | Reference-image-to-3D creature, pet and organic prop pipeline with optional local Hunyuan3D, Blender cleanup and calibrated Studio export |
 | `roblox-cartoon-ui` | HUDs, shops, inventory, quest panels, responsive UI and accessibility |
@@ -61,7 +65,22 @@ Run Python utilities from the growth skill folder, not the repository root. They
 
 ## Install
 
-Keep the skill folders intact in your agent's configured skills directory:
+Use the install script instead of copying folders by hand. It reads `manifest.json` and installs every skill plus `AGENT_EXECUTION_CONTRACT.md`, `scripts/`, `references/` and `docs/` so relative references keep resolving.
+
+```powershell
+# Windows PowerShell; default target is ~/.config/opencode/skills
+./install.ps1
+./install.ps1 -Target "C:\path\to\skills" -Force
+# If PowerShell blocks the script: powershell -ExecutionPolicy Bypass -File ./install.ps1
+```
+
+```bash
+# macOS / Linux
+./install.sh                       # default: ~/.config/opencode/skills
+./install.sh /path/to/skills --force
+```
+
+Manual layout if you prefer copying:
 
 ```text
 skills/
@@ -72,6 +91,10 @@ skills/
   roblox-game-polish/SKILL.md
   roblox-progression-builder/SKILL.md
   roblox-gameplay-systems/SKILL.md
+  roblox-player-communications/SKILL.md
+  roblox-data-persistence/SKILL.md
+  roblox-matchmaking/SKILL.md
+  roblox-localization/SKILL.md
   roblox-detailed-modeling/SKILL.md
   roblox-blender-creature/SKILL.md
   roblox-cartoon-ui/SKILL.md
@@ -116,6 +139,7 @@ Run from the repository root:
 ```bash
 python -m unittest discover -s tests -v
 python -m compileall -q scripts roblox-growth-intelligence-agent/tools
+stylua --check .
 ```
 
 Luau scripts still require Roblox Studio validation. Blender scripts still require Blender execution; Python compilation alone does not validate Blender runtime behavior.

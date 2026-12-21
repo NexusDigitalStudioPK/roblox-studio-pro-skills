@@ -226,3 +226,15 @@ Use the playbook as an additional composition recipe, not a replacement for this
 - Actual cost ($ / Robux) and remaining unknowns.
 
 Do not say an effect is finished because an image exists. It is finished only when it is correctly imported, assembled, triggered, synchronized, tested and cleaned up in the actual place.
+## Acceptance checks
+
+- The effect brief defines gameplay trigger, layer breakdown, palette, duration, quality tiers and cleanup owner before any artwork is generated.
+- Every generated image is inspected for fake transparency, trimmed bounds and a consistent pivot before import.
+- The server validates the gameplay result; clients render transient, allowlisted effects only.
+- Sprite sheets and flipbooks are validated frame-by-frame for timing and seams in Studio.
+- Cleanup is proven after the maximum lifetime, and reduced-motion behavior is verified.
+
+## Sources
+
+- Roblox 3D art documentation: https://create.roblox.com/docs/art
+- Roblox Beam reference: https://create.roblox.com/docs/reference/engine/classes/Beam

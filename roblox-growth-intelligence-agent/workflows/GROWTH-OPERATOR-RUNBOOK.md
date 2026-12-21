@@ -96,7 +96,7 @@ Maintain the experiment log, baseline snapshot, decision log, asset versions and
 
 ## 15. Convert recommendations into Studio implementation when requested
 
-If the user explicitly requests the recommended change be built, added, fixed, or implemented, do not end at the growth report. Follow docs/BUILD-IMPLEMENTATION-HANDOFF.md and the integrated `roblox-game-builder/SKILL.md` orchestrator and local specialist skills.
+If the user explicitly requests the recommended change be built, added, fixed, or implemented, do not end at the growth report. Follow docs/BUILD-IMPLEMENTATION-HANDOFF.md and the integrated `../../roblox-game-builder/SKILL.md` orchestrator and local specialist skills.
 
 Route the work to:
 - roblox-game-builder for live Studio inspection, scoped edits, playtest, repair and report.

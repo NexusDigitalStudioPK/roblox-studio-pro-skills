@@ -61,3 +61,15 @@ Prefer a contextual guide tied to the actual next action. The guide must be dism
 
 ### Apply gate
 A user request to polish the map authorizes only small, reversible and clearly scoped fixes after inspection. Broad anchoring/collision changes, Lighting presets, mass material changes, terrain/map redesign or disabling existing UI require explicit approval. The audit script must remain read-only; apply logic must be separate and target-path allowlisted.
+## Acceptance checks
+
+- The audit defaults to read-only; apply requires an explicit opt-in and allowlisted target paths.
+- Findings are categorized and backed by screenshot or console evidence.
+- Environment polish is scoped and never mass-edits Lighting, anchoring or materials without approval.
+- Before/after verification is captured, and no unmeasured improvement is claimed.
+- The completion report lists what was saved versus published.
+
+## Sources
+
+- Roblox 3D art documentation: https://create.roblox.com/docs/art
+- Roblox performance optimization documentation: https://create.roblox.com/docs/performance-optimization

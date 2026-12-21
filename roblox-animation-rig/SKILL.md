@@ -57,3 +57,15 @@ Inspect the actual rig hierarchy and animation ownership. Use a mapping referenc
 
 ### Stress and cleanup gate
 Test full playback, early interruption, rapid re-trigger, death/respawn and player departure. Cutscenes must restore CameraType, CameraSubject, FieldOfView, movement, input, UI and post-processing even when a callback errors or the player skips. Capture the result and inspect console output.
+## Acceptance checks
+
+- Animations load through an Animator, never deprecated `Humanoid:LoadAnimation`.
+- Camera type, subject, FOV, movement, input and post-processing are restored after skip, error, death, respawn and departure.
+- No duplicate Animator objects or unbounded stacked animation tracks remain.
+- Animation asset IDs stay explicit placeholders until verified in the target experience.
+- Stress tests cover full playback, early interruption, rapid re-trigger and respawn.
+
+## Sources
+
+- Roblox animation documentation: https://create.roblox.com/docs/animation
+- Roblox AnimationController reference: https://create.roblox.com/docs/reference/engine/classes/AnimationController

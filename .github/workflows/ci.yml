@@ -23,6 +23,7 @@ jobs:
         run: stylua --check .
       - name: Validate skill pack structure
         run: python scripts/validate_skill_pack.py
+      - name: Compile Python scripts and tests
         run: python -m compileall -q scripts tests roblox-blender-creature/scripts roblox-detailed-modeling/assets roblox-growth-intelligence-agent/tools
       - name: Run Python tests when present
         shell: bash

@@ -175,3 +175,8 @@ Document cast time, charge curve, cooldown, resource cost, range, travel speed, 
 - Related creator reference: https://www.instagram.com/vasilev.yegor/reel/DetoueoNkIr/
 
 The spell Reel's accessible caption does not expose exact steps. Treat its title and public discussion as inspiration; platform docs and inspected game architecture define implementation behavior.
+
+
+## Shared execution contract and research
+
+Read the shared [Agent Execution Contract](../AGENT_EXECUTION_CONTRACT.md) before implementation. Use the [research index](../research/README.md) and [specialist research matrix](../research/SKILL-RESEARCH-MATRIX.md) for platform-specific evidence; re-check current Creator Hub documentation when implementing.

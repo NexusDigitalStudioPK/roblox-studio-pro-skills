@@ -93,7 +93,7 @@ class RepositoryValidationTests(unittest.TestCase):
         script = ROOT / "scripts" / "installer_smoke_test.sh"
         self.assertTrue(script.is_file())
         text = script.read_text(encoding="utf-8")
-        self.assertIn("56", text)
+        self.assertIn("58", text)
         self.assertIn("--force", text)
 
     def test_release_check_script_exists(self):
@@ -136,7 +136,7 @@ class RepositoryValidationTests(unittest.TestCase):
 
         folders = {path.parent.name for path in ROOT.glob("roblox-*/SKILL.md")}
         self.assertEqual(set(entries), folders)
-        self.assertEqual(len(entries), 56)
+        self.assertEqual(len(entries), 58)
         self.assertEqual(manifest.get("version"), "2.0.0")
 
         readme = (ROOT / "README.md").read_text(encoding="utf-8")

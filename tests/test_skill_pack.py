@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class SkillPackTests(unittest.TestCase):
     def test_every_skill_has_valid_basic_frontmatter(self):
         skill_files = sorted(ROOT.glob("roblox-*/SKILL.md"))
-        self.assertEqual(len(skill_files), 56)
+        self.assertEqual(len(skill_files), 58)
         names = []
         for path in skill_files:
             text = path.read_text(encoding="utf-8")
@@ -25,7 +25,7 @@ class SkillPackTests(unittest.TestCase):
 
     def test_referenced_skill_files_exist(self):
         required = [
-            "roblox-game-builder/SKILL.md",
+            "roblox-boss-defeat-game-feel/SKILL.md",\n            "roblox-boss-defeat-game-feel/templates/boss-defeat-beat-sheet.md",\n            "roblox-boss-defeat-game-feel/templates/boss-defeat-test-matrix.md",\n            "roblox-chest-reward-reveal/SKILL.md",\n            "roblox-chest-reward-reveal/templates/chest-asset-and-rig-checklist.md",\n            "roblox-chest-reward-reveal/templates/chest-reveal-sequence.md",\n            "roblox-chest-reward-reveal/templates/chest-interaction-test-matrix.md",\n            "roblox-game-builder/SKILL.md",
             "roblox-game-polish/SKILL.md",
             "roblox-growth-intelligence-agent/SKILL.md",
             "roblox-growth-intelligence-agent/docs/BUILD-IMPLEMENTATION-HANDOFF.md",

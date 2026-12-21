@@ -89,6 +89,13 @@ class RepositoryValidationTests(unittest.TestCase):
                 self.assertIn("## Sources", text)
                 self.assertRegex(text, r"(?m)^## Acceptance")
 
+    def test_installer_smoke_script_exists(self):
+        script = ROOT / "scripts" / "installer_smoke_test.sh"
+        self.assertTrue(script.is_file())
+        text = script.read_text(encoding="utf-8")
+        self.assertIn("24", text)
+        self.assertIn("--force", text)
+
     def test_release_check_script_exists(self):
         script = ROOT / "scripts" / "release_check.py"
         self.assertTrue(script.is_file())

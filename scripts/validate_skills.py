@@ -24,6 +24,8 @@ def parse_frontmatter(text):
             values["name"] = line.split(":", 1)[1].strip()
         if line.startswith("description:"):
             values["description"] = True
+        if line.startswith("parent:"):
+            values["parent"] = line.split(":", 1)[1].strip()
     if not values.get("name") or not values.get("description"):
         raise ValueError("missing name/description frontmatter")
     return values
@@ -135,6 +137,49 @@ def validate():
             load_json(path)
         except (OSError, json.JSONDecodeError) as exc:
             errors.append(str(path.relative_to(ROOT)) + ": invalid JSON: " + str(exc))
+
+    # ---- Subskill validation ----
+    try:
+        sub_catalog = load_json(ROOT / "configs" / "subskills.json")
+    except (OSError, json.JSONDecodeError) as exc:
+        errors.append("configs/subskills.json: cannot load: " + str(exc))
+        sub_catalog = {"subskills": []}
+
+    discovered_subskills = {}
+    for path in ROOT.glob("roblox-*/subskills/*/SKILL.md"):
+        parent = path.parts[-4]
+        sub_slug = path.parts[-2]
+        discovered_subskills[parent + "." + sub_slug] = path
+
+    catalog_subskills = sub_catalog.get("subskills", [])
+    catalog_ids = [item.get("id") for item in catalog_subskills]
+    if len(catalog_ids) != len(set(catalog_ids)):
+        errors.append("subskill catalog contains duplicate IDs")
+    if set(catalog_ids) != set(discovered_subskills):
+        errors.append("subskill catalog and filesystem differ")
+
+    for item in catalog_subskills:
+        sub_id = item.get("id", "?")
+        parent = item.get("parent", "")
+        slug = item.get("slug", "")
+        path = ROOT / item.get("path", "")
+        try:
+            source = path.read_text(encoding="utf-8")
+            frontmatter = parse_frontmatter(source)
+        except (OSError, ValueError) as exc:
+            errors.append(sub_id + ": " + str(exc))
+            continue
+        if frontmatter["name"] != sub_id:
+            errors.append(sub_id + ": frontmatter name does not match id")
+        if frontmatter.get("parent") != parent:
+            errors.append(sub_id + ": frontmatter parent does not match catalog")
+        if parent not in discovered:
+            errors.append(sub_id + ": parent skill " + parent + " does not exist")
+        if "## Closed-loop implementation loop" not in source:
+            errors.append(sub_id + ": missing closed-loop implementation loop")
+        if "## Parent skill" not in source:
+            errors.append(sub_id + ": missing parent skill reference")
+
     return errors
 
 def main():

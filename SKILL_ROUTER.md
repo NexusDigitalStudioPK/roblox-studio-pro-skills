@@ -114,6 +114,25 @@ Use roblox-pro-developer as the entry point for broad tasks. For focused work, l
 | [roblox-networking-engineer](roblox-networking-engineer/SKILL.md) | Remote, replication, movement and networking changes. |
 | [roblox-data-persistence-engineer](roblox-data-persistence-engineer/SKILL.md) | Profiles, saves, schemas, purchases and data migrations. |
 
+## Subskills
+
+Each specialist skill exposes focused subskills under `<skill>/subskills/<subslug>/SKILL.md`. Load a subskill only when the task falls squarely within its narrow focus; otherwise load the parent skill and let it route deeper. Subskills share the parent's closed-loop evidence loop and execution contract.
+
+The full subskill registry is in `configs/subskills.json` (110 subskills across all 55 skills). Examples:
+
+| Parent skill | Subskill | Focus |
+|---|---|---|
+| roblox-security-engineer | remote-validation | Server-side validation of every client request |
+| roblox-security-engineer | server-authority-data-protection | Server-owned outcomes and protected player data |
+| roblox-data-persistence-engineer | profile-schema | Versioned player data schema with safe migration |
+| roblox-data-persistence-engineer | session-locking-saves | UpdateAsync transforms and session-lock-safe writes |
+| roblox-character-abilities | ability-combo-systems | Chained attacks, cooldowns and combo timers |
+| roblox-character-abilities | hitbox-projectile-logic | Server-validated hitboxes and projectiles |
+| roblox-terrain-builder | terrain-sculpting | Hills, valleys and natural landscapes |
+| roblox-terrain-builder | biome-creation | Distinct regions with matching materials and foliage |
+| roblox-pro-developer | project-orchestration | Cross-skill coordination and milestone tracking |
+| roblox-pro-developer | specialist-routing | Route tasks to the right specialist |
+
 ## Ready-made subsets
 
 Run python scripts/build_skill_subset.py --list-packs. Packs cover core implementation, new games, gameplay features, combat, multiplayer, data/inventory/quests, progression, onboarding/retention, world design, UI/accessibility, assets, VFX/audio, cinematics, monetization/LiveOps, performance, security, release/incident and discovery/growth.

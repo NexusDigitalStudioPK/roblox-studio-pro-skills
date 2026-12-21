@@ -42,7 +42,9 @@ BloxBase currently presents public trending-game discovery, game pages/statistic
 - Open the public trend listing at https://bloxbase.net/trends and its linked game pages.
 - Record capture date/time, selected chart/list, visible filter or sample boundary, and number of entries inspected.
 - Prefer a consistent sample window (for example, top 20 visible entries) over cherry-picking one viral outlier.
-- For each entry capture: title, Roblox game URL/ID, genre label, displayed current players, displayed like ratio if present, age/update label if present, BloxBase rank or position, and any New badge.
+- For each entry capture: title, Roblox game URL/ID, genre label, current playing, average players, peak players, 7-day change (including blank/unavailable), like ratio, age, visits, favorites, chart position/presence, hours on chart where available, and any New badge.
+- On game profile pages, capture the time window for each statistic. BloxBase currently describes player counts as live from Roblox, player history as saved hourly, and visits/day as derived from hourly total-visit snapshots. Preserve those measurement definitions and UTC labels.
+- On the Rising page, distinguish fastest-growing (requires two weeks of saved weekly statistics), best-new-games (made within the last 60 days and ranked by weekly average players), and the Up-and-Coming chart snapshot. Do not treat them as the same ranking.
 - If the site is unavailable, record the failure and do not invent a replacement snapshot.
 
 ### 2. Validate and normalize
@@ -51,7 +53,7 @@ BloxBase currently presents public trending-game discovery, game pages/statistic
 - Preserve raw displayed values and normalized values separately. Mark missing, stale, rounded or ambiguous fields.
 - Deduplicate multiple places/entries belonging to the same experience.
 - Do not compare unlike chart positions as if they were a single universal ranking.
-- Repeat snapshots later before claiming momentum. A single capture is a point-in-time list, not a trend line.
+- Repeat snapshots later before claiming momentum. A single capture is a point-in-time list, not a trend line. If the 7-day delta or fastest-growing section is blank because history is insufficient, record it as unavailable rather than filling it with an estimate.
 
 ### 3. Explain patterns without pretending causality
 
@@ -118,6 +120,8 @@ For live-game analytics, use Roblox Creator Dashboard/Analytics and the Player A
 - BloxBase public home: https://bloxbase.net/
 - BloxBase trends: https://bloxbase.net/trends
 - BloxBase game directory: https://bloxbase.net/rising
+- BloxBase shop (free/paid template labels): https://bloxbase.net/shop
+- BloxBase game profiles expose live players, average/peak players, likes, visits, favorites, hourly player history and chart presence; capture each profile's stated window and last-update time.
 - Roblox analytics: https://create.roblox.com/docs/production/analytics
 - Roblox analytics event types: https://create.roblox.com/docs/production/analytics/event-types
 - Roblox discovery: https://create.roblox.com/docs/production/promotion/discovery

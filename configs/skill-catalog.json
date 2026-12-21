@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "target_skill_count": 60,
+  "target_skill_count": 63,
   "core_skills": [
     "roblox-pro-developer",
     "roblox-game-builder",
@@ -263,6 +263,30 @@
       ],
       "template_paths": [
         "templates/CUTSCENE-DESIGN-SHEET.md"
+      ]
+    },
+    {
+      "slug": "roblox-dash-game-feel",
+      "title": "Dash Game Feel",
+      "category": "presentation",
+      "description": "Responsive dash/dodge feel through movement tuning, animation timing, afterimages, speed lines, camera response, audio and transparency/performance profiling.",
+      "trigger": "Responsive dash/dodge feel through movement tuning, animation timing, afterimages, speed lines, camera response, audio and transparency/performance profiling.",
+      "depends_on": [
+        "roblox-character-abilities",
+        "roblox-networking-engineer",
+        "roblox-security-engineer",
+        "roblox-animation-rig",
+        "roblox-custom-vfx",
+        "roblox-sfx-designer",
+        "roblox-camera-systems-engineer",
+        "roblox-performance-engineer",
+        "roblox-vfx-qa-engineer",
+        "roblox-automated-qa"
+      ],
+      "template_paths": [
+        "templates/DASH-FEEL-TUNING-SHEET.md",
+        "templates/DASH-PRESENTATION-MATRIX.md",
+        "templates/DASH-MULTIPLAYER-PERFORMANCE-QA.md"
       ]
     },
     {
@@ -601,6 +625,26 @@
       ]
     },
     {
+      "slug": "roblox-procedural-environment-lookdev",
+      "title": "Procedural Environment Lookdev",
+      "category": "world-art",
+      "description": "Procedural floating islands, forests, waterfalls, foliage and environment look-development mapped to Roblox-supported terrain, materials, lighting, atmosphere and post effects.",
+      "trigger": "Procedural floating islands, forests, waterfalls, foliage and environment look-development mapped to Roblox-supported terrain, materials, lighting, atmosphere and post effects.",
+      "depends_on": [
+        "roblox-world-architect",
+        "roblox-terrain-builder",
+        "roblox-environment-lighting-artist",
+        "roblox-procedural-content-engineer",
+        "roblox-asset-pipeline-engineer",
+        "roblox-performance-engineer"
+      ],
+      "template_paths": [
+        "templates/PROCEDURAL-ENVIRONMENT-ART-BRIEF.md",
+        "templates/ENVIRONMENT-RENDERING-MAPPING-MATRIX.md",
+        "templates/FOLIAGE-AND-ENVIRONMENT-LOD-PLAN.md"
+      ]
+    },
+    {
       "slug": "roblox-progression-builder",
       "title": "Progression Builder",
       "category": "gameplay",
@@ -688,6 +732,28 @@
       ],
       "template_paths": [
         "templates/SOCIAL-FEATURE-SPEC.md"
+      ]
+    },
+    {
+      "slug": "roblox-spellcraft-game-feel",
+      "title": "Spellcraft Game Feel",
+      "category": "presentation",
+      "description": "Magic casting, charge commitment, telegraphs, server-confirmed impacts, target reactions, persistent spell zones and audiovisual presentation.",
+      "trigger": "Magic casting, charge commitment, telegraphs, server-confirmed impacts, target reactions, persistent spell zones and audiovisual presentation.",
+      "depends_on": [
+        "roblox-character-abilities",
+        "roblox-combat-systems-engineer",
+        "roblox-networking-engineer",
+        "roblox-security-engineer",
+        "roblox-custom-vfx",
+        "roblox-sfx-designer",
+        "roblox-animation-rig",
+        "roblox-automated-qa"
+      ],
+      "template_paths": [
+        "templates/SPELL-ABILITY-BEAT-SHEET.md",
+        "templates/SPELL-HIT-CONTRACT-AND-STATE-MACHINE.md",
+        "templates/SPELL-AREA-DENIAL-AND-REACTION-QA.md"
       ]
     },
     {

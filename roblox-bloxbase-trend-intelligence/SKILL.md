@@ -80,7 +80,7 @@ For each pattern write:
 
 ### 5. Turn research into a decision
 
-Use the BloxBase trend snapshot and free-template audit templates. Deliver:
+Use ../templates/BLOXBASE-TREND-RESEARCH.md and ../templates/BLOXBASE-TEMPLATE-AUDIT.md. Deliver:
 - timestamped source snapshot;
 - shortlist with reasons and counterexamples;
 - observed loop/presentation patterns;
@@ -116,6 +116,8 @@ For live-game analytics, use Roblox Creator Dashboard/Analytics and the Player A
 - No live game edits, imports or publishing are claimed unless actually performed and verified.
 
 ## Research and platform baseline
+
+- Shared research library: ../research/README.md and ../research/SKILL-RESEARCH-MATRIX.md.
 
 - BloxBase public home: https://bloxbase.net/
 - BloxBase trends: https://bloxbase.net/trends

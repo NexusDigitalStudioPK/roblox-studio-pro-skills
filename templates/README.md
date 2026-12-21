@@ -35,7 +35,7 @@ Templates are optional working tools, not prerequisites or substitutes for imple
 - CHARACTER-ART-BRIEF.md, ASSET-IMPORT-CHECKLIST.md, ASSET-PROVENANCE-REGISTER.csv
 - ANIMATION-BEAT-SHEET.csv, WORLD-DESIGN-REVIEW.md
 
-## VFX, audio and cinematics
+## Reel-inspired boss and reward workflows\n- `roblox-boss-defeat-game-feel/templates/boss-defeat-beat-sheet.md` — defeat beats, timing, server authority and evidence.\n- `roblox-boss-defeat-game-feel/templates/boss-defeat-test-matrix.md` — solo/co-op, duplicate reward, interruption and accessibility tests.\n- `roblox-chest-reward-reveal/templates/chest-asset-and-rig-checklist.md` — Blender split meshes, pivots, UVs and Studio hinge/rig validation.\n- `roblox-chest-reward-reveal/templates/chest-reveal-sequence.md` — marker, reward and reveal cue plan.\n- `roblox-chest-reward-reveal/templates/chest-interaction-test-matrix.md` — secure claim, persistence, multiplayer and reset tests.\n\n## VFX, audio and cinematics
 - SPRITESHEET-TECH-SPEC.md, VFX-REVIEW-LOOP.md, SFX-MIX-PLAN.md
 - CUTSCENE-DESIGN-SHEET.md, VFX-SFX-CUE-SHEET.csv, AUDIO-CINEMATIC-CUE-SHEET.csv
 

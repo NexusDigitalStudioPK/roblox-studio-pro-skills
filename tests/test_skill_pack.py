@@ -35,14 +35,21 @@ class SkillPackTests(unittest.TestCase):
     def test_new_skills_are_registered_in_router_and_research_matrix(self):
         router = (ROOT / "SKILL_ROUTER.md").read_text(encoding="utf-8")
         matrix = (ROOT / "research/SKILL-RESEARCH-MATRIX.md").read_text(encoding="utf-8")
-        for slug in ("roblox-npc-ai-engineer", "roblox-procedural-content-engineer", "roblox-camera-systems-engineer", "roblox-vehicle-systems-engineer", "roblox-player-communication-safety-engineer"):
+        for slug in ("roblox-npc-ai-engineer", "roblox-procedural-content-engineer", "roblox-camera-systems-engineer", "roblox-vehicle-systems-engineer", "roblox-player-communication-safety-engineer", "roblox-ai-vfx-effect-forge", "roblox-boss-defeat-game-feel", "roblox-chest-reward-reveal"):
             with self.subTest(skill=slug):
                 self.assertIn(slug + "/SKILL.md", router)
                 self.assertIn(slug, matrix)
 
     def test_referenced_skill_files_exist(self):
         required = [
-            "roblox-game-builder/SKILL.md",
+            "roblox-ai-vfx-effect-forge/SKILL.md",
+            "roblox-boss-defeat-game-feel/SKILL.md",
+            "roblox-boss-defeat-game-feel/templates/boss-defeat-beat-sheet.md",
+            "roblox-boss-defeat-game-feel/templates/boss-defeat-test-matrix.md",
+            "roblox-chest-reward-reveal/SKILL.md",
+            "roblox-chest-reward-reveal/templates/chest-asset-and-rig-checklist.md",
+            "roblox-chest-reward-reveal/templates/chest-reveal-sequence.md",
+            "roblox-chest-reward-reveal/templates/chest-interaction-test-matrix.md",
             "roblox-npc-ai-engineer/SKILL.md",
             "roblox-procedural-content-engineer/SKILL.md",
             "roblox-camera-systems-engineer/SKILL.md",

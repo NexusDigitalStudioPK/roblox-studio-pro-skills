@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "target_skill_count": 55,
+  "target_skill_count": 58,
   "core_skills": [
     "roblox-pro-developer",
     "roblox-game-builder",
@@ -20,20 +20,11 @@
   },
   "skills": [
     {
-      "slug": "roblox-pro-developer",
-      "title": "Unified Pro Developer",
-      "category": "core",
-      "description": "Whole-project orchestration and specialist routing",
-      "trigger": "Broad or multi-domain tasks.",
-      "depends_on": [],
-      "template_paths": []
-    },
-    {
-      "slug": "roblox-game-builder",
-      "title": "Game Builder",
-      "category": "core",
-      "description": "Inspect, edit, verify, playtest and save the actual Studio place",
-      "trigger": "Any actual Studio implementation.",
+      "slug": "roblox-ai-anime-vfx",
+      "title": "AI Anime VFX",
+      "category": "presentation",
+      "description": "Original 2D/2.5D art, spritesheets and flipbooks",
+      "trigger": "2D/2.5D effects.",
       "depends_on": [],
       "template_paths": []
     },
@@ -47,56 +38,49 @@
       "template_paths": []
     },
     {
-      "slug": "roblox-growth-intelligence-agent",
-      "title": "Growth Intelligence",
-      "category": "growth",
-      "description": "Discovery, competitor research and retention diagnosis",
-      "trigger": "Growth strategy and player research.",
+      "slug": "roblox-ai-vfx-effect-forge",
+      "title": "AI VFX Effect Forge",
+      "category": "presentation",
+      "description": "Turns a visual-effects idea or reference into original AI-assisted Roblox VFX through effect briefs, prompt-directed artwork, procedural fallbacks, layered Studio assembly, iterative visual critique, safe gameplay integration, and performance verification.",
+      "trigger": "Turn an effect idea or reference into original AI-assisted Roblox VFX with asset validation, procedural fallback, Studio assembly and visual iteration.",
+      "depends_on": [
+        "roblox-ai-anime-vfx",
+        "roblox-custom-vfx",
+        "roblox-game-builder",
+        "roblox-vfx-qa-engineer",
+        "roblox-performance-engineer",
+        "roblox-automated-qa"
+      ],
+      "template_paths": []
+    },
+    {
+      "slug": "roblox-animation-rig",
+      "title": "Animation Rig",
+      "category": "presentation",
+      "description": "Rigs, animation, retargeting and cutscenes",
+      "trigger": "Rigging and animation.",
       "depends_on": [],
       "template_paths": []
     },
     {
-      "slug": "roblox-player-analytics",
-      "title": "Player Analytics",
-      "category": "growth",
-      "description": "Metric definitions, funnels, cohorts and experiments",
-      "trigger": "Real player data analysis.",
-      "depends_on": [],
-      "template_paths": []
+      "slug": "roblox-asset-pipeline-engineer",
+      "title": "Asset Pipeline Engineer",
+      "category": "world-art",
+      "description": "Asset provenance, import settings, naming, collision and versioned packaging",
+      "trigger": "Large asset imports and repeatable asset QA.",
+      "depends_on": [
+        "roblox-detailed-modeling"
+      ],
+      "template_paths": [
+        "templates/ASSET-IMPORT-CHECKLIST.md"
+      ]
     },
     {
-      "slug": "roblox-progression-builder",
-      "title": "Progression Builder",
-      "category": "gameplay",
-      "description": "Core loops, onboarding, quests, upgrades and mastery",
-      "trigger": "Progression and economy pacing.",
-      "depends_on": [],
-      "template_paths": []
-    },
-    {
-      "slug": "roblox-gameplay-systems",
-      "title": "Gameplay Systems",
-      "category": "gameplay",
-      "description": "Combat, territory, rounds, matchmaking and rewards",
-      "trigger": "Core rules and game state.",
-      "depends_on": [],
-      "template_paths": []
-    },
-    {
-      "slug": "roblox-character-abilities",
-      "title": "Character Abilities",
-      "category": "gameplay",
-      "description": "Abilities, combos, hitboxes, projectiles and cooldowns",
-      "trigger": "Ability implementation.",
-      "depends_on": [],
-      "template_paths": []
-    },
-    {
-      "slug": "roblox-security-engineer",
-      "title": "Security Engineer",
-      "category": "quality",
-      "description": "Server authority, remote validation and exploit resistance",
-      "trigger": "Remotes, rewards, purchases and data.",
+      "slug": "roblox-audio-cinematic-director",
+      "title": "Audio/Cinematic Director",
+      "category": "presentation",
+      "description": "Sound design, cues, camera and cinematic sequences",
+      "trigger": "Audio and cinematics.",
       "depends_on": [],
       "template_paths": []
     },
@@ -110,80 +94,6 @@
       "template_paths": []
     },
     {
-      "slug": "roblox-performance-engineer",
-      "title": "Performance Engineer",
-      "category": "quality",
-      "description": "Profiling, memory, replication, streaming and mobile performance",
-      "trigger": "Lag, mobile and scale work.",
-      "depends_on": [],
-      "template_paths": []
-    },
-    {
-      "slug": "roblox-monetization-engineer",
-      "title": "Monetization Engineer",
-      "category": "economy",
-      "description": "Secure purchases, receipts, entitlements and fairness",
-      "trigger": "Passes, products and purchases.",
-      "depends_on": [],
-      "template_paths": []
-    },
-    {
-      "slug": "roblox-liveops-manager",
-      "title": "LiveOps Manager",
-      "category": "operations",
-      "description": "Events, cadence, resets and return loops",
-      "trigger": "Events and seasons.",
-      "depends_on": [],
-      "template_paths": []
-    },
-    {
-      "slug": "roblox-world-architect",
-      "title": "World Architect",
-      "category": "world-art",
-      "description": "Maps, routes, arenas, landmarks and spatial onboarding",
-      "trigger": "World layout and maps.",
-      "depends_on": [],
-      "template_paths": []
-    },
-    {
-      "slug": "roblox-cartoon-ui",
-      "title": "Cartoon UI",
-      "category": "experience",
-      "description": "HUD, shops, inventory, menus, quests and responsive UI",
-      "trigger": "Player-facing interface.",
-      "depends_on": [],
-      "template_paths": [
-        "templates/UI-WINDOW-SYSTEM-SPEC.md"
-      ]
-    },
-    {
-      "slug": "roblox-game-polish",
-      "title": "Game Polish",
-      "category": "experience",
-      "description": "Whole-game feel, presentation and player quality",
-      "trigger": "Game-wide polish.",
-      "depends_on": [],
-      "template_paths": []
-    },
-    {
-      "slug": "roblox-quality-fiver",
-      "title": "Quality Fiver",
-      "category": "world-art",
-      "description": "Environment audit, lighting, materials and map polish",
-      "trigger": "Environment quality.",
-      "depends_on": [],
-      "template_paths": []
-    },
-    {
-      "slug": "roblox-detailed-modeling",
-      "title": "Detailed Modeling",
-      "category": "world-art",
-      "description": "Props, weapons, buildings, vehicles, pets and meshes",
-      "trigger": "3D asset creation.",
-      "depends_on": [],
-      "template_paths": []
-    },
-    {
       "slug": "roblox-blender-creature",
       "title": "Blender Creature",
       "category": "world-art",
@@ -193,88 +103,27 @@
       "template_paths": []
     },
     {
-      "slug": "roblox-animation-rig",
-      "title": "Animation Rig",
-      "category": "presentation",
-      "description": "Rigs, animation, retargeting and cutscenes",
-      "trigger": "Rigging and animation.",
-      "depends_on": [],
-      "template_paths": []
-    },
-    {
-      "slug": "roblox-custom-vfx",
-      "title": "Custom VFX",
-      "category": "presentation",
-      "description": "Gameplay VFX/SFX architecture, readable feedback and cleanup",
-      "trigger": "Gameplay effects.",
-      "depends_on": [],
-      "template_paths": []
-    },
-    {
-      "slug": "roblox-ai-anime-vfx",
-      "title": "AI Anime VFX",
-      "category": "presentation",
-      "description": "Original 2D/2.5D art, spritesheets and flipbooks",
-      "trigger": "2D/2.5D effects.",
-      "depends_on": [],
-      "template_paths": []
-    },
-    {
-      "slug": "roblox-audio-cinematic-director",
-      "title": "Audio/Cinematic Director",
-      "category": "presentation",
-      "description": "Sound design, cues, camera and cinematic sequences",
-      "trigger": "Audio and cinematics.",
-      "depends_on": [],
-      "template_paths": []
-    },
-    {
-      "slug": "roblox-reel-playbooks",
-      "title": "Reel Playbooks",
-      "category": "growth",
-      "description": "Turn creator techniques into original, verifiable improvements",
-      "trigger": "Creator reference analysis.",
-      "depends_on": [],
-      "template_paths": []
-    },
-    {
-      "slug": "roblox-luau-engineer",
-      "title": "Luau Systems Engineer",
-      "category": "engineering",
-      "description": "Maintainable Luau modules, typed contracts and runtime architecture",
-      "trigger": "Shared modules, refactors, types and concurrency.",
+      "slug": "roblox-boss-defeat-game-feel",
+      "title": "Boss Defeat Game Feel",
+      "category": "gameplay",
+      "description": "Designs and implements satisfying, readable boss-defeat moments in Roblox combat: final-hit confirmation, boss reaction, hit-stop alternatives, camera/audio/VFX timing, death choreography, reward handoff, multiplayer synchronization and performance QA.",
+      "trigger": "Boss deaths feel weak or unclear; design final-hit confirmation, defeat choreography, presentation timing and server-owned rewards.",
       "depends_on": [
-        "roblox-security-engineer"
+        "roblox-game-builder",
+        "roblox-gameplay-systems",
+        "roblox-combat-systems-engineer",
+        "roblox-character-abilities",
+        "roblox-animation-rig",
+        "roblox-custom-vfx",
+        "roblox-audio-cinematic-director",
+        "roblox-camera-systems-engineer",
+        "roblox-security-engineer",
+        "roblox-automated-qa",
+        "roblox-performance-engineer"
       ],
       "template_paths": [
-        "templates/LUAU-MODULE-SPEC.md"
-      ]
-    },
-    {
-      "slug": "roblox-networking-engineer",
-      "title": "Networking and Replication Engineer",
-      "category": "engineering",
-      "description": "Secure remotes, replication strategy, ownership and latency-tolerant multiplayer synchronization",
-      "trigger": "Remote, replication, movement and networking changes.",
-      "depends_on": [
-        "roblox-security-engineer"
-      ],
-      "template_paths": [
-        "templates/REMOTE-REPLICATION-DESIGN.md",
-        "templates/PHYSICS-SYSTEM-DESIGN.md"
-      ]
-    },
-    {
-      "slug": "roblox-data-persistence-engineer",
-      "title": "Data Persistence Engineer",
-      "category": "engineering",
-      "description": "Safe player-data schemas, save lifecycle, migrations and recovery",
-      "trigger": "Profiles, saves, schemas, purchases and data migrations.",
-      "depends_on": [
-        "roblox-security-engineer"
-      ],
-      "template_paths": [
-        "templates/DATA-PERSISTENCE-REVIEW.md"
+        "roblox-boss-defeat-game-feel/templates/boss-defeat-beat-sheet.md",
+        "roblox-boss-defeat-game-feel/templates/boss-defeat-test-matrix.md"
       ]
     },
     {
@@ -288,6 +137,77 @@
       ],
       "template_paths": [
         "templates/BUILD-RELEASE-CHECKLIST.md"
+      ]
+    },
+    {
+      "slug": "roblox-camera-systems-engineer",
+      "title": "Camera Systems Engineer",
+      "category": "experience",
+      "description": "Gameplay camera modes, occlusion, camera-relative controls, transitions and player comfort",
+      "trigger": "Follow/shoulder/lock-on/top-down/vehicle cameras, camera collision or camera feel.",
+      "depends_on": [
+        "roblox-input-accessibility-engineer"
+      ],
+      "template_paths": [
+        "templates/CAMERA-CONTROLLER-SPEC.md"
+      ]
+    },
+    {
+      "slug": "roblox-cartoon-ui",
+      "title": "Cartoon UI",
+      "category": "experience",
+      "description": "HUD, shops, inventory, menus, quests and responsive UI",
+      "trigger": "Player-facing interface.",
+      "depends_on": [],
+      "template_paths": [
+        "templates/UI-WINDOW-SYSTEM-SPEC.md"
+      ]
+    },
+    {
+      "slug": "roblox-character-abilities",
+      "title": "Character Abilities",
+      "category": "gameplay",
+      "description": "Abilities, combos, hitboxes, projectiles and cooldowns",
+      "trigger": "Ability implementation.",
+      "depends_on": [],
+      "template_paths": []
+    },
+    {
+      "slug": "roblox-character-artist",
+      "title": "Character and Creature Artist",
+      "category": "world-art",
+      "description": "Roblox-ready characters, pets and NPCs with strong silhouettes and rig compatibility",
+      "trigger": "Character, pet, enemy and NPC asset creation.",
+      "depends_on": [
+        "roblox-detailed-modeling",
+        "roblox-asset-pipeline-engineer"
+      ],
+      "template_paths": [
+        "templates/CHARACTER-ART-BRIEF.md"
+      ]
+    },
+    {
+      "slug": "roblox-chest-reward-reveal",
+      "title": "Chest Reward Reveal",
+      "category": "presentation",
+      "description": "Builds satisfying Roblox loot-chest opening and reward-reveal sequences, including Blender split-mesh props, hinge pivots, UV/material setup, Studio animation or HingeConstraint motion, inner reward staging, light/particle reveal, server-owned loot grants, animation-marker synchronization and multiplayer QA.",
+      "trigger": "Build or improve a loot chest opening, hinged lid, staged reward reveal, animation-marker timing and secure loot claim.",
+      "depends_on": [
+        "roblox-game-builder",
+        "roblox-detailed-modeling",
+        "roblox-animation-rig",
+        "roblox-custom-vfx",
+        "roblox-audio-cinematic-director",
+        "roblox-progression-builder",
+        "roblox-inventory-systems-engineer",
+        "roblox-data-persistence-engineer",
+        "roblox-security-engineer",
+        "roblox-automated-qa"
+      ],
+      "template_paths": [
+        "roblox-chest-reward-reveal/templates/chest-asset-and-rig-checklist.md",
+        "roblox-chest-reward-reveal/templates/chest-reveal-sequence.md",
+        "roblox-chest-reward-reveal/templates/chest-interaction-test-matrix.md"
       ]
     },
     {
@@ -305,45 +225,61 @@
       ]
     },
     {
-      "slug": "roblox-matchmaking-engineer",
-      "title": "Matchmaking Engineer",
-      "category": "gameplay",
-      "description": "Fair queues, parties, team assignment and cross-server matching",
-      "trigger": "Queues, parties, reserved servers and team balancing.",
+      "slug": "roblox-custom-vfx",
+      "title": "Custom VFX",
+      "category": "presentation",
+      "description": "Gameplay VFX/SFX architecture, readable feedback and cleanup",
+      "trigger": "Gameplay effects.",
+      "depends_on": [],
+      "template_paths": []
+    },
+    {
+      "slug": "roblox-cutscene-director",
+      "title": "Cutscene Director",
+      "category": "presentation",
+      "description": "Camera and character sequences with interruption safety and player-control restoration",
+      "trigger": "Intros, dialogue, scripted camera sequences and cutscenes.",
       "depends_on": [
-        "roblox-networking-engineer",
-        "roblox-security-engineer"
+        "roblox-animation-rig",
+        "roblox-audio-cinematic-director"
       ],
       "template_paths": [
-        "templates/MATCHMAKING-STATE-MACHINE.md"
+        "templates/CUTSCENE-DESIGN-SHEET.md"
       ]
     },
     {
-      "slug": "roblox-inventory-systems-engineer",
-      "title": "Inventory Systems Engineer",
-      "category": "gameplay",
-      "description": "Secure item ownership, equipment, stacking, crafting, drops and trading",
-      "trigger": "Inventories, equipment, crafting and trades.",
+      "slug": "roblox-data-persistence-engineer",
+      "title": "Data Persistence Engineer",
+      "category": "engineering",
+      "description": "Safe player-data schemas, save lifecycle, migrations and recovery",
+      "trigger": "Profiles, saves, schemas, purchases and data migrations.",
       "depends_on": [
-        "roblox-data-persistence-engineer",
         "roblox-security-engineer"
       ],
       "template_paths": [
-        "templates/INVENTORY-ITEM-SCHEMA.md"
+        "templates/DATA-PERSISTENCE-REVIEW.md"
       ]
     },
     {
-      "slug": "roblox-quest-systems-designer",
-      "title": "Quest Systems Designer",
-      "category": "gameplay",
-      "description": "Quest definitions, progress tracking, claim states and daily resets",
-      "trigger": "Tutorial tasks, daily quests, achievements and event objectives.",
+      "slug": "roblox-detailed-modeling",
+      "title": "Detailed Modeling",
+      "category": "world-art",
+      "description": "Props, weapons, buildings, vehicles, pets and meshes",
+      "trigger": "3D asset creation.",
+      "depends_on": [],
+      "template_paths": []
+    },
+    {
+      "slug": "roblox-discovery-packaging-specialist",
+      "title": "Discovery Packaging Specialist",
+      "category": "growth",
+      "description": "Game title, icon, thumbnails and description with honest creative testing",
+      "trigger": "Launch packaging, store art and actual click-through diagnosis.",
       "depends_on": [
-        "roblox-progression-builder",
-        "roblox-data-persistence-engineer"
+        "roblox-player-analytics"
       ],
       "template_paths": [
-        "templates/QUEST-STATE-MACHINE.md"
+        "templates/DISCOVERY-CREATIVE-TEST.md"
       ]
     },
     {
@@ -361,45 +297,53 @@
       ]
     },
     {
-      "slug": "roblox-social-systems-engineer",
-      "title": "Social Systems Engineer",
-      "category": "gameplay",
-      "description": "Parties, guilds, co-op and friend flows with consent and privacy",
-      "trigger": "Parties, groups, invitations and cooperative play.",
+      "slug": "roblox-environment-lighting-artist",
+      "title": "Environment Lighting Artist",
+      "category": "world-art",
+      "description": "Coherent lighting, atmosphere and post-processing with gameplay readability",
+      "trigger": "Lighting cleanup, day/night mood and environment polish.",
       "depends_on": [
-        "roblox-networking-engineer",
-        "roblox-security-engineer"
+        "roblox-quality-fiver"
       ],
       "template_paths": [
-        "templates/SOCIAL-FEATURE-SPEC.md"
+        "templates/ENVIRONMENT-LIGHTING-BRIEF.md"
       ]
     },
     {
-      "slug": "roblox-onboarding-designer",
-      "title": "First-Session Onboarding Designer",
+      "slug": "roblox-game-builder",
+      "title": "Game Builder",
+      "category": "core",
+      "description": "Inspect, edit, verify, playtest and save the actual Studio place",
+      "trigger": "Any actual Studio implementation.",
+      "depends_on": [],
+      "template_paths": []
+    },
+    {
+      "slug": "roblox-game-polish",
+      "title": "Game Polish",
       "category": "experience",
-      "description": "First-time activation, low-friction guidance and measurable onboarding",
-      "trigger": "New players struggle to understand or start the core loop.",
-      "depends_on": [
-        "roblox-cartoon-ui",
-        "roblox-player-analytics"
-      ],
-      "template_paths": [
-        "templates/FIRST-SESSION-PLAYTEST.md"
-      ]
+      "description": "Whole-game feel, presentation and player quality",
+      "trigger": "Game-wide polish.",
+      "depends_on": [],
+      "template_paths": []
     },
     {
-      "slug": "roblox-retention-experiment-designer",
-      "title": "Retention Experiment Designer",
+      "slug": "roblox-gameplay-systems",
+      "title": "Gameplay Systems",
+      "category": "gameplay",
+      "description": "Combat, territory, rounds, matchmaking and rewards",
+      "trigger": "Core rules and game state.",
+      "depends_on": [],
+      "template_paths": []
+    },
+    {
+      "slug": "roblox-growth-intelligence-agent",
+      "title": "Growth Intelligence",
       "category": "growth",
-      "description": "Controlled retention experiments with cohorts, metrics and guardrails",
-      "trigger": "Testing retention, progression, reward cadence or feature changes.",
-      "depends_on": [
-        "roblox-player-analytics"
-      ],
-      "template_paths": [
-        "templates/RETENTION-EXPERIMENT-BRIEF.md"
-      ]
+      "description": "Discovery, competitor research and retention diagnosis",
+      "trigger": "Growth strategy and player research.",
+      "depends_on": [],
+      "template_paths": []
     },
     {
       "slug": "roblox-input-accessibility-engineer",
@@ -415,42 +359,17 @@
       ]
     },
     {
-      "slug": "roblox-ui-motion-designer",
-      "title": "UI Motion Designer",
-      "category": "experience",
-      "description": "Purposeful UI transitions and microinteractions that remain accessible and performant",
-      "trigger": "UI transitions, tweens, menus and interaction feedback.",
+      "slug": "roblox-inventory-systems-engineer",
+      "title": "Inventory Systems Engineer",
+      "category": "gameplay",
+      "description": "Secure item ownership, equipment, stacking, crafting, drops and trading",
+      "trigger": "Inventories, equipment, crafting and trades.",
       "depends_on": [
-        "roblox-cartoon-ui"
+        "roblox-data-persistence-engineer",
+        "roblox-security-engineer"
       ],
       "template_paths": [
-        "templates/UI-MOTION-SPEC.md"
-      ]
-    },
-    {
-      "slug": "roblox-localization-specialist",
-      "title": "Localization Specialist",
-      "category": "experience",
-      "description": "Multilingual text, fonts, cultural context and localized QA",
-      "trigger": "Multiple languages, localization and text overflow.",
-      "depends_on": [
-        "roblox-cartoon-ui"
-      ],
-      "template_paths": [
-        "templates/LOCALIZATION-READINESS.md"
-      ]
-    },
-    {
-      "slug": "roblox-discovery-packaging-specialist",
-      "title": "Discovery Packaging Specialist",
-      "category": "growth",
-      "description": "Game title, icon, thumbnails and description with honest creative testing",
-      "trigger": "Launch packaging, store art and actual click-through diagnosis.",
-      "depends_on": [
-        "roblox-player-analytics"
-      ],
-      "template_paths": [
-        "templates/DISCOVERY-CREATIVE-TEST.md"
+        "templates/INVENTORY-ITEM-SCHEMA.md"
       ]
     },
     {
@@ -464,113 +383,6 @@
       ],
       "template_paths": [
         "templates/LEVEL-BLOCKOUT-REVIEW.md"
-      ]
-    },
-    {
-      "slug": "roblox-terrain-builder",
-      "title": "Terrain Builder",
-      "category": "world-art",
-      "description": "Performant terrain, biome transitions, materials, water and navigation",
-      "trigger": "Terrain sculpting, landscape repair and biome creation.",
-      "depends_on": [
-        "roblox-world-architect"
-      ],
-      "template_paths": [
-        "templates/TERRAIN-BIOME-SPEC.md"
-      ]
-    },
-    {
-      "slug": "roblox-environment-lighting-artist",
-      "title": "Environment Lighting Artist",
-      "category": "world-art",
-      "description": "Coherent lighting, atmosphere and post-processing with gameplay readability",
-      "trigger": "Lighting cleanup, day/night mood and environment polish.",
-      "depends_on": [
-        "roblox-quality-fiver"
-      ],
-      "template_paths": [
-        "templates/ENVIRONMENT-LIGHTING-BRIEF.md"
-      ]
-    },
-    {
-      "slug": "roblox-character-artist",
-      "title": "Character and Creature Artist",
-      "category": "world-art",
-      "description": "Roblox-ready characters, pets and NPCs with strong silhouettes and rig compatibility",
-      "trigger": "Character, pet, enemy and NPC asset creation.",
-      "depends_on": [
-        "roblox-detailed-modeling",
-        "roblox-asset-pipeline-engineer"
-      ],
-      "template_paths": [
-        "templates/CHARACTER-ART-BRIEF.md"
-      ]
-    },
-    {
-      "slug": "roblox-asset-pipeline-engineer",
-      "title": "Asset Pipeline Engineer",
-      "category": "world-art",
-      "description": "Asset provenance, import settings, naming, collision and versioned packaging",
-      "trigger": "Large asset imports and repeatable asset QA.",
-      "depends_on": [
-        "roblox-detailed-modeling"
-      ],
-      "template_paths": [
-        "templates/ASSET-IMPORT-CHECKLIST.md"
-      ]
-    },
-    {
-      "slug": "roblox-sprite-art-director",
-      "title": "Sprite and Flipbook Art Director",
-      "category": "presentation",
-      "description": "Consistent spritesheets, flipbooks and 2D assets with frame and import QA",
-      "trigger": "Sprite sheets, flipbooks, animated UI and 2D effects.",
-      "depends_on": [
-        "roblox-ai-anime-vfx"
-      ],
-      "template_paths": [
-        "templates/SPRITESHEET-TECH-SPEC.md"
-      ]
-    },
-    {
-      "slug": "roblox-vfx-qa-engineer",
-      "title": "VFX Quality Assurance Engineer",
-      "category": "presentation",
-      "description": "Closed-loop VFX critique, patching and comparable re-rendering",
-      "trigger": "VFX looks weak, cluttered, inconsistent or expensive.",
-      "depends_on": [
-        "roblox-custom-vfx",
-        "roblox-performance-engineer"
-      ],
-      "template_paths": [
-        "templates/VFX-REVIEW-LOOP.md"
-      ]
-    },
-    {
-      "slug": "roblox-sfx-designer",
-      "title": "Sound Effects Designer",
-      "category": "presentation",
-      "description": "Rights-safe sound effects, spatial audio, mix and accessibility",
-      "trigger": "Original SFX, combat cues, ambience and audio mix.",
-      "depends_on": [
-        "roblox-audio-cinematic-director"
-      ],
-      "template_paths": [
-        "templates/SFX-MIX-PLAN.md"
-      ]
-    },
-    {
-      "slug": "roblox-cutscene-director",
-      "title": "Cutscene Director",
-      "category": "presentation",
-      "description": "Camera and character sequences with interruption safety and player-control restoration",
-      "trigger": "Intros, dialogue, scripted camera sequences and cutscenes.",
-      "depends_on": [
-        "roblox-animation-rig",
-        "roblox-audio-cinematic-director"
-      ],
-      "template_paths": [
-        "templates/CUTSCENE-DESIGN-SHEET.md"
       ]
     },
     {
@@ -588,6 +400,78 @@
       ]
     },
     {
+      "slug": "roblox-liveops-manager",
+      "title": "LiveOps Manager",
+      "category": "operations",
+      "description": "Events, cadence, resets and return loops",
+      "trigger": "Events and seasons.",
+      "depends_on": [],
+      "template_paths": []
+    },
+    {
+      "slug": "roblox-localization-specialist",
+      "title": "Localization Specialist",
+      "category": "experience",
+      "description": "Multilingual text, fonts, cultural context and localized QA",
+      "trigger": "Multiple languages, localization and text overflow.",
+      "depends_on": [
+        "roblox-cartoon-ui"
+      ],
+      "template_paths": [
+        "templates/LOCALIZATION-READINESS.md"
+      ]
+    },
+    {
+      "slug": "roblox-luau-engineer",
+      "title": "Luau Systems Engineer",
+      "category": "engineering",
+      "description": "Maintainable Luau modules, typed contracts and runtime architecture",
+      "trigger": "Shared modules, refactors, types and concurrency.",
+      "depends_on": [
+        "roblox-security-engineer"
+      ],
+      "template_paths": [
+        "templates/LUAU-MODULE-SPEC.md"
+      ]
+    },
+    {
+      "slug": "roblox-matchmaking-engineer",
+      "title": "Matchmaking Engineer",
+      "category": "gameplay",
+      "description": "Fair queues, parties, team assignment and cross-server matching",
+      "trigger": "Queues, parties, reserved servers and team balancing.",
+      "depends_on": [
+        "roblox-networking-engineer",
+        "roblox-security-engineer"
+      ],
+      "template_paths": [
+        "templates/MATCHMAKING-STATE-MACHINE.md"
+      ]
+    },
+    {
+      "slug": "roblox-monetization-engineer",
+      "title": "Monetization Engineer",
+      "category": "economy",
+      "description": "Secure purchases, receipts, entitlements and fairness",
+      "trigger": "Passes, products and purchases.",
+      "depends_on": [],
+      "template_paths": []
+    },
+    {
+      "slug": "roblox-networking-engineer",
+      "title": "Networking and Replication Engineer",
+      "category": "engineering",
+      "description": "Secure remotes, replication strategy, ownership and latency-tolerant multiplayer synchronization",
+      "trigger": "Remote, replication, movement and networking changes.",
+      "depends_on": [
+        "roblox-security-engineer"
+      ],
+      "template_paths": [
+        "templates/REMOTE-REPLICATION-DESIGN.md",
+        "templates/PHYSICS-SYSTEM-DESIGN.md"
+      ]
+    },
+    {
       "slug": "roblox-npc-ai-engineer",
       "title": "NPC AI and Navigation Engineer",
       "category": "gameplay",
@@ -601,6 +485,62 @@
       "template_paths": [
         "templates/NPC-AI-BEHAVIOR-SPEC.md"
       ]
+    },
+    {
+      "slug": "roblox-onboarding-designer",
+      "title": "First-Session Onboarding Designer",
+      "category": "experience",
+      "description": "First-time activation, low-friction guidance and measurable onboarding",
+      "trigger": "New players struggle to understand or start the core loop.",
+      "depends_on": [
+        "roblox-cartoon-ui",
+        "roblox-player-analytics"
+      ],
+      "template_paths": [
+        "templates/FIRST-SESSION-PLAYTEST.md"
+      ]
+    },
+    {
+      "slug": "roblox-performance-engineer",
+      "title": "Performance Engineer",
+      "category": "quality",
+      "description": "Profiling, memory, replication, streaming and mobile performance",
+      "trigger": "Lag, mobile and scale work.",
+      "depends_on": [],
+      "template_paths": []
+    },
+    {
+      "slug": "roblox-player-analytics",
+      "title": "Player Analytics",
+      "category": "growth",
+      "description": "Metric definitions, funnels, cohorts and experiments",
+      "trigger": "Real player data analysis.",
+      "depends_on": [],
+      "template_paths": []
+    },
+    {
+      "slug": "roblox-player-communication-safety-engineer",
+      "title": "Player Communication and Safety Engineer",
+      "category": "social",
+      "description": "TextChatService integration, filtered player-generated text, privacy-aware channels, reporting and communication-safety QA",
+      "trigger": "Custom chat, direct/team messages, radios, phones, admin messaging, player-authored public text or chat-policy safety.",
+      "depends_on": [
+        "roblox-social-systems-engineer",
+        "roblox-security-engineer",
+        "roblox-automated-qa"
+      ],
+      "template_paths": [
+        "templates/PLAYER-COMMUNICATION-SAFETY-REVIEW.md"
+      ]
+    },
+    {
+      "slug": "roblox-pro-developer",
+      "title": "Unified Pro Developer",
+      "category": "core",
+      "description": "Whole-project orchestration and specialist routing",
+      "trigger": "Broad or multi-domain tasks.",
+      "depends_on": [],
+      "template_paths": []
     },
     {
       "slug": "roblox-procedural-content-engineer",
@@ -620,16 +560,132 @@
       ]
     },
     {
-      "slug": "roblox-camera-systems-engineer",
-      "title": "Camera Systems Engineer",
-      "category": "experience",
-      "description": "Gameplay camera modes, occlusion, camera-relative controls, transitions and player comfort",
-      "trigger": "Follow/shoulder/lock-on/top-down/vehicle cameras, camera collision or camera feel.",
+      "slug": "roblox-progression-builder",
+      "title": "Progression Builder",
+      "category": "gameplay",
+      "description": "Core loops, onboarding, quests, upgrades and mastery",
+      "trigger": "Progression and economy pacing.",
+      "depends_on": [],
+      "template_paths": []
+    },
+    {
+      "slug": "roblox-quality-fiver",
+      "title": "Quality Fiver",
+      "category": "world-art",
+      "description": "Environment audit, lighting, materials and map polish",
+      "trigger": "Environment quality.",
+      "depends_on": [],
+      "template_paths": []
+    },
+    {
+      "slug": "roblox-quest-systems-designer",
+      "title": "Quest Systems Designer",
+      "category": "gameplay",
+      "description": "Quest definitions, progress tracking, claim states and daily resets",
+      "trigger": "Tutorial tasks, daily quests, achievements and event objectives.",
       "depends_on": [
-        "roblox-input-accessibility-engineer"
+        "roblox-progression-builder",
+        "roblox-data-persistence-engineer"
       ],
       "template_paths": [
-        "templates/CAMERA-CONTROLLER-SPEC.md"
+        "templates/QUEST-STATE-MACHINE.md"
+      ]
+    },
+    {
+      "slug": "roblox-reel-playbooks",
+      "title": "Reel Playbooks",
+      "category": "growth",
+      "description": "Turn creator techniques into original, verifiable improvements",
+      "trigger": "Creator reference analysis.",
+      "depends_on": [],
+      "template_paths": []
+    },
+    {
+      "slug": "roblox-retention-experiment-designer",
+      "title": "Retention Experiment Designer",
+      "category": "growth",
+      "description": "Controlled retention experiments with cohorts, metrics and guardrails",
+      "trigger": "Testing retention, progression, reward cadence or feature changes.",
+      "depends_on": [
+        "roblox-player-analytics"
+      ],
+      "template_paths": [
+        "templates/RETENTION-EXPERIMENT-BRIEF.md"
+      ]
+    },
+    {
+      "slug": "roblox-security-engineer",
+      "title": "Security Engineer",
+      "category": "quality",
+      "description": "Server authority, remote validation and exploit resistance",
+      "trigger": "Remotes, rewards, purchases and data.",
+      "depends_on": [],
+      "template_paths": []
+    },
+    {
+      "slug": "roblox-sfx-designer",
+      "title": "Sound Effects Designer",
+      "category": "presentation",
+      "description": "Rights-safe sound effects, spatial audio, mix and accessibility",
+      "trigger": "Original SFX, combat cues, ambience and audio mix.",
+      "depends_on": [
+        "roblox-audio-cinematic-director"
+      ],
+      "template_paths": [
+        "templates/SFX-MIX-PLAN.md"
+      ]
+    },
+    {
+      "slug": "roblox-social-systems-engineer",
+      "title": "Social Systems Engineer",
+      "category": "gameplay",
+      "description": "Parties, guilds, co-op and friend flows with consent and privacy",
+      "trigger": "Parties, groups, invitations and cooperative play.",
+      "depends_on": [
+        "roblox-networking-engineer",
+        "roblox-security-engineer"
+      ],
+      "template_paths": [
+        "templates/SOCIAL-FEATURE-SPEC.md"
+      ]
+    },
+    {
+      "slug": "roblox-sprite-art-director",
+      "title": "Sprite and Flipbook Art Director",
+      "category": "presentation",
+      "description": "Consistent spritesheets, flipbooks and 2D assets with frame and import QA",
+      "trigger": "Sprite sheets, flipbooks, animated UI and 2D effects.",
+      "depends_on": [
+        "roblox-ai-anime-vfx"
+      ],
+      "template_paths": [
+        "templates/SPRITESHEET-TECH-SPEC.md"
+      ]
+    },
+    {
+      "slug": "roblox-terrain-builder",
+      "title": "Terrain Builder",
+      "category": "world-art",
+      "description": "Performant terrain, biome transitions, materials, water and navigation",
+      "trigger": "Terrain sculpting, landscape repair and biome creation.",
+      "depends_on": [
+        "roblox-world-architect"
+      ],
+      "template_paths": [
+        "templates/TERRAIN-BIOME-SPEC.md"
+      ]
+    },
+    {
+      "slug": "roblox-ui-motion-designer",
+      "title": "UI Motion Designer",
+      "category": "experience",
+      "description": "Purposeful UI transitions and microinteractions that remain accessible and performant",
+      "trigger": "UI transitions, tweens, menus and interaction feedback.",
+      "depends_on": [
+        "roblox-cartoon-ui"
+      ],
+      "template_paths": [
+        "templates/UI-MOTION-SPEC.md"
       ]
     },
     {
@@ -650,19 +706,27 @@
       ]
     },
     {
-      "slug": "roblox-player-communication-safety-engineer",
-      "title": "Player Communication and Safety Engineer",
-      "category": "social",
-      "description": "TextChatService integration, filtered player-generated text, privacy-aware channels, reporting and communication-safety QA",
-      "trigger": "Custom chat, direct/team messages, radios, phones, admin messaging, player-authored public text or chat-policy safety.",
+      "slug": "roblox-vfx-qa-engineer",
+      "title": "VFX Quality Assurance Engineer",
+      "category": "presentation",
+      "description": "Closed-loop VFX critique, patching and comparable re-rendering",
+      "trigger": "VFX looks weak, cluttered, inconsistent or expensive.",
       "depends_on": [
-        "roblox-social-systems-engineer",
-        "roblox-security-engineer",
-        "roblox-automated-qa"
+        "roblox-custom-vfx",
+        "roblox-performance-engineer"
       ],
       "template_paths": [
-        "templates/PLAYER-COMMUNICATION-SAFETY-REVIEW.md"
+        "templates/VFX-REVIEW-LOOP.md"
       ]
+    },
+    {
+      "slug": "roblox-world-architect",
+      "title": "World Architect",
+      "category": "world-art",
+      "description": "Maps, routes, arenas, landmarks and spatial onboarding",
+      "trigger": "World layout and maps.",
+      "depends_on": [],
+      "template_paths": []
     }
   ]
 }

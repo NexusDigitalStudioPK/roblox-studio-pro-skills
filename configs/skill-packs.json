@@ -53,7 +53,8 @@
         "roblox-security-engineer",
         "roblox-animation-rig",
         "roblox-custom-vfx",
-        "roblox-vfx-qa-engineer"
+        "roblox-vfx-qa-engineer",
+        "roblox-boss-defeat-game-feel"
       ]
     },
     {
@@ -135,7 +136,9 @@
         "roblox-blender-creature",
         "roblox-character-artist",
         "roblox-asset-pipeline-engineer",
-        "roblox-animation-rig"
+        "roblox-animation-rig",
+        "roblox-chest-reward-reveal",
+        "roblox-ai-vfx-effect-forge"
       ]
     },
     {
@@ -149,7 +152,10 @@
         "roblox-vfx-qa-engineer",
         "roblox-sfx-designer",
         "roblox-audio-cinematic-director",
-        "roblox-performance-engineer"
+        "roblox-performance-engineer",
+        "roblox-ai-vfx-effect-forge",
+        "roblox-chest-reward-reveal",
+        "roblox-boss-defeat-game-feel"
       ]
     },
     {
@@ -161,7 +167,9 @@
         "roblox-animation-rig",
         "roblox-audio-cinematic-director",
         "roblox-sfx-designer",
-        "roblox-input-accessibility-engineer"
+        "roblox-input-accessibility-engineer",
+        "roblox-boss-defeat-game-feel",
+        "roblox-chest-reward-reveal"
       ]
     },
     {
@@ -283,7 +291,10 @@
         "roblox-procedural-content-engineer",
         "roblox-camera-systems-engineer",
         "roblox-vehicle-systems-engineer",
-        "roblox-player-communication-safety-engineer"
+        "roblox-player-communication-safety-engineer",
+        "roblox-ai-vfx-effect-forge",
+        "roblox-boss-defeat-game-feel",
+        "roblox-chest-reward-reveal"
       ]
     },
     {
@@ -364,6 +375,25 @@
         "roblox-security-engineer",
         "roblox-cartoon-ui",
         "roblox-localization-specialist",
+        "roblox-automated-qa"
+      ]
+    },
+    {
+      "id": "boss-and-reward-polish",
+      "name": "Boss and Reward Polish",
+      "description": "Boss defeat payoff and satisfying, secure loot-chest reward reveals.",
+      "skills": [
+        "roblox-boss-defeat-game-feel",
+        "roblox-chest-reward-reveal",
+        "roblox-gameplay-systems",
+        "roblox-combat-systems-engineer",
+        "roblox-animation-rig",
+        "roblox-custom-vfx",
+        "roblox-audio-cinematic-director",
+        "roblox-camera-systems-engineer",
+        "roblox-inventory-systems-engineer",
+        "roblox-data-persistence-engineer",
+        "roblox-security-engineer",
         "roblox-automated-qa"
       ]
     }

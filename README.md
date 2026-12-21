@@ -1,6 +1,6 @@
-# Roblox Studio Pro — 55-Skill Unified Developer Brain
+# Roblox Studio Pro — 58-Skill Unified Developer Brain
 
-A single repository for an AI-assisted Roblox development team. It combines 55 focused skills, shared execution rules, research, production templates, helper scripts, examples, CI and tests. Start with roblox-pro-developer; the builder owns actual Studio changes and QA verifies substantive work.
+A single repository for an AI-assisted Roblox development team. It combines 58 focused skills, shared execution rules, research, production templates, helper scripts, examples, CI and tests. Start with roblox-pro-developer; the builder owns actual Studio changes and QA verifies substantive work.
 
 ## Start with the Quickstart
 
@@ -27,6 +27,7 @@ Use [`docs/QUICKSTART.md`](docs/QUICKSTART.md) for installation, validation and 
 | `roblox-player-analytics` | [Open skill](roblox-player-analytics/SKILL.md) | Metric definitions, funnels, cohorts and experiments |
 | `roblox-progression-builder` | [Open skill](roblox-progression-builder/SKILL.md) | Core loops, onboarding, quests, upgrades and mastery |
 | `roblox-gameplay-systems` | [Open skill](roblox-gameplay-systems/SKILL.md) | Combat, territory, rounds, matchmaking and rewards |
+| `roblox-boss-defeat-game-feel` | [Open skill](roblox-boss-defeat-game-feel/SKILL.md) | Boss defeat payoff, death choreography, camera/audio/VFX and secure reward handoff |
 | `roblox-character-abilities` | [Open skill](roblox-character-abilities/SKILL.md) | Abilities, combos, hitboxes, projectiles and cooldowns |
 | `roblox-security-engineer` | [Open skill](roblox-security-engineer/SKILL.md) | Server authority, remote validation and exploit resistance |
 | `roblox-automated-qa` | [Open skill](roblox-automated-qa/SKILL.md) | Functional, integration, regression, persistence and multiplayer tests |
@@ -41,6 +42,8 @@ Use [`docs/QUICKSTART.md`](docs/QUICKSTART.md) for installation, validation and 
 | `roblox-blender-creature` | [Open skill](roblox-blender-creature/SKILL.md) | Optional local creature/pet modeling pipeline |
 | `roblox-animation-rig` | [Open skill](roblox-animation-rig/SKILL.md) | Rigs, animation, retargeting and cutscenes |
 | `roblox-custom-vfx` | [Open skill](roblox-custom-vfx/SKILL.md) | Gameplay VFX/SFX architecture, readable feedback and cleanup |
+| `roblox-ai-vfx-effect-forge` | [Open skill](roblox-ai-vfx-effect-forge/SKILL.md) | AI-assisted VFX creation, asset checks, Studio assembly and visual iteration |
+| `roblox-chest-reward-reveal` | [Open skill](roblox-chest-reward-reveal/SKILL.md) | Blender chest prop, hinged lid, staged reward reveal and secure loot claims |
 | `roblox-ai-anime-vfx` | [Open skill](roblox-ai-anime-vfx/SKILL.md) | Original 2D/2.5D art, spritesheets and flipbooks |
 | `roblox-audio-cinematic-director` | [Open skill](roblox-audio-cinematic-director/SKILL.md) | Sound design, cues, camera and cinematic sequences |
 | `roblox-reel-playbooks` | [Open skill](roblox-reel-playbooks/SKILL.md) | Turn creator techniques into original, verifiable improvements |

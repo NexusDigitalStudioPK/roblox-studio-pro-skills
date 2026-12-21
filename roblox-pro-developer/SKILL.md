@@ -101,3 +101,9 @@ For vehicle chassis, constraints, steering/suspension, driver lifecycle or physi
 
 
 For any player-to-player messaging or player-authored text visible to others, load `roblox-player-communication-safety-engineer/SKILL.md` before implementing the surface. Do not create a parallel chat transport to bypass TextChatService.
+
+
+## Market research and advanced VFX routing
+
+- For BloxBase competitor trend snapshots or free-template due diligence, route to ../roblox-bloxbase-trend-intelligence/SKILL.md. Treat it as read-only third-party evidence, not a documented API or first-party analytics source.
+- For layered 3D effects or Unreal/Niagara-to-Roblox reconstruction, route to ../roblox-layered-3d-vfx-pipeline/SKILL.md with Custom VFX, Asset Pipeline, VFX QA and Performance as needed.

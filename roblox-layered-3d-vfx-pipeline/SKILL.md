@@ -159,11 +159,13 @@ Check silhouette, depth, clipping, z-fighting, alpha sorting, color contrast, sc
 
 ## Required templates
 
-- LAYERED-VFX-LAYER-INVENTORY.md
-- LAYERED-VFX-IMPORT-CHECKLIST.md
-- LAYERED-VFX-REVIEW-MATRIX.md
+- ../templates/LAYERED-VFX-LAYER-INVENTORY.md
+- ../templates/LAYERED-VFX-IMPORT-CHECKLIST.md
+- ../templates/LAYERED-VFX-REVIEW-MATRIX.md
 
 ## Research and platform baseline
+
+- Shared research library: ../research/README.md and ../research/SKILL-RESEARCH-MATRIX.md.
 
 - Roblox MeshPart: https://create.roblox.com/docs/reference/engine/classes/MeshPart
 - Roblox ParticleEmitter: https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter

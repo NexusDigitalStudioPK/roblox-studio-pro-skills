@@ -138,7 +138,8 @@
         "roblox-asset-pipeline-engineer",
         "roblox-animation-rig",
         "roblox-chest-reward-reveal",
-        "roblox-ai-vfx-effect-forge"
+        "roblox-ai-vfx-effect-forge",
+        "roblox-layered-3d-vfx-pipeline"
       ]
     },
     {
@@ -155,7 +156,8 @@
         "roblox-performance-engineer",
         "roblox-ai-vfx-effect-forge",
         "roblox-chest-reward-reveal",
-        "roblox-boss-defeat-game-feel"
+        "roblox-boss-defeat-game-feel",
+        "roblox-layered-3d-vfx-pipeline"
       ]
     },
     {
@@ -229,7 +231,8 @@
         "roblox-growth-intelligence-agent",
         "roblox-player-analytics",
         "roblox-retention-experiment-designer",
-        "roblox-onboarding-designer"
+        "roblox-onboarding-designer",
+        "roblox-bloxbase-trend-intelligence"
       ]
     },
     {
@@ -294,7 +297,9 @@
         "roblox-player-communication-safety-engineer",
         "roblox-ai-vfx-effect-forge",
         "roblox-boss-defeat-game-feel",
-        "roblox-chest-reward-reveal"
+        "roblox-chest-reward-reveal",
+        "roblox-bloxbase-trend-intelligence",
+        "roblox-layered-3d-vfx-pipeline"
       ]
     },
     {
@@ -393,6 +398,40 @@
         "roblox-camera-systems-engineer",
         "roblox-inventory-systems-engineer",
         "roblox-data-persistence-engineer",
+        "roblox-security-engineer",
+        "roblox-automated-qa"
+      ]
+    },
+    {
+      "id": "bloxbase-trend-research",
+      "name": "BloxBase Trend Research",
+      "description": "Read-only BloxBase trend snapshots, Roblox cross-validation, growth hypotheses and safe free-template audits.",
+      "skills": [
+        "roblox-bloxbase-trend-intelligence",
+        "roblox-growth-intelligence-agent",
+        "roblox-player-analytics",
+        "roblox-discovery-packaging-specialist",
+        "roblox-retention-experiment-designer",
+        "roblox-security-engineer",
+        "roblox-automated-qa"
+      ]
+    },
+    {
+      "id": "layered-3d-vfx-production",
+      "name": "Layered 3D VFX Production",
+      "description": "Reconstruct layered 3D effects with Blender/Studio assets, secure runtime triggers, multi-angle review and performance QA.",
+      "skills": [
+        "roblox-layered-3d-vfx-pipeline",
+        "roblox-ai-vfx-effect-forge",
+        "roblox-ai-anime-vfx",
+        "roblox-custom-vfx",
+        "roblox-detailed-modeling",
+        "roblox-asset-pipeline-engineer",
+        "roblox-animation-rig",
+        "roblox-sprite-art-director",
+        "roblox-vfx-qa-engineer",
+        "roblox-sfx-designer",
+        "roblox-performance-engineer",
         "roblox-security-engineer",
         "roblox-automated-qa"
       ]

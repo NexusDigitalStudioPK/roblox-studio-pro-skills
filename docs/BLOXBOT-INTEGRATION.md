@@ -68,3 +68,8 @@ Read root `CREATOR_PREFERENCES.md` before selecting visual, interaction, audio, 
 For low-token operation, begin with Pro Developer + Game Builder + Automated QA for actual implementation, then load only the selected specialist set and recursive dependencies. Reuse existing repository scripts and modules. Do not rewrite whole files or create new abstractions when a small compatible patch is enough. Keep code readable; code-golf and omitted safety checks are not token optimization.
 
 The optional `scripts/UIWindowManager.luau` helper manages registered windows; each registered window must own a dedicated ScreenGui. Install it as a ModuleScript only when the target place actually needs the helper, and integrate it with the existing GUI rather than replacing the UI tree. The new `physics-and-3d-world` pack routes rigid-body, terrain and modeling tasks; use Roblox-native runtime physics and the research note for Jolt compatibility boundaries.
+
+
+## BloxBase research integration
+
+The 60-skill registry includes roblox-bloxbase-trend-intelligence and the bloxbase-trend-research pack. This is a read-only research workflow for BloxBase public trend/game pages and explicitly free templates. The public pages inspected do not document a supported API, webhook, SDK or MCP server, so the repository does not claim API-level integration. Agents must timestamp observations, validate game identity on Roblox, avoid causal claims from player counts, and audit a disposable copy before reusing a template. Paid BloxBase products are excluded by the creator's $0 / 0 Robux policy. See integrations/bloxbase/README.md.

@@ -271,6 +271,13 @@ Do not add a new RemoteEvent if the current interaction framework already provid
 - `../roblox-reel-playbooks/playbooks/BLENDER-HINGED-CHEST.md` — existing concise hinge reference; this skill expands it into the complete production workflow.
 - `../AGENT_EXECUTION_CONTRACT.md` — required Studio execution contract.
 
+## Research and platform baseline
+
+- Read `../research/README.md` and `../research/SKILL-RESEARCH-MATRIX.md` for shared source and evidence rules.
+- Verify current HingeConstraint, Motor6D, Animation Events, ProximityPrompt, ParticleEmitter, PointLight, RemoteEvents and DataStore behavior in Creator Hub.
+- Use `../templates/ASSET-IMPORT-CHECKLIST.md`, `../templates/ANIMATION-BEAT-SHEET.csv`, `../templates/SFX-MIX-PLAN.md` and `../templates/INVENTORY-ITEM-SCHEMA.md` as applicable.
+- Treat the Reel caption and public comment as a useful workflow outline, not a verified transcript or proof of a specific rigging implementation.
+
 ## Sources
 
 - Creator reference: https://www.instagram.com/reel/Deo9lu7tzCT/

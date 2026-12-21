@@ -187,6 +187,10 @@ Use a stable time-based simulation and server-validated limits. Avoid frame-coun
 - Performance Engineer and VFX QA Engineer — render cost and repeatable review.
 - Security Engineer and Automated QA — server-authoritative movement and interruption tests.
 
+## Optional local presentation example
+
+The companion repository includes [a bounded DashPresentationController helper](../scripts/DashPresentationController.luau). It handles only cosmetic afterimages and an optional local FOV pulse; it deliberately does not write character movement, collision, cooldown or damage. Use the existing movement service for mechanics.
+
 ## Required templates
 
 - DASH-FEEL-TUNING-SHEET.md

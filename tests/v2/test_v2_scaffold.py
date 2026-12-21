@@ -49,6 +49,36 @@ class V2ScaffoldTests(unittest.TestCase):
         self.assertTrue(default["defaults"]["publishing_requires_approval"])
         self.assertEqual(set(NEW_SKILLS), set(standards["required_new_v2_skills"]))
 
+    def test_creator_reference_skills_have_templates_and_dash_helper(self) -> None:
+        skill_files = {
+            "roblox-procedural-environment-lookdev": [
+                "PROCEDURAL-ENVIRONMENT-ART-BRIEF.md",
+                "ENVIRONMENT-RENDERING-MAPPING-MATRIX.md",
+                "FOLIAGE-AND-ENVIRONMENT-LOD-PLAN.md",
+            ],
+            "roblox-spellcraft-game-feel": [
+                "SPELL-ABILITY-BEAT-SHEET.md",
+                "SPELL-HIT-CONTRACT-AND-STATE-MACHINE.md",
+                "SPELL-AREA-DENIAL-AND-REACTION-QA.md",
+            ],
+            "roblox-dash-game-feel": [
+                "DASH-FEEL-TUNING-SHEET.md",
+                "DASH-PRESENTATION-MATRIX.md",
+                "DASH-MULTIPLAYER-PERFORMANCE-QA.md",
+            ],
+        }
+        for skill, templates in skill_files.items():
+            content = (ROOT / skill / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn("## Mission", content)
+            self.assertIn("## Workflow", content)
+            for template in templates:
+                with self.subTest(skill=skill, template=template):
+                    self.assertTrue((ROOT / "templates" / template).is_file())
+        helper = (ROOT / "scripts/DashPresentationController.luau").read_text(encoding="utf-8")
+        self.assertIn("MAX_SNAPSHOTS = 4", helper)
+        self.assertNotIn("HumanoidRootPart.CFrame =", helper)
+        self.assertNotIn("AssemblyLinearVelocity =", helper)
+
     def test_demo_is_a_strict_rojo_project_and_evals_are_present(self) -> None:
         project = json.loads((ROOT / "examples/territory-demo/default.project.json").read_text(encoding="utf-8"))
         self.assertEqual(project["name"], "RobloxStudioProV2TerritoryDemo")

@@ -21,20 +21,14 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Check Luau formatting
         run: stylua --check .
-      - name: Validate skill pack structure
-        run: python scripts/validate_skill_pack.py
-      - name: Run release check
-        run: python scripts/release_check.py
-      - name: Installer smoke test
-        run: bash scripts/installer_smoke_test.sh
+      - name: Validate skill catalog and packs
+        run: python scripts/validate_skills.py
+      - name: Validate routing evaluations
+        run: python scripts/validate_evals.py
+      - name: Validate Markdown links
+        run: python scripts/check_links.py
       - name: Compile Python scripts and tests
         run: python -m compileall -q scripts tests roblox-blender-creature/scripts roblox-detailed-modeling/assets roblox-growth-intelligence-agent/tools
-      - name: Run Python tests when present
+      - name: Run Python tests
         shell: bash
-        run: |
-          set -euo pipefail
-          if find tests -type f -name 'test_*.py' -print -quit | grep -q .; then
-            python -m unittest discover -s tests -v
-          else
-            echo "No Python tests found"
-          fi
+        run: python -m unittest discover -s tests -v

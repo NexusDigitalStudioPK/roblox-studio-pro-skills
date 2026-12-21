@@ -12,7 +12,7 @@ For starting a game from an idea with an AI agent, or establishing a complete AI
 
 For style-agnostic AI-assisted VFX creation from idea to artwork, Roblox assembly and screenshot-driven iteration, use `roblox-ai-vfx-effect-forge/SKILL.md`. For AI-generated anime-style 2D/2.5D combat artwork, sprite sheets, flipbooks, slashes, impact frames, auras and energy effects, use `roblox-ai-anime-vfx/SKILL.md`; it integrates with the canonical VFX/SFX system.
 
-For a broad presentation/feel pass or a structured critique of an existing game, use `roblox-game-polish/SKILL.md`; it routes implementation to the existing specialists without imposing a generic art style.
+For a boss kill that lacks impact, use `roblox-boss-defeat-game-feel/SKILL.md` for final-hit feedback, boss reaction, death choreography, camera/audio/VFX, co-op consistency and reward handoff.\n\nFor a loot chest or reward reveal, use `roblox-chest-reward-reveal/SKILL.md` for Blender split-mesh prep, hinge/prop animation, staged rewards, animation markers, secure loot grants and multiplayer QA.\n\nFor a broad presentation/feel pass or a structured critique of an existing game, use `roblox-game-polish/SKILL.md`; it routes implementation to the existing specialists without imposing a generic art style.
 
 For reference-image-to-creature/pet modelling with Blender, use `roblox-blender-creature/SKILL.md`; it is an optional local pipeline and checks GPU/model prerequisites before generation.
 
@@ -93,7 +93,7 @@ Manual layout if you prefer copying:
 ```text
 skills/
   roblox-growth-intelligence-agent/SKILL.md
-  roblox-game-builder/SKILL.md
+  roblox-boss-defeat-game-feel/SKILL.md\n  roblox-chest-reward-reveal/SKILL.md\n  roblox-game-builder/SKILL.md
   roblox-ai-game-development/SKILL.md
   roblox-ai-vfx-effect-forge/SKILL.md
   roblox-ai-anime-vfx/SKILL.md

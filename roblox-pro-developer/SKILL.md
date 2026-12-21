@@ -107,3 +107,10 @@ For any player-to-player messaging or player-authored text visible to others, lo
 
 - For BloxBase competitor trend snapshots or free-template due diligence, route to ../roblox-bloxbase-trend-intelligence/SKILL.md. Treat it as read-only third-party evidence, not a documented API or first-party analytics source.
 - For layered 3D effects or Unreal/Niagara-to-Roblox reconstruction, route to ../roblox-layered-3d-vfx-pipeline/SKILL.md with Custom VFX, Asset Pipeline, VFX QA and Performance as needed.
+
+
+## Environment lookdev, spellcraft and dash routing
+
+- For procedural floating islands, foliage, terrain, waterfalls, atmosphere, PBR and look-development translation, load `../roblox-procedural-environment-lookdev/SKILL.md` with Terrain Builder, Procedural Content, Environment Lighting, Asset Pipeline and Performance as needed.
+- For charge-based magic, projectile impact, confirmed target reactions or persistent elemental zones, load `../roblox-spellcraft-game-feel/SKILL.md` with Character Abilities, Combat, Networking, Security, VFX and SFX.
+- For responsive dash/dodge presentation, afterimages, speed lines, camera lag, audio and transparency profiling, load `../roblox-dash-game-feel/SKILL.md` with movement/ability, animation, camera, VFX, SFX, security and performance specialists.

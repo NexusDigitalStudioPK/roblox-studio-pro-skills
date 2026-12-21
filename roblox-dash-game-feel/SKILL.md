@@ -209,3 +209,8 @@ The companion repository includes [a bounded DashPresentationController helper](
 - Client-server security boundary: https://create.roblox.com/docs/scripting/security/client-server-boundary
 
 The Reel's accessible caption exposes the five-step headline but not the complete video sequence. The skill captures the documented context and technical implications without claiming to reproduce the creator's unavailable five steps.
+
+
+## Shared execution contract and research
+
+Read the shared [Agent Execution Contract](../AGENT_EXECUTION_CONTRACT.md) before implementation. Use the [research index](../research/README.md) and [specialist research matrix](../research/SKILL-RESEARCH-MATRIX.md) for platform-specific evidence; re-check current Creator Hub documentation when implementing.

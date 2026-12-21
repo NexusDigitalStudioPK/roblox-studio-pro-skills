@@ -33,7 +33,7 @@ Convert Roblox creator techniques into practical work inside the user's existing
 - **Unexpected 16+ or other maturity rating:** read `playbooks/CONTENT-MATURITY.md`; audit actual accessible content and questionnaire accuracy. Never evade review.
 - **Pre-roll video ads / Player.Presence / join flow:** read `playbooks/PRE-ROLL-READINESS.md`; re-check current rollout and API docs before acting.
 - **Experience page CTR, icon, title, thumbnails, impression-to-play:** read `playbooks/DISCOVERY-CTR.md`; use truthful assets and current Analytics definitions.
-- **Blender chest / hinged prop:** read `playbooks/BLENDER-HINGED-CHEST.md`; inspect model structure and constraints before applying.
+- **Blender chest / hinged prop / satisfying loot reveal:** use `../roblox-chest-reward-reveal/SKILL.md` for the full asset-to-reward pipeline; the concise hinge notes remain in `playbooks/BLENDER-HINGED-CHEST.md`.\n- **Boss kill feels boring / weak final hit:** use `../roblox-boss-defeat-game-feel/SKILL.md` for the defeat beat sheet, animation/camera/audio/VFX design and secure reward handoff.
 - **Reference-image creature, pet or organic prop:** use `../roblox-blender-creature/SKILL.md`; verify local Blender/Hunyuan3D prerequisites and do not download model weights without approval.
 - **Roblox algorithm / eight signals / Recommended for You:** read `playbooks/RECOMMENDATION-SIGNALS.md`; verify current official signal definitions, cohort attribution and diagnostic priority. Never invent weights.
 - **Planning a game before building:** read `playbooks/BEFORE-YOU-BUILD.md`; prove the core loop, differentiator, scope and test plan before production.
@@ -67,7 +67,7 @@ The Reel captions/comments can establish the topic but not the complete techniqu
 - Keep any optional purchase mechanics separate from the core loop.
 - No guarantee of lower maturity rating, Home recommendation, CTR, retention, CCU or revenue.
 
-## Detailed playbooks
+## Reel-specific implementation skills\n\nThe two skills below are full production workflows, not short caption summaries:\n- `../roblox-boss-defeat-game-feel/SKILL.md` includes an 11-lever design checklist, a boss defeat beat-sheet template and a solo/co-op/reward/accessibility test matrix.\n- `../roblox-chest-reward-reveal/SKILL.md` includes Blender/Studio rig choices, animation marker contracts, reward authority rules and asset/reveal/test templates.\n\n## Detailed playbooks
 Load only the relevant files from `playbooks/`. For holistic quality/presentation work, also load `../roblox-game-polish/SKILL.md`. Do not copy-paste their sample scripts blindly; adapt to the observed game and verify current API docs.
 
 ## Required completion report

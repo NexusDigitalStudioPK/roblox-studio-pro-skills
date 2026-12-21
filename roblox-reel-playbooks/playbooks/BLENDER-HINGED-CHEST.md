@@ -26,3 +26,8 @@ Create a chest whose lid rotates around a real hinge without lifting the base or
 
 ## Validation
 Test closed/open endpoints, collisions, repeated toggles, player obstruction, multiplayer, server restart/persistence if chest state is saved, and performance with many chests. Do not replace existing chest systems before inspecting dependencies.
+
+
+## Full production skill
+
+For the complete seven-stage asset-to-reward pipeline (Blender split meshes, UV/materials, hinge or Motor6D animation, staged reward preview, marker-synchronized VFX/audio, server-owned reward grant and multiplayer QA), continue with `../../roblox-chest-reward-reveal/SKILL.md` and its templates.

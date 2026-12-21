@@ -142,3 +142,11 @@ Research is scoped to documented APIs and current platform guidance. None of the
 |---|---|---|
 | roblox-liveops-manager | [Experience Configs](https://create.roblox.com/docs/production/configs), [Analytics Experiments](https://create.roblox.com/docs/production/experiments), [DataStore best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices) | Config snapshots/targeting control rollout; durable event progress and claims still belong to existing profile/transaction services. Staged configs are not live until published. |
 
+
+
+## BloxBase market research and layered VFX reconstruction
+
+| Specialist | Primary evidence | Required practical distinction |
+|---|---|---|
+| roblox-bloxbase-trend-intelligence | BloxBase trends (https://bloxbase.net/trends), BloxBase game directory (https://bloxbase.net/rising), Roblox analytics (https://create.roblox.com/docs/production/analytics), Roblox third-party app policy (https://en.help.roblox.com/hc/en-us/articles/37924211313044-Creator-Third-Party-App-Policy) | BloxBase pages are third-party point-in-time observations. No public API is documented in the inspected pages; never invent one. Validate game identity, preserve timestamps, exclude paid products and do not infer retention/revenue from player counts. |
+| roblox-layered-3d-vfx-pipeline | MeshPart, ParticleEmitter, Beam, Trail, SurfaceAppearance and MicroProfiler official references | Niagara is not a Roblox runtime format. Rebuild visual layers as Roblox-supported geometry/textures/emitters; verify pivots, UVs, alpha sorting, depth, multiple views, client/server ownership, cleanup and measured worst-case performance. |

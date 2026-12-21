@@ -190,13 +190,13 @@ class V2ScaffoldTests(unittest.TestCase):
         bot = (ROOT / "roblox-growth-intelligence-agent/BLOXBOT-INSTRUCTIONS.md").read_text(encoding="utf-8")
         orchestrator = (ROOT / "roblox-pro-developer/SKILL.md").read_text(encoding="utf-8")
         integration = (ROOT / "docs/BLOXBOT-INTEGRATION.md").read_text(encoding="utf-8")
-        self.assertEqual(55, len(catalog["skills"]))
-        self.assertEqual(25, len(packs["packs"]))
+        self.assertEqual(58, len(catalog["skills"]))
+        self.assertEqual(26, len(packs["packs"]))
         self.assertEqual(
             set(packs["baseline_skills"]),
             set(catalog["core_skills"]),
         )
-        self.assertIn("55-skill system", bot)
+        self.assertIn("58-skill system", bot)
         self.assertIn("roblox-pro-developer/SKILL.md", bot)
         self.assertIn("configs/skill-catalog.json", bot)
         self.assertIn("nontrivial implementation", orchestrator.lower())

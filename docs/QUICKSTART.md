@@ -23,6 +23,7 @@ Run before sending changes to an agent or commit:
 
 ```bash
 python scripts/validate_skill_pack.py
+python scripts/release_check.py
 python -m unittest discover -s tests -v
 python -m compileall -q scripts tests roblox-blender-creature/scripts roblox-detailed-modeling/assets roblox-growth-intelligence-agent/tools
 stylua --check .

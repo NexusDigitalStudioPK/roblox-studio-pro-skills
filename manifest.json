@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "roblox-studio-pro-skills",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "entrypoint": "AGENT_EXECUTION_CONTRACT.md",
   "skills": [
     {

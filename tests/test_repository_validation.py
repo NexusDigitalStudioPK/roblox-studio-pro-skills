@@ -89,6 +89,11 @@ class RepositoryValidationTests(unittest.TestCase):
                 self.assertIn("## Sources", text)
                 self.assertRegex(text, r"(?m)^## Acceptance")
 
+    def test_release_check_script_exists(self):
+        script = ROOT / "scripts" / "release_check.py"
+        self.assertTrue(script.is_file())
+        self.assertIn("def main", script.read_text(encoding="utf-8"))
+
     def test_standalone_validator_passes(self):
         import subprocess
         import sys

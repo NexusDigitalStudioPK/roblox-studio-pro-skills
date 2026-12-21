@@ -9,6 +9,10 @@ and this project uses semantic versioning for the skill pack manifest.
 
 ### Added
 
+- Standalone `scripts/release_check.py` aggregator for local release validation.
+- `docs/RELEASE-CHECKLIST.md` for publishing and installer verification.
+- CI now runs the complete release check in addition to tests and Luau formatting.
+- Skill pack manifest bumped to `1.1.0`.
 - Standalone `scripts/validate_skill_pack.py` validator with human and JSON output.
 - `.stylua.toml` for consistent Luau formatting.
 - `docs/QUICKSTART.md` for installation, validation and common skill routes.

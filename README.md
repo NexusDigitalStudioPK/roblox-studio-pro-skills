@@ -150,6 +150,7 @@ Run from the repository root:
 
 ```bash
 python scripts/validate_skill_pack.py
+python scripts/release_check.py
 python -m unittest discover -s tests -v
 python -m compileall -q scripts roblox-growth-intelligence-agent/tools
 stylua --check .

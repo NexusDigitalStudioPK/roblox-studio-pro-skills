@@ -20,10 +20,10 @@
 ## Raw observations
 
 | Rank/position | Game title | Roblox experience URL / ID | Genre label | Playing now | Avg players | Peak players | 7-day change | Like ratio | Age | Visits | Favorites | Chart presence/duration | New badge | BloxBase page URL | Roblox identity verified? |
-|---|---|---|---|---:|---:|---|---|---|---|
-| 1 | | | | | | | | | | | | | | | |
-| 2 | | | | | | | | | | | | | | | |
-| 3 | | | | | | | | | | | | | | |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 Keep raw displayed values. Mark missing values UNKNOWN; do not estimate.
 

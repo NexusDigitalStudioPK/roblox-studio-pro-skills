@@ -2,6 +2,28 @@
 
 Use roblox-pro-developer as the entry point for broad tasks. For focused work, load the core baseline plus the smallest sufficient specialist set. Read research/README.md for the shared research foundation. The canonical registry and packs are in configs/skill-catalog.json and configs/skill-packs.json.
 
+## Quick start — default path
+
+| If the task is… | Load first | Then add when relevant |
+|---|---|---|
+| Broad or multi-domain; unsure which skill | `roblox-pro-developer` | The specialist(s) it routes to |
+| Actual Studio edit / place change | `roblox-game-builder` | `roblox-automated-qa` + domain specialist |
+| Nontrivial implementation (any code/system) | `roblox-automated-qa` | Core baseline + domain specialist |
+| Remotes, damage, currency, purchases, data | `roblox-security-engineer` | `roblox-networking-engineer`, `roblox-data-persistence-engineer` |
+| Multiplayer / replication / lag | `roblox-networking-engineer` | `roblox-security-engineer`, `roblox-performance-engineer` |
+| Terrain / map / world layout | `roblox-world-architect` | `roblox-terrain-builder`, `roblox-level-design-specialist`, `roblox-performance-engineer` |
+| UI / menus / HUD | `roblox-cartoon-ui` | `roblox-ui-motion-designer`, `roblox-input-accessibility-engineer`, `roblox-localization-specialist` |
+| VFX / particles / beams | `roblox-custom-vfx` | `roblox-vfx-qa-engineer`, `roblox-performance-engineer` |
+| Audio / cinematics | `roblox-audio-cinematic-director` | `roblox-sfx-designer`, `roblox-cutscene-director` |
+| Combat / abilities | `roblox-combat-systems-engineer` | `roblox-character-abilities`, `roblox-security-engineer`, `roblox-networking-engineer` |
+| NPC / AI | `roblox-npc-ai-engineer` | `roblox-pathfinding-crowd` (subskill), `roblox-security-engineer` |
+| Vehicles | `roblox-vehicle-systems-engineer` | `roblox-networking-engineer`, `roblox-security-engineer` |
+| Growth / analytics / retention | `roblox-growth-intelligence-agent` | `roblox-player-analytics`, `roblox-retention-experiment-designer` |
+| LiveOps / events / release | `roblox-liveops-manager` | `roblox-build-release-engineer`, `roblox-live-incident-responder` |
+
+When in doubt, start with `roblox-pro-developer` and let it route to the smallest
+sufficient specialist set. Do not load all 55 skills at once.
+
 ## Core baseline
 
 - roblox-pro-developer/SKILL.md — whole-project orchestration.

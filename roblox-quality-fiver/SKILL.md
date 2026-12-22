@@ -33,7 +33,7 @@ Record audit cases and fixes in `../templates/QA-TEST-MATRIX.csv`; use `../templ
 ## Bundled skill assets
 
 The three portable helpers are in `assets/`:
-- `assets/audit_and_fix.luau` — historical filename; read-only environment diagnostics.
+- `assets/audit_only.luau` — historical filename; read-only environment diagnostics.
 - `assets/elevate_environment.luau` — dry-run environment preset; applies global Lighting values only when both confirmation flags are enabled.
 - `assets/InteractiveGuide.luau` — temporary pointer/Highlight/Beam helper with an idempotent cleanup callback.
 - `assets/README.md` — asset roles and safe-use notes.
@@ -44,7 +44,7 @@ These skill-local files are synchronized copies of repository-root `scripts/` te
 
 ## Included diagnostic assets
 
-The three starter scripts are under `scripts/`. `audit_and_fix.luau` is read-only and intentionally does not apply generic repairs. `elevate_environment.luau` prints a baseline and has an explicit `APPLY_CHANGES=false` gate; the example values are not a universal art preset. `InteractiveGuide.luau` is a local visual marker helper, not a replacement for accessible tutorial text or game-specific onboarding. Inspect the place, scope the target, checkpoint, and test before adapting any template. Validate scripts in Roblox Studio.
+The three starter scripts are under `scripts/`. `audit_only.luau` is read-only and intentionally does not apply generic repairs. `elevate_environment.luau` prints a baseline and has an explicit `APPLY_CHANGES=false` gate; the example values are not a universal art preset. `InteractiveGuide.luau` is a local visual marker helper, not a replacement for accessible tutorial text or game-specific onboarding. Inspect the place, scope the target, checkpoint, and test before adapting any template. Validate scripts in Roblox Studio.
 
 ## Extended environment-quality workflow (reviewed from the supplied source pack)
 

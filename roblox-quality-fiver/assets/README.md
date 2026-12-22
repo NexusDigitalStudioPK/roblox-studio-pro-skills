@@ -1,7 +1,7 @@
 # Quality Fiver skill assets
 
 This folder packages the three diagnostics and polish helpers used by roblox-quality-fiver:
-- audit_and_fix.luau — historical filename; read-only environment diagnostics.
+- audit_only.luau - historical filename; read-only environment diagnostics.
 - elevate_environment.luau — dry-run Lighting preset and optional ambient-dust example; application needs both explicit confirmation flags.
 - InteractiveGuide.luau — temporary visual pointer that returns an idempotent cleanup function.
 

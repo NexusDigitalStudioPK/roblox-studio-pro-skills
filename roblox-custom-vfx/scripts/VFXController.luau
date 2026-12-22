@@ -1,113 +1,70 @@
---!strict
--- Client ModuleScript: local-only cosmetic renderer.
--- Replace these simple placeholder recipes with the project's authored assets.
--- This module never changes damage, hitboxes, rewards, or replicated gameplay state.
-
-local Debris = game:GetService("Debris")
+-- ModuleScript: ReplicatedStorage/Modules/VFXController
+-- All output is local, temporary presentation. Never use this module to award gameplay outcomes.
 local TweenService = game:GetService("TweenService")
-local Workspace = game:GetService("Workspace")
-
+local Debris = game:GetService("Debris")
+local GuiService = game:GetService("GuiService")
 local VFXController = {}
-local MAX_ACTIVE_EFFECTS = 40
-local DEFAULT_LIFETIME = 1.4
-local activeCount = 0
 
-local function makeFolder(): Folder
-    local folder = Workspace:FindFirstChild("ClientTransientVFX")
-    if folder and folder:IsA("Folder") then
-        return folder
-    end
-    local created = Instance.new("Folder")
-    created.Name = "ClientTransientVFX"
-    created.Parent = Workspace
-    return created
-end
-
-local function spawnRing(position: Vector3, radius: number)
-    if activeCount >= MAX_ACTIVE_EFFECTS then
-        return
-    end
-    activeCount += 1
-    local part = Instance.new("Part")
-    part.Name = "LocalVFX_ImpactRing"
-    part.Shape = Enum.PartType.Cylinder
-    part.Size = Vector3.new(0.12, 1, 1)
-    part.CFrame = CFrame.new(position) * CFrame.Angles(0, 0, math.rad(90))
-    part.Anchored = true
-    part.CanCollide = false
-    part.CanTouch = false
-    part.CanQuery = false
-    part.CastShadow = false
-    part.Material = Enum.Material.Neon
-    part.Color = Color3.fromRGB(255, 190, 225)
-    part.Transparency = 0.18
-    part.Parent = makeFolder()
-
-    local diameter = math.clamp(radius * 2, 3, 60)
-    local tween = TweenService:Create(
-        part,
-        TweenInfo.new(0.42, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-        {
-            Size = Vector3.new(0.12, diameter, diameter),
+local function impactRing(position: Vector3, color: Color3)
+    local ring = Instance.new("Part")
+    ring.Name = "LocalImpactRing"
+    ring.Shape = Enum.PartType.Cylinder
+    ring.Anchored = true
+    ring.CanCollide = false
+    ring.CanTouch = false
+    ring.CanQuery = false
+    ring.CastShadow = false
+    ring.Material = Enum.Material.Neon
+    ring.Color = color
+    ring.Transparency = 0.2
+    ring.Size = Vector3.new(0.12, 1, 1)
+    ring.CFrame = CFrame.new(position) * CFrame.Angles(0, 0, math.rad(90))
+    ring.Parent = workspace
+    Debris:AddItem(ring, 0.6)
+    TweenService
+        :Create(ring, TweenInfo.new(0.38, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+            Size = Vector3.new(0.12, 10, 10),
             Transparency = 1,
-        }
-    )
-    tween:Play()
-    task.delay(DEFAULT_LIFETIME, function()
-        activeCount = math.max(0, activeCount - 1)
-    end)
-    Debris:AddItem(part, DEFAULT_LIFETIME)
+        })
+        :Play()
 end
 
-local function spawnCharge(position: Vector3)
-    if activeCount >= MAX_ACTIVE_EFFECTS then
-        return
-    end
-    activeCount += 1
-    local orb = Instance.new("Part")
-    orb.Name = "LocalVFX_Charge"
-    orb.Shape = Enum.PartType.Ball
-    orb.Size = Vector3.one * 0.5
-    orb.Position = position
-    orb.Anchored = true
-    orb.CanCollide = false
-    orb.CanTouch = false
-    orb.CanQuery = false
-    orb.CastShadow = false
-    orb.Material = Enum.Material.Neon
-    orb.Color = Color3.fromRGB(185, 150, 255)
-    orb.Parent = makeFolder()
-    local tween = TweenService:Create(
-        orb,
-        TweenInfo.new(0.55, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-        {
-            Size = Vector3.one * 4,
+local function levelUpPulse(position: Vector3, color: Color3)
+    local pulse = Instance.new("Part")
+    pulse.Name = "LocalLevelUpPulse"
+    pulse.Shape = Enum.PartType.Ball
+    pulse.Anchored = true
+    pulse.CanCollide = false
+    pulse.CanTouch = false
+    pulse.CanQuery = false
+    pulse.CastShadow = false
+    pulse.Material = Enum.Material.Neon
+    pulse.Color = color
+    pulse.Transparency = 0.35
+    pulse.Size = Vector3.new(0.5, 0.5, 0.5)
+    pulse.CFrame = CFrame.new(position)
+    pulse.Parent = workspace
+    Debris:AddItem(pulse, 0.7)
+    TweenService
+        :Create(pulse, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+            Size = Vector3.new(7, 7, 7),
             Transparency = 1,
-        }
-    )
-    tween:Play()
-    task.delay(DEFAULT_LIFETIME, function()
-        activeCount = math.max(0, activeCount - 1)
-    end)
-    Debris:AddItem(orb, DEFAULT_LIFETIME)
+        })
+        :Play()
 end
 
-function VFXController.Play(packet: any)
-    if typeof(packet) ~= "table" then
+function VFXController.Play(effectId: string, position: Vector3, color: Color3?)
+    if GuiService.ReducedMotionEnabled then
         return
     end
-    if typeof(packet.effectId) ~= "string" or typeof(packet.position) ~= "Vector3" then
+    if typeof(position) ~= "Vector3" then
         return
     end
-    if packet.effectId == "AbilityImpact" then
-        local radius = typeof(packet.radius) == "number" and math.clamp(packet.radius, 0, 30) or 6
-        spawnRing(packet.position, radius)
-    elseif
-        packet.effectId == "AbilityCharge"
-        or packet.effectId == "LevelUp"
-        or packet.effectId == "DashTrail"
-    then
-        spawnCharge(packet.position)
+    local tint = if typeof(color) == "Color3" then color else Color3.fromRGB(255, 220, 120)
+    if effectId == "ImpactRing" or effectId == "TerritoryCaptured" then
+        impactRing(position, tint)
+    elseif effectId == "LevelUpPulse" then
+        levelUpPulse(position, tint)
     end
 end
 

@@ -15,7 +15,7 @@ The owner supplied a ZIP containing 27 source files across detailed modeling, ca
 | Original pattern | Risk | Current replacement |
 |---|---|---|
 | Model verifier unanchored all descendants and inserted WeldConstraints | Can break intentional moving assemblies, doors, vehicles, Tool rigs and physics | scripts/verify_model.luau is read-only and reports parts/joints/attachments |
-| Map audit auto-anchored parts and changed collision based on heuristics | Can break moving platforms, gameplay volumes and assemblies; heuristic overlaps can be intentional | scripts/audit_and_fix.luau is a capped read-only scanner; apply fixes are separate and path-scoped |
+| Map audit auto-anchored parts and changed collision based on heuristics | Can break moving platforms, gameplay volumes and assemblies; heuristic overlaps can be intentional | scripts/audit_only.luau is a capped read-only scanner; apply fixes are separate and path-scoped |
 | Environment script applied global Lighting changes and created ambient emitter at a hard-coded world origin | Changes the whole game look and emits in the wrong zone | scripts/elevate_environment.luau is dry-run by default; apply requires explicit flags and a reviewed anchor |
 | HUD builder destroyed/replaced existing ScreenGuis | Can remove working player HUDs and scripts | scripts/build_aaa_player_hud.luau refuses to replace an existing named GUI and defaults to dry-run |
 | Shop builder destroyed an existing ShopGui and included rbxassetid://0 item placeholders | Can destroy a working shop and show broken art/false item data | scripts/build_shop_ui_template.luau creates only an empty optional shell and no fake catalogue/purchase flow |

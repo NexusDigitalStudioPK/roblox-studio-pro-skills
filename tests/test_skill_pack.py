@@ -91,7 +91,7 @@ class SkillPackTests(unittest.TestCase):
             "roblox-detailed-modeling/assets/blender_export_fbx.py",
             "roblox-detailed-modeling/assets/verify_model.luau",
             "roblox-quality-fiver/assets/README.md",
-            "roblox-quality-fiver/assets/audit_and_fix.luau",
+            "roblox-quality-fiver/assets/audit_only.luau",
             "roblox-quality-fiver/assets/elevate_environment.luau",
             "roblox-quality-fiver/assets/InteractiveGuide.luau",
             "roblox-growth-intelligence-agent/playbooks/DISCOVERY-PACKAGING-PLAYBOOK.md",
@@ -103,7 +103,7 @@ class SkillPackTests(unittest.TestCase):
             "AGENT_EXECUTION_CONTRACT.md",
             "references/ROBLOX-GROWTH-INTEGRATION.md",
             "scripts/verify_model.luau",
-            "scripts/audit_and_fix.luau",
+            "scripts/audit_only.luau",
             "scripts/elevate_environment.luau",
             "scripts/InteractiveGuide.luau",
             "scripts/audit_ui.luau",
@@ -142,7 +142,7 @@ class SkillPackTests(unittest.TestCase):
             ("roblox-detailed-modeling/assets/blender_katana_generator.py", "scripts/blender_katana_generator.py"),
             ("roblox-detailed-modeling/assets/blender_export_fbx.py", "scripts/blender_export_fbx.py"),
             ("roblox-detailed-modeling/assets/verify_model.luau", "scripts/verify_model.luau"),
-            ("roblox-quality-fiver/assets/audit_and_fix.luau", "scripts/audit_and_fix.luau"),
+            ("roblox-quality-fiver/assets/audit_only.luau", "scripts/audit_only.luau"),
             ("roblox-quality-fiver/assets/elevate_environment.luau", "scripts/elevate_environment.luau"),
             ("roblox-quality-fiver/assets/InteractiveGuide.luau", "scripts/InteractiveGuide.luau"),
         ]
@@ -183,7 +183,7 @@ class SkillPackTests(unittest.TestCase):
         environment = (ROOT / "scripts/elevate_environment.luau").read_text(encoding="utf-8")
         hud = (ROOT / "scripts/build_aaa_player_hud.luau").read_text(encoding="utf-8")
         shop = (ROOT / "scripts/build_shop_ui_template.luau").read_text(encoding="utf-8")
-        audit = (ROOT / "scripts/audit_and_fix.luau").read_text(encoding="utf-8")
+        audit = (ROOT / "scripts/audit_only.luau").read_text(encoding="utf-8")
         self.assertIn("local APPLY_PRESET = false", environment)
         self.assertIn("local CONFIRM_GLOBAL_LIGHTING_CHANGE = false", environment)
         self.assertIn("local APPLY_CHANGES = false", hud)

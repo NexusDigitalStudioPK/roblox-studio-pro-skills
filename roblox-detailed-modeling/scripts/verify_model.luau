@@ -1,71 +1,84 @@
---!strict
--- Read-only Roblox Studio model verifier.
--- Put this Script in ServerScriptService, set TARGET_PATH to the actual hierarchy,
--- run once in Studio, inspect Output, then remove the diagnostic script.
--- It does not anchor, weld, resize, or modify the target.
+-- Read-only model / Tool verifier. Run in Studio Command Bar or execute_luau.
+-- This script does not anchor, unanchor, weld, or change collision settings.
+local TARGET_NAME = "TargetAsset"
+local ORIGINAL_NAME: string? = nil
 
-local TARGET_PATH = { "Workspace", "ImportedAsset" }
-local function resolvePath(path: { string }): Instance?
-    local current: Instance = game
-    for _, name in ipairs(path) do
-        local nextInstance = current:FindFirstChild(name)
-        if not nextInstance then
-            warn("[ModelVerify] Missing path segment:", name, "under", current:GetFullName())
-            return nil
-        end
-        current = nextInstance
+local target = workspace:FindFirstChild(TARGET_NAME, true)
+assert(target, "[MODEL AUDIT] Target not found: " .. TARGET_NAME)
+
+local function getSize(instance: Instance): Vector3?
+    if instance:IsA("Model") then
+        return instance:GetExtentsSize()
+    elseif instance:IsA("BasePart") then
+        return instance.Size
     end
-    return current
+    return nil
 end
 
-local function inspect(instance: Instance)
-    print("[ModelVerify] Target:", instance:GetFullName(), "Class:", instance.ClassName)
-    if instance:IsA("Model") then
-        local ok, pivot, size = pcall(function()
-            return instance:GetPivot(), instance:GetExtentsSize()
-        end)
-        if ok then
-            print("[ModelVerify] Pivot:", pivot, "Extents:", size)
-        end
-    end
-    local parts, meshes, attachments, scripts = 0, 0, 0, 0
-    for _, descendant in ipairs(instance:GetDescendants()) do
-        if descendant:IsA("BasePart") then
-            parts += 1
-            if descendant:IsA("MeshPart") then
-                meshes += 1
-            end
-            if descendant.Size.Magnitude <= 0 then
-                warn("[ModelVerify] Non-positive part size:", descendant:GetFullName())
-            end
-        elseif descendant:IsA("Attachment") then
-            attachments += 1
-        elseif descendant:IsA("LuaSourceContainer") then
-            scripts += 1
-        end
-    end
+local size = getSize(target)
+if size then
     print(
         string.format(
-            "[ModelVerify] BaseParts=%d MeshParts=%d Attachments=%d Scripts=%d",
-            parts,
-            meshes,
-            attachments,
-            scripts
+            "[MODEL AUDIT] %s | Extents %.3f x %.3f x %.3f studs",
+            target:GetFullName(),
+            size.X,
+            size.Y,
+            size.Z
         )
     )
-    if parts == 0 then
-        warn("[ModelVerify] No BaseParts found.")
-    end
-    if instance:IsA("Tool") then
-        print("[ModelVerify] Tool Grip:", instance.Grip)
-        local handle = instance:FindFirstChild("Handle")
-        if not handle or not handle:IsA("BasePart") then
-            warn("[ModelVerify] Tool has no BasePart Handle.")
+else
+    warn("[MODEL AUDIT] Target is not a Model or BasePart:", target.ClassName)
+end
+
+local partCount, meshCount, attachmentCount, jointCount = 0, 0, 0, 0
+for _, item in ipairs(target:GetDescendants()) do
+    if item:IsA("BasePart") then
+        partCount += 1
+        if item:IsA("MeshPart") then
+            meshCount += 1
         end
+        print(
+            string.format(
+                "[PART] %s | Anchored=%s CanCollide=%s CanTouch=%s Massless=%s",
+                item:GetFullName(),
+                tostring(item.Anchored),
+                tostring(item.CanCollide),
+                tostring(item.CanTouch),
+                tostring(item.Massless)
+            )
+        )
+    elseif item:IsA("Attachment") then
+        attachmentCount += 1
+    elseif item:IsA("JointInstance") or item:IsA("WeldConstraint") then
+        jointCount += 1
     end
 end
 
-local target = resolvePath(TARGET_PATH)
-if target then
-    inspect(target)
+if target:IsA("Tool") then
+    local handle = target:FindFirstChild("Handle")
+    if not handle or not handle:IsA("BasePart") then
+        warn("[MODEL AUDIT] Tool has no BasePart named Handle.")
+    else
+        print("[TOOL] Handle:", handle:GetFullName(), "| Grip:", tostring(target.Grip))
+    end
 end
+
+if ORIGINAL_NAME then
+    local original = workspace:FindFirstChild(ORIGINAL_NAME, true)
+    if original and original:IsA("Model") and target:IsA("Model") then
+        local delta = (original:GetExtentsSize() - target:GetExtentsSize()).Magnitude
+        print(string.format("[PARITY] Extents delta vs %s: %.3f studs", ORIGINAL_NAME, delta))
+    else
+        warn("[PARITY] Original/target must both be Models for extents comparison.")
+    end
+end
+
+print(
+    string.format(
+        "[MODEL AUDIT COMPLETE] Parts=%d MeshParts=%d Attachments=%d Joints=%d",
+        partCount,
+        meshCount,
+        attachmentCount,
+        jointCount
+    )
+)

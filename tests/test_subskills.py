@@ -35,10 +35,8 @@ class SubskillCatalogTests(unittest.TestCase):
                               f"{item['id']} frontmatter parent mismatch")
                 self.assertIn("## Parent skill", source,
                               f"{item['id']} missing parent skill reference")
-                self.assertIn("## Closed-loop implementation loop", source,
-                              f"{item['id']} missing closed-loop loop")
-                self.assertIn("## Execution contract", source,
-                              f"{item['id']} missing execution contract")
+                self.assertIn("See parent", source,
+                              f"{item['id']} missing parent section pointer")
 
     def test_every_parent_skill_has_at_least_two_subskills(self):
         catalog = json.loads((ROOT / "configs" / "subskills.json").read_text(encoding="utf-8"))

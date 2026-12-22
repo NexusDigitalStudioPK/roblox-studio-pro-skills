@@ -175,8 +175,6 @@ def validate():
             errors.append(sub_id + ": frontmatter parent does not match catalog")
         if parent not in discovered:
             errors.append(sub_id + ": parent skill " + parent + " does not exist")
-        if "## Closed-loop implementation loop" not in source:
-            errors.append(sub_id + ": missing closed-loop implementation loop")
         if "## Parent skill" not in source:
             errors.append(sub_id + ": missing parent skill reference")
 

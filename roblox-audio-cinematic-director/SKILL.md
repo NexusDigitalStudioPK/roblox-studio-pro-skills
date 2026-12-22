@@ -79,31 +79,32 @@ Use [research library](../research/README.md), [peer-reviewed design research](.
 
 Before a Studio edit, read `../AGENT_EXECUTION_CONTRACT.md`. Inspect the existing audio/camera implementation first, preserve the user's style, use real write-capable tools, read back, test playback and interruption, save and report. Do not claim a finished cinematic based on a written storyboard alone.
 
-## Closed-loop implementation loop
+## How we work
 
-Every implementation or repair in **Audio Cinematic Director** must follow this evidence loop:
-
-1. **Baseline:** inspect the actual place, exact scripts/instances, current behavior and relevant console output before editing.
-2. **Generate:** make the smallest reversible change that directly addresses the verified player or system problem.
-3. **Inspect:** read the changed source/hierarchy back and check for duplicates, invalid references, unsafe ownership and cleanup gaps.
-4. **Critique:** separate observation, research, hypothesis and unknown. Identify visual, functional, security, performance and accessibility defects.
-5. **Patch:** repair only the observed defect and preserve the existing architecture, budget and player data.
-6. **Verify:** rerun normal, invalid, interruption, rejoin/respawn and device/performance cases where relevant.
+Every change follows: **Baseline → Generate → Inspect → Critique → Patch → Verify**.
+- **Baseline:** inspect the actual place, scripts/instances, behavior and console output before editing.
+- **Generate:** smallest reversible change addressing the verified problem.
+- **Inspect:** read back changed source/hierarchy; check duplicates, invalid references, unsafe ownership, cleanup gaps.
+- **Critique:** separate observation, research, hypothesis, unknown. Flag security, performance, accessibility defects.
+- **Patch:** repair only the observed defect; preserve architecture, budget and player data.
+- **Verify:** rerun normal, invalid, interruption, rejoin/respawn and device/performance cases where relevant.
 
 ### Correct vs incorrect
-
-- **Correct:** “I inspected `roblox-audio-cinematic-director`, found the exact failing path and verified the repair with this evidence.”
-- **Incorrect:** “This should improve the feature” without inspection, test evidence or a verified Studio change.
-- **Correct:** a client requests an allowlisted action and the server owns the consequential outcome.
-- **Incorrect:** a client calculates damage, currency, rewards, purchases or match outcomes and sends the result to the server.
+- **Correct:** "I inspected `roblox-audio-cinematic-director`, found the exact failing path and verified the repair with evidence."
+- **Incorrect:** "This should improve the feature" without inspection, test evidence or a Studio change.
+- **Correct:** client requests an allowlisted action; server owns the consequential outcome.
+- **Incorrect:** client calculates damage, currency, rewards, purchases or match outcomes.
 
 ### Failure recovery
-
-- If Studio or a required capability is unavailable, mark the live change **BLOCKED** and provide exact source paths plus the missing capability.
-- If the baseline is unknown, capture or request it instead of inventing measurements or API behavior.
-- If a repair cycle fails after three focused passes, stop and report the exact remaining defect and next safe action.
+- Studio/capability unavailable → mark **BLOCKED** with exact paths and missing capability.
+- Baseline unknown → capture it instead of inventing measurements.
+- Three failed repair passes → stop; report the remaining defect and next safe action.
 
 ### Minimum evidence
+Completion report: target place, inspected paths, exact changes, validation, playtest evidence, unrun checks,
+data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
-A completion report must identify the target place, inspected paths, exact changes, validation, playtest evidence, unrun checks, data/purchase/security impact, save/publish state and remaining risks. Repository-only validation does not prove that a live Roblox place changed.
-
+## Subskill: Cinematic Audio Direction
+**Focus:** Score and mix cinematic moments with intentional dynamics and silence.
+## Subskill: Spatial Audio Cues
+**Focus:** Positional audio that communicates gameplay state and player location.

@@ -43,6 +43,25 @@ Read `AGENT_EXECUTION_CONTRACT.md`, relevant animation/VFX/UI/gameplay skills an
 
 Complete [`AUDIO-CINEMATIC-CUE-SHEET.csv`](../templates/AUDIO-CINEMATIC-CUE-SHEET.csv) plus a sequence/storyboard note: asset provenance, Audio object graph, mix levels/controls, camera/animation timing, accessibility, multiplayer scope, cleanup, tests and rollback. Leave unknown rights or IDs marked UNKNOWN.
 
+## Test matrix
+
+Cover at minimum:
+
+| Test | Input / setup | Expected result |
+|---|---|---|
+| Normal cue trigger | Valid gameplay event, allowed Audio asset ID | Sound plays once, correct spatial mode and volume, no console errors |
+| Invalid asset ID | Forged/missing Audio asset ID | Cue rejected, fallback or silence, no crash |
+| Missing asset permissions | Asset ID without verified license/rights | Cue blocked, rights marked UNKNOWN, no playback |
+| Concurrency cap exceeded | Rapid repeated triggers beyond max concurrent | Oldest/lowest-priority cue stops, new cue plays, no audio stack overflow |
+| Spatial vs non-spatial | 3D world source vs UI/music cue | Positional attenuation for 3D, flat for 2D; correct listener/emitter placement |
+| Muted player | Player master volume or all-audio muted | No playback; critical cues still paired with visual/UI feedback |
+| Interruption | Cue interrupted by respawn, skip or scene change | Audio and wires cleaned up, no lingering players/effects |
+| Multiplayer | Same cue triggered by multiple clients | Each client hears only their own scoped audio unless server-broadcast |
+| Animation sync | Cue tied to animation marker without marker present | Fallback behavior, no crash, no assumed secure gameplay event |
+| Cinematic skip | User skips mid-cutscene | Camera restored, prior camera type and local state preserved, audio cleaned up |
+
+Do not use production audio IDs or real purchases for tests. Record asset provenance, rights and approval for every cue.
+
 ## Platform references
 
 - [Audio overview](https://create.roblox.com/docs/audio)

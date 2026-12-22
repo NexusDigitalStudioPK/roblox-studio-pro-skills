@@ -49,7 +49,22 @@ Read `AGENT_EXECUTION_CONTRACT.md`, project state and relevant gameplay, progres
 
 Depending on genre, record time to first objective, route completion/failure, wrong turns, spawn-to-first-contact, spawn deaths, objective visibility at target distance, stuck/reset frequency, collision defects, mobile camera obstruction and performance per zone. These are project metrics, not universal pass thresholds; set thresholds after observing a baseline.
 
-## Safety and scope
+## Test matrix
+
+Cover at minimum:
+
+| Test | Input / setup | Expected result |
+|---|---|---|
+| First spawn | New character at spawn | Safe legible view, actionable next goal visible |
+| Objective route | Player follows marked route to objective | Route clear, no unavoidable spawn kills, objective visible at target distance |
+| Wrong turn | Player deviates from intended path | Still navigable, no dead ends or stuck corners |
+| Spawn-to-contact | Fresh join to first threat/contact | Measured time recorded, no instant spawn kills |
+| Mobile/small screen | Play on mobile or small viewport | Landmarks distinguishable, interactions usable |
+| Streaming | Client joins, streams in zones | Important interactions remain usable after streaming changes |
+| Out-of-bounds | Attempt to leave intended play area | No exploit perches, no unintended shortcuts, collision holds |
+| Jump/cover | Jump gaps, ramps, doors, cover | Match current character/movement system, no collision defects |
+| Performance per zone | Measure frame time/memory by zone | Within measured target device budget |
+| Lighting change | Global Lighting modified | Gameplay readability, color contrast and camera exposure preserved |
 
 Do not clear/replace Terrain, delete major regions, globally change Lighting, mass-move assets or replace a whole map without explicit approval. Make reversible zone-level edits first. Use only owned or verified licensed assets; never invent asset IDs.
 

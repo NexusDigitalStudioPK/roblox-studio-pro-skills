@@ -197,7 +197,7 @@ class V2ScaffoldTests(unittest.TestCase):
         orchestrator = (ROOT / "roblox-game-builder/SKILL.md").read_text(encoding="utf-8")
         integration = (ROOT / "docs/BLOXBOT-INTEGRATION.md").read_text(encoding="utf-8")
         self.assertEqual(41, len(catalog["skills"]))
-        self.assertEqual(25, len(packs["packs"]))
+        self.assertEqual(26, len(packs["packs"]))
         self.assertEqual(
             set(packs["baseline_skills"]),
             set(catalog["core_skills"]),

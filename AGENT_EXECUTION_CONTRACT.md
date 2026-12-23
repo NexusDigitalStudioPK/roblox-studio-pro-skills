@@ -144,3 +144,33 @@ Use this structure:
 - **Remaining:** known issues, blocked steps, and evidence not available.
 
 Never claim a visual, performance, retention, CCU, or monetization improvement without the corresponding test or data.
+
+## Shared operating loop (referenced by every skill)
+
+Every skill follows the same evidence loop. Individual `SKILL.md` files point here instead of repeating it.
+
+**Baseline ? Generate ? Inspect ? Critique ? Patch ? Verify**
+
+- **Baseline:** inspect the actual place, scripts/instances, behavior and console output before editing.
+- **Generate:** make the smallest reversible change that addresses the verified problem.
+- **Inspect:** read back changed source/hierarchy; check duplicates, invalid references, unsafe ownership and cleanup gaps.
+- **Critique:** separate observation, research, hypothesis and unknown. Flag security, performance and accessibility defects.
+- **Patch:** repair only the observed defect; preserve architecture, budget and player data.
+- **Verify:** rerun normal, invalid, interruption, rejoin/respawn and device/performance cases where relevant.
+
+### Correct vs incorrect
+
+- **Correct:** "I inspected the relevant skill and place, found the exact failing path and verified the repair with evidence."
+- **Incorrect:** "This should improve the feature" without inspection, test evidence or a Studio change.
+- **Correct:** a client requests an allowlisted action; the server owns the consequential outcome.
+- **Incorrect:** a client calculates damage, currency, rewards, purchases or match outcomes and sends the result to the server.
+
+### Failure recovery
+
+- Studio or a required capability unavailable ? mark the change **BLOCKED** with exact paths and the missing capability.
+- Baseline unknown ? capture it instead of inventing measurements or API behavior.
+- Three failed repair passes ? stop; report the remaining defect and the next safe action.
+
+### Minimum evidence
+
+A completion report identifies the target place, inspected paths, exact changes, validation, playtest evidence, unrun checks, data/purchase/security impact, save/publish state and remaining risks. Repository validation is not a live Studio result.

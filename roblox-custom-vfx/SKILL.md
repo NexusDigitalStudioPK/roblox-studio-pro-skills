@@ -40,7 +40,6 @@ The four portable templates are in `assets/`:
 
 These skill-local files are synchronized copies of the repository-root `scripts/` templates. CI checks that they stay identical. When using a full repository checkout, either copy may be used; do not install duplicate remotes/controllers into an existing game.
 
-
 ## Asset implementation notes
 
 The starter assets are in `scripts/` and `references/`. Treat them as examples to adapt, not drop-in production systems. Inspect and reuse the game's existing remotes, folders, SoundGroups and effect controllers before installing. `VFXService` broadcasts only allowlisted cosmetic packets; call it only after the authoritative gameplay system has validated the action. The included client controller uses simple placeholder geometry and must be replaced or extended with the project's approved visual assets. Validate every Luau script in Studio before use.
@@ -66,7 +65,6 @@ Use temporary client-local cosmetic parts, non-colliding/non-querying objects, D
 
 ### Cleanup proof
 Track active VFX under a dedicated folder or collection; after the longest effect lifetime plus a small buffer, verify that the effect's own instances have been removed. Do not use an unconditional workspace.VFX child-count assertion if other game systems legitimately own effects in that folder; tag or namespace the instances created by the tested feature.
-
 
 ## VFX + SFX Master Upgrade — Cherry Blossom Quality Target
 
@@ -101,11 +99,9 @@ Adapt to inspected conventions: `ReplicatedStorage/Assets/VFX/<EffectId>`, `Repl
 ### Mandatory playtests and report
 Test start/release/hit/miss/cancel/interruption; telegraph vs hitbox timing; cooldown rejection, malformed payload, out-of-range and spam; multiplayer replication/simultaneous effects; R6/R15 and missing attachments; all quality tiers/reduced motion; mobile/low-end where available; audio at multiple distances, music on/off and volume changes; cleanup after max lifetime, respawn and leave. Inspect screenshots, console, owned-instance counts and profiler evidence; repair defects. Report target place/studio_id, inspected/changed paths, verified asset provenance/IDs, beat sheet, SFX layers, replication/authority, accessibility, test evidence, performance, save/publish status and blockers. Repository edits are not live Studio edits; never claim built/saved/published/optimized/tested without evidence.
 
-
 ## AI-generated anime 2D / 2.5D artwork integration
 
 For original AI-assisted hand-drawn slashes, impact frames, aura sheets, elemental bursts, lightning, energy waves or other frame-based anime art, load `../roblox-custom-vfx/SKILL.md`. That specialist owns the artwork brief, transparent source generation, sprite-sheet validation, flipbook/GUI representation and art-to-Roblox assembly. This skill remains canonical for gameplay authority, allowlisted effect broadcasts, sound architecture, accessibility, performance budgets and cleanup. Do not duplicate the VFX remote/controller architecture; inspect and extend the existing system.
-
 
 ## Research and platform baseline
 
@@ -122,28 +118,7 @@ Apply only the principles relevant to the inspected game. Label observed facts, 
 
 ## How we work
 
-Every change follows: **Baseline → Generate → Inspect → Critique → Patch → Verify**.
-- **Baseline:** inspect the actual place, scripts/instances, behavior and console output before editing.
-- **Generate:** smallest reversible change addressing the verified problem.
-- **Inspect:** read back changed source/hierarchy; check duplicates, invalid references, unsafe ownership, cleanup gaps.
-- **Critique:** separate observation, research, hypothesis, unknown. Flag security, performance, accessibility defects.
-- **Patch:** repair only the observed defect; preserve architecture, budget and player data.
-- **Verify:** rerun normal, invalid, interruption, rejoin/respawn and device/performance cases where relevant.
-
-### Correct vs incorrect
-- **Correct:** "I inspected `roblox-custom-vfx`, found the exact failing path and verified the repair with evidence."
-- **Incorrect:** "This should improve the feature" without inspection, test evidence or a Studio change.
-- **Correct:** client requests an allowlisted action; server owns the consequential outcome.
-- **Incorrect:** client calculates damage, currency, rewards, purchases or match outcomes.
-
-### Failure recovery
-- Studio/capability unavailable → mark **BLOCKED** with exact paths and missing capability.
-- Baseline unknown → capture it instead of inventing measurements.
-- Three failed repair passes → stop; report the remaining defect and next safe action.
-
-### Minimum evidence
-Completion report: target place, inspected paths, exact changes, validation, playtest evidence, unrun checks,
-data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
+Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
 ## Subskill: Beam & Trail Effects — roblox-custom-vfx subskill
 **Focus:** Lasers, grapples, slashes and trails that connect moving points.

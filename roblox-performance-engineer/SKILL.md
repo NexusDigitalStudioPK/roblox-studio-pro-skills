@@ -65,7 +65,6 @@ Use [research library](../research/README.md) and [specialist research matrix](.
 
 Before a Studio edit, read `../AGENT_EXECUTION_CONTRACT.md`. Inspect first, change one measured cause, read back, rerun the same scenario, check regressions and save a checkpoint. Do not claim repository CI is a live performance benchmark.
 
-
 ## Required task contract and example
 
 Inputs: target place/version, device class, representative player count, scenario, current profiler evidence and budget. Deliver baseline and post-change metrics with matching setup, the single largest measured bottleneck, smallest reversible fix, regression checks, and unmeasured targets. Definition of done requires comparable measurements and no claimed improvement without them. Failure modes include measuring different workloads, optimizing an unobserved subsystem, and treating desktop data as mobile evidence.
@@ -76,28 +75,7 @@ Expected output includes the exact capture/tool and device or emulator, time ran
 
 ## How we work
 
-Every change follows: **Baseline → Generate → Inspect → Critique → Patch → Verify**.
-- **Baseline:** inspect the actual place, scripts/instances, behavior and console output before editing.
-- **Generate:** smallest reversible change addressing the verified problem.
-- **Inspect:** read back changed source/hierarchy; check duplicates, invalid references, unsafe ownership, cleanup gaps.
-- **Critique:** separate observation, research, hypothesis, unknown. Flag security, performance, accessibility defects.
-- **Patch:** repair only the observed defect; preserve architecture, budget and player data.
-- **Verify:** rerun normal, invalid, interruption, rejoin/respawn and device/performance cases where relevant.
-
-### Correct vs incorrect
-- **Correct:** "I inspected `roblox-performance-engineer`, found the exact failing path and verified the repair with evidence."
-- **Incorrect:** "This should improve the feature" without inspection, test evidence or a Studio change.
-- **Correct:** client requests an allowlisted action; server owns the consequential outcome.
-- **Incorrect:** client calculates damage, currency, rewards, purchases or match outcomes.
-
-### Failure recovery
-- Studio/capability unavailable → mark **BLOCKED** with exact paths and missing capability.
-- Baseline unknown → capture it instead of inventing measurements.
-- Three failed repair passes → stop; report the remaining defect and next safe action.
-
-### Minimum evidence
-Completion report: target place, inspected paths, exact changes, validation, playtest evidence, unrun checks,
-data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
+Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
 ## Subskill: Profiling & Memory — roblox-performance-engineer subskill
 **Focus:** MicroProfiler, memory leaks and asset budget tracking.

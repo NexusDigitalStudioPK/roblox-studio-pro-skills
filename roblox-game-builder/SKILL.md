@@ -92,7 +92,6 @@ For an explicit implementation request, do not stop at inspection, a design, or 
 
 Report what was actually changed and tested. A code edit is not a successful implementation until the feature runs in Studio and the intended behavior is observed. If Studio cannot be accessed, state that the repository skill/code work is complete but live-game implementation remains blocked.
 
-
 ## Research and platform baseline
 
 Use the repository's central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the shared evidence index. Re-check current Creator Hub documentation before using changing APIs or platform policy; source notes explain scope and limitations. Do not treat general game research as a guaranteed Roblox outcome. This specialist's relevant official references:
@@ -106,7 +105,6 @@ Use the repository's central [research library](../research/README.md) and [skil
 
 Apply only the principles relevant to the inspected game. Label observed facts, owner-provided evidence, research findings, hypotheses and unknowns separately. Never invent API names, asset IDs, performance wins, analytics or test results. Repository tests do not substitute for Roblox Studio runtime verification.
 
-
 ## Example prompt and expected evidence
 
 **Prompt:** “Add a reversible low-risk UI improvement to the current place and verify it without publishing.”
@@ -115,28 +113,7 @@ Apply only the principles relevant to the inspected game. Label observed facts, 
 
 ## How we work
 
-Every change follows: **Baseline → Generate → Inspect → Critique → Patch → Verify**.
-- **Baseline:** inspect the actual place, scripts/instances, behavior and console output before editing.
-- **Generate:** smallest reversible change addressing the verified problem.
-- **Inspect:** read back changed source/hierarchy; check duplicates, invalid references, unsafe ownership, cleanup gaps.
-- **Critique:** separate observation, research, hypothesis, unknown. Flag security, performance, accessibility defects.
-- **Patch:** repair only the observed defect; preserve architecture, budget and player data.
-- **Verify:** rerun normal, invalid, interruption, rejoin/respawn and device/performance cases where relevant.
-
-### Correct vs incorrect
-- **Correct:** "I inspected `roblox-game-builder`, found the exact failing path and verified the repair with evidence."
-- **Incorrect:** "This should improve the feature" without inspection, test evidence or a Studio change.
-- **Correct:** client requests an allowlisted action; server owns the consequential outcome.
-- **Incorrect:** client calculates damage, currency, rewards, purchases or match outcomes.
-
-### Failure recovery
-- Studio/capability unavailable → mark **BLOCKED** with exact paths and missing capability.
-- Baseline unknown → capture it instead of inventing measurements.
-- Three failed repair passes → stop; report the remaining defect and next safe action.
-
-### Minimum evidence
-Completion report: target place, inspected paths, exact changes, validation, playtest evidence, unrun checks,
-data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
+Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
 ## Subskill: Playtest and Save — roblox-game-builder subskill
 **Focus:** Play through changes, verify behavior and save a Studio checkpoint.

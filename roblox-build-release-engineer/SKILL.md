@@ -144,36 +144,13 @@ Before making a request, record the endpoint, HTTP method, universe/place/asset 
 
 Current references: [API key permissions and security](https://create.roblox.com/docs/cloud/auth/api-keys), [place publishing](https://create.roblox.com/docs/cloud/guides/usage-place-publishing), [asset uploads and versions](https://create.roblox.com/docs/cloud/guides/usage-assets), [Open Cloud DataStores](https://create.roblox.com/docs/cloud/guides/data-stores), [shared DataStore budgets](https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits).
 
-
-
 ## Project package toolchain boundary
 
 Before changing package dependencies or CI, inspect the target repo's `rokit.toml`, `wally.toml`, lockfiles, Rojo project and plugin versions. This skills repository pins Rojo, StyLua, Selene and Luau CLI for its own checks; it does not configure Wally, Rokit or luau-lsp. Do not add a second toolchain manager or resolve dependency versions without the project owner's existing convention. See [the compatibility matrix](../docs/COMPATIBILITY.md).
 
 ## How we work
 
-Every change follows: **Baseline → Generate → Inspect → Critique → Patch → Verify**.
-- **Baseline:** inspect the actual place, scripts/instances, behavior and console output before editing.
-- **Generate:** smallest reversible change addressing the verified problem.
-- **Inspect:** read back changed source/hierarchy; check duplicates, invalid references, unsafe ownership, cleanup gaps.
-- **Critique:** separate observation, research, hypothesis, unknown. Flag security, performance, accessibility defects.
-- **Patch:** repair only the observed defect; preserve architecture, budget and player data.
-- **Verify:** rerun normal, invalid, interruption, rejoin/respawn and device/performance cases where relevant.
-
-### Correct vs incorrect
-- **Correct:** "I inspected `roblox-build-release-engineer`, found the exact failing path and verified the repair with evidence."
-- **Incorrect:** "This should improve the feature" without inspection, test evidence or a Studio change.
-- **Correct:** client requests an allowlisted action; server owns the consequential outcome.
-- **Incorrect:** client calculates damage, currency, rewards, purchases or match outcomes.
-
-### Failure recovery
-- Studio/capability unavailable → mark **BLOCKED** with exact paths and missing capability.
-- Baseline unknown → capture it instead of inventing measurements.
-- Three failed repair passes → stop; report the remaining defect and next safe action.
-
-### Minimum evidence
-Completion report: target place, inspected paths, exact changes, validation, playtest evidence, unrun checks,
-data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
+Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
 ## Subskill: CI Release Pipeline — roblox-build-release-engineer subskill
 **Focus:** Automated builds, validation checks and release tagging workflows.

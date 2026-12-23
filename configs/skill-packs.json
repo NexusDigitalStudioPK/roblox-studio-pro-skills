@@ -7,6 +7,27 @@
   ],
   "packs": [
     {
+      "id": "lean-essentials",
+      "name": "Lean Essentials (15 skills)",
+      "description": "The smallest useful team: entry, QA, design scoping, code review, security, persistence, gameplay, UI, world, 3D, VFX, audio, progression, analytics and debugging.",
+      "skills": [
+        "roblox-automated-qa",
+        "roblox-game-design-scoping",
+        "roblox-code-review-refactoring",
+        "roblox-security-engineer",
+        "roblox-data-persistence-engineer",
+        "roblox-gameplay-systems",
+        "roblox-ui",
+        "roblox-world-architect",
+        "roblox-3d-modeling",
+        "roblox-custom-vfx",
+        "roblox-audio-cinematic-director",
+        "roblox-progression-builder",
+        "roblox-player-analytics",
+        "roblox-debugging-engineer"
+      ]
+    },
+    {
       "id": "core-implementation",
       "name": "Core Implementation",
       "description": "Minimal builder set for scoped edits.",

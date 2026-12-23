@@ -263,7 +263,6 @@ Use the shared execution contract's report format. In addition, state:
 - Test matrix rows actually completed and any not tested.
 - Whether the feature was saved or published (publishing requires explicit approval).
 
-
 ## Contextual ability expression and flipping
 
 When the design brief is about a power system where creativity matters more than raw damage, load `../roblox-discovery-packaging-specialist/playbooks/ABILITY-EXPRESSION-FLIPPING.md`. This playbook is inspired by the caption of Eternal's "Zentho Flipping" Reel, but the exact mechanic was not accessible; never claim the original rules are known or copied.
@@ -276,7 +275,6 @@ Implement one original contextual transformation at a time:
 - Add readable telegraphs, success/failure feedback, mobile/controller access, and cleanup on interruption/respawn.
 - Prefer tactical side-grades and mastery of varied use over damage inflation or pay-to-win upgrades.
 - Test trigger-window boundaries, malformed/replayed requests, invalid targets, interruption, multiplayer and device input.
-
 
 ## Research and platform baseline
 
@@ -293,28 +291,7 @@ Apply only the principles relevant to the inspected game. Label observed facts, 
 
 ## How we work
 
-Every change follows: **Baseline → Generate → Inspect → Critique → Patch → Verify**.
-- **Baseline:** inspect the actual place, scripts/instances, behavior and console output before editing.
-- **Generate:** smallest reversible change addressing the verified problem.
-- **Inspect:** read back changed source/hierarchy; check duplicates, invalid references, unsafe ownership, cleanup gaps.
-- **Critique:** separate observation, research, hypothesis, unknown. Flag security, performance, accessibility defects.
-- **Patch:** repair only the observed defect; preserve architecture, budget and player data.
-- **Verify:** rerun normal, invalid, interruption, rejoin/respawn and device/performance cases where relevant.
-
-### Correct vs incorrect
-- **Correct:** "I inspected `roblox-character-abilities`, found the exact failing path and verified the repair with evidence."
-- **Incorrect:** "This should improve the feature" without inspection, test evidence or a Studio change.
-- **Correct:** client requests an allowlisted action; server owns the consequential outcome.
-- **Incorrect:** client calculates damage, currency, rewards, purchases or match outcomes.
-
-### Failure recovery
-- Studio/capability unavailable → mark **BLOCKED** with exact paths and missing capability.
-- Baseline unknown → capture it instead of inventing measurements.
-- Three failed repair passes → stop; report the remaining defect and next safe action.
-
-### Minimum evidence
-Completion report: target place, inspected paths, exact changes, validation, playtest evidence, unrun checks,
-data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
+Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
 ## Subskill: Ability Combo Systems — roblox-character-abilities subskill
 **Focus:** Chained attacks, cooldowns and combo timers with responsive input.

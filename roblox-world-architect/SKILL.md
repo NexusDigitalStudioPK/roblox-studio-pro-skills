@@ -87,30 +87,17 @@ Use [research library](../research/README.md), [peer-reviewed design research](.
 
 Before a Studio edit, read `../AGENT_EXECUTION_CONTRACT.md`. Inspect actual paths, make scoped changes with write-capable tools, read back, playtest relevant routes/devices, repair and save. Do not claim a map is improved based on a static description alone.
 
+## Failure recovery
+
+- Spawn under immediate fire: move/rotate spawn or add a tested protected transition.
+- Players miss objectives: improve route hierarchy and visible landmarks, then observe a fresh test.
+- One route dominates: inspect timing, cover and exposure, then adjust blockout before adding detail.
+- Players fall/get trapped: add intentional recovery or revise collision and test every traversal ability.
+- Decoration breaks navigation: compare collision/sightlines to the approved blockout and restore readable routes.
+
 ## How we work
 
-Every change follows: **Baseline → Generate → Inspect → Critique → Patch → Verify**.
-- **Baseline:** inspect the actual place, scripts/instances, behavior and console output before editing.
-- **Generate:** smallest reversible change addressing the verified problem.
-- **Inspect:** read back changed source/hierarchy; check duplicates, invalid references, unsafe ownership, cleanup gaps.
-- **Critique:** separate observation, research, hypothesis, unknown. Flag security, performance, accessibility defects.
-- **Patch:** repair only the observed defect; preserve architecture, budget and player data.
-- **Verify:** rerun normal, invalid, interruption, rejoin/respawn and device/performance cases where relevant.
-
-### Correct vs incorrect
-- **Correct:** "I inspected `roblox-world-architect`, found the exact failing path and verified the repair with evidence."
-- **Incorrect:** "This should improve the feature" without inspection, test evidence or a Studio change.
-- **Correct:** client requests an allowlisted action; server owns the consequential outcome.
-- **Incorrect:** client calculates damage, currency, rewards, purchases or match outcomes.
-
-### Failure recovery
-- Studio/capability unavailable → mark **BLOCKED** with exact paths and missing capability.
-- Baseline unknown → capture it instead of inventing measurements.
-- Three failed repair passes → stop; report the remaining defect and next safe action.
-
-### Minimum evidence
-Completion report: target place, inspected paths, exact changes, validation, playtest evidence, unrun checks,
-data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
+Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
 ## Subskill: Spatial Flow — roblox-world-architect subskill
 **Focus:** Sightlines, paths and navigation that guide players through space.

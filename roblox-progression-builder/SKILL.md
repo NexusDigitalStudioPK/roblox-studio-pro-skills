@@ -37,7 +37,6 @@ Create an Existing / Missing / Risk matrix. Do not assume the project is a simul
 
 Use `../templates/PROGRESSION-DESIGN.md` to record first-session, session, short-, medium- and long-term goals, exact triggers, rewards and pacing. Use `../templates/MONETIZATION-CATALOG.csv` only when the game already has products or paid entitlements; do not create a shop just because a template exists.
 
-
 Choose the fewest loops that create a complete experience:
 
 1. **First-minute activation:** understand the fantasy → perform the real core action → receive clear feedback and first payoff → see the next goal.
@@ -125,9 +124,7 @@ Record source checks, playtest screenshots, console output, and remaining unknow
 
 Use `../templates/CHANGE-REPORT.md` for the final evidence report and `../templates/QA-TEST-MATRIX.csv` for test results. A filled design is not proof that the live system was implemented.
 
-
 Show the current architecture map, selected progression loops and rationale, milestone/reward table, economy sources/sinks, implementation paths changed, save/schema impact, security checks, analytics, playtest results, and rollback path. Then give the user a clear summary of actual completed changes, not a generic roadmap.
-
 
 ## Research and platform baseline
 
@@ -141,28 +138,7 @@ Apply only what fits the inspected project. Separate verified facts, observation
 
 ## How we work
 
-Every change follows: **Baseline → Generate → Inspect → Critique → Patch → Verify**.
-- **Baseline:** inspect the actual place, scripts/instances, behavior and console output before editing.
-- **Generate:** smallest reversible change addressing the verified problem.
-- **Inspect:** read back changed source/hierarchy; check duplicates, invalid references, unsafe ownership, cleanup gaps.
-- **Critique:** separate observation, research, hypothesis, unknown. Flag security, performance, accessibility defects.
-- **Patch:** repair only the observed defect; preserve architecture, budget and player data.
-- **Verify:** rerun normal, invalid, interruption, rejoin/respawn and device/performance cases where relevant.
-
-### Correct vs incorrect
-- **Correct:** "I inspected `roblox-progression-builder`, found the exact failing path and verified the repair with evidence."
-- **Incorrect:** "This should improve the feature" without inspection, test evidence or a Studio change.
-- **Correct:** client requests an allowlisted action; server owns the consequential outcome.
-- **Incorrect:** client calculates damage, currency, rewards, purchases or match outcomes.
-
-### Failure recovery
-- Studio/capability unavailable → mark **BLOCKED** with exact paths and missing capability.
-- Baseline unknown → capture it instead of inventing measurements.
-- Three failed repair passes → stop; report the remaining defect and next safe action.
-
-### Minimum evidence
-Completion report: target place, inspected paths, exact changes, validation, playtest evidence, unrun checks,
-data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
+Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
 ## Subskill: Core Loops — roblox-progression-builder subskill
 **Focus:** The repeatable play loop that drives the core fun and retention.

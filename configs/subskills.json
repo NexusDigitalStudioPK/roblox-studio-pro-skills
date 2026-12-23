@@ -1,22 +1,54 @@
 {
   "schema_version": 1,
-  "target_subskill_count": 78,
+  "target_subskill_count": 82,
   "subskills": [
     {
       "id": "roblox-3d-modeling.character-modeling",
       "name": "roblox-3d-modeling.character-modeling",
       "parent": "roblox-3d-modeling",
       "slug": "character-modeling",
-      "path": "roblox-3d-modeling/SKILL.md## Subskill: Character Modeling \u2014 roblox-3d-modeling subskill",
-      "description": "Subskill of roblox-3d-modeling: Character Modeling \u2014 roblox-3d-modeling subskill"
+      "path": "roblox-3d-modeling/SKILL.md## Subskill: Character Modeling",
+      "description": "Subskill of roblox-3d-modeling: Character Modeling"
+    },
+    {
+      "id": "roblox-3d-modeling.creature-sculpting",
+      "name": "roblox-3d-modeling.creature-sculpting",
+      "parent": "roblox-3d-modeling",
+      "slug": "creature-sculpting",
+      "path": "roblox-3d-modeling/SKILL.md## Subskill: Creature Sculpting",
+      "description": "Subskill of roblox-3d-modeling: Creature Sculpting"
+    },
+    {
+      "id": "roblox-3d-modeling.hard-surface-modeling",
+      "name": "roblox-3d-modeling.hard-surface-modeling",
+      "parent": "roblox-3d-modeling",
+      "slug": "hard-surface-modeling",
+      "path": "roblox-3d-modeling/SKILL.md## Subskill: Hard-Surface Modeling",
+      "description": "Subskill of roblox-3d-modeling: Hard-Surface Modeling"
+    },
+    {
+      "id": "roblox-3d-modeling.pbr-texturing-and-uvs",
+      "name": "roblox-3d-modeling.pbr-texturing-and-uvs",
+      "parent": "roblox-3d-modeling",
+      "slug": "pbr-texturing-and-uvs",
+      "path": "roblox-3d-modeling/SKILL.md## Subskill: PBR Texturing and UVs",
+      "description": "Subskill of roblox-3d-modeling: PBR Texturing and UVs"
     },
     {
       "id": "roblox-3d-modeling.pet-and-npc-assets",
       "name": "roblox-3d-modeling.pet-and-npc-assets",
       "parent": "roblox-3d-modeling",
       "slug": "pet-and-npc-assets",
-      "path": "roblox-3d-modeling/SKILL.md## Subskill: Pet and NPC Assets \u2014 roblox-3d-modeling subskill",
-      "description": "Subskill of roblox-3d-modeling: Pet and NPC Assets \u2014 roblox-3d-modeling subskill"
+      "path": "roblox-3d-modeling/SKILL.md## Subskill: Pet and NPC Assets",
+      "description": "Subskill of roblox-3d-modeling: Pet and NPC Assets"
+    },
+    {
+      "id": "roblox-3d-modeling.rigging-and-export",
+      "name": "roblox-3d-modeling.rigging-and-export",
+      "parent": "roblox-3d-modeling",
+      "slug": "rigging-and-export",
+      "path": "roblox-3d-modeling/SKILL.md## Subskill: Rigging and Export",
+      "description": "Subskill of roblox-3d-modeling: Rigging and Export"
     },
     {
       "id": "roblox-animation-rig.animation-retargeting",

@@ -39,7 +39,6 @@ Read `../AGENT_EXECUTION_CONTRACT.md`. When asked to build UI, inspect the exist
 
 Treat builders as templates; inspect their changes and adapt them before running.
 
-
 ## Extended UI craft and verification standards (reviewed from the supplied source pack)
 
 ### Seven interaction states
@@ -68,7 +67,6 @@ When opening a modal, remember GuiService.SelectedObject, move focus to its firs
 - Desktop around 1920×1080: panels respect UISizeConstraint/MaxSize and do not stretch awkwardly.
 - Gamepad: D-pad/stick can reach every control, selection is visible, and Back/Close restores focus.
 Treat these as representative test cases, not a claim that all devices or viewports have been tested.
-
 
 ## Research and platform baseline
 
@@ -114,8 +112,6 @@ A screen is done only when its data source and server-owned actions are identifi
 
 Current platform references: [ScreenGui safe areas](https://create.roblox.com/docs/reference/engine/classes/ScreenGui), [adaptive design](https://create.roblox.com/docs/production/publishing/adaptive-design), [console guidelines](https://create.roblox.com/docs/production/publishing/console-guidelines), [preferred text size](https://create.roblox.com/docs/reference/engine/classes/GuiService), [Studio testing modes and VR](https://create.roblox.com/docs/studio/testing-modes), [localization](https://create.roblox.com/docs/production/localization).
 
-
-
 ## Required task contract and example
 
 Inputs: target screen and interaction, input devices, minimum viewport/text scaling, supported locales/RTL needs, safe-area constraints and current navigation ownership. Deliver layout states, focus/input behavior, text keys, empty/loading/error states, and a device/localization test matrix. Definition of done covers safe areas, text scaling, keyboard/mouse, touch and gamepad; console/VR are tested only when available and otherwise marked NOT RUN.
@@ -126,28 +122,7 @@ Expected result: inspect the actual UI and event flow, make a bounded layout cha
 
 ## How we work
 
-Every change follows: **Baseline → Generate → Inspect → Critique → Patch → Verify**.
-- **Baseline:** inspect the actual place, scripts/instances, behavior and console output before editing.
-- **Generate:** smallest reversible change addressing the verified problem.
-- **Inspect:** read back changed source/hierarchy; check duplicates, invalid references, unsafe ownership, cleanup gaps.
-- **Critique:** separate observation, research, hypothesis, unknown. Flag security, performance, accessibility defects.
-- **Patch:** repair only the observed defect; preserve architecture, budget and player data.
-- **Verify:** rerun normal, invalid, interruption, rejoin/respawn and device/performance cases where relevant.
-
-### Correct vs incorrect
-- **Correct:** "I inspected `roblox-ui`, found the exact failing path and verified the repair with evidence."
-- **Incorrect:** "This should improve the feature" without inspection, test evidence or a Studio change.
-- **Correct:** client requests an allowlisted action; server owns the consequential outcome.
-- **Incorrect:** client calculates damage, currency, rewards, purchases or match outcomes.
-
-### Failure recovery
-- Studio/capability unavailable → mark **BLOCKED** with exact paths and missing capability.
-- Baseline unknown → capture it instead of inventing measurements.
-- Three failed repair passes → stop; report the remaining defect and next safe action.
-
-### Minimum evidence
-Completion report: target place, inspected paths, exact changes, validation, playtest evidence, unrun checks,
-data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
+Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
 ## Subskill: Shop and Inventory UI — roblox-ui subskill
 **Focus:** Store, backpack and equipment screens with clear affordances.

@@ -46,7 +46,7 @@ Use scripts/install-roblox-repo-skills.ps1 after extracting the app and while Bl
 
 ## Repository integration map
 - NexusDigitalStudioPK/roblox-studio-pro-skills: primary Roblox builder, gameplay, UI, VFX, QA, and workflow skills.
-- NexusDigitalStudioPK/roblox-growth-intelligence-agent: discovery, retention, analytics, experiments, economy, and launch research.
+- NexusDigitalStudioPK/roblox-player-analytics: discovery, retention, analytics, experiments, economy, and launch research.
 - NexusDigitalStudioPK/sculta: 3D, VFX, SFX, and creative production pipeline.
 - paralov/app-bloxbot-ai: upstream Electron application source, currently read-only to the connected account.
 

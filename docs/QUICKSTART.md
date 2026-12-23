@@ -25,7 +25,7 @@ Run before sending changes to an agent or commit:
 python scripts/validate_skill_pack.py
 python scripts/release_check.py
 python -m unittest discover -s tests -v
-python -m compileall -q scripts tests roblox-blender-creature/scripts roblox-detailed-modeling/assets roblox-growth-intelligence-agent/tools
+python -m compileall -q scripts tests roblox-3d-modeling/scripts roblox-3d-modeling/assets roblox-player-analytics/tools
 stylua --check .
 ```
 
@@ -50,7 +50,7 @@ python scripts/validate_skill_pack.py --json
 | Build or improve a game | `roblox-game-builder/SKILL.md` |
 | First session / progression | `roblox-progression-builder/SKILL.md` |
 | Combat / abilities | `roblox-character-abilities/SKILL.md` |
-| UI or shop | `roblox-cartoon-ui/SKILL.md` |
+| UI or shop | `roblox-ui/SKILL.md` |
 | VFX / SFX | `roblox-custom-vfx/SKILL.md` |
 | Server DataStores | `roblox-data-persistence/SKILL.md` |
 | Remotes / exploit review | `roblox-networking-security/SKILL.md` |

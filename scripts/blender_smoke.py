@@ -8,9 +8,9 @@ import bpy
 
 ROOT = Path(__file__).resolve().parents[1]
 SAFE_SCRIPTS = sorted((ROOT / "scripts").glob("blender_*.py"))
-SAFE_SCRIPTS.append(ROOT / "roblox-blender-creature" / "scripts" / "export_roblox_fbx.py")
-SAFE_SCRIPTS.extend(sorted((ROOT / "roblox-detailed-modeling" / "scripts").glob("blender_*.py")))
-SAFE_SCRIPTS.append(ROOT / "roblox-detailed-modeling" / "assets" / "blender_katana_generator.py")
+SAFE_SCRIPTS.append(ROOT / "roblox-3d-modeling" / "scripts" / "export_roblox_fbx.py")
+SAFE_SCRIPTS.extend(sorted((ROOT / "roblox-3d-modeling" / "scripts").glob("blender_*.py")))
+SAFE_SCRIPTS.append(ROOT / "roblox-3d-modeling" / "assets" / "blender_katana_generator.py")
 
 for script_path in SAFE_SCRIPTS:
     if not script_path.is_file():

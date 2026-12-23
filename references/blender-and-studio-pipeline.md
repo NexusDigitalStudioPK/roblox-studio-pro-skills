@@ -48,7 +48,7 @@ scripts/blender_chest_rig_anim.py provides a separate collection-based Base/Lid/
 
 ## Reference-image creature and pet workflow
 
-Use ../roblox-blender-creature/SKILL.md for the optional Hunyuan3D-to-Blender creature/pet pipeline. It complements this document's blueprint, staging, pivot, collision, and parity checks; it does not bypass them.
+Use ../roblox-3d-modeling/SKILL.md for the optional Hunyuan3D-to-Blender creature/pet pipeline. It complements this document's blueprint, staging, pivot, collision, and parity checks; it does not bypass them.
 
 - Select one clear subject view for image-to-3D generation and reserve other angles for visual review.
 - Hunyuan3D is optional and hardware-intensive. Confirm the installed model, NVIDIA GPU, VRAM, disk space, and license before attempting it.

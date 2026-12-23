@@ -2,7 +2,7 @@
 
 This folder adapts the Blender creature workflow from [VynoxGames/claude-roblox-blender-skill-uiverse](https://github.com/VynoxGames/claude-roblox-blender-skill-uiverse).
 
-Start with SKILL.md. The skill is integrated with this repository's AGENT_EXECUTION_CONTRACT.md, roblox-game-builder, and roblox-detailed-modeling specialist.
+Start with SKILL.md. The skill is integrated with this repository's AGENT_EXECUTION_CONTRACT.md, roblox-game-builder, and roblox-3d-modeling specialist.
 
 ## Included
 

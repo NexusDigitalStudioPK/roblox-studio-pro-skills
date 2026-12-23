@@ -20,9 +20,9 @@ The generated bundle includes the core baseline, recursively required dependenci
 
 ## 2. Set persistent instructions
 
-Use `roblox-growth-intelligence-agent/BLOXBOT-INSTRUCTIONS.md` as the persistent instruction source. Keep it concise; it routes to the 51-skill registry instead of duplicating every specialist description in the prompt.
+Use `roblox-player-analytics/BLOXBOT-INSTRUCTIONS.md` as the persistent instruction source. Keep it concise; it routes to the 51-skill registry instead of duplicating every specialist description in the prompt.
 
-The main entry point is `roblox-pro-developer/SKILL.md`. The router is `SKILL_ROUTER.md`. The source of truth for skill IDs, triggers, dependencies and templates is `configs/skill-catalog.json`.
+The main entry point is `roblox-game-builder/SKILL.md`. The router is `SKILL_ROUTER.md`. The source of truth for skill IDs, triggers, dependencies and templates is `configs/skill-catalog.json`.
 
 ## 3. Verify skill loading before editing a game
 

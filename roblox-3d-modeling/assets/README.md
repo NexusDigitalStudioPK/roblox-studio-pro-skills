@@ -1,6 +1,6 @@
 # Detailed modeling skill assets
 
-This folder packages the three modeling helpers used by roblox-detailed-modeling:
+This folder packages the three modeling helpers used by roblox-3d-modeling:
 - blender_katana_generator.py — non-destructive collection-based hero weapon blockout.
 - blender_export_fbx.py — selected-object-only FBX export helper.
 - verify_model.luau — read-only Studio model/Tool structure verifier.

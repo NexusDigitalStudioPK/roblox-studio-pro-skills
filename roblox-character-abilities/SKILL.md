@@ -24,9 +24,9 @@ Load these specialist skills when the feature crosses their domains:
 - `../roblox-gameplay-systems/SKILL.md` — server-authoritative combat, hit validation, damage, teams, stun, invulnerability, and state transitions.
 - `../roblox-animation-rig/SKILL.md` — R6/R15/custom rig inspection, animation authoring, priorities, blending, interruption, and respawn.
 - `../roblox-custom-vfx/SKILL.md` — trails, slash arcs, particles, lightning, impacts, telegraphs, cleanup, reduced motion, and quality tiers.
-- `../roblox-detailed-modeling/SKILL.md` — swords, weapons, attachments, meshes, and props.
-- `../roblox-cartoon-ui/SKILL.md` — ability bar, cooldown indicators, mobile buttons, targeting feedback, and accessibility.
-- `../roblox-quality-fiver/SKILL.md` — visual/performance audit and final polish.
+- `../roblox-3d-modeling/SKILL.md` — swords, weapons, attachments, meshes, and props.
+- `../roblox-ui/SKILL.md` — ability bar, cooldown indicators, mobile buttons, targeting feedback, and accessibility.
+- `../roblox-game-polish/SKILL.md` — visual/performance audit and final polish.
 
 Do not load or rewrite unrelated systems. Reuse the existing combat framework, input binding, animation controller, weapon/equipment model, remote conventions, profile/data layer, UI framework, and VFX dispatcher.
 
@@ -266,7 +266,7 @@ Use the shared execution contract's report format. In addition, state:
 
 ## Contextual ability expression and flipping
 
-When the design brief is about a power system where creativity matters more than raw damage, load `../roblox-reel-playbooks/playbooks/ABILITY-EXPRESSION-FLIPPING.md`. This playbook is inspired by the caption of Eternal's "Zentho Flipping" Reel, but the exact mechanic was not accessible; never claim the original rules are known or copied.
+When the design brief is about a power system where creativity matters more than raw damage, load `../roblox-discovery-packaging-specialist/playbooks/ABILITY-EXPRESSION-FLIPPING.md`. This playbook is inspired by the caption of Eternal's "Zentho Flipping" Reel, but the exact mechanic was not accessible; never claim the original rules are known or copied.
 
 Implement one original contextual transformation at a time:
 - Define base and transformed behavior, exact trigger condition/window, cost, failure state, counterplay and mastery rule.

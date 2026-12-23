@@ -10,7 +10,7 @@ description: >
 Own this specialist discipline for Roblox projects. Produce an inspectable result that fits the actual experience, follows the $0 / 0 Robux default and can be verified in the intended Studio place. This focused skill does not replace orchestration or the actual Studio builder.
 
 ## When to load
-Melee, ranged combat, hitboxes, NPC damage, status effects, PvP, blocking, parry or combat balancing. Load with ../roblox-pro-developer/SKILL.md for orchestration and ../roblox-game-builder/SKILL.md for live Studio inspection and edits. Do not load every specialist when this domain is not involved.
+Melee, ranged combat, hitboxes, NPC damage, status effects, PvP, blocking, parry or combat balancing. Load with ../roblox-game-builder/SKILL.md for orchestration and ../roblox-game-builder/SKILL.md for live Studio inspection and edits. Do not load every specialist when this domain is not involved.
 
 ## Required inspection
 Trace attack input, ability state, animation markers, server validation, hit resolution, health, respawn, team rules and presentation. Label facts VERIFIED, OBSERVED, OWNER-PROVIDED, RESEARCH, HYPOTHESIS or UNKNOWN. Read actual source and inspect the existing implementation before editing. Identify safe scope, state owner, dependencies, constraints and target environment.
@@ -51,7 +51,7 @@ Server owns outcomes; attack windows and counterplay are defined; abuse tests pa
 - ../roblox-character-abilities/SKILL.md — load when its boundary is involved.
 - ../roblox-gameplay-systems/SKILL.md — load when its boundary is involved.
 - ../roblox-security-engineer/SKILL.md — load when its boundary is involved.
-- ../roblox-pro-developer/SKILL.md — orchestration and scope.
+- ../roblox-game-builder/SKILL.md — orchestration and scope.
 - ../roblox-game-builder/SKILL.md — actual Studio changes.
 - ../roblox-automated-qa/SKILL.md — verification for substantive changes.
 

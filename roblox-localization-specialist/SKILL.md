@@ -10,7 +10,7 @@ description: >
 Own this specialist discipline for Roblox projects. Produce an inspectable result that fits the actual experience, follows the $0 / 0 Robux default and can be verified in the intended Studio place. This focused skill does not replace orchestration or the actual Studio builder.
 
 ## When to load
-Multiple target languages, localized store copy, text overflow or language-specific UX issues. Load with ../roblox-pro-developer/SKILL.md for orchestration and ../roblox-game-builder/SKILL.md for live Studio inspection and edits. Do not load every specialist when this domain is not involved.
+Multiple target languages, localized store copy, text overflow or language-specific UX issues. Load with ../roblox-game-builder/SKILL.md for orchestration and ../roblox-game-builder/SKILL.md for live Studio inspection and edits. Do not load every specialist when this domain is not involved.
 
 ## Required inspection
 Inventory strings, concatenation, number/date/currency formats, fonts, player text and embedded text in assets. Label facts VERIFIED, OBSERVED, OWNER-PROVIDED, RESEARCH, HYPOTHESIS or UNKNOWN. Read actual source and inspect the existing implementation before editing. Identify safe scope, state owner, dependencies, constraints and target environment.
@@ -83,10 +83,10 @@ Do not hide failed tool calls or claim edits, tests, performance gains, player o
 Strings have keys/context, placeholders survive, long/RTL layouts are reviewed and critical copy receives human QA. Final report identifies inspected paths/instances, actual edits, read-back, tests, unrun checks, save/publish state, cost and residual risks. Repository-only validation is not a live-game result.
 
 ## Collaborating skills
-- ../roblox-cartoon-ui/SKILL.md — load when its boundary is involved.
+- ../roblox-ui/SKILL.md — load when its boundary is involved.
 - ../roblox-discovery-packaging-specialist/SKILL.md — load when its boundary is involved.
 - ../roblox-automated-qa/SKILL.md — load when its boundary is involved.
-- ../roblox-pro-developer/SKILL.md — orchestration and scope.
+- ../roblox-game-builder/SKILL.md — orchestration and scope.
 - ../roblox-game-builder/SKILL.md — actual Studio changes.
 - ../roblox-automated-qa/SKILL.md — verification for substantive changes.
 

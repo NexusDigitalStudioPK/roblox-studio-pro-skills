@@ -60,32 +60,32 @@ class SkillPackTests(unittest.TestCase):
             "templates/VEHICLE-SYSTEM-DESIGN.md",
             "docs/SKILL-QUALITY-AND-RESEARCH-STANDARD.md",
             "roblox-game-polish/SKILL.md",
-            "roblox-growth-intelligence-agent/SKILL.md",
-            "roblox-growth-intelligence-agent/docs/BUILD-IMPLEMENTATION-HANDOFF.md",
-            "roblox-growth-intelligence-agent/docs/PROGRESSION-LOOP-PLAYBOOK.md",
-            "roblox-growth-intelligence-agent/workflows/GROWTH-OPERATOR-RUNBOOK.md",
-            "roblox-growth-intelligence-agent/tools/game_intelligence/collector.py",
-            "roblox-growth-intelligence-agent/tools/progression_intelligence/economy.py",
-            "roblox-growth-intelligence-agent/templates/game-audit.md",
-            "roblox-growth-intelligence-agent/templates/experiment-log.csv",
+            "roblox-player-analytics/SKILL.md",
+            "roblox-player-analytics/docs/BUILD-IMPLEMENTATION-HANDOFF.md",
+            "roblox-player-analytics/docs/PROGRESSION-LOOP-PLAYBOOK.md",
+            "roblox-player-analytics/workflows/GROWTH-OPERATOR-RUNBOOK.md",
+            "roblox-player-analytics/tools/game_intelligence/collector.py",
+            "roblox-player-analytics/tools/progression_intelligence/economy.py",
+            "roblox-player-analytics/templates/game-audit.md",
+            "roblox-player-analytics/templates/experiment-log.csv",
             "roblox-progression-builder/SKILL.md",
             "roblox-gameplay-systems/SKILL.md",
-            "roblox-detailed-modeling/SKILL.md",
-            "roblox-blender-creature/SKILL.md",
-            "roblox-blender-creature/README.md",
-            "roblox-blender-creature/LICENSE",
-            "roblox-blender-creature/scripts/hy3d_shape.py",
-            "roblox-blender-creature/scripts/blender_cleanup.py",
-            "roblox-blender-creature/scripts/export_roblox_fbx.py",
-            "roblox-blender-creature/scripts/roblox_studs.luau",
-            "roblox-blender-creature/assets/studs_overlay.png",
-            "roblox-cartoon-ui/SKILL.md",
+            "roblox-3d-modeling/SKILL.md",
+            "roblox-3d-modeling/SKILL.md",
+            "roblox-3d-modeling/README.md",
+            "roblox-3d-modeling/LICENSE",
+            "roblox-3d-modeling/scripts/hy3d_shape.py",
+            "roblox-3d-modeling/scripts/blender_cleanup.py",
+            "roblox-3d-modeling/scripts/export_roblox_fbx.py",
+            "roblox-3d-modeling/scripts/roblox_studs.luau",
+            "roblox-3d-modeling/assets/studs_overlay.png",
+            "roblox-ui/SKILL.md",
             "roblox-custom-vfx/SKILL.md",
-            "roblox-detailed-modeling/assets/README.md",
-            "roblox-growth-intelligence-agent/playbooks/DISCOVERY-PACKAGING-PLAYBOOK.md",
-            "roblox-growth-intelligence-agent/playbooks/FIRST-SESSION-ACTIVATION-PLAYBOOK.md",
-            "roblox-growth-intelligence-agent/playbooks/RETENTION-PROGRESSION-PLAYBOOK.md",
-            "roblox-growth-intelligence-agent/playbooks/FAIR-MONETIZATION-PLAYBOOK.md",
+            "roblox-3d-modeling/assets/README.md",
+            "roblox-player-analytics/playbooks/DISCOVERY-PACKAGING-PLAYBOOK.md",
+            "roblox-player-analytics/playbooks/FIRST-SESSION-ACTIVATION-PLAYBOOK.md",
+            "roblox-player-analytics/playbooks/RETENTION-PROGRESSION-PLAYBOOK.md",
+            "roblox-player-analytics/playbooks/FAIR-MONETIZATION-PLAYBOOK.md",
             "roblox-animation-rig/SKILL.md",
             "AGENT_EXECUTION_CONTRACT.md",
             "references/ROBLOX-GROWTH-INTEGRATION.md",
@@ -122,7 +122,7 @@ class SkillPackTests(unittest.TestCase):
 
     def test_skill_local_assets_match_canonical_shared_templates(self):
         pairs = [
-            ("roblox-detailed-modeling/assets/blender_katana_generator.py", "scripts/blender_katana_generator.py"),
+            ("roblox-3d-modeling/assets/blender_katana_generator.py", "scripts/blender_katana_generator.py"),
         ]
         for bundled, canonical in pairs:
             if (ROOT / bundled).is_file() and (ROOT / canonical).is_file():
@@ -130,7 +130,7 @@ class SkillPackTests(unittest.TestCase):
                     self.assertEqual((ROOT / bundled).read_bytes(), (ROOT / canonical).read_bytes())
 
     def test_growth_agent_registers_all_four_focused_playbooks(self):
-        growth = (ROOT / "roblox-growth-intelligence-agent/SKILL.md").read_text(encoding="utf-8")
+        growth = (ROOT / "roblox-player-analytics/SKILL.md").read_text(encoding="utf-8")
         names = [
             "DISCOVERY-PACKAGING-PLAYBOOK.md",
             "FIRST-SESSION-ACTIVATION-PLAYBOOK.md",
@@ -140,14 +140,14 @@ class SkillPackTests(unittest.TestCase):
         for name in names:
             with self.subTest(playbook=name):
                 self.assertIn(f"playbooks/{name}", growth)
-                self.assertTrue((ROOT / "roblox-growth-intelligence-agent/playbooks" / name).is_file())
+                self.assertTrue((ROOT / "roblox-player-analytics/playbooks" / name).is_file())
 
     def test_growth_skill_routes_to_local_builder(self):
-        growth = (ROOT / "roblox-growth-intelligence-agent/SKILL.md").read_text(encoding="utf-8")
+        growth = (ROOT / "roblox-player-analytics/SKILL.md").read_text(encoding="utf-8")
         builder = (ROOT / "roblox-game-builder/SKILL.md").read_text(encoding="utf-8")
         self.assertIn("../roblox-game-builder/SKILL.md", growth)
-        self.assertIn("../roblox-growth-intelligence-agent/SKILL.md", builder)
-        self.assertNotIn("github.com/NexusDigitalStudioPK/roblox-growth-intelligence-agent", growth)
+        self.assertIn("../roblox-player-analytics/SKILL.md", builder)
+        self.assertNotIn("github.com/NexusDigitalStudioPK/roblox-player-analytics", growth)
 
     def test_game_polish_is_routed_from_builder(self):
         builder = (ROOT / "roblox-game-builder/SKILL.md").read_text(encoding="utf-8")
@@ -201,15 +201,15 @@ class SkillPackTests(unittest.TestCase):
             self.assertNotIn("bpy.ops.export_scene.fbx", source)
 
     def test_blender_creature_pipeline_is_optional_and_safe(self):
-        skill = (ROOT / "roblox-blender-creature/SKILL.md").read_text(encoding="utf-8")
+        skill = (ROOT / "roblox-3d-modeling/SKILL.md").read_text(encoding="utf-8")
         builder = (ROOT / "roblox-game-builder/SKILL.md").read_text(encoding="utf-8")
-        shape = (ROOT / "roblox-blender-creature/scripts/hy3d_shape.py").read_text(encoding="utf-8")
-        export = (ROOT / "roblox-blender-creature/scripts/export_roblox_fbx.py").read_text(encoding="utf-8")
-        studs = (ROOT / "roblox-blender-creature/scripts/roblox_studs.luau").read_text(encoding="utf-8")
+        shape = (ROOT / "roblox-3d-modeling/scripts/hy3d_shape.py").read_text(encoding="utf-8")
+        export = (ROOT / "roblox-3d-modeling/scripts/export_roblox_fbx.py").read_text(encoding="utf-8")
+        studs = (ROOT / "roblox-3d-modeling/scripts/roblox_studs.luau").read_text(encoding="utf-8")
         self.assertIn("../AGENT_EXECUTION_CONTRACT.md", skill)
         self.assertIn("OPTIONAL, not a requirement", skill)
         self.assertIn("8 GB", skill)
-        self.assertIn("../roblox-blender-creature/SKILL.md", builder)
+        self.assertIn("../roblox-3d-modeling/SKILL.md", builder)
         self.assertIn("local_files_only", shape)
         self.assertIn("ALLOW_OVERWRITE", export)
         self.assertIn("local APPLY_CHANGES = false", studs)

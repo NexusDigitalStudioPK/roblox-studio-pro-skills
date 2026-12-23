@@ -17,6 +17,8 @@ NEW_SKILLS = [
     "roblox-audio-cinematic-director",
     "roblox-debugging-engineer",
     "roblox-policy-compliance-engineer",
+    "roblox-game-design-scoping",
+    "roblox-code-review-refactoring",
 ]
 
 
@@ -81,8 +83,8 @@ class V2ScaffoldTests(unittest.TestCase):
             "roblox-automated-qa": "QA-TEST-PLAN.md",
             "roblox-performance-engineer": "PERFORMANCE-BASELINE.md",
             "roblox-player-analytics": "ANALYTICS-METRIC-DICTIONARY.csv",
-            "roblox-inventory-systems-engineer": "INVENTORY-ITEM-SCHEMA.md",
-            "roblox-quest-systems-designer": "QUEST-STATE-MACHINE.md",
+            "roblox-gameplay-systems": "INVENTORY-ITEM-SCHEMA.md",
+            "roblox-progression-builder": "QUEST-STATE-MACHINE.md",
             "roblox-progression-builder": "PROGRESSION-DESIGN.md",
             "roblox-monetization-engineer": "MONETIZATION-REVIEW.md",
             "roblox-world-architect": "WORLD-DESIGN-REVIEW.md",
@@ -93,8 +95,8 @@ class V2ScaffoldTests(unittest.TestCase):
             "roblox-camera-systems-engineer": "CAMERA-CONTROLLER-SPEC.md",
             "roblox-vehicle-systems-engineer": "VEHICLE-SYSTEM-DESIGN.md",
             "roblox-player-communication-safety-engineer": "PLAYER-COMMUNICATION-SAFETY-REVIEW.md",
-            "roblox-ui-motion-designer": "UI-MOTION-SPEC.md",
-            "roblox-sprite-art-director": "SPRITESHEET-TECH-SPEC.md",
+            "roblox-ui": "UI-MOTION-SPEC.md",
+            "roblox-custom-vfx": "SPRITESHEET-TECH-SPEC.md",
             "roblox-environment-lighting-artist": "ENVIRONMENT-LIGHTING-BRIEF.md",
             "roblox-debugging-engineer": "DEBUG-REPORT.md",
             "roblox-policy-compliance-engineer": "COMPLIANCE-REVIEW.md",
@@ -115,8 +117,8 @@ class V2ScaffoldTests(unittest.TestCase):
             "roblox-camera-systems-engineer": ["CurrentCamera", "Scriptable", "PreferredInput", "restore", "reduced-motion"],
             "roblox-vehicle-systems-engineer": ["VehicleSeat", "SteerFloat", "network ownership", "server", "HingeConstraint"],
             "roblox-player-communication-safety-engineer": ["TextChatService", "under 60 seconds", "GetNonChatStringForBroadcastAsync", "fail closed", "SetDirectChatRequester"],
-            "roblox-ui-motion-designer": ["ReducedMotionEnabled", "CoreUISafeInsets", "single owner", "canonical target state", "ScreenInsets"],
-            "roblox-sprite-art-director": ["FlipbookLayout", "OneShot", "FlipbookFramerate", "Lifetime", "exact multiples"],
+            "roblox-ui": ["ReducedMotionEnabled", "CoreUISafeInsets", "single owner", "canonical target state", "ScreenInsets"],
+            "roblox-custom-vfx": ["FlipbookLayout", "OneShot", "FlipbookFramerate", "Lifetime", "exact multiples"],
             "roblox-environment-lighting-artist": ["Atmosphere Density", "BloomEffect", "ColorCorrectionEffect", "graphics quality", "sightline"],
             "roblox-debugging-engineer": ["stack trace", "reproduce", "isolate", "MicroProfiler", "defect report"],
             "roblox-policy-compliance-engineer": ["maturity questionnaire", "PolicyService", "paid random items", "asset rights", "age-appropriate"],
@@ -125,8 +127,8 @@ class V2ScaffoldTests(unittest.TestCase):
             "roblox-monetization-engineer": ["PurchaseId", "two servers at the same time", "NotProcessedYet", "non-deterministic order", "unresolved"],
             "roblox-player-analytics": ["funnelSessionId", "100 unique custom event names", "up to three custom fields", "minimum detectable effect", "14–60 days", "staged"],
             "roblox-liveops-manager": ["ConfigService:GetConfigAsync", "GetConfigForPlayerAsync", "staged config", "EventId", "OperationId", "known-good prior configuration"],
-            "roblox-inventory-systems-engineer": ["server-owned OperationId", "durable transaction journal", "cross-player trade protocol", "conservation rule", "cannot be assumed atomic"],
-            "roblox-quest-systems-designer": ["stable EventId", "claim OperationId", "UTC period IDs", "durable transaction", "catalog migration"],
+            "roblox-gameplay-systems": ["server-owned OperationId", "durable transaction journal", "cross-player trade protocol", "conservation rule", "cannot be assumed atomic"],
+            "roblox-progression-builder": ["stable EventId", "claim OperationId", "UTC period IDs", "durable transaction", "catalog migration"],
             "roblox-progression-builder": ["Shared transaction ownership", "server-generated EventId", "stable OperationId", "duplicate reward handlers"],
         }
         for skill, template in template_map.items():
@@ -191,17 +193,17 @@ class V2ScaffoldTests(unittest.TestCase):
     def test_skill_registry_is_the_bloxbot_source_of_truth(self) -> None:
         catalog = json.loads((ROOT / "configs/skill-catalog.json").read_text(encoding="utf-8"))
         packs = json.loads((ROOT / "configs/skill-packs.json").read_text(encoding="utf-8"))
-        bot = (ROOT / "roblox-growth-intelligence-agent/BLOXBOT-INSTRUCTIONS.md").read_text(encoding="utf-8")
-        orchestrator = (ROOT / "roblox-pro-developer/SKILL.md").read_text(encoding="utf-8")
+        bot = (ROOT / "roblox-player-analytics/BLOXBOT-INSTRUCTIONS.md").read_text(encoding="utf-8")
+        orchestrator = (ROOT / "roblox-game-builder/SKILL.md").read_text(encoding="utf-8")
         integration = (ROOT / "docs/BLOXBOT-INTEGRATION.md").read_text(encoding="utf-8")
-        self.assertEqual(51, len(catalog["skills"]))
+        self.assertEqual(41, len(catalog["skills"]))
         self.assertEqual(25, len(packs["packs"]))
         self.assertEqual(
             set(packs["baseline_skills"]),
             set(catalog["core_skills"]),
         )
-        self.assertIn("51-skill system", bot)
-        self.assertIn("roblox-pro-developer/SKILL.md", bot)
+        self.assertIn("41-skill system", bot)
+        self.assertIn("roblox-game-builder/SKILL.md", bot)
         self.assertIn("configs/skill-catalog.json", bot)
         self.assertIn("nontrivial implementation", orchestrator.lower())
         self.assertIn("docs/BLOXBOT-INTEGRATION.md", (ROOT / "README.md").read_text(encoding="utf-8"))

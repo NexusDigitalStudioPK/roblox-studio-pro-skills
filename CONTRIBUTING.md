@@ -32,7 +32,7 @@ python -m unittest discover -s tests -v
 python scripts/validate_skills.py
 python scripts/check_links.py
 python scripts/check_blender_scripts.py
-python -m compileall -q scripts roblox-blender-creature/scripts roblox-detailed-modeling/scripts roblox-detailed-modeling/assets roblox-growth-intelligence-agent/tools
+python -m compileall -q scripts roblox-3d-modeling/scripts roblox-3d-modeling/scripts roblox-3d-modeling/assets roblox-player-analytics/tools
 ```
 
 For Luau changes, use the pinned StyLua, Selene and Luau toolchain declared in configs/toolchain.json. CI checks formatting/linting and strict type-check fixtures. New standalone Luau examples should start with `--!strict`.

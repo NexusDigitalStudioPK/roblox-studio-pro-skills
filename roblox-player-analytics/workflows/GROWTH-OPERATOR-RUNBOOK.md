@@ -102,7 +102,7 @@ Route the work to:
 - roblox-game-builder for live Studio inspection, scoped edits, playtest, repair and report.
 - roblox-gameplay-systems for rounds, territory capture, combat, scoring and game mechanics.
 - roblox-progression-builder for rewards, upgrades, quests, mastery and persistent progression.
-- roblox-cartoon-ui, roblox-custom-vfx, roblox-detailed-modeling, roblox-animation-rig or roblox-quality-fiver for the corresponding presentation/asset/polish task.
+- roblox-ui, roblox-custom-vfx, roblox-3d-modeling, roblox-animation-rig or roblox-game-polish for the corresponding presentation/asset/polish task.
 
 Produce the handoff packet (player problem, evidence, expected behavior, actual script/instance paths, server/client/data/UI boundaries, analytics, acceptance tests and rollback), then implement the requested reversible changes using the actual open Studio project. Discover the current Studio tool surface and correct studio_id first. Save a place version after meaningful edits; never publish without explicit approval. If Studio or a needed capability is unavailable, report it precisely and do not claim the game changed.
 

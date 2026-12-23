@@ -13,9 +13,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PYTHON_ROOTS = (
     ROOT / "scripts",
-    ROOT / "roblox-blender-creature" / "scripts",
-    ROOT / "roblox-detailed-modeling" / "scripts",
-    ROOT / "roblox-detailed-modeling" / "assets",
+    ROOT / "roblox-3d-modeling" / "scripts",
+    ROOT / "roblox-3d-modeling" / "scripts",
+    ROOT / "roblox-3d-modeling" / "assets",
 )
 SOURCES = sorted({path for folder in PYTHON_ROOTS for path in folder.glob("*.py") if folder.exists()})
 REQUIRED_BPY = {
@@ -23,12 +23,12 @@ REQUIRED_BPY = {
     ROOT / "scripts" / "blender_export_fbx.py",
     ROOT / "scripts" / "blender_katana_generator.py",
     ROOT / "scripts" / "blender_rig_export.py",
-    ROOT / "roblox-blender-creature" / "scripts" / "blender_cleanup.py",
-    ROOT / "roblox-blender-creature" / "scripts" / "export_roblox_fbx.py",
-    ROOT / "roblox-detailed-modeling" / "scripts" / "blender_katana_generator.py",
-    ROOT / "roblox-detailed-modeling" / "scripts" / "blender_export_fbx.py",
-    ROOT / "roblox-detailed-modeling" / "assets" / "blender_katana_generator.py",
-    ROOT / "roblox-detailed-modeling" / "assets" / "blender_export_fbx.py",
+    ROOT / "roblox-3d-modeling" / "scripts" / "blender_cleanup.py",
+    ROOT / "roblox-3d-modeling" / "scripts" / "export_roblox_fbx.py",
+    ROOT / "roblox-3d-modeling" / "scripts" / "blender_katana_generator.py",
+    ROOT / "roblox-3d-modeling" / "scripts" / "blender_export_fbx.py",
+    ROOT / "roblox-3d-modeling" / "assets" / "blender_katana_generator.py",
+    ROOT / "roblox-3d-modeling" / "assets" / "blender_export_fbx.py",
 }
 
 

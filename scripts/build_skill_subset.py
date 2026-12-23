@@ -65,7 +65,7 @@ def render_router(catalog, selected):
         "",
         "## Core baseline",
         "",
-        "- roblox-pro-developer/SKILL.md — orchestration.",
+        "- roblox-game-builder/SKILL.md — orchestration.",
         "- roblox-game-builder/SKILL.md — actual Studio inspection and edits.",
         "- roblox-automated-qa/SKILL.md — verification for nontrivial implementation.",
         "",

@@ -3,12 +3,12 @@
 This repository is the single source of truth for Roblox game-development knowledge and implementation. It unites the original skill pack, production templates, growth intelligence, eight new specialist domains, research notes, example code, shared execution contract and automated validation.
 
 ## Entry points
-- `roblox-pro-developer/SKILL.md`: central brain and task orchestrator.
+- `roblox-game-builder/SKILL.md`: central brain and task orchestrator.
 - `AGENTS.md`: global operating and memory policy.
 - `AGENT_EXECUTION_CONTRACT.md`: authority, actual Studio edits, validation and approval rules.
 - `SKILL_ROUTER.md`: complete specialist directory and task recipes.
 - `research/README.md`: peer-reviewed game design research and official Roblox platform documentation.
-- `roblox-growth-intelligence-agent/BLOXBOT-INSTRUCTIONS.md`: compact BloxBot bootstrap for persistent instructions.
+- `roblox-player-analytics/BLOXBOT-INSTRUCTIONS.md`: compact BloxBot bootstrap for persistent instructions.
 
 ## Control flow
 Understand player outcome → inspect correct Studio place → evidence ledger → diagnose → prioritize → load minimum specialists → make scoped change → read back → validate → playtest → repair → save checkpoint → measure → update verified memory.

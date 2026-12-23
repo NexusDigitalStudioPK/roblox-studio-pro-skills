@@ -19,23 +19,25 @@
     "roblox-player-analytics",
     "roblox-policy-compliance-engineer",
     "roblox-security-engineer",
-    "roblox-world-architect"
+    "roblox-world-architect",
+    "roblox-game-design-scoping",
+    "roblox-code-review-refactoring"
   ],
   "required_micro_skills": [
     "roblox-asset-pipeline-engineer",
     "roblox-build-release-engineer",
     "roblox-camera-systems-engineer",
-    "roblox-character-artist",
+    "roblox-3d-modeling",
     "roblox-combat-systems-engineer",
-    "roblox-cutscene-director",
+    "roblox-camera-systems-engineer",
     "roblox-data-persistence-engineer",
     "roblox-debugging-engineer",
     "roblox-discovery-packaging-specialist",
     "roblox-economy-balancer",
     "roblox-environment-lighting-artist",
     "roblox-input-accessibility-engineer",
-    "roblox-inventory-systems-engineer",
-    "roblox-level-design-specialist",
+    "roblox-gameplay-systems",
+    "roblox-world-architect",
     "roblox-live-incident-responder",
     "roblox-localization-specialist",
     "roblox-luau-engineer",
@@ -46,14 +48,14 @@
     "roblox-player-communication-safety-engineer",
     "roblox-policy-compliance-engineer",
     "roblox-procedural-content-engineer",
-    "roblox-quest-systems-designer",
+    "roblox-progression-builder",
     "roblox-social-systems-engineer",
-    "roblox-sprite-art-director",
-    "roblox-terrain-builder",
-    "roblox-ui-motion-designer",
+    "roblox-custom-vfx",
+    "roblox-world-architect",
+    "roblox-ui",
     "roblox-vehicle-systems-engineer"
   ],
-  "target_skill_count": 51,
+  "target_skill_count": 41,
   "minimum_micro_skill_words": 300,
   "repository_gates": [
     "skill_frontmatter",
@@ -101,20 +103,9 @@
       "## Output contract"
     ],
     "roblox-camera-systems-engineer": [
-      "## Mission",
-      "## When to load",
-      "## Scope boundaries",
-      "## Required inspection",
-      "## Camera architecture",
-      "## Camera collision and motion",
-      "## Cross-device and comfort",
-      "## Workflow",
-      "## Non-negotiable invariants",
-      "## Failure modes to catch",
-      "## Acceptance gates",
-      "## Collaborating skills",
-      "## Research and platform baseline",
-      "## Output contract"
+      "## Cutscene lifecycle contract",
+      "## Failure and restoration",
+      "## Acceptance tests"
     ],
     "roblox-vehicle-systems-engineer": [
       "## Mission",
@@ -171,11 +162,10 @@
       "## Automatic text capture and translation",
       "## Locale QA matrix"
     ],
-    "roblox-ui-motion-designer": [
-      "## Motion architecture, ownership and cancellation",
-      "## Safe areas, text size and reduced motion"
+    "roblox-ui": [
+      "## Required task contract and example"
     ],
-    "roblox-sprite-art-director": [
+    "roblox-custom-vfx": [
       "## Atlas and ParticleEmitter flipbook contract",
       "## Runtime and memory budget"
     ],
@@ -200,16 +190,9 @@
       "## Analytics instrumentation schema and platform constraints",
       "## Experiment configuration and decision protocol"
     ],
-    "roblox-inventory-systems-engineer": [
-      "## Transaction model, operation identity and conservation",
-      "## Trades, drops and cross-profile transactions",
-      "## Crafting, stack and equipment rules"
-    ],
-    "roblox-quest-systems-designer": [
-      "## Event identity, deduplication and state transitions",
-      "## Reward transaction and claim protocol",
-      "## Daily/weekly/event period semantics",
-      "## Catalog migration and reward compatibility"
+    "roblox-gameplay-systems": [
+      "## Required task contract",
+      "### Example prompt and expected result"
     ],
     "roblox-progression-builder": [
       "## Shared transaction ownership"
@@ -243,7 +226,7 @@
       "## Incident response runbook",
       "## Recovery acceptance checks"
     ],
-    "roblox-character-artist": [
+    "roblox-3d-modeling": [
       "## Character production playbook",
       "## Failure recovery",
       "## Acceptance tests"
@@ -252,12 +235,7 @@
       "## Engineering workflow",
       "## Acceptance tests"
     ],
-    "roblox-cutscene-director": [
-      "## Cutscene lifecycle contract",
-      "## Failure and restoration",
-      "## Acceptance tests"
-    ],
-    "roblox-level-design-specialist": [
+    "roblox-world-architect": [
       "## Blockout and playability procedure",
       "## Failure recovery",
       "## Acceptance tests"
@@ -267,16 +245,9 @@
       "## Failure recovery",
       "## Acceptance tests"
     ],
-    "roblox-cartoon-ui": [
-      "## Required task contract and example"
-    ],
     "roblox-animation-rig": [
       "## Animation Editor and external authoring handoff",
       "### Handoff verification"
-    ],
-    "roblox-gameplay-systems": [
-      "## Required task contract",
-      "### Example prompt and expected result"
     ],
     "roblox-game-builder": [
       "## Example prompt and expected evidence"

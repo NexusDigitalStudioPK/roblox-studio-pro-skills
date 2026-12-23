@@ -10,7 +10,7 @@ description: >
 Own this specialist discipline for Roblox projects. Produce an inspectable result that fits the actual experience, follows the $0 / 0 Robux default and can be verified in the intended Studio place. This focused skill does not replace orchestration or the actual Studio builder.
 
 ## When to load
-Lighting cleanup, day/night mood, atmosphere, color correction or environment polish. Load with ../roblox-pro-developer/SKILL.md for orchestration and ../roblox-game-builder/SKILL.md for live Studio inspection and edits. Do not load every specialist when this domain is not involved.
+Lighting cleanup, day/night mood, atmosphere, color correction or environment polish. Load with ../roblox-game-builder/SKILL.md for orchestration and ../roblox-game-builder/SKILL.md for live Studio inspection and edits. Do not load every specialist when this domain is not involved.
 
 ## Required inspection
 Record current Lighting, effects, time-of-day, exposure, materials, player visibility, device tier and scripts changing lighting. Label facts VERIFIED, OBSERVED, OWNER-PROVIDED, RESEARCH, HYPOTHESIS or UNKNOWN. Read actual source and inspect the existing implementation before editing. Identify safe scope, state owner, dependencies, constraints and target environment.
@@ -75,10 +75,10 @@ Do not hide failed tool calls or claim edits, tests, performance gains, player o
 Art direction is consistent, gameplay remains readable, device checks pass and changes are reversible. Final report identifies inspected paths/instances, actual edits, read-back, tests, unrun checks, save/publish state, cost and residual risks. Repository-only validation is not a live-game result.
 
 ## Collaborating skills
-- ../roblox-quality-fiver/SKILL.md — load when its boundary is involved.
+- ../roblox-game-polish/SKILL.md — load when its boundary is involved.
 - ../roblox-world-architect/SKILL.md — load when its boundary is involved.
 - ../roblox-performance-engineer/SKILL.md — load when its boundary is involved.
-- ../roblox-pro-developer/SKILL.md — orchestration and scope.
+- ../roblox-game-builder/SKILL.md — orchestration and scope.
 - ../roblox-game-builder/SKILL.md — actual Studio changes.
 - ../roblox-automated-qa/SKILL.md — verification for substantive changes.
 

@@ -4,7 +4,7 @@ A zero-dependency, read-only Python CLI that calculates milestone earning time f
 
 ## Run
 
-From the `roblox-growth-intelligence-agent/` skill folder with Python 3.10+:
+From the `roblox-player-analytics/` skill folder with Python 3.10+:
 
     python -m tools.progression_intelligence.cli templates/progression-economy.example.json --output reports/progression-simulation.json
 

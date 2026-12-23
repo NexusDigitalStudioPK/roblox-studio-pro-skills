@@ -13,7 +13,7 @@ Build NPCs that make understandable decisions, navigate the actual world reliabl
 ## When to load
 Load for enemy brains, friendly followers, patrols, guards, escorts, companions, fleeing agents, crowd movement, pathfinding bugs, NPC stuck states, navigation costs, dynamic obstacles or large NPC populations. For a purely visual NPC/rig asset, use Character Artist and Animation Rig instead. For player combat rules, use Combat Systems Engineer; load this skill when NPC decision-making or movement is involved.
 
-Start with `../roblox-pro-developer/SKILL.md`, `../roblox-game-builder/SKILL.md` for actual Studio work and `../roblox-automated-qa/SKILL.md` for substantive changes.
+Start with `../roblox-game-builder/SKILL.md`, `../roblox-game-builder/SKILL.md` for actual Studio work and `../roblox-automated-qa/SKILL.md` for substantive changes.
 
 ## Scope boundaries
 - This skill owns NPC decision state, sensing, target selection, movement intent, navigation and recovery.
@@ -107,8 +107,8 @@ Avoid computing a full path every frame or for every NPC in one synchronized bur
 - `../roblox-combat-systems-engineer/SKILL.md` — damage, hit resolution and combat fairness.
 - `../roblox-networking-engineer/SKILL.md` and `../roblox-security-engineer/SKILL.md` — server ownership and trust boundaries.
 - `../roblox-performance-engineer/SKILL.md` — server load and NPC scaling.
-- `../roblox-character-artist/SKILL.md` and `../roblox-animation-rig/SKILL.md` — rig and animation.
-- `../roblox-terrain-builder/SKILL.md` and `../roblox-level-design-specialist/SKILL.md` — traversal geometry.
+- `../roblox-3d-modeling/SKILL.md` and `../roblox-animation-rig/SKILL.md` — rig and animation.
+- `../roblox-world-architect/SKILL.md` and `../roblox-world-architect/SKILL.md` — traversal geometry.
 - `../roblox-automated-qa/SKILL.md` — regression and multi-client verification.
 
 ## Required template

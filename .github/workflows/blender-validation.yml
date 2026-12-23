@@ -6,14 +6,14 @@ on:
     paths:
       - "scripts/blender_*.py"
       - "scripts/blender_smoke.py"
-      - "roblox-blender-creature/scripts/*.py"
+      - "roblox-3d-modeling/scripts/*.py"
       - ".github/workflows/blender-validation.yml"
   push:
     branches: [main, v2-upgrade]
     paths:
       - "scripts/blender_*.py"
       - "scripts/blender_smoke.py"
-      - "roblox-blender-creature/scripts/*.py"
+      - "roblox-3d-modeling/scripts/*.py"
       - ".github/workflows/blender-validation.yml"
 
 permissions:

@@ -79,7 +79,7 @@ Complete [`LIVEOPS-RUNBOOK.md`](../templates/LIVEOPS-RUNBOOK.md): event brief, s
 
 ## Research and platform baseline
 
-Current Experience Configs support global and per-player snapshots, conditional targeting, staged Studio testing, descriptive publication history and gradual/immediate publication. See [ConfigService guidance](https://create.roblox.com/docs/production/configs); verify exact behavior before release. Use `../roblox-quest-systems-designer/SKILL.md`, `../roblox-inventory-systems-engineer/SKILL.md` and `../roblox-economy-balancer/SKILL.md` to preserve one ownership path for event progress and rewards.
+Current Experience Configs support global and per-player snapshots, conditional targeting, staged Studio testing, descriptive publication history and gradual/immediate publication. See [ConfigService guidance](https://create.roblox.com/docs/production/configs); verify exact behavior before release. Use `../roblox-progression-builder/SKILL.md`, `../roblox-gameplay-systems/SKILL.md` and `../roblox-economy-balancer/SKILL.md` to preserve one ownership path for event progress and rewards.
 
 Use [research library](../research/README.md) and [specialist matrix](../research/SKILL-RESEARCH-MATRIX.md). Research supports hypotheses about motivation and return value; actual participation and cohort data determine whether an event worked. Never promise retention or revenue lift.
 

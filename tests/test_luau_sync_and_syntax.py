@@ -37,7 +37,7 @@ class LuauDriftTests(unittest.TestCase):
     def test_verify_model_copies_match(self):
         copies = [
             ROOT / "scripts" / "verify_model.luau",
-            ROOT / "roblox-detailed-modeling" / "assets" / "verify_model.luau",
+            ROOT / "roblox-3d-modeling" / "assets" / "verify_model.luau",
         ]
         existing = [p for p in copies if p.is_file()]
         self.assertGreaterEqual(len(existing), 1, "verify_model.luau canonical copy missing")

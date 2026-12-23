@@ -35,10 +35,10 @@ Use the task intent to select the path:
 | Implement a recommended growth/progression change | Growth diagnosis → roblox-game-builder → roblox-progression-builder and/or roblox-gameplay-systems → Studio tests |
 | Add/fix rounds, arena entry, territory capture, combat, score, rewards | roblox-game-builder → roblox-gameplay-systems; add progression/UI/VFX skills as needed |
 | Add quest/upgrade/mastery/unlock/rebirth progression | roblox-game-builder → roblox-progression-builder → UI/VFX if needed |
-| Build a shop/HUD/quest panel | roblox-cartoon-ui plus the server/gameplay/progression skill that owns the underlying state |
-| Build a model/skin/prop/vehicle | roblox-detailed-modeling; use animation/VFX skills if rigged or animated |
+| Build a shop/HUD/quest panel | roblox-ui plus the server/gameplay/progression skill that owns the underlying state |
+| Build a model/skin/prop/vehicle | roblox-3d-modeling; use animation/VFX skills if rigged or animated |
 | Create effects or cutscenes | roblox-custom-vfx / roblox-animation-rig |
-| Audit/polish an environment | roblox-quality-fiver; read-only audit before targeted, approved fixes |
+| Audit/polish an environment | roblox-game-polish; read-only audit before targeted, approved fixes |
 
 ## Required handoff packet
 

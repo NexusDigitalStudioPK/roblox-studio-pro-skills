@@ -1,7 +1,7 @@
 import sys
 from pathlib import Path
 
-GROWTH_ROOT = Path(__file__).resolve().parents[1] / "roblox-growth-intelligence-agent"
+GROWTH_ROOT = Path(__file__).resolve().parents[1] / "roblox-player-analytics"
 if str(GROWTH_ROOT) not in sys.path:
     sys.path.insert(0, str(GROWTH_ROOT))
 

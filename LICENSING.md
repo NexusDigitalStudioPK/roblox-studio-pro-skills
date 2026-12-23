@@ -4,13 +4,13 @@
 
 This repository does **not** currently grant a blanket open-source license. Unless a file has a license that clearly applies to it, all rights are reserved by its respective rights holder. Public visibility is not permission to copy, modify, redistribute or commercially reuse the material.
 
-The nested license under `roblox-growth-intelligence-agent/LICENSE` applies only to the files and scope described by that license. The `roblox-blender-creature/LICENSE` file applies only to the adapted helper files in that folder and carries upstream attribution to UIverse. Neither nested license should be treated as a license for the entire repository. Hunyuan3D model weights and third-party dependencies remain subject to their own terms.
+The nested license under `roblox-player-analytics/LICENSE` applies only to the files and scope described by that license. The `roblox-3d-modeling/LICENSE` file applies only to the adapted helper files in that folder and carries upstream attribution to UIverse. Neither nested license should be treated as a license for the entire repository. Hunyuan3D model weights and third-party dependencies remain subject to their own terms.
 
 ## Imported source-pack provenance
 
 The project history records that a 27-file modeling/UI/VFX/environment/animation archive was supplied by the repository owner and reviewed. Supplying or uploading an archive does not, by itself, prove authorship or grant redistribution rights. This repository has not independently verified the archive's original authors, license terms or chain of permission.
 
-The review document describes design patterns retained and unsafe execution defaults replaced. Additional helper scripts/assets are now organized under `roblox-custom-vfx/`, `roblox-detailed-modeling/` and `roblox-quality-fiver/`; these folders have no separate blanket license and remain subject to the source-rights review described here. They are not granted MIT rights merely because they are adjacent to the nested Blender creature project. This document is not a legal ownership opinion. Before applying a root license or claiming all content is original work, the repository owner should confirm that they created the imported material or hold permission to redistribute and relicense it.
+The review document describes design patterns retained and unsafe execution defaults replaced. Additional helper scripts/assets are now organized under `roblox-custom-vfx/`, `roblox-3d-modeling/` and `roblox-game-polish/`; these folders have no separate blanket license and remain subject to the source-rights review described here. They are not granted MIT rights merely because they are adjacent to the nested Blender creature project. This document is not a legal ownership opinion. Before applying a root license or claiming all content is original work, the repository owner should confirm that they created the imported material or hold permission to redistribute and relicense it.
 
 ## v2 contributions
 

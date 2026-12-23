@@ -4,12 +4,12 @@ This skill is part of the single **Roblox Studio Pro Skills** repository. It han
 
 ## Load the skill
 
-Install this folder as the `roblox-growth-intelligence-agent` skill. For actual Studio implementation, also install the sibling skill folders from this same repository:
+Install this folder as the `roblox-player-analytics` skill. For actual Studio implementation, also install the sibling skill folders from this same repository:
 
 - `roblox-game-builder` — inspect, plan, implement, playtest, repair and report.
 - `roblox-gameplay-systems` — rounds, territory, combat, score, matchmaking and reward flow.
 - `roblox-progression-builder` — first-session activation, progression, quests, upgrades and economy.
-- `roblox-cartoon-ui`, `roblox-custom-vfx`, `roblox-detailed-modeling`, `roblox-animation-rig`, `roblox-quality-fiver` — specialist presentation and QA skills.
+- `roblox-ui`, `roblox-custom-vfx`, `roblox-3d-modeling`, `roblox-animation-rig`, `roblox-game-polish` — specialist presentation and QA skills.
 
 When implementation is requested, do not stop at advice: produce the evidence-to-build handoff, load local builder/specialist skills, inspect the actual Studio place, implement the scoped change and playtest it. Follow `../AGENT_EXECUTION_CONTRACT.md`.
 

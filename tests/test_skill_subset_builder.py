@@ -25,7 +25,7 @@ class SkillSubsetBuilderTests(unittest.TestCase):
     def test_new_specialist_packs_resolve_their_dependencies(self):
         expected = {
             "npc-ai-and-navigation": {"roblox-npc-ai-engineer", "roblox-gameplay-systems", "roblox-networking-engineer", "roblox-security-engineer"},
-            "procedural-content-production": {"roblox-procedural-content-engineer", "roblox-terrain-builder", "roblox-level-design-specialist"},
+            "procedural-content-production": {"roblox-procedural-content-engineer", "roblox-world-architect", "roblox-world-architect"},
             "camera-and-controls": {"roblox-camera-systems-engineer", "roblox-input-accessibility-engineer"},
             "vehicles-and-physics": {"roblox-vehicle-systems-engineer", "roblox-gameplay-systems", "roblox-networking-engineer", "roblox-security-engineer", "roblox-input-accessibility-engineer"},
             "player-communication-safety": {"roblox-player-communication-safety-engineer", "roblox-social-systems-engineer", "roblox-security-engineer", "roblox-localization-specialist", "roblox-automated-qa"},
@@ -44,8 +44,8 @@ class SkillSubsetBuilderTests(unittest.TestCase):
         self.assertIn("roblox-security-engineer", names)
 
     def test_custom_subset_includes_core_and_dependencies(self):
-        names = set(MODULE.resolve_skill_set(self.catalog, self.packs, requested=["roblox-terrain-builder"]))
-        self.assertIn("roblox-terrain-builder", names)
+        names = set(MODULE.resolve_skill_set(self.catalog, self.packs, requested=["roblox-world-architect"]))
+        self.assertIn("roblox-world-architect", names)
         self.assertIn("roblox-world-architect", names)
         self.assertTrue(set(self.packs["baseline_skills"]).issubset(names))
 
@@ -57,17 +57,17 @@ class SkillSubsetBuilderTests(unittest.TestCase):
 
     def test_output_path_cannot_overwrite_repository_sources(self):
         with self.assertRaises(ValueError):
-            MODULE.build_subset(ROOT, ["roblox-terrain-builder"], ROOT / "configs", self.catalog, self.packs)
+            MODULE.build_subset(ROOT, ["roblox-world-architect"], ROOT / "configs", self.catalog, self.packs)
 
     def test_existing_output_requires_force(self):
         with tempfile.TemporaryDirectory() as temp:
             destination = Path(temp) / "subset"
             destination.mkdir()
             with self.assertRaises(FileExistsError):
-                MODULE.build_subset(ROOT, ["roblox-terrain-builder"], destination, self.catalog, self.packs)
+                MODULE.build_subset(ROOT, ["roblox-world-architect"], destination, self.catalog, self.packs)
 
     def test_subset_is_self_contained_filtered_and_zip_ready(self):
-        names = MODULE.resolve_skill_set(self.catalog, self.packs, requested=["roblox-terrain-builder"])
+        names = MODULE.resolve_skill_set(self.catalog, self.packs, requested=["roblox-world-architect"])
         with tempfile.TemporaryDirectory() as temp:
             destination = Path(temp) / "subset"
             MODULE.build_subset(ROOT, names, destination, self.catalog, self.packs, "test-pack", True)

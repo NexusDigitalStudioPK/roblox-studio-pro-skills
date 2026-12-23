@@ -2,7 +2,6 @@
   "schema_version": 1,
   "default_pack": "core-implementation",
   "baseline_skills": [
-    "roblox-pro-developer",
     "roblox-game-builder",
     "roblox-automated-qa"
   ],
@@ -21,15 +20,15 @@
       "name": "New Game From Zero",
       "description": "Create a playable first vertical slice with gameplay, onboarding, UI and QA.",
       "skills": [
-        "roblox-ai-game-development",
         "roblox-gameplay-systems",
         "roblox-luau-engineer",
         "roblox-world-architect",
-        "roblox-level-design-specialist",
         "roblox-progression-builder",
         "roblox-onboarding-designer",
-        "roblox-cartoon-ui",
-        "roblox-security-engineer"
+        "roblox-ui",
+        "roblox-security-engineer",
+        "roblox-game-design-scoping",
+        "roblox-code-review-refactoring"
       ]
     },
     {
@@ -40,7 +39,8 @@
         "roblox-gameplay-systems",
         "roblox-luau-engineer",
         "roblox-networking-engineer",
-        "roblox-debugging-engineer"
+        "roblox-debugging-engineer",
+        "roblox-code-review-refactoring"
       ]
     },
     {
@@ -73,8 +73,8 @@
       "description": "Profile-backed ownership, quest progress and reward flows.",
       "skills": [
         "roblox-data-persistence-engineer",
-        "roblox-inventory-systems-engineer",
-        "roblox-quest-systems-designer",
+        "roblox-gameplay-systems",
+        "roblox-progression-builder",
         "roblox-security-engineer"
       ]
     },
@@ -87,7 +87,6 @@
         "roblox-onboarding-designer",
         "roblox-economy-balancer",
         "roblox-monetization-engineer",
-        "roblox-quest-systems-designer",
         "roblox-player-analytics"
       ]
     },
@@ -97,9 +96,8 @@
       "description": "First-session friction, progression activation and controlled experiments.",
       "skills": [
         "roblox-onboarding-designer",
-        "roblox-growth-intelligence-agent",
         "roblox-player-analytics",
-        "roblox-cartoon-ui"
+        "roblox-ui"
       ]
     },
     {
@@ -108,8 +106,6 @@
       "description": "Blockout, routes, terrain, lighting and playability.",
       "skills": [
         "roblox-world-architect",
-        "roblox-level-design-specialist",
-        "roblox-terrain-builder",
         "roblox-environment-lighting-artist"
       ]
     },
@@ -118,8 +114,7 @@
       "name": "UI and Accessibility",
       "description": "Responsive UI, motion, input switching, localization and QA.",
       "skills": [
-        "roblox-cartoon-ui",
-        "roblox-ui-motion-designer",
+        "roblox-ui",
         "roblox-input-accessibility-engineer",
         "roblox-localization-specialist"
       ]
@@ -129,9 +124,7 @@
       "name": "Art and Asset Pipeline",
       "description": "Models, character assets, Blender workflows, imports and provenance.",
       "skills": [
-        "roblox-detailed-modeling",
-        "roblox-blender-creature",
-        "roblox-character-artist",
+        "roblox-3d-modeling",
         "roblox-asset-pipeline-engineer",
         "roblox-animation-rig"
       ]
@@ -142,7 +135,6 @@
       "description": "Generate, inspect, critique and refine effects and audio.",
       "skills": [
         "roblox-custom-vfx",
-        "roblox-sprite-art-director",
         "roblox-audio-cinematic-director",
         "roblox-performance-engineer"
       ]
@@ -152,7 +144,7 @@
       "name": "Cinematics and Presentation",
       "description": "Cutscenes, animation, cues, camera restoration and accessible playback.",
       "skills": [
-        "roblox-cutscene-director",
+        "roblox-camera-systems-engineer",
         "roblox-animation-rig",
         "roblox-audio-cinematic-director",
         "roblox-input-accessibility-engineer"
@@ -176,8 +168,7 @@
       "description": "Comparable baselines, client/server profiling and map/effect budgets.",
       "skills": [
         "roblox-performance-engineer",
-        "roblox-automated-qa",
-        "roblox-terrain-builder"
+        "roblox-world-architect"
       ]
     },
     {
@@ -188,7 +179,7 @@
         "roblox-security-engineer",
         "roblox-networking-engineer",
         "roblox-data-persistence-engineer",
-        "roblox-inventory-systems-engineer",
+        "roblox-gameplay-systems",
         "roblox-monetization-engineer"
       ]
     },
@@ -199,7 +190,6 @@
       "skills": [
         "roblox-build-release-engineer",
         "roblox-live-incident-responder",
-        "roblox-automated-qa",
         "roblox-security-engineer",
         "roblox-performance-engineer"
       ]
@@ -210,7 +200,6 @@
       "description": "Game promise, creative packaging, onboarding and evidence-led experiments.",
       "skills": [
         "roblox-discovery-packaging-specialist",
-        "roblox-growth-intelligence-agent",
         "roblox-player-analytics",
         "roblox-onboarding-designer",
         "roblox-policy-compliance-engineer"
@@ -218,58 +207,50 @@
     },
     {
       "id": "full-studio-team",
-      "name": "Full Studio Team (All 55)",
+      "name": "Full Studio Team (All 41)",
       "description": "All skills for broad audits; not the default runtime load.",
       "skills": [
-        "roblox-pro-developer",
-        "roblox-game-builder",
-        "roblox-ai-game-development",
-        "roblox-growth-intelligence-agent",
-        "roblox-player-analytics",
-        "roblox-progression-builder",
-        "roblox-gameplay-systems",
-        "roblox-character-abilities",
-        "roblox-security-engineer",
-        "roblox-automated-qa",
-        "roblox-performance-engineer",
-        "roblox-monetization-engineer",
-        "roblox-liveops-manager",
-        "roblox-world-architect",
-        "roblox-cartoon-ui",
-        "roblox-game-polish",
-        "roblox-detailed-modeling",
-        "roblox-blender-creature",
+        "roblox-3d-modeling",
         "roblox-animation-rig",
-        "roblox-custom-vfx",
-        "roblox-audio-cinematic-director",
-        "roblox-luau-engineer",
-        "roblox-networking-engineer",
-        "roblox-data-persistence-engineer",
-        "roblox-build-release-engineer",
-        "roblox-combat-systems-engineer",
-        "roblox-matchmaking-engineer",
-        "roblox-inventory-systems-engineer",
-        "roblox-quest-systems-designer",
-        "roblox-economy-balancer",
-        "roblox-social-systems-engineer",
-        "roblox-onboarding-designer",
-        "roblox-input-accessibility-engineer",
-        "roblox-ui-motion-designer",
-        "roblox-localization-specialist",
-        "roblox-discovery-packaging-specialist",
-        "roblox-level-design-specialist",
-        "roblox-terrain-builder",
-        "roblox-environment-lighting-artist",
-        "roblox-character-artist",
         "roblox-asset-pipeline-engineer",
-        "roblox-sprite-art-director",
-        "roblox-cutscene-director",
-        "roblox-live-incident-responder",
-        "roblox-npc-ai-engineer",
-        "roblox-procedural-content-engineer",
+        "roblox-audio-cinematic-director",
+        "roblox-automated-qa",
+        "roblox-build-release-engineer",
         "roblox-camera-systems-engineer",
+        "roblox-character-abilities",
+        "roblox-code-review-refactoring",
+        "roblox-combat-systems-engineer",
+        "roblox-custom-vfx",
+        "roblox-data-persistence-engineer",
+        "roblox-debugging-engineer",
+        "roblox-discovery-packaging-specialist",
+        "roblox-economy-balancer",
+        "roblox-environment-lighting-artist",
+        "roblox-game-builder",
+        "roblox-game-design-scoping",
+        "roblox-game-polish",
+        "roblox-gameplay-systems",
+        "roblox-input-accessibility-engineer",
+        "roblox-live-incident-responder",
+        "roblox-liveops-manager",
+        "roblox-localization-specialist",
+        "roblox-luau-engineer",
+        "roblox-matchmaking-engineer",
+        "roblox-monetization-engineer",
+        "roblox-networking-engineer",
+        "roblox-npc-ai-engineer",
+        "roblox-onboarding-designer",
+        "roblox-performance-engineer",
+        "roblox-player-analytics",
+        "roblox-player-communication-safety-engineer",
+        "roblox-policy-compliance-engineer",
+        "roblox-procedural-content-engineer",
+        "roblox-progression-builder",
+        "roblox-security-engineer",
+        "roblox-social-systems-engineer",
+        "roblox-ui",
         "roblox-vehicle-systems-engineer",
-        "roblox-player-communication-safety-engineer"
+        "roblox-world-architect"
       ]
     },
     {
@@ -279,10 +260,8 @@
       "skills": [
         "roblox-networking-engineer",
         "roblox-gameplay-systems",
-        "roblox-terrain-builder",
         "roblox-world-architect",
-        "roblox-level-design-specialist",
-        "roblox-detailed-modeling",
+        "roblox-3d-modeling",
         "roblox-asset-pipeline-engineer",
         "roblox-performance-engineer",
         "roblox-security-engineer"
@@ -308,8 +287,6 @@
       "skills": [
         "roblox-procedural-content-engineer",
         "roblox-world-architect",
-        "roblox-level-design-specialist",
-        "roblox-terrain-builder",
         "roblox-asset-pipeline-engineer",
         "roblox-performance-engineer"
       ]
@@ -321,8 +298,7 @@
       "skills": [
         "roblox-camera-systems-engineer",
         "roblox-input-accessibility-engineer",
-        "roblox-cartoon-ui",
-        "roblox-cutscene-director",
+        "roblox-ui",
         "roblox-performance-engineer"
       ]
     },
@@ -348,9 +324,8 @@
         "roblox-player-communication-safety-engineer",
         "roblox-social-systems-engineer",
         "roblox-security-engineer",
-        "roblox-cartoon-ui",
-        "roblox-localization-specialist",
-        "roblox-automated-qa"
+        "roblox-ui",
+        "roblox-localization-specialist"
       ]
     }
   ]

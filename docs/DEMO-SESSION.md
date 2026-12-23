@@ -8,7 +8,7 @@ This session is a **sample workflow**, not a claim that a live Roblox place was 
 
 ## Expected routing
 
-1. Load `roblox-pro-developer/SKILL.md`, `roblox-game-builder/SKILL.md`, `roblox-gameplay-systems/SKILL.md`, `roblox-security-engineer/SKILL.md`, and `roblox-automated-qa/SKILL.md`.
+1. Load `roblox-game-builder/SKILL.md`, `roblox-game-builder/SKILL.md`, `roblox-gameplay-systems/SKILL.md`, `roblox-security-engineer/SKILL.md`, and `roblox-automated-qa/SKILL.md`.
 2. Inspect the actual demo source and capture path. If no duplicate-capture defect exists, report that and do not invent a change.
 3. If the issue is present, implement cooldown ownership on the server using current game state. Keep client feedback cosmetic.
 4. Add or update tests for valid capture, immediate repeat, malformed request and simultaneous requests.

@@ -15,7 +15,7 @@ Build reliable, responsive and fair Roblox vehicles—from simple drivable cars 
 
 Load for cars, bikes, trucks, boats, planes, hovercraft, trains, rideable mounts, vehicle seats, wheel/suspension bugs, steering, propulsion, vehicle replication, network ownership, seat/driver lifecycle, vehicle camera integration or physics-based traversal. For a purely decorative vehicle model, use Character Artist, Detailed Modeling and Asset Pipeline instead. For generic moving doors/elevators with no player-operated vehicle, use existing gameplay/physics systems unless vehicle control and handling are involved.
 
-Start with ../roblox-pro-developer/SKILL.md, ../roblox-game-builder/SKILL.md for actual Studio edits and ../roblox-automated-qa/SKILL.md for substantive changes.
+Start with ../roblox-game-builder/SKILL.md, ../roblox-game-builder/SKILL.md for actual Studio edits and ../roblox-automated-qa/SKILL.md for substantive changes.
 
 ## Scope boundaries
 
@@ -140,7 +140,7 @@ Roblox distributes physical simulation using network ownership. This improves re
 - ../roblox-input-accessibility-engineer/SKILL.md — cross-device vehicle controls.
 - ../roblox-camera-systems-engineer/SKILL.md — chase, cockpit, orbit and passenger cameras.
 - ../roblox-performance-engineer/SKILL.md — physics/replication budgets and profiling.
-- ../roblox-character-artist/SKILL.md and ../roblox-asset-pipeline-engineer/SKILL.md — chassis assets, collision proxies and import.
+- ../roblox-3d-modeling/SKILL.md and ../roblox-asset-pipeline-engineer/SKILL.md — chassis assets, collision proxies and import.
 - ../roblox-automated-qa/SKILL.md — multiplayer, input, physics and regression tests.
 
 ## Required template

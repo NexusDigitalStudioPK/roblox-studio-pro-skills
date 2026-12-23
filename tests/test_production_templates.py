@@ -59,7 +59,7 @@ class ProductionTemplateTests(unittest.TestCase):
     def test_execution_is_not_gated_by_templates_or_plan_only_behavior(self):
         builder = (ROOT / "roblox-game-builder/SKILL.md").read_text(encoding="utf-8")
         contract = (ROOT / "AGENT_EXECUTION_CONTRACT.md").read_text(encoding="utf-8")
-        bot = (ROOT / "roblox-growth-intelligence-agent/BLOXBOT-INSTRUCTIONS.md").read_text(encoding="utf-8")
+        bot = (ROOT / "roblox-player-analytics/BLOXBOT-INSTRUCTIONS.md").read_text(encoding="utf-8")
         self.assertIn("Templates are optional", builder)
         self.assertIn("a plan-only response is a failure", builder)
         self.assertIn("Action is the deliverable", contract)

@@ -13,7 +13,7 @@ class SubskillCatalogTests(unittest.TestCase):
         catalog = json.loads((ROOT / "configs" / "subskills.json").read_text(encoding="utf-8"))
         catalog_ids = [item["id"] for item in catalog["subskills"]]
         self.assertEqual(len(catalog_ids), len(set(catalog_ids)))
-        self.assertGreaterEqual(len(catalog_ids), 90)
+        self.assertGreaterEqual(len(catalog_ids), 70)
 
     def test_every_parent_has_two_subskill_sections(self):
         catalog = json.loads((ROOT / "configs" / "subskills.json").read_text(encoding="utf-8"))

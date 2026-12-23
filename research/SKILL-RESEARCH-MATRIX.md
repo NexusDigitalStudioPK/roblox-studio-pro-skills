@@ -4,21 +4,21 @@ Every specialist skill in this repository uses the central research library and 
 
 | Skill | Research / official evidence to consult | Decision it should improve |
 |---|---|---|
-| roblox-pro-developer | Entire research library; execution contract | End-to-end architecture, routing and evidence quality |
+| roblox-game-builder | Entire research library; execution contract | End-to-end architecture, routing and evidence quality |
 | roblox-game-builder | Studio MCP, Luau typing, security boundary, DataStore best practices | Actual safe Studio edits and reliable verification |
-| roblox-ai-game-development | Onboarding, experiments, core design research | Scope a playable core loop before art/content expansion |
-| roblox-growth-intelligence-agent | Analytics, funnels, retention, experiments, motivational research | Identify a measured player bottleneck and test an intervention |
+| roblox-game-builder | Onboarding, experiments, core design research | Scope a playable core loop before art/content expansion |
+| roblox-player-analytics | Analytics, funnels, retention, experiments, motivational research | Identify a measured player bottleneck and test an intervention |
 | roblox-progression-builder | SDT/game motivation, onboarding, funnels, persistence | Build mastery, choices, reward pacing and a satisfying free path |
 | roblox-gameplay-systems | Client/server security, remotes, server authority, data stores | Secure state machines, combat, rewards and concurrent actions |
 | roblox-character-abilities | Security boundary, server authority, networking and input | Server-validated abilities and readable, fair feedback |
-| roblox-cartoon-ui | Onboarding, cross-platform input, usability research | Discoverable and accessible interface on target devices |
+| roblox-ui | Onboarding, cross-platform input, usability research | Discoverable and accessible interface on target devices |
 | roblox-game-polish | Onboarding, analytics, MicroProfiler, input | Prioritize player-visible friction and verified polish |
-| roblox-quality-fiver | MicroProfiler, performance and streaming | Improve environment quality without breaking physics or device budgets |
-| roblox-detailed-modeling | Performance optimization, MicroProfiler, asset provenance | Model detail versus runtime/render budget and rights |
-| roblox-blender-creature | Performance, streaming, model import and provenance | Safe offline asset generation and calibrated import |
+| roblox-game-polish | MicroProfiler, performance and streaming | Improve environment quality without breaking physics or device budgets |
+| roblox-3d-modeling | Performance optimization, MicroProfiler, asset provenance | Model detail versus runtime/render budget and rights |
+| roblox-3d-modeling | Performance, streaming, model import and provenance | Safe offline asset generation and calibrated import |
 | roblox-animation-rig | Animator reference, profiling and rig-specific playtests | Animation correctness, replication, markers and cleanup |
 | roblox-custom-vfx | MicroProfiler, performance, security boundary, reduced motion | Readable event-driven effects with predictable budgets/cleanup |
-| roblox-ai-anime-vfx | MicroProfiler, Animator, texture import and provenance | Turn original artwork into tested in-game effects |
+| roblox-custom-vfx | MicroProfiler, Animator, texture import and provenance | Turn original artwork into tested in-game effects |
 | roblox-npc-ai-engineer | [Pathfinding guide/API, PathfindingLink, PathfindingModifier, streaming, server security, MicroProfiler; planning/pathfinding surveys] | Separate perception/decision/navigation/presentation; recover from blocked paths and scale server-owned NPCs. |
 | roblox-procedural-content-engineer | [ProceduralModel guide/API, procedural content generation surveys and 2025 PCG benchmark, terrain/streaming/performance] | Reproducible generation with quality, diversity and controllability tests. |
 | roblox-vehicle-systems-engineer | [Physics/assemblies, mechanical/mover constraints, HingeConstraint, VehicleSeat and network-ownership/security references] | Vehicle-specific assembly and constraint design, input/occupant lifecycle, handling and validated multiplayer physics. |
@@ -31,7 +31,7 @@ Every specialist skill in this repository uses the central research library and 
 | roblox-player-analytics | Analytics, funnels, retention, experiments | Define valid metrics, cohorts and guardrails |
 | roblox-monetization-engineer | Monetization, developer products, paid-random-item policy, PolicyService | Secure, transparent and policy-aware purchase flows |
 | roblox-liveops-manager | Analytics, experiments, funnels, fair design research | Sustainable event calendar and reliable reset/claim rules |
-| roblox-reel-playbooks | Current Creator Hub docs, source-quality rules, game design research | Treat social creator techniques as hypotheses until verified |
+| roblox-discovery-packaging-specialist | Current Creator Hub docs, source-quality rules, game design research | Treat social creator techniques as hypotheses until verified |
 
 ## Asset, combat and growth specialist evidence
 
@@ -41,18 +41,18 @@ Every specialist skill in this repository uses the central research library and 
 | roblox-combat-systems-engineer | [Raycasting](https://create.roblox.com/docs/workspace/raycasting), [WorldRoot overlap queries](https://create.roblox.com/docs/reference/engine/classes/WorldRoot), [network ownership security](https://create.roblox.com/docs/scripting/security/network-ownership) | Select hit detection from actual geometry and workload; clients cannot decide damage or ownership-sensitive outcomes. |
 | roblox-onboarding-designer | [Analytics event types](https://create.roblox.com/docs/production/analytics/event-types), [accessibility](https://create.roblox.com/docs/production/publishing/accessibility) | Separate prompt exposure, player attempt and server-confirmed success; analytics is evidence about behavior, not a causal explanation. |
 | roblox-discovery-packaging-specialist | [Analytics event types](https://create.roblox.com/docs/production/analytics/event-types), [Creator Dashboard experiments](https://create.roblox.com/docs/production/experiments) | Test accurate creative claims against real exposure and downstream player-quality guardrails; do not infer ranking factors. |
-| roblox-retention-experiment-designer | [Experiments](https://create.roblox.com/docs/production/experiments), [Analytics event types](https://create.roblox.com/docs/production/analytics/event-types) | Predeclare metric and denominator, verify assignment/events, heed experiment duration/SRM and harm metrics; no causal claim from invalid exposure. |
-| roblox-vfx-qa-engineer | [ParticleEmitter](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter), [MicroProfiler](https://create.roblox.com/docs/performance-optimization/microprofiler) | Compare identical render scenarios and measured workload; do not invent a universal particle budget. |
+| roblox-player-analytics | [Experiments](https://create.roblox.com/docs/production/experiments), [Analytics event types](https://create.roblox.com/docs/production/analytics/event-types) | Predeclare metric and denominator, verify assignment/events, heed experiment duration/SRM and harm metrics; no causal claim from invalid exposure. |
+| roblox-custom-vfx | [ParticleEmitter](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter), [MicroProfiler](https://create.roblox.com/docs/performance-optimization/microprofiler) | Compare identical render scenarios and measured workload; do not invent a universal particle budget. |
 
 ## Incident, character, code and input specialist evidence
 
 | Specialist | Primary source | Application boundary |
 |---|---|---|
 | roblox-live-incident-responder | [Session observability](https://create.roblox.com/docs/production/analytics/observability), [DataStore best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices) | Use versioned, sanitized evidence; operational containment does not undo durable transactions. |
-| roblox-character-artist | [Character appearance](https://create.roblox.com/docs/characters/appearance), [Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid) | Use current applied descriptions and documented yielding apply methods; validate Avatar Settings and target rigs. |
+| roblox-3d-modeling | [Character appearance](https://create.roblox.com/docs/characters/appearance), [Humanoid](https://create.roblox.com/docs/reference/engine/classes/Humanoid) | Use current applied descriptions and documented yielding apply methods; validate Avatar Settings and target rigs. |
 | roblox-luau-engineer | [Luau type checking](https://create.roblox.com/docs/luau/type-checking), [Luau language](https://create.roblox.com/docs/luau) | Use strict types as useful static checks; types do not replace runtime validation of untrusted values. |
-| roblox-cutscene-director | [Camera](https://create.roblox.com/docs/reference/engine/classes/Camera), [RunService](https://create.roblox.com/docs/reference/engine/classes/RunService) | Render bindings are client-side and must be unbound; restore camera/control ownership on every exit. |
-| roblox-level-design-specialist | [Streaming](https://create.roblox.com/docs/workspace/streaming), [SpawnLocation](https://create.roblox.com/docs/reference/engine/classes/SpawnLocation) | Validate actual routes/spawn fairness in the target experience and streaming configuration; docs do not prove map fairness. |
+| roblox-camera-systems-engineer | [Camera](https://create.roblox.com/docs/reference/engine/classes/Camera), [RunService](https://create.roblox.com/docs/reference/engine/classes/RunService) | Render bindings are client-side and must be unbound; restore camera/control ownership on every exit. |
+| roblox-world-architect | [Streaming](https://create.roblox.com/docs/workspace/streaming), [SpawnLocation](https://create.roblox.com/docs/reference/engine/classes/SpawnLocation) | Validate actual routes/spawn fairness in the target experience and streaming configuration; docs do not prove map fairness. |
 | roblox-input-accessibility-engineer | [Input](https://create.roblox.com/docs/input), [Accessibility](https://create.roblox.com/docs/production/publishing/accessibility) | Preserve alternate bindings when PreferredInput changes; verify each supported device and accessibility setting. |
 
 ## Mandatory specialist practice
@@ -69,10 +69,10 @@ Every specialist skill in this repository uses the central research library and 
 | Specialist | Additional evidence | Application boundary |
 |---|---|---|
 | roblox-networking-engineer | [Roblox physics](https://create.roblox.com/docs/physics), [network ownership](https://create.roblox.com/docs/physics/network-ownership), [security implications](https://create.roblox.com/docs/scripting/security/network-ownership), [Jolt source](https://github.com/jrouwe/JoltPhysics) | Use Roblox physics APIs in runtime; treat client simulation ownership as a trust boundary; Jolt is external C++ tooling, not a Luau drop-in. |
-| roblox-terrain-builder | [Terrain API and 4-stud voxels](https://create.roblox.com/docs/parts/terrain), [procedural content survey](https://doi.org/10.1109/TCIAIG.2011.2148116) | Constrain generation and evaluate traversal, visibility, fairness and actual device performance. |
-| roblox-detailed-modeling | [3D Importer](https://create.roblox.com/docs/studio/importer), [Blender pipeline](https://create.roblox.com/docs/art/blender), [collision fidelity](https://create.roblox.com/docs/workspace/collisions) | Preview imported meshes; choose collision representations from gameplay need and measured cost. |
-| roblox-cartoon-ui | [ScreenGui display order](https://create.roblox.com/docs/reference/engine/classes/ScreenGui), [GuiObject ZIndex](https://create.roblox.com/docs/reference/engine/classes/GuiObject), [UI layout](https://create.roblox.com/docs/ui) | Manage windows, focus and modal state without replacing existing screens. |
-| roblox-sfx-designer | [2026 PLOS ONE systematic review](https://doi.org/10.1371/journal.pone.0361519) | Audio may support positive affect; the review did not quantitatively establish engagement/retention uplift. |
+| roblox-world-architect | [Terrain API and 4-stud voxels](https://create.roblox.com/docs/parts/terrain), [procedural content survey](https://doi.org/10.1109/TCIAIG.2011.2148116) | Constrain generation and evaluate traversal, visibility, fairness and actual device performance. |
+| roblox-3d-modeling | [3D Importer](https://create.roblox.com/docs/studio/importer), [Blender pipeline](https://create.roblox.com/docs/art/blender), [collision fidelity](https://create.roblox.com/docs/workspace/collisions) | Preview imported meshes; choose collision representations from gameplay need and measured cost. |
+| roblox-ui | [ScreenGui display order](https://create.roblox.com/docs/reference/engine/classes/ScreenGui), [GuiObject ZIndex](https://create.roblox.com/docs/reference/engine/classes/GuiObject), [UI layout](https://create.roblox.com/docs/ui) | Manage windows, focus and modal state without replacing existing screens. |
+| roblox-audio-cinematic-director | [2026 PLOS ONE systematic review](https://doi.org/10.1371/journal.pone.0361519) | Audio may support positive affect; the review did not quantitatively establish engagement/retention uplift. |
 
 See [PHYSICS-TERRAIN-3D-WORLD.md](PHYSICS-TERRAIN-3D-WORLD.md) for consolidated sources and limitations.
 
@@ -103,8 +103,8 @@ Research is scoped to documented APIs and current platform guidance. None of the
 
 | Specialist | Current primary evidence | Required practical distinction |
 |---|---|---|
-| roblox-ui-motion-designer | [UI tweens](https://create.roblox.com/docs/ui/animation), [accessibility guidelines](https://create.roblox.com/docs/production/publishing/accessibility), [ScreenGui](https://create.roblox.com/docs/reference/engine/classes/ScreenGui), [GuiService](https://create.roblox.com/docs/reference/engine/classes/GuiService) | Respect ReducedMotionEnabled and CoreUISafeInsets; animations have one property owner, cancellation and canonical restore. |
-| roblox-sprite-art-director | [ParticleEmitter](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter), [ParticleFlipbookLayout](https://create.roblox.com/docs/reference/engine/enums/ParticleFlipbookLayout), [ParticleFlipbookMode](https://create.roblox.com/docs/reference/engine/enums/ParticleFlipbookMode) | Flipbook texture dimensions and grid must match; OneShot timing follows particle Lifetime; GUI atlas and ParticleEmitter paths differ. |
+| roblox-ui | [UI tweens](https://create.roblox.com/docs/ui/animation), [accessibility guidelines](https://create.roblox.com/docs/production/publishing/accessibility), [ScreenGui](https://create.roblox.com/docs/reference/engine/classes/ScreenGui), [GuiService](https://create.roblox.com/docs/reference/engine/classes/GuiService) | Respect ReducedMotionEnabled and CoreUISafeInsets; animations have one property owner, cancellation and canonical restore. |
+| roblox-custom-vfx | [ParticleEmitter](https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter), [ParticleFlipbookLayout](https://create.roblox.com/docs/reference/engine/enums/ParticleFlipbookLayout), [ParticleFlipbookMode](https://create.roblox.com/docs/reference/engine/enums/ParticleFlipbookMode) | Flipbook texture dimensions and grid must match; OneShot timing follows particle Lifetime; GUI atlas and ParticleEmitter paths differ. |
 | roblox-environment-lighting-artist | [Atmosphere](https://create.roblox.com/docs/environment/atmosphere), [post-processing](https://create.roblox.com/docs/environment/post-processing-effects), [BloomEffect](https://create.roblox.com/docs/reference/engine/classes/BloomEffect), [ColorCorrectionEffect](https://create.roblox.com/docs/reference/engine/classes/ColorCorrectionEffect) | Atmosphere is a visibility control; post effects can compose and vary by graphics quality, so verify gameplay sightlines on target settings. |
 
 
@@ -112,7 +112,7 @@ Research is scoped to documented APIs and current platform guidance. None of the
 
 | Specialist | Current primary evidence | Required practical distinction |
 |---|---|---|
-| roblox-sfx-designer | [Audio objects](https://create.roblox.com/docs/audio/objects), [audio assets/privacy](https://create.roblox.com/docs/audio/assets), [AudioEmitter](https://create.roblox.com/docs/reference/engine/classes/AudioEmitter), [AudioListener](https://create.roblox.com/docs/reference/engine/classes/AudioListener), [AudioDeviceOutput](https://create.roblox.com/docs/reference/engine/classes/AudioDeviceOutput) | Audio graph must define producer, emitter/listener, wire, device-output audience and asset permissions; avoid assuming an unset output is private. |
+| roblox-audio-cinematic-director | [Audio objects](https://create.roblox.com/docs/audio/objects), [audio assets/privacy](https://create.roblox.com/docs/audio/assets), [AudioEmitter](https://create.roblox.com/docs/reference/engine/classes/AudioEmitter), [AudioListener](https://create.roblox.com/docs/reference/engine/classes/AudioListener), [AudioDeviceOutput](https://create.roblox.com/docs/reference/engine/classes/AudioDeviceOutput) | Audio graph must define producer, emitter/listener, wire, device-output audience and asset permissions; avoid assuming an unset output is private. |
 | roblox-economy-balancer | [Developer Products](https://create.roblox.com/docs/production/monetization/developer-products), [ProcessReceipt](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService) plus observed game telemetry | Simulate sources/sinks and cohort distributions; purchase receipts are idempotency/ownership work for Monetization and Security, not an economy-tuning shortcut. |
 | roblox-build-release-engineer | [Rojo](https://create.roblox.com/docs/projects/rojo), [fully managed Rojo CI](https://create.roblox.com/docs/projects/rojo/fully-managed), [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use), [artifact attestations](https://docs.github.com/en/actions/concepts/security/artifact-attestations) | Separate partial/full source-of-truth, isolate fork PRs from secrets, least-privilege workflows, protected environments and exact-artifact promotion. |
 
@@ -130,8 +130,8 @@ Research is scoped to documented APIs and current platform guidance. None of the
 
 | Specialist | Primary evidence/architecture | Required practical distinction |
 |---|---|---|
-| roblox-inventory-systems-engineer | [DataStore best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices), project profile/session-lock service, item catalogue and transaction journal | Single-profile craft/split/merge should be one idempotent mutation. Cross-profile trades and world drops need a durable coordinator/escrow journal or remain disabled; two key writes are not an atomic transfer. |
-| roblox-quest-systems-designer | [DataStore best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices), [server/client security boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary), [Analytics event types](https://create.roblox.com/docs/production/analytics/event-types) | Progress comes from trusted server events with stable EventIds; claims record OperationId and reward state together; reset windows use server time and versioned periods. |
+| roblox-gameplay-systems | [DataStore best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices), project profile/session-lock service, item catalogue and transaction journal | Single-profile craft/split/merge should be one idempotent mutation. Cross-profile trades and world drops need a durable coordinator/escrow journal or remain disabled; two key writes are not an atomic transfer. |
+| roblox-progression-builder | [DataStore best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices), [server/client security boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary), [Analytics event types](https://create.roblox.com/docs/production/analytics/event-types) | Progress comes from trusted server events with stable EventIds; claims record OperationId and reward state together; reset windows use server time and versioned periods. |
 | roblox-progression-builder | Shared transaction ownership across Quest, Inventory, Economy, Data Persistence, Monetization and Security | Orchestrates the player journey without creating parallel reward handlers, currency paths, quest engines or persistence systems. |
 
 

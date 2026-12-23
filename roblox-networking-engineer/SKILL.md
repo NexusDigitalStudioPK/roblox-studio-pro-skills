@@ -10,7 +10,7 @@ description: >
 Own this specialist discipline for Roblox projects. Produce an inspectable result that fits the actual experience, follows the $0 / 0 Robux default and can be verified in the intended Studio place. This focused skill does not replace orchestration or the actual Studio builder.
 
 ## When to load
-RemoteEvents or RemoteFunctions, replication, movement, network ownership, client prediction or multiplayer state changes. Load with ../roblox-pro-developer/SKILL.md for orchestration and ../roblox-game-builder/SKILL.md for live Studio inspection and edits. Do not load every specialist when this domain is not involved.
+RemoteEvents or RemoteFunctions, replication, movement, network ownership, client prediction or multiplayer state changes. Load with ../roblox-game-builder/SKILL.md for orchestration and ../roblox-game-builder/SKILL.md for live Studio inspection and edits. Do not load every specialist when this domain is not involved.
 
 ## Required inspection
 Inventory each remote, caller, payload, frequency, direction, handler and replicated object. Trace authority, visibility and disconnect behavior. Label facts VERIFIED, OBSERVED, OWNER-PROVIDED, RESEARCH, HYPOTHESIS or UNKNOWN. Read actual source and inspect the existing implementation before editing. Identify safe scope, state owner, dependencies, constraints and target environment.
@@ -62,7 +62,7 @@ Every remote has a documented contract and server validation; invalid/replayed r
 - ../roblox-security-engineer/SKILL.md — load when its boundary is involved.
 - ../roblox-gameplay-systems/SKILL.md — load when its boundary is involved.
 - ../roblox-performance-engineer/SKILL.md — load when its boundary is involved.
-- ../roblox-pro-developer/SKILL.md — orchestration and scope.
+- ../roblox-game-builder/SKILL.md — orchestration and scope.
 - ../roblox-game-builder/SKILL.md — actual Studio changes.
 - ../roblox-automated-qa/SKILL.md — verification for substantive changes.
 

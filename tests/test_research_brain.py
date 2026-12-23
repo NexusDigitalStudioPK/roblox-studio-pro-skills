@@ -63,10 +63,10 @@ class ResearchBrainTests(unittest.TestCase):
         self.assertEqual(set(names), set(skills))
 
     def test_central_brain_and_bloxbot_use_same_entrypoint(self):
-        brain = (ROOT / "roblox-pro-developer/SKILL.md").read_text(encoding="utf-8")
-        bot = (ROOT / "roblox-growth-intelligence-agent/BLOXBOT-INSTRUCTIONS.md").read_text(encoding="utf-8")
+        brain = (ROOT / "roblox-game-builder/SKILL.md").read_text(encoding="utf-8")
+        bot = (ROOT / "roblox-player-analytics/BLOXBOT-INSTRUCTIONS.md").read_text(encoding="utf-8")
         self.assertIn("research/README.md", brain)
-        self.assertIn("roblox-pro-developer/SKILL.md", bot)
+        self.assertIn("roblox-game-builder/SKILL.md", bot)
         self.assertIn("No plan-only trap", bot)
         self.assertLess(len(bot), 12000)
 

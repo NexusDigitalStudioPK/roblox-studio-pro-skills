@@ -18,4 +18,4 @@ jobs:
       - name: Validate skill manifests, routing, packs and templates
         run: python scripts/validate_skills.py
       - name: Compile Python templates
-        run: python -m compileall -q scripts roblox-blender-creature/scripts roblox-detailed-modeling/assets roblox-growth-intelligence-agent/tools
+        run: python -m compileall -q scripts roblox-3d-modeling/scripts roblox-3d-modeling/assets roblox-player-analytics/tools

@@ -13,7 +13,7 @@ Design controllable, reproducible procedural content that creates useful gamepla
 ## When to load
 Load for procedural dungeons, modular arenas, room/route assembly, encounter placement, loot layouts, prop scatter, replayable maps, parameterized models, seed-based generation or generation-quality failures. For terrain voxel/biome generation, combine with Terrain Builder. For static authored maps and encounter flow, use Level Design Specialist and World Architect instead.
 
-Start with `../roblox-pro-developer/SKILL.md`, `../roblox-game-builder/SKILL.md` for actual Studio generation and `../roblox-automated-qa/SKILL.md` for substantive changes.
+Start with `../roblox-game-builder/SKILL.md`, `../roblox-game-builder/SKILL.md` for actual Studio generation and `../roblox-automated-qa/SKILL.md` for substantive changes.
 
 ## Scope boundaries
 - This skill owns generator strategy, parameters, constraints, deterministic seeds, output validation and iteration.
@@ -117,9 +117,9 @@ Use human review for readability, theme coherence, pacing, accessibility and exp
 - The final report separates code/repository validation from live Studio generation and playtests.
 
 ## Collaborating skills
-- `../roblox-terrain-builder/SKILL.md` — voxel terrain, biomes and terrain API.
-- `../roblox-world-architect/SKILL.md` and `../roblox-level-design-specialist/SKILL.md` — spatial hierarchy, authored route and level quality.
-- `../roblox-asset-pipeline-engineer/SKILL.md` and `../roblox-detailed-modeling/SKILL.md` — generated asset provenance and import.
+- `../roblox-world-architect/SKILL.md` — voxel terrain, biomes and terrain API.
+- `../roblox-world-architect/SKILL.md` and `../roblox-world-architect/SKILL.md` — spatial hierarchy, authored route and level quality.
+- `../roblox-asset-pipeline-engineer/SKILL.md` and `../roblox-3d-modeling/SKILL.md` — generated asset provenance and import.
 - `../roblox-performance-engineer/SKILL.md` — generation/runtime budgets.
 - `../roblox-networking-engineer/SKILL.md` and `../roblox-security-engineer/SKILL.md` — authoritative seed and runtime state.
 - `../roblox-automated-qa/SKILL.md` — seed suite, constraints and regression.

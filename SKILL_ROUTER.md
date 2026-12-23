@@ -1,139 +1,135 @@
-# Skill Router — Roblox Studio Pro (51-skill edition)
+# Skill Router — Roblox Studio Pro (41-skill edition)
 
-Use roblox-pro-developer as the entry point for broad tasks. For focused work, load the core baseline plus the smallest sufficient specialist set. Read research/README.md for the shared research foundation. The canonical registry and packs are in configs/skill-catalog.json and configs/skill-packs.json.
+Use roblox-game-builder as the entry point for broad tasks. For focused work, load the core baseline plus the smallest sufficient specialist set. Read research/README.md for the shared research foundation. The canonical registry and packs are in configs/skill-catalog.json and configs/skill-packs.json.
 
 ## Quick start — default path
 
 | If the task is… | Load first | Then add when relevant |
 |---|---|---|
-| Broad or multi-domain; unsure which skill | `roblox-pro-developer` | The specialist(s) it routes to |
+| New game or big feature, before building | `roblox-game-design-scoping` | `roblox-game-builder`, `roblox-progression-builder` |
+| Broad or multi-domain; unsure which skill | `roblox-game-builder` | The specialist(s) it routes to |
 | Actual Studio edit / place change | `roblox-game-builder` | `roblox-automated-qa` + domain specialist |
 | Nontrivial implementation (any code/system) | `roblox-automated-qa` | Core baseline + domain specialist |
+| Reviewing or refactoring existing code | `roblox-code-review-refactoring` | `roblox-automated-qa`, `roblox-security-engineer` |
 | Remotes, damage, currency, purchases, data | `roblox-security-engineer` | `roblox-networking-engineer`, `roblox-data-persistence-engineer` |
 | Multiplayer / replication / lag | `roblox-networking-engineer` | `roblox-security-engineer`, `roblox-performance-engineer` |
-| Terrain / map / world layout | `roblox-world-architect` | `roblox-terrain-builder`, `roblox-level-design-specialist`, `roblox-performance-engineer` |
-| UI / menus / HUD | `roblox-cartoon-ui` | `roblox-ui-motion-designer`, `roblox-input-accessibility-engineer`, `roblox-localization-specialist` |
+| Terrain / map / world layout | `roblox-world-architect` | `roblox-performance-engineer`, `roblox-level-design-specialist` (folded section) |
+| UI / menus / HUD | `roblox-ui` | `roblox-input-accessibility-engineer`, `roblox-localization-specialist` |
 | VFX / particles / beams | `roblox-custom-vfx` | `roblox-performance-engineer` |
-| Audio / cinematics | `roblox-audio-cinematic-director` | `roblox-cutscene-director` |
+| Audio / cinematics | `roblox-audio-cinematic-director` | `roblox-camera-systems-engineer` |
 | Combat / abilities | `roblox-combat-systems-engineer` | `roblox-character-abilities`, `roblox-security-engineer`, `roblox-networking-engineer` |
-| NPC / AI | `roblox-npc-ai-engineer` | `roblox-pathfinding-crowd` (subskill), `roblox-security-engineer` |
+| NPC / AI | `roblox-npc-ai-engineer` | `roblox-security-engineer`, `roblox-performance-engineer` |
 | Vehicles | `roblox-vehicle-systems-engineer` | `roblox-networking-engineer`, `roblox-security-engineer` |
 | Bug / defect / stack trace / regression | `roblox-debugging-engineer` | Relevant domain skill + `roblox-automated-qa` |
 | Maturity questionnaire / paid items / asset rights / PolicyService | `roblox-policy-compliance-engineer` | `roblox-monetization-engineer`, `roblox-security-engineer` |
-| Growth / analytics / retention | `roblox-growth-intelligence-agent` | `roblox-player-analytics` |
+| Growth / analytics / retention | `roblox-player-analytics` | `roblox-discovery-packaging-specialist` |
 | LiveOps / events / release | `roblox-liveops-manager` | `roblox-build-release-engineer`, `roblox-live-incident-responder` |
 
-When in doubt, start with `roblox-pro-developer` and let it route to the smallest
-sufficient specialist set. Do not load all 51 skills at once.
+When in doubt, start with `roblox-game-builder` and let it route to the smallest
+sufficient specialist set. Do not load all 41 skills at once.
 
 ## Core baseline
 
-- roblox-pro-developer/SKILL.md — whole-project orchestration.
-- roblox-game-builder/SKILL.md — actual Studio inspection and edits.
+- roblox-game-builder/SKILL.md — the single entry point: orchestration plus actual Studio inspection and edits.
 - roblox-automated-qa/SKILL.md — substantive implementation verification.
 
 ## All available skills
-
-### Orchestration and actual Studio execution
-
-| Skill | When to load |
-|---|---|
-| [roblox-pro-developer](roblox-pro-developer/SKILL.md) | Broad or multi-domain tasks. |
-| [roblox-game-builder](roblox-game-builder/SKILL.md) | Any actual Studio implementation. |
-| [roblox-ai-game-development](roblox-ai-game-development/SKILL.md) | New game or vertical slice. |
-
-### Discovery, analytics, experimentation and packaging
-
-| Skill | When to load |
-|---|---|
-| [roblox-growth-intelligence-agent](roblox-growth-intelligence-agent/SKILL.md) | Growth strategy and player research. |
-| [roblox-player-analytics](roblox-player-analytics/SKILL.md) | Real player data analysis. |
-| [roblox-discovery-packaging-specialist](roblox-discovery-packaging-specialist/SKILL.md) | Launch packaging, store art and actual click-through diagnosis. |
-
-### Server-authoritative gameplay, progression, economy and social systems
-
-| Skill | When to load |
-|---|---|
-| [roblox-progression-builder](roblox-progression-builder/SKILL.md) | Progression and economy pacing. |
-| [roblox-gameplay-systems](roblox-gameplay-systems/SKILL.md) | Core rules and game state. |
-| [roblox-character-abilities](roblox-character-abilities/SKILL.md) | Ability implementation. |
-| [roblox-combat-systems-engineer](roblox-combat-systems-engineer/SKILL.md) | Melee, ranged combat, hitboxes, NPC damage and PvP. |
-| [roblox-matchmaking-engineer](roblox-matchmaking-engineer/SKILL.md) | Queues, parties, reserved servers and team balancing. |
-| [roblox-inventory-systems-engineer](roblox-inventory-systems-engineer/SKILL.md) | Inventories, equipment, crafting and trades. |
-| [roblox-quest-systems-designer](roblox-quest-systems-designer/SKILL.md) | Tutorial tasks, daily quests, achievements and event objectives. |
-| [roblox-economy-balancer](roblox-economy-balancer/SKILL.md) | Currencies, upgrades, rewards, rebirths and economy inflation. |
-| [roblox-social-systems-engineer](roblox-social-systems-engineer/SKILL.md) | Parties, groups, invitations and cooperative play. |
-| [roblox-npc-ai-engineer](roblox-npc-ai-engineer/SKILL.md) | NPC state machines, perception, patrol/chase/flee, pathfinding and crowd movement. |
-| [roblox-vehicle-systems-engineer](roblox-vehicle-systems-engineer/SKILL.md) | Cars, boats, aircraft, chassis/constraints, steering, suspension and network ownership. |
-
-### Security, QA and performance
-
-| Skill | When to load |
-|---|---|
-| [roblox-security-engineer](roblox-security-engineer/SKILL.md) | Remotes, rewards, purchases and data. |
-| [roblox-debugging-engineer](roblox-debugging-engineer/SKILL.md) | Bug reproduction, stack traces, client vs server faults, MicroProfiler. |
-| [roblox-automated-qa](roblox-automated-qa/SKILL.md) | Substantive changes and releases. |
-| [roblox-performance-engineer](roblox-performance-engineer/SKILL.md) | Lag, mobile and scale work. |
-
-### Purchases, entitlements and fair monetization
-
-| Skill | When to load |
-|---|---|
-| [roblox-monetization-engineer](roblox-monetization-engineer/SKILL.md) | Passes, products and purchases. |
-| [roblox-policy-compliance-engineer](roblox-policy-compliance-engineer/SKILL.md) | Maturity questionnaire, PolicyService, paid random items, asset rights. |
-
-### LiveOps, release and incident operations
-
-| Skill | When to load |
-|---|---|
-| [roblox-liveops-manager](roblox-liveops-manager/SKILL.md) | Events and seasons. |
-| [roblox-build-release-engineer](roblox-build-release-engineer/SKILL.md) | Rojo, source control, CI and release work. |
-| [roblox-live-incident-responder](roblox-live-incident-responder/SKILL.md) | Crashes, data issues, exploit abuse or broken purchases after release. |
 
 ### World layout, terrain, lighting, characters and asset pipelines
 
 | Skill | When to load |
 |---|---|
-| [roblox-world-architect](roblox-world-architect/SKILL.md) | World layout and maps. |
-| [roblox-detailed-modeling](roblox-detailed-modeling/SKILL.md) | 3D asset creation. |
-| [roblox-blender-creature](roblox-blender-creature/SKILL.md) | Blender asset work. |
-| [roblox-level-design-specialist](roblox-level-design-specialist/SKILL.md) | New arenas, obstacle courses, map flow and spawn layouts. |
-| [roblox-terrain-builder](roblox-terrain-builder/SKILL.md) | Terrain sculpting, landscape repair and biome creation. |
-| [roblox-environment-lighting-artist](roblox-environment-lighting-artist/SKILL.md) | Lighting cleanup, day/night mood and environment polish. |
-| [roblox-character-artist](roblox-character-artist/SKILL.md) | Character, pet, enemy and NPC asset creation. |
+| [roblox-3d-modeling](roblox-3d-modeling/SKILL.md) | 3D asset creation. |
 | [roblox-asset-pipeline-engineer](roblox-asset-pipeline-engineer/SKILL.md) | Large asset imports and repeatable asset QA. |
-| [roblox-procedural-content-engineer](roblox-procedural-content-engineer/SKILL.md) | Deterministic rooms, dungeons, arenas, encounter/prop placement and parameterized models. |
-
-### Onboarding, UI, accessibility and localization
-
-| Skill | When to load |
-|---|---|
-| [roblox-cartoon-ui](roblox-cartoon-ui/SKILL.md) | Player-facing interface. |
-| [roblox-game-polish](roblox-game-polish/SKILL.md) | Game-wide polish. |
-| [roblox-onboarding-designer](roblox-onboarding-designer/SKILL.md) | New players struggle to understand or start the core loop. |
-| [roblox-input-accessibility-engineer](roblox-input-accessibility-engineer/SKILL.md) | Action bindings, input accessibility and device adaptation. |
-| [roblox-camera-systems-engineer](roblox-camera-systems-engineer/SKILL.md) | Follow/shoulder/lock-on/top-down/vehicle camera modes, occlusion and camera comfort. |
-| [roblox-ui-motion-designer](roblox-ui-motion-designer/SKILL.md) | UI transitions, tweens, menus and interaction feedback. |
-| [roblox-localization-specialist](roblox-localization-specialist/SKILL.md) | Multiple languages, localization and text overflow. |
+| [roblox-environment-lighting-artist](roblox-environment-lighting-artist/SKILL.md) | Lighting cleanup, day/night mood and environment polish. |
+| [roblox-procedural-content-engineer](roblox-procedural-content-engineer/SKILL.md) | Procedural dungeons, modular maps, replayable encounters or parameterized models. |
+| [roblox-world-architect](roblox-world-architect/SKILL.md) | World layout and maps. |
 
 ### Animation, VFX, sprites, audio and cinematics
 
 | Skill | When to load |
 |---|---|
 | [roblox-animation-rig](roblox-animation-rig/SKILL.md) | Rigging and animation. |
-| [roblox-custom-vfx](roblox-custom-vfx/SKILL.md) | Gameplay effects. |
 | [roblox-audio-cinematic-director](roblox-audio-cinematic-director/SKILL.md) | Audio and cinematics. |
-| [roblox-sprite-art-director](roblox-sprite-art-director/SKILL.md) | Sprite sheets, flipbooks, animated UI and 2D effects. |
-| [roblox-cutscene-director](roblox-cutscene-director/SKILL.md) | Intros, dialogue, scripted camera sequences and cutscenes. |
+| [roblox-camera-systems-engineer](roblox-camera-systems-engineer/SKILL.md) | Intros, dialogue, scripted camera sequences and cutscenes. |
+| [roblox-custom-vfx](roblox-custom-vfx/SKILL.md) | Gameplay effects. |
+
+### Security, QA and performance
+
+| Skill | When to load |
+|---|---|
+| [roblox-automated-qa](roblox-automated-qa/SKILL.md) | Substantive changes and releases. |
+| [roblox-debugging-engineer](roblox-debugging-engineer/SKILL.md) | A bug is reported or observed, a stack trace needs interpretation, or client/server behavior diverges. |
+| [roblox-performance-engineer](roblox-performance-engineer/SKILL.md) | Lag, mobile and scale work. |
+| [roblox-security-engineer](roblox-security-engineer/SKILL.md) | Remotes, rewards, purchases and data. |
+
+### LiveOps, release and incident operations
+
+| Skill | When to load |
+|---|---|
+| [roblox-build-release-engineer](roblox-build-release-engineer/SKILL.md) | Rojo, source control, CI and release work. |
+| [roblox-live-incident-responder](roblox-live-incident-responder/SKILL.md) | Crashes, data issues, exploit abuse or broken purchases after release. |
+| [roblox-liveops-manager](roblox-liveops-manager/SKILL.md) | Events and seasons. |
+
+### Server-authoritative gameplay, progression, economy and social systems
+
+| Skill | When to load |
+|---|---|
+| [roblox-character-abilities](roblox-character-abilities/SKILL.md) | Ability implementation. |
+| [roblox-combat-systems-engineer](roblox-combat-systems-engineer/SKILL.md) | Melee, ranged combat, hitboxes, NPC damage and PvP. |
+| [roblox-economy-balancer](roblox-economy-balancer/SKILL.md) | Currencies, upgrades, rewards, rebirths and economy inflation. |
+| [roblox-gameplay-systems](roblox-gameplay-systems/SKILL.md) | Core rules and game state. |
+| [roblox-matchmaking-engineer](roblox-matchmaking-engineer/SKILL.md) | Queues, parties, reserved servers and team balancing. |
+| [roblox-npc-ai-engineer](roblox-npc-ai-engineer/SKILL.md) | NPC patrols, chase/flee, companions, pathfinding or crowd behavior. |
+| [roblox-progression-builder](roblox-progression-builder/SKILL.md) | Progression and economy pacing. |
+| [roblox-social-systems-engineer](roblox-social-systems-engineer/SKILL.md) | Parties, groups, invitations and cooperative play. |
+| [roblox-vehicle-systems-engineer](roblox-vehicle-systems-engineer/SKILL.md) | Vehicle chassis, steering, suspension, propulsion, VehicleSeat, driver lifecycle, replication or physics exploits. |
 
 ### Luau, networking, persistence and build systems
 
 | Skill | When to load |
 |---|---|
+| [roblox-code-review-refactoring](roblox-code-review-refactoring/SKILL.md) | Reads existing code, finds risks, makes small safe changes, and verifies nothing broke. Code hygiene and safe evolution, not feature design. |
+| [roblox-data-persistence-engineer](roblox-data-persistence-engineer/SKILL.md) | Profiles, saves, schemas, purchases and data migrations. |
+| [roblox-game-design-scoping](roblox-game-design-scoping/SKILL.md) | Core loop design, smallest playable version, scope cuts, and playtest questions. Used before building starts to define what to build and what to leave out. |
 | [roblox-luau-engineer](roblox-luau-engineer/SKILL.md) | Shared modules, refactors, types and concurrency. |
 | [roblox-networking-engineer](roblox-networking-engineer/SKILL.md) | Remote, replication, movement and networking changes. |
-| [roblox-data-persistence-engineer](roblox-data-persistence-engineer/SKILL.md) | Profiles, saves, schemas, purchases and data migrations. |
 
+### Discovery, analytics, experimentation and packaging
+
+| Skill | When to load |
+|---|---|
+| [roblox-discovery-packaging-specialist](roblox-discovery-packaging-specialist/SKILL.md) | Launch packaging, store art and actual click-through diagnosis. |
+| [roblox-player-analytics](roblox-player-analytics/SKILL.md) | Growth strategy and player research. |
+
+### Orchestration and actual Studio execution
+
+| Skill | When to load |
+|---|---|
+| [roblox-game-builder](roblox-game-builder/SKILL.md) | Broad or multi-domain tasks. |
+
+### Onboarding, UI, accessibility and localization
+
+| Skill | When to load |
+|---|---|
+| [roblox-game-polish](roblox-game-polish/SKILL.md) | Game-wide polish. |
+| [roblox-input-accessibility-engineer](roblox-input-accessibility-engineer/SKILL.md) | Input, camera, accessibility and cross-device work. |
+| [roblox-localization-specialist](roblox-localization-specialist/SKILL.md) | Multiple languages, localization and text overflow. |
+| [roblox-onboarding-designer](roblox-onboarding-designer/SKILL.md) | New players struggle to understand or start the core loop. |
+| [roblox-ui](roblox-ui/SKILL.md) | Player-facing interface. |
+
+### Purchases, entitlements and fair monetization
+
+| Skill | When to load |
+|---|---|
+| [roblox-monetization-engineer](roblox-monetization-engineer/SKILL.md) | Passes, products and purchases. |
+| [roblox-policy-compliance-engineer](roblox-policy-compliance-engineer/SKILL.md) | Configuring maturity questionnaire, adding paid random items, using third-party assets, or preparing for moderation review. |
+
+### social
+
+| Skill | When to load |
+|---|---|
+| [roblox-player-communication-safety-engineer](roblox-player-communication-safety-engineer/SKILL.md) | Custom chat, direct/team messages, radios, phones, admin messaging, player-authored public text or chat-policy safety. |
 ## Subskills
 
 Each specialist skill exposes two focused subskills under `<skill>/subskills/<subslug>/SKILL.md`. Load a subskill only when the task falls squarely within its narrow focus; otherwise load the parent skill and let it route deeper. Subskills are thin pointers into the parent — their full content lives in the parent's **"Subskill: <name>"** section.
@@ -142,10 +138,10 @@ The full subskill registry is in `configs/subskills.json` (110 subskills, two pe
 
 | Parent skill | Subskills |
 |---|---|
-| roblox-pro-developer | project-orchestration, specialist-routing |
+| roblox-game-builder | project-orchestration, specialist-routing |
 | roblox-game-builder | playtest-and-save, studio-place-inspection |
 | roblox-security-engineer | remote-validation, server-authority-data-protection |
-| roblox-terrain-builder | biome-creation, terrain-sculpting |
+| roblox-world-architect | biome-creation, terrain-sculpting |
 | roblox-combat-systems-engineer | melee-combat, ranged-combat-pvp |
 
 (See `configs/subskills.json` for the complete list.)
@@ -173,10 +169,10 @@ Default budget is $0 / 0 Robux. Do not use paid assets, plugins, services or cre
 | User task | Load first | Add when relevant |
 |---|---|---|
 | Rigid-body physics, vehicles, mechanisms, ragdolls, projectiles, collision or network ownership | `roblox-networking-engineer/SKILL.md` | `roblox-gameplay-systems`, `roblox-security-engineer`, `roblox-performance-engineer`, Automated QA |
-| Procedural terrain, biomes, heightmaps, caves, water or traversal | `roblox-terrain-builder/SKILL.md` | `roblox-world-architect`, `roblox-level-design-specialist`, `roblox-performance-engineer` |
-| Blender-to-Studio 3D props, characters, vehicles, weapons or environment meshes | `roblox-detailed-modeling/SKILL.md` | `roblox-blender-creature`, `roblox-character-artist`, `roblox-asset-pipeline-engineer`, Animation Rig |
-| UI windows, overlays, modal stacks, focus, responsive panels or multi-window state | `roblox-cartoon-ui/SKILL.md` | `roblox-ui-motion-designer`, `roblox-input-accessibility-engineer`, Localization |
-| Generate/inspect/revise VFX and SFX | `roblox-custom-vfx/SKILL.md` | `roblox-vfx-qa-engineer`, `roblox-sfx-designer`, Sprite Art Director, Performance |
+| Procedural terrain, biomes, heightmaps, caves, water or traversal | `roblox-world-architect/SKILL.md` | `roblox-world-architect`, `roblox-world-architect`, `roblox-performance-engineer` |
+| Blender-to-Studio 3D props, characters, vehicles, weapons or environment meshes | `roblox-3d-modeling/SKILL.md` | `roblox-3d-modeling`, `roblox-3d-modeling`, `roblox-asset-pipeline-engineer`, Animation Rig |
+| UI windows, overlays, modal stacks, focus, responsive panels or multi-window state | `roblox-ui/SKILL.md` | `roblox-ui`, `roblox-input-accessibility-engineer`, Localization |
+| Generate/inspect/revise VFX and SFX | `roblox-custom-vfx/SKILL.md` | `roblox-custom-vfx`, `roblox-audio-cinematic-director`, Sprite Art Director, Performance |
 
 For physics and 3D-world work, consult `research/PHYSICS-TERRAIN-3D-WORLD.md` and use the matching templates. Roblox uses its own rigid-body physics engine. Jolt is a separate C++ library and is not a supported drop-in Luau runtime replacement; do not invent a Jolt Roblox service or API.
 

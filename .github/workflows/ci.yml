@@ -28,7 +28,7 @@ jobs:
       - name: Validate Markdown links
         run: python scripts/check_links.py
       - name: Compile Python scripts and tests
-        run: python -m compileall -q scripts tests roblox-blender-creature/scripts roblox-detailed-modeling/assets roblox-growth-intelligence-agent/tools
+        run: python -m compileall -q scripts tests roblox-3d-modeling/scripts roblox-3d-modeling/assets roblox-player-analytics/tools
       - name: Run Python tests
         shell: bash
         run: python -m unittest discover -s tests -v

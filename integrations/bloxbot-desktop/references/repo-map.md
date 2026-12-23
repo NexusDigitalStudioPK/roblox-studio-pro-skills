@@ -5,7 +5,7 @@ Last checked: 2026-12-20.
 | Repository | Access | Role |
 |---|---|---|
 | https://github.com/NexusDigitalStudioPK/roblox-studio-pro-skills | User-owned; admin/push | Main Roblox implementation, gameplay, UI, VFX, QA, and workflow skills |
-| https://github.com/NexusDigitalStudioPK/roblox-growth-intelligence-agent | User-owned; admin/push | Discovery, retention, analytics, experiments, economy, and launch research |
+| https://github.com/NexusDigitalStudioPK/roblox-player-analytics | User-owned; admin/push | Discovery, retention, analytics, experiments, economy, and launch research |
 | https://github.com/NexusDigitalStudioPK/sculta | User-owned; admin/push | 3D, VFX, SFX, and creative production pipeline |
 | https://github.com/paralov/app-bloxbot-ai | Upstream; read-only | Electron desktop application source identified by the supplied package metadata |
 

@@ -25,7 +25,7 @@ python -m unittest discover -s tests -v
 python scripts/validate_skills.py
 python scripts/check_links.py
 python scripts/audit_project.py
-python -m compileall -q scripts roblox-growth-intelligence-agent/tools
+python -m compileall -q scripts roblox-player-analytics/tools
 ```
 
 These checks validate the skill pack and Python files. They do not connect to Studio, execute Luau or prove a game feature. Luau scripts and in-game changes require the official Studio MCP or a real Roblox Studio session.

@@ -1,790 +1,630 @@
 {
   "schema_version": 1,
-  "target_subskill_count": 98,
+  "target_subskill_count": 78,
   "subskills": [
     {
-      "id": "roblox-ai-game-development.milestone-planning-\u00e2\u20ac\u201d-roblox-ai-game-development-subskill",
-      "name": "roblox-ai-game-development.milestone-planning-\u00e2\u20ac\u201d-roblox-ai-game-development-subskill",
-      "parent": "roblox-ai-game-development",
-      "slug": "milestone-planning-\u00e2\u20ac\u201d-roblox-ai-game-development-subskill",
-      "path": "roblox-ai-game-development/SKILL.md## Subskill: Milestone Planning \u00e2\u20ac\u201d roblox-ai-game-development subskill",
-      "description": "Subskill of roblox-ai-game-development: Milestone Planning \u00e2\u20ac\u201d roblox-ai-game-development subskill"
+      "id": "roblox-3d-modeling.character-modeling",
+      "name": "roblox-3d-modeling.character-modeling",
+      "parent": "roblox-3d-modeling",
+      "slug": "character-modeling",
+      "path": "roblox-3d-modeling/SKILL.md## Subskill: Character Modeling \u2014 roblox-3d-modeling subskill",
+      "description": "Subskill of roblox-3d-modeling: Character Modeling \u2014 roblox-3d-modeling subskill"
     },
     {
-      "id": "roblox-ai-game-development.vertical-slice-execution-\u00e2\u20ac\u201d-roblox-ai-game-development-subskill",
-      "name": "roblox-ai-game-development.vertical-slice-execution-\u00e2\u20ac\u201d-roblox-ai-game-development-subskill",
-      "parent": "roblox-ai-game-development",
-      "slug": "vertical-slice-execution-\u00e2\u20ac\u201d-roblox-ai-game-development-subskill",
-      "path": "roblox-ai-game-development/SKILL.md## Subskill: Vertical Slice Execution \u00e2\u20ac\u201d roblox-ai-game-development subskill",
-      "description": "Subskill of roblox-ai-game-development: Vertical Slice Execution \u00e2\u20ac\u201d roblox-ai-game-development subskill"
+      "id": "roblox-3d-modeling.pet-and-npc-assets",
+      "name": "roblox-3d-modeling.pet-and-npc-assets",
+      "parent": "roblox-3d-modeling",
+      "slug": "pet-and-npc-assets",
+      "path": "roblox-3d-modeling/SKILL.md## Subskill: Pet and NPC Assets \u2014 roblox-3d-modeling subskill",
+      "description": "Subskill of roblox-3d-modeling: Pet and NPC Assets \u2014 roblox-3d-modeling subskill"
     },
     {
-      "id": "roblox-animation-rig.animation-retargeting-\u00e2\u20ac\u201d-roblox-animation-rig-subskill",
-      "name": "roblox-animation-rig.animation-retargeting-\u00e2\u20ac\u201d-roblox-animation-rig-subskill",
+      "id": "roblox-animation-rig.animation-retargeting",
+      "name": "roblox-animation-rig.animation-retargeting",
       "parent": "roblox-animation-rig",
-      "slug": "animation-retargeting-\u00e2\u20ac\u201d-roblox-animation-rig-subskill",
-      "path": "roblox-animation-rig/SKILL.md## Subskill: Animation Retargeting \u00e2\u20ac\u201d roblox-animation-rig subskill",
-      "description": "Subskill of roblox-animation-rig: Animation Retargeting \u00e2\u20ac\u201d roblox-animation-rig subskill"
+      "slug": "animation-retargeting",
+      "path": "roblox-animation-rig/SKILL.md## Subskill: Animation Retargeting \u2014 roblox-animation-rig subskill",
+      "description": "Subskill of roblox-animation-rig: Animation Retargeting \u2014 roblox-animation-rig subskill"
     },
     {
-      "id": "roblox-animation-rig.character-rigging-\u00e2\u20ac\u201d-roblox-animation-rig-subskill",
-      "name": "roblox-animation-rig.character-rigging-\u00e2\u20ac\u201d-roblox-animation-rig-subskill",
+      "id": "roblox-animation-rig.character-rigging",
+      "name": "roblox-animation-rig.character-rigging",
       "parent": "roblox-animation-rig",
-      "slug": "character-rigging-\u00e2\u20ac\u201d-roblox-animation-rig-subskill",
-      "path": "roblox-animation-rig/SKILL.md## Subskill: Character Rigging \u00e2\u20ac\u201d roblox-animation-rig subskill",
-      "description": "Subskill of roblox-animation-rig: Character Rigging \u00e2\u20ac\u201d roblox-animation-rig subskill"
+      "slug": "character-rigging",
+      "path": "roblox-animation-rig/SKILL.md## Subskill: Character Rigging \u2014 roblox-animation-rig subskill",
+      "description": "Subskill of roblox-animation-rig: Character Rigging \u2014 roblox-animation-rig subskill"
     },
     {
-      "id": "roblox-asset-pipeline-engineer.asset-import-workflow-\u00e2\u20ac\u201d-roblox-asset-pipeline-engineer-subskill",
-      "name": "roblox-asset-pipeline-engineer.asset-import-workflow-\u00e2\u20ac\u201d-roblox-asset-pipeline-engineer-subskill",
+      "id": "roblox-asset-pipeline-engineer.asset-import-workflow",
+      "name": "roblox-asset-pipeline-engineer.asset-import-workflow",
       "parent": "roblox-asset-pipeline-engineer",
-      "slug": "asset-import-workflow-\u00e2\u20ac\u201d-roblox-asset-pipeline-engineer-subskill",
-      "path": "roblox-asset-pipeline-engineer/SKILL.md## Subskill: Asset Import Workflow \u00e2\u20ac\u201d roblox-asset-pipeline-engineer subskill",
-      "description": "Subskill of roblox-asset-pipeline-engineer: Asset Import Workflow \u00e2\u20ac\u201d roblox-asset-pipeline-engineer subskill"
+      "slug": "asset-import-workflow",
+      "path": "roblox-asset-pipeline-engineer/SKILL.md## Subskill: Asset Import Workflow \u2014 roblox-asset-pipeline-engineer subskill",
+      "description": "Subskill of roblox-asset-pipeline-engineer: Asset Import Workflow \u2014 roblox-asset-pipeline-engineer subskill"
     },
     {
-      "id": "roblox-asset-pipeline-engineer.pipeline-automation-\u00e2\u20ac\u201d-roblox-asset-pipeline-engineer-subskill",
-      "name": "roblox-asset-pipeline-engineer.pipeline-automation-\u00e2\u20ac\u201d-roblox-asset-pipeline-engineer-subskill",
+      "id": "roblox-asset-pipeline-engineer.pipeline-automation",
+      "name": "roblox-asset-pipeline-engineer.pipeline-automation",
       "parent": "roblox-asset-pipeline-engineer",
-      "slug": "pipeline-automation-\u00e2\u20ac\u201d-roblox-asset-pipeline-engineer-subskill",
-      "path": "roblox-asset-pipeline-engineer/SKILL.md## Subskill: Pipeline Automation \u00e2\u20ac\u201d roblox-asset-pipeline-engineer subskill",
-      "description": "Subskill of roblox-asset-pipeline-engineer: Pipeline Automation \u00e2\u20ac\u201d roblox-asset-pipeline-engineer subskill"
+      "slug": "pipeline-automation",
+      "path": "roblox-asset-pipeline-engineer/SKILL.md## Subskill: Pipeline Automation \u2014 roblox-asset-pipeline-engineer subskill",
+      "description": "Subskill of roblox-asset-pipeline-engineer: Pipeline Automation \u2014 roblox-asset-pipeline-engineer subskill"
     },
     {
-      "id": "roblox-audio-cinematic-director.cinematic-audio-direction-\u00e2\u20ac\u201d-roblox-audio-cinematic-director-subskill",
-      "name": "roblox-audio-cinematic-director.cinematic-audio-direction-\u00e2\u20ac\u201d-roblox-audio-cinematic-director-subskill",
+      "id": "roblox-audio-cinematic-director.cinematic-audio-direction",
+      "name": "roblox-audio-cinematic-director.cinematic-audio-direction",
       "parent": "roblox-audio-cinematic-director",
-      "slug": "cinematic-audio-direction-\u00e2\u20ac\u201d-roblox-audio-cinematic-director-subskill",
-      "path": "roblox-audio-cinematic-director/SKILL.md## Subskill: Cinematic Audio Direction \u00e2\u20ac\u201d roblox-audio-cinematic-director subskill",
-      "description": "Subskill of roblox-audio-cinematic-director: Cinematic Audio Direction \u00e2\u20ac\u201d roblox-audio-cinematic-director subskill"
+      "slug": "cinematic-audio-direction",
+      "path": "roblox-audio-cinematic-director/SKILL.md## Subskill: Cinematic Audio Direction \u2014 roblox-audio-cinematic-director subskill",
+      "description": "Subskill of roblox-audio-cinematic-director: Cinematic Audio Direction \u2014 roblox-audio-cinematic-director subskill"
     },
     {
-      "id": "roblox-audio-cinematic-director.spatial-audio-cues-\u00e2\u20ac\u201d-roblox-audio-cinematic-director-subskill",
-      "name": "roblox-audio-cinematic-director.spatial-audio-cues-\u00e2\u20ac\u201d-roblox-audio-cinematic-director-subskill",
+      "id": "roblox-audio-cinematic-director.spatial-audio-cues",
+      "name": "roblox-audio-cinematic-director.spatial-audio-cues",
       "parent": "roblox-audio-cinematic-director",
-      "slug": "spatial-audio-cues-\u00e2\u20ac\u201d-roblox-audio-cinematic-director-subskill",
-      "path": "roblox-audio-cinematic-director/SKILL.md## Subskill: Spatial Audio Cues \u00e2\u20ac\u201d roblox-audio-cinematic-director subskill",
-      "description": "Subskill of roblox-audio-cinematic-director: Spatial Audio Cues \u00e2\u20ac\u201d roblox-audio-cinematic-director subskill"
+      "slug": "spatial-audio-cues",
+      "path": "roblox-audio-cinematic-director/SKILL.md## Subskill: Spatial Audio Cues \u2014 roblox-audio-cinematic-director subskill",
+      "description": "Subskill of roblox-audio-cinematic-director: Spatial Audio Cues \u2014 roblox-audio-cinematic-director subskill"
     },
     {
-      "id": "roblox-automated-qa.multiplayer-test-harness-\u00e2\u20ac\u201d-roblox-automated-qa-subskill",
-      "name": "roblox-automated-qa.multiplayer-test-harness-\u00e2\u20ac\u201d-roblox-automated-qa-subskill",
+      "id": "roblox-automated-qa.multiplayer-test-harness",
+      "name": "roblox-automated-qa.multiplayer-test-harness",
       "parent": "roblox-automated-qa",
-      "slug": "multiplayer-test-harness-\u00e2\u20ac\u201d-roblox-automated-qa-subskill",
-      "path": "roblox-automated-qa/SKILL.md## Subskill: Multiplayer Test Harness \u00e2\u20ac\u201d roblox-automated-qa subskill",
-      "description": "Subskill of roblox-automated-qa: Multiplayer Test Harness \u00e2\u20ac\u201d roblox-automated-qa subskill"
+      "slug": "multiplayer-test-harness",
+      "path": "roblox-automated-qa/SKILL.md## Subskill: Multiplayer Test Harness \u2014 roblox-automated-qa subskill",
+      "description": "Subskill of roblox-automated-qa: Multiplayer Test Harness \u2014 roblox-automated-qa subskill"
     },
     {
-      "id": "roblox-automated-qa.regression-test-suite-\u00e2\u20ac\u201d-roblox-automated-qa-subskill",
-      "name": "roblox-automated-qa.regression-test-suite-\u00e2\u20ac\u201d-roblox-automated-qa-subskill",
+      "id": "roblox-automated-qa.regression-test-suite",
+      "name": "roblox-automated-qa.regression-test-suite",
       "parent": "roblox-automated-qa",
-      "slug": "regression-test-suite-\u00e2\u20ac\u201d-roblox-automated-qa-subskill",
-      "path": "roblox-automated-qa/SKILL.md## Subskill: Regression Test Suite \u00e2\u20ac\u201d roblox-automated-qa subskill",
-      "description": "Subskill of roblox-automated-qa: Regression Test Suite \u00e2\u20ac\u201d roblox-automated-qa subskill"
+      "slug": "regression-test-suite",
+      "path": "roblox-automated-qa/SKILL.md## Subskill: Regression Test Suite \u2014 roblox-automated-qa subskill",
+      "description": "Subskill of roblox-automated-qa: Regression Test Suite \u2014 roblox-automated-qa subskill"
     },
     {
-      "id": "roblox-blender-creature.creature-sculpting-\u00e2\u20ac\u201d-roblox-blender-creature-subskill",
-      "name": "roblox-blender-creature.creature-sculpting-\u00e2\u20ac\u201d-roblox-blender-creature-subskill",
-      "parent": "roblox-blender-creature",
-      "slug": "creature-sculpting-\u00e2\u20ac\u201d-roblox-blender-creature-subskill",
-      "path": "roblox-blender-creature/SKILL.md## Subskill: Creature Sculpting \u00e2\u20ac\u201d roblox-blender-creature subskill",
-      "description": "Subskill of roblox-blender-creature: Creature Sculpting \u00e2\u20ac\u201d roblox-blender-creature subskill"
-    },
-    {
-      "id": "roblox-blender-creature.rigging-and-export-\u00e2\u20ac\u201d-roblox-blender-creature-subskill",
-      "name": "roblox-blender-creature.rigging-and-export-\u00e2\u20ac\u201d-roblox-blender-creature-subskill",
-      "parent": "roblox-blender-creature",
-      "slug": "rigging-and-export-\u00e2\u20ac\u201d-roblox-blender-creature-subskill",
-      "path": "roblox-blender-creature/SKILL.md## Subskill: Rigging and Export \u00e2\u20ac\u201d roblox-blender-creature subskill",
-      "description": "Subskill of roblox-blender-creature: Rigging and Export \u00e2\u20ac\u201d roblox-blender-creature subskill"
-    },
-    {
-      "id": "roblox-build-release-engineer.ci-release-pipeline-\u00e2\u20ac\u201d-roblox-build-release-engineer-subskill",
-      "name": "roblox-build-release-engineer.ci-release-pipeline-\u00e2\u20ac\u201d-roblox-build-release-engineer-subskill",
+      "id": "roblox-build-release-engineer.ci-release-pipeline",
+      "name": "roblox-build-release-engineer.ci-release-pipeline",
       "parent": "roblox-build-release-engineer",
-      "slug": "ci-release-pipeline-\u00e2\u20ac\u201d-roblox-build-release-engineer-subskill",
-      "path": "roblox-build-release-engineer/SKILL.md## Subskill: CI Release Pipeline \u00e2\u20ac\u201d roblox-build-release-engineer subskill",
-      "description": "Subskill of roblox-build-release-engineer: CI Release Pipeline \u00e2\u20ac\u201d roblox-build-release-engineer subskill"
+      "slug": "ci-release-pipeline",
+      "path": "roblox-build-release-engineer/SKILL.md## Subskill: CI Release Pipeline \u2014 roblox-build-release-engineer subskill",
+      "description": "Subskill of roblox-build-release-engineer: CI Release Pipeline \u2014 roblox-build-release-engineer subskill"
     },
     {
-      "id": "roblox-build-release-engineer.rojo-source-control-\u00e2\u20ac\u201d-roblox-build-release-engineer-subskill",
-      "name": "roblox-build-release-engineer.rojo-source-control-\u00e2\u20ac\u201d-roblox-build-release-engineer-subskill",
+      "id": "roblox-build-release-engineer.rojo-source-control",
+      "name": "roblox-build-release-engineer.rojo-source-control",
       "parent": "roblox-build-release-engineer",
-      "slug": "rojo-source-control-\u00e2\u20ac\u201d-roblox-build-release-engineer-subskill",
-      "path": "roblox-build-release-engineer/SKILL.md## Subskill: Rojo Source Control \u00e2\u20ac\u201d roblox-build-release-engineer subskill",
-      "description": "Subskill of roblox-build-release-engineer: Rojo Source Control \u00e2\u20ac\u201d roblox-build-release-engineer subskill"
+      "slug": "rojo-source-control",
+      "path": "roblox-build-release-engineer/SKILL.md## Subskill: Rojo Source Control \u2014 roblox-build-release-engineer subskill",
+      "description": "Subskill of roblox-build-release-engineer: Rojo Source Control \u2014 roblox-build-release-engineer subskill"
     },
     {
-      "id": "roblox-camera-systems-engineer.first-person-camera-\u00e2\u20ac\u201d-roblox-camera-systems-engineer-subskill",
-      "name": "roblox-camera-systems-engineer.first-person-camera-\u00e2\u20ac\u201d-roblox-camera-systems-engineer-subskill",
+      "id": "roblox-camera-systems-engineer.first-person-camera",
+      "name": "roblox-camera-systems-engineer.first-person-camera",
       "parent": "roblox-camera-systems-engineer",
-      "slug": "first-person-camera-\u00e2\u20ac\u201d-roblox-camera-systems-engineer-subskill",
-      "path": "roblox-camera-systems-engineer/SKILL.md## Subskill: First-Person Camera \u00e2\u20ac\u201d roblox-camera-systems-engineer subskill",
-      "description": "Subskill of roblox-camera-systems-engineer: First-Person Camera \u00e2\u20ac\u201d roblox-camera-systems-engineer subskill"
+      "slug": "first-person-camera",
+      "path": "roblox-camera-systems-engineer/SKILL.md## Subskill: First-Person Camera \u2014 roblox-camera-systems-engineer subskill",
+      "description": "Subskill of roblox-camera-systems-engineer: First-Person Camera \u2014 roblox-camera-systems-engineer subskill"
     },
     {
-      "id": "roblox-camera-systems-engineer.third-person-camera-\u00e2\u20ac\u201d-roblox-camera-systems-engineer-subskill",
-      "name": "roblox-camera-systems-engineer.third-person-camera-\u00e2\u20ac\u201d-roblox-camera-systems-engineer-subskill",
+      "id": "roblox-camera-systems-engineer.third-person-camera",
+      "name": "roblox-camera-systems-engineer.third-person-camera",
       "parent": "roblox-camera-systems-engineer",
-      "slug": "third-person-camera-\u00e2\u20ac\u201d-roblox-camera-systems-engineer-subskill",
-      "path": "roblox-camera-systems-engineer/SKILL.md## Subskill: Third-Person Camera \u00e2\u20ac\u201d roblox-camera-systems-engineer subskill",
-      "description": "Subskill of roblox-camera-systems-engineer: Third-Person Camera \u00e2\u20ac\u201d roblox-camera-systems-engineer subskill"
+      "slug": "third-person-camera",
+      "path": "roblox-camera-systems-engineer/SKILL.md## Subskill: Third-Person Camera \u2014 roblox-camera-systems-engineer subskill",
+      "description": "Subskill of roblox-camera-systems-engineer: Third-Person Camera \u2014 roblox-camera-systems-engineer subskill"
     },
     {
-      "id": "roblox-cartoon-ui.shop-and-inventory-ui-\u00e2\u20ac\u201d-roblox-cartoon-ui-subskill",
-      "name": "roblox-cartoon-ui.shop-and-inventory-ui-\u00e2\u20ac\u201d-roblox-cartoon-ui-subskill",
-      "parent": "roblox-cartoon-ui",
-      "slug": "shop-and-inventory-ui-\u00e2\u20ac\u201d-roblox-cartoon-ui-subskill",
-      "path": "roblox-cartoon-ui/SKILL.md## Subskill: Shop and Inventory UI \u00e2\u20ac\u201d roblox-cartoon-ui subskill",
-      "description": "Subskill of roblox-cartoon-ui: Shop and Inventory UI \u00e2\u20ac\u201d roblox-cartoon-ui subskill"
-    },
-    {
-      "id": "roblox-cartoon-ui.stylized-hud-design-\u00e2\u20ac\u201d-roblox-cartoon-ui-subskill",
-      "name": "roblox-cartoon-ui.stylized-hud-design-\u00e2\u20ac\u201d-roblox-cartoon-ui-subskill",
-      "parent": "roblox-cartoon-ui",
-      "slug": "stylized-hud-design-\u00e2\u20ac\u201d-roblox-cartoon-ui-subskill",
-      "path": "roblox-cartoon-ui/SKILL.md## Subskill: Stylized HUD Design \u00e2\u20ac\u201d roblox-cartoon-ui subskill",
-      "description": "Subskill of roblox-cartoon-ui: Stylized HUD Design \u00e2\u20ac\u201d roblox-cartoon-ui subskill"
-    },
-    {
-      "id": "roblox-character-abilities.ability-combo-systems-\u00e2\u20ac\u201d-roblox-character-abilities-subskill",
-      "name": "roblox-character-abilities.ability-combo-systems-\u00e2\u20ac\u201d-roblox-character-abilities-subskill",
+      "id": "roblox-character-abilities.ability-combo-systems",
+      "name": "roblox-character-abilities.ability-combo-systems",
       "parent": "roblox-character-abilities",
-      "slug": "ability-combo-systems-\u00e2\u20ac\u201d-roblox-character-abilities-subskill",
-      "path": "roblox-character-abilities/SKILL.md## Subskill: Ability Combo Systems \u00e2\u20ac\u201d roblox-character-abilities subskill",
-      "description": "Subskill of roblox-character-abilities: Ability Combo Systems \u00e2\u20ac\u201d roblox-character-abilities subskill"
+      "slug": "ability-combo-systems",
+      "path": "roblox-character-abilities/SKILL.md## Subskill: Ability Combo Systems \u2014 roblox-character-abilities subskill",
+      "description": "Subskill of roblox-character-abilities: Ability Combo Systems \u2014 roblox-character-abilities subskill"
     },
     {
-      "id": "roblox-character-abilities.hitbox-&-projectile-logic-\u00e2\u20ac\u201d-roblox-character-abilities-subskill",
-      "name": "roblox-character-abilities.hitbox-&-projectile-logic-\u00e2\u20ac\u201d-roblox-character-abilities-subskill",
+      "id": "roblox-character-abilities.hitbox-&-projectile-logic",
+      "name": "roblox-character-abilities.hitbox-&-projectile-logic",
       "parent": "roblox-character-abilities",
-      "slug": "hitbox-&-projectile-logic-\u00e2\u20ac\u201d-roblox-character-abilities-subskill",
-      "path": "roblox-character-abilities/SKILL.md## Subskill: Hitbox & Projectile Logic \u00e2\u20ac\u201d roblox-character-abilities subskill",
-      "description": "Subskill of roblox-character-abilities: Hitbox & Projectile Logic \u00e2\u20ac\u201d roblox-character-abilities subskill"
+      "slug": "hitbox-&-projectile-logic",
+      "path": "roblox-character-abilities/SKILL.md## Subskill: Hitbox & Projectile Logic \u2014 roblox-character-abilities subskill",
+      "description": "Subskill of roblox-character-abilities: Hitbox & Projectile Logic \u2014 roblox-character-abilities subskill"
     },
     {
-      "id": "roblox-character-artist.character-modeling-\u00e2\u20ac\u201d-roblox-character-artist-subskill",
-      "name": "roblox-character-artist.character-modeling-\u00e2\u20ac\u201d-roblox-character-artist-subskill",
-      "parent": "roblox-character-artist",
-      "slug": "character-modeling-\u00e2\u20ac\u201d-roblox-character-artist-subskill",
-      "path": "roblox-character-artist/SKILL.md## Subskill: Character Modeling \u00e2\u20ac\u201d roblox-character-artist subskill",
-      "description": "Subskill of roblox-character-artist: Character Modeling \u00e2\u20ac\u201d roblox-character-artist subskill"
+      "id": "roblox-code-review-refactoring.risk-inspection",
+      "name": "roblox-code-review-refactoring.risk-inspection",
+      "parent": "roblox-code-review-refactoring",
+      "slug": "risk-inspection",
+      "path": "roblox-code-review-refactoring/SKILL.md## Subskill: Risk Inspection \u2014 roblox-code-review-refactoring subskill",
+      "description": "Subskill of roblox-code-review-refactoring: Risk Inspection \u2014 roblox-code-review-refactoring subskill"
     },
     {
-      "id": "roblox-character-artist.pet-and-npc-assets-\u00e2\u20ac\u201d-roblox-character-artist-subskill",
-      "name": "roblox-character-artist.pet-and-npc-assets-\u00e2\u20ac\u201d-roblox-character-artist-subskill",
-      "parent": "roblox-character-artist",
-      "slug": "pet-and-npc-assets-\u00e2\u20ac\u201d-roblox-character-artist-subskill",
-      "path": "roblox-character-artist/SKILL.md## Subskill: Pet and NPC Assets \u00e2\u20ac\u201d roblox-character-artist subskill",
-      "description": "Subskill of roblox-character-artist: Pet and NPC Assets \u00e2\u20ac\u201d roblox-character-artist subskill"
+      "id": "roblox-code-review-refactoring.safe-refactor",
+      "name": "roblox-code-review-refactoring.safe-refactor",
+      "parent": "roblox-code-review-refactoring",
+      "slug": "safe-refactor",
+      "path": "roblox-code-review-refactoring/SKILL.md## Subskill: Safe Refactor \u2014 roblox-code-review-refactoring subskill",
+      "description": "Subskill of roblox-code-review-refactoring: Safe Refactor \u2014 roblox-code-review-refactoring subskill"
     },
     {
-      "id": "roblox-combat-systems-engineer.melee-combat-\u00e2\u20ac\u201d-roblox-combat-systems-engineer-subskill",
-      "name": "roblox-combat-systems-engineer.melee-combat-\u00e2\u20ac\u201d-roblox-combat-systems-engineer-subskill",
+      "id": "roblox-combat-systems-engineer.melee-combat",
+      "name": "roblox-combat-systems-engineer.melee-combat",
       "parent": "roblox-combat-systems-engineer",
-      "slug": "melee-combat-\u00e2\u20ac\u201d-roblox-combat-systems-engineer-subskill",
-      "path": "roblox-combat-systems-engineer/SKILL.md## Subskill: Melee Combat \u00e2\u20ac\u201d roblox-combat-systems-engineer subskill",
-      "description": "Subskill of roblox-combat-systems-engineer: Melee Combat \u00e2\u20ac\u201d roblox-combat-systems-engineer subskill"
+      "slug": "melee-combat",
+      "path": "roblox-combat-systems-engineer/SKILL.md## Subskill: Melee Combat \u2014 roblox-combat-systems-engineer subskill",
+      "description": "Subskill of roblox-combat-systems-engineer: Melee Combat \u2014 roblox-combat-systems-engineer subskill"
     },
     {
-      "id": "roblox-combat-systems-engineer.ranged-combat-&-pvp-\u00e2\u20ac\u201d-roblox-combat-systems-engineer-subskill",
-      "name": "roblox-combat-systems-engineer.ranged-combat-&-pvp-\u00e2\u20ac\u201d-roblox-combat-systems-engineer-subskill",
+      "id": "roblox-combat-systems-engineer.ranged-combat-&-pvp",
+      "name": "roblox-combat-systems-engineer.ranged-combat-&-pvp",
       "parent": "roblox-combat-systems-engineer",
-      "slug": "ranged-combat-&-pvp-\u00e2\u20ac\u201d-roblox-combat-systems-engineer-subskill",
-      "path": "roblox-combat-systems-engineer/SKILL.md## Subskill: Ranged Combat & PvP \u00e2\u20ac\u201d roblox-combat-systems-engineer subskill",
-      "description": "Subskill of roblox-combat-systems-engineer: Ranged Combat & PvP \u00e2\u20ac\u201d roblox-combat-systems-engineer subskill"
+      "slug": "ranged-combat-&-pvp",
+      "path": "roblox-combat-systems-engineer/SKILL.md## Subskill: Ranged Combat & PvP \u2014 roblox-combat-systems-engineer subskill",
+      "description": "Subskill of roblox-combat-systems-engineer: Ranged Combat & PvP \u2014 roblox-combat-systems-engineer subskill"
     },
     {
-      "id": "roblox-custom-vfx.beam-&-trail-effects-\u00e2\u20ac\u201d-roblox-custom-vfx-subskill",
-      "name": "roblox-custom-vfx.beam-&-trail-effects-\u00e2\u20ac\u201d-roblox-custom-vfx-subskill",
+      "id": "roblox-custom-vfx.beam-&-trail-effects",
+      "name": "roblox-custom-vfx.beam-&-trail-effects",
       "parent": "roblox-custom-vfx",
-      "slug": "beam-&-trail-effects-\u00e2\u20ac\u201d-roblox-custom-vfx-subskill",
-      "path": "roblox-custom-vfx/SKILL.md## Subskill: Beam & Trail Effects \u00e2\u20ac\u201d roblox-custom-vfx subskill",
-      "description": "Subskill of roblox-custom-vfx: Beam & Trail Effects \u00e2\u20ac\u201d roblox-custom-vfx subskill"
+      "slug": "beam-&-trail-effects",
+      "path": "roblox-custom-vfx/SKILL.md## Subskill: Beam & Trail Effects \u2014 roblox-custom-vfx subskill",
+      "description": "Subskill of roblox-custom-vfx: Beam & Trail Effects \u2014 roblox-custom-vfx subskill"
     },
     {
-      "id": "roblox-custom-vfx.particle-systems-\u00e2\u20ac\u201d-roblox-custom-vfx-subskill",
-      "name": "roblox-custom-vfx.particle-systems-\u00e2\u20ac\u201d-roblox-custom-vfx-subskill",
+      "id": "roblox-custom-vfx.particle-systems",
+      "name": "roblox-custom-vfx.particle-systems",
       "parent": "roblox-custom-vfx",
-      "slug": "particle-systems-\u00e2\u20ac\u201d-roblox-custom-vfx-subskill",
-      "path": "roblox-custom-vfx/SKILL.md## Subskill: Particle Systems \u00e2\u20ac\u201d roblox-custom-vfx subskill",
-      "description": "Subskill of roblox-custom-vfx: Particle Systems \u00e2\u20ac\u201d roblox-custom-vfx subskill"
+      "slug": "particle-systems",
+      "path": "roblox-custom-vfx/SKILL.md## Subskill: Particle Systems \u2014 roblox-custom-vfx subskill",
+      "description": "Subskill of roblox-custom-vfx: Particle Systems \u2014 roblox-custom-vfx subskill"
     },
     {
-      "id": "roblox-cutscene-director.cinematic-sequencing-\u00e2\u20ac\u201d-roblox-cutscene-director-subskill",
-      "name": "roblox-cutscene-director.cinematic-sequencing-\u00e2\u20ac\u201d-roblox-cutscene-director-subskill",
-      "parent": "roblox-cutscene-director",
-      "slug": "cinematic-sequencing-\u00e2\u20ac\u201d-roblox-cutscene-director-subskill",
-      "path": "roblox-cutscene-director/SKILL.md## Subskill: Cinematic Sequencing \u00e2\u20ac\u201d roblox-cutscene-director subskill",
-      "description": "Subskill of roblox-cutscene-director: Cinematic Sequencing \u00e2\u20ac\u201d roblox-cutscene-director subskill"
-    },
-    {
-      "id": "roblox-cutscene-director.scripted-camera-work-\u00e2\u20ac\u201d-roblox-cutscene-director-subskill",
-      "name": "roblox-cutscene-director.scripted-camera-work-\u00e2\u20ac\u201d-roblox-cutscene-director-subskill",
-      "parent": "roblox-cutscene-director",
-      "slug": "scripted-camera-work-\u00e2\u20ac\u201d-roblox-cutscene-director-subskill",
-      "path": "roblox-cutscene-director/SKILL.md## Subskill: Scripted Camera Work \u00e2\u20ac\u201d roblox-cutscene-director subskill",
-      "description": "Subskill of roblox-cutscene-director: Scripted Camera Work \u00e2\u20ac\u201d roblox-cutscene-director subskill"
-    },
-    {
-      "id": "roblox-data-persistence-engineer.profile-schema-\u00e2\u20ac\u201d-roblox-data-persistence-engineer-subskill",
-      "name": "roblox-data-persistence-engineer.profile-schema-\u00e2\u20ac\u201d-roblox-data-persistence-engineer-subskill",
+      "id": "roblox-data-persistence-engineer.profile-schema",
+      "name": "roblox-data-persistence-engineer.profile-schema",
       "parent": "roblox-data-persistence-engineer",
-      "slug": "profile-schema-\u00e2\u20ac\u201d-roblox-data-persistence-engineer-subskill",
-      "path": "roblox-data-persistence-engineer/SKILL.md## Subskill: Profile Schema \u00e2\u20ac\u201d roblox-data-persistence-engineer subskill",
-      "description": "Subskill of roblox-data-persistence-engineer: Profile Schema \u00e2\u20ac\u201d roblox-data-persistence-engineer subskill"
+      "slug": "profile-schema",
+      "path": "roblox-data-persistence-engineer/SKILL.md## Subskill: Profile Schema \u2014 roblox-data-persistence-engineer subskill",
+      "description": "Subskill of roblox-data-persistence-engineer: Profile Schema \u2014 roblox-data-persistence-engineer subskill"
     },
     {
-      "id": "roblox-data-persistence-engineer.session-locking-&-saves-\u00e2\u20ac\u201d-roblox-data-persistence-engineer-subskill",
-      "name": "roblox-data-persistence-engineer.session-locking-&-saves-\u00e2\u20ac\u201d-roblox-data-persistence-engineer-subskill",
+      "id": "roblox-data-persistence-engineer.session-locking-&-saves",
+      "name": "roblox-data-persistence-engineer.session-locking-&-saves",
       "parent": "roblox-data-persistence-engineer",
-      "slug": "session-locking-&-saves-\u00e2\u20ac\u201d-roblox-data-persistence-engineer-subskill",
-      "path": "roblox-data-persistence-engineer/SKILL.md## Subskill: Session Locking & Saves \u00e2\u20ac\u201d roblox-data-persistence-engineer subskill",
-      "description": "Subskill of roblox-data-persistence-engineer: Session Locking & Saves \u00e2\u20ac\u201d roblox-data-persistence-engineer subskill"
+      "slug": "session-locking-&-saves",
+      "path": "roblox-data-persistence-engineer/SKILL.md## Subskill: Session Locking & Saves \u2014 roblox-data-persistence-engineer subskill",
+      "description": "Subskill of roblox-data-persistence-engineer: Session Locking & Saves \u2014 roblox-data-persistence-engineer subskill"
     },
     {
-      "id": "roblox-detailed-modeling.hard-surface-modeling-\u00e2\u20ac\u201d-roblox-detailed-modeling-subskill",
-      "name": "roblox-detailed-modeling.hard-surface-modeling-\u00e2\u20ac\u201d-roblox-detailed-modeling-subskill",
-      "parent": "roblox-detailed-modeling",
-      "slug": "hard-surface-modeling-\u00e2\u20ac\u201d-roblox-detailed-modeling-subskill",
-      "path": "roblox-detailed-modeling/SKILL.md## Subskill: Hard-Surface Modeling \u00e2\u20ac\u201d roblox-detailed-modeling subskill",
-      "description": "Subskill of roblox-detailed-modeling: Hard-Surface Modeling \u00e2\u20ac\u201d roblox-detailed-modeling subskill"
-    },
-    {
-      "id": "roblox-detailed-modeling.pbr-texturing-&-uvs-\u00e2\u20ac\u201d-roblox-detailed-modeling-subskill",
-      "name": "roblox-detailed-modeling.pbr-texturing-&-uvs-\u00e2\u20ac\u201d-roblox-detailed-modeling-subskill",
-      "parent": "roblox-detailed-modeling",
-      "slug": "pbr-texturing-&-uvs-\u00e2\u20ac\u201d-roblox-detailed-modeling-subskill",
-      "path": "roblox-detailed-modeling/SKILL.md## Subskill: PBR Texturing & UVs \u00e2\u20ac\u201d roblox-detailed-modeling subskill",
-      "description": "Subskill of roblox-detailed-modeling: PBR Texturing & UVs \u00e2\u20ac\u201d roblox-detailed-modeling subskill"
-    },
-    {
-      "id": "roblox-discovery-packaging-specialist.launch-packaging-\u00e2\u20ac\u201d-roblox-discovery-packaging-specialist-subskill",
-      "name": "roblox-discovery-packaging-specialist.launch-packaging-\u00e2\u20ac\u201d-roblox-discovery-packaging-specialist-subskill",
+      "id": "roblox-discovery-packaging-specialist.launch-packaging",
+      "name": "roblox-discovery-packaging-specialist.launch-packaging",
       "parent": "roblox-discovery-packaging-specialist",
-      "slug": "launch-packaging-\u00e2\u20ac\u201d-roblox-discovery-packaging-specialist-subskill",
-      "path": "roblox-discovery-packaging-specialist/SKILL.md## Subskill: Launch Packaging \u00e2\u20ac\u201d roblox-discovery-packaging-specialist subskill",
-      "description": "Subskill of roblox-discovery-packaging-specialist: Launch Packaging \u00e2\u20ac\u201d roblox-discovery-packaging-specialist subskill"
+      "slug": "launch-packaging",
+      "path": "roblox-discovery-packaging-specialist/SKILL.md## Subskill: Launch Packaging \u2014 roblox-discovery-packaging-specialist subskill",
+      "description": "Subskill of roblox-discovery-packaging-specialist: Launch Packaging \u2014 roblox-discovery-packaging-specialist subskill"
     },
     {
-      "id": "roblox-discovery-packaging-specialist.store-page-optimization-\u00e2\u20ac\u201d-roblox-discovery-packaging-specialist-subskill",
-      "name": "roblox-discovery-packaging-specialist.store-page-optimization-\u00e2\u20ac\u201d-roblox-discovery-packaging-specialist-subskill",
+      "id": "roblox-discovery-packaging-specialist.store-page-optimization",
+      "name": "roblox-discovery-packaging-specialist.store-page-optimization",
       "parent": "roblox-discovery-packaging-specialist",
-      "slug": "store-page-optimization-\u00e2\u20ac\u201d-roblox-discovery-packaging-specialist-subskill",
-      "path": "roblox-discovery-packaging-specialist/SKILL.md## Subskill: Store Page Optimization \u00e2\u20ac\u201d roblox-discovery-packaging-specialist subskill",
-      "description": "Subskill of roblox-discovery-packaging-specialist: Store Page Optimization \u00e2\u20ac\u201d roblox-discovery-packaging-specialist subskill"
+      "slug": "store-page-optimization",
+      "path": "roblox-discovery-packaging-specialist/SKILL.md## Subskill: Store Page Optimization \u2014 roblox-discovery-packaging-specialist subskill",
+      "description": "Subskill of roblox-discovery-packaging-specialist: Store Page Optimization \u2014 roblox-discovery-packaging-specialist subskill"
     },
     {
-      "id": "roblox-economy-balancer.currency-systems-\u00e2\u20ac\u201d-roblox-economy-balancer-subskill",
-      "name": "roblox-economy-balancer.currency-systems-\u00e2\u20ac\u201d-roblox-economy-balancer-subskill",
+      "id": "roblox-economy-balancer.currency-systems",
+      "name": "roblox-economy-balancer.currency-systems",
       "parent": "roblox-economy-balancer",
-      "slug": "currency-systems-\u00e2\u20ac\u201d-roblox-economy-balancer-subskill",
-      "path": "roblox-economy-balancer/SKILL.md## Subskill: Currency Systems \u00e2\u20ac\u201d roblox-economy-balancer subskill",
-      "description": "Subskill of roblox-economy-balancer: Currency Systems \u00e2\u20ac\u201d roblox-economy-balancer subskill"
+      "slug": "currency-systems",
+      "path": "roblox-economy-balancer/SKILL.md## Subskill: Currency Systems \u2014 roblox-economy-balancer subskill",
+      "description": "Subskill of roblox-economy-balancer: Currency Systems \u2014 roblox-economy-balancer subskill"
     },
     {
-      "id": "roblox-economy-balancer.reward-pacing-&-inflation-\u00e2\u20ac\u201d-roblox-economy-balancer-subskill",
-      "name": "roblox-economy-balancer.reward-pacing-&-inflation-\u00e2\u20ac\u201d-roblox-economy-balancer-subskill",
+      "id": "roblox-economy-balancer.reward-pacing-&-inflation",
+      "name": "roblox-economy-balancer.reward-pacing-&-inflation",
       "parent": "roblox-economy-balancer",
-      "slug": "reward-pacing-&-inflation-\u00e2\u20ac\u201d-roblox-economy-balancer-subskill",
-      "path": "roblox-economy-balancer/SKILL.md## Subskill: Reward Pacing & Inflation \u00e2\u20ac\u201d roblox-economy-balancer subskill",
-      "description": "Subskill of roblox-economy-balancer: Reward Pacing & Inflation \u00e2\u20ac\u201d roblox-economy-balancer subskill"
+      "slug": "reward-pacing-&-inflation",
+      "path": "roblox-economy-balancer/SKILL.md## Subskill: Reward Pacing & Inflation \u2014 roblox-economy-balancer subskill",
+      "description": "Subskill of roblox-economy-balancer: Reward Pacing & Inflation \u2014 roblox-economy-balancer subskill"
     },
     {
-      "id": "roblox-environment-lighting-artist.day-night-cycles-\u00e2\u20ac\u201d-roblox-environment-lighting-artist-subskill",
-      "name": "roblox-environment-lighting-artist.day-night-cycles-\u00e2\u20ac\u201d-roblox-environment-lighting-artist-subskill",
+      "id": "roblox-environment-lighting-artist.day-night-cycles",
+      "name": "roblox-environment-lighting-artist.day-night-cycles",
       "parent": "roblox-environment-lighting-artist",
-      "slug": "day-night-cycles-\u00e2\u20ac\u201d-roblox-environment-lighting-artist-subskill",
-      "path": "roblox-environment-lighting-artist/SKILL.md## Subskill: Day-Night Cycles \u00e2\u20ac\u201d roblox-environment-lighting-artist subskill",
-      "description": "Subskill of roblox-environment-lighting-artist: Day-Night Cycles \u00e2\u20ac\u201d roblox-environment-lighting-artist subskill"
+      "slug": "day-night-cycles",
+      "path": "roblox-environment-lighting-artist/SKILL.md## Subskill: Day-Night Cycles \u2014 roblox-environment-lighting-artist subskill",
+      "description": "Subskill of roblox-environment-lighting-artist: Day-Night Cycles \u2014 roblox-environment-lighting-artist subskill"
     },
     {
-      "id": "roblox-environment-lighting-artist.lighting-mood-\u00e2\u20ac\u201d-roblox-environment-lighting-artist-subskill",
-      "name": "roblox-environment-lighting-artist.lighting-mood-\u00e2\u20ac\u201d-roblox-environment-lighting-artist-subskill",
+      "id": "roblox-environment-lighting-artist.lighting-mood",
+      "name": "roblox-environment-lighting-artist.lighting-mood",
       "parent": "roblox-environment-lighting-artist",
-      "slug": "lighting-mood-\u00e2\u20ac\u201d-roblox-environment-lighting-artist-subskill",
-      "path": "roblox-environment-lighting-artist/SKILL.md## Subskill: Lighting Mood \u00e2\u20ac\u201d roblox-environment-lighting-artist subskill",
-      "description": "Subskill of roblox-environment-lighting-artist: Lighting Mood \u00e2\u20ac\u201d roblox-environment-lighting-artist subskill"
+      "slug": "lighting-mood",
+      "path": "roblox-environment-lighting-artist/SKILL.md## Subskill: Lighting Mood \u2014 roblox-environment-lighting-artist subskill",
+      "description": "Subskill of roblox-environment-lighting-artist: Lighting Mood \u2014 roblox-environment-lighting-artist subskill"
     },
     {
-      "id": "roblox-game-builder.playtest-and-save-\u00e2\u20ac\u201d-roblox-game-builder-subskill",
-      "name": "roblox-game-builder.playtest-and-save-\u00e2\u20ac\u201d-roblox-game-builder-subskill",
+      "id": "roblox-game-builder.playtest-and-save",
+      "name": "roblox-game-builder.playtest-and-save",
       "parent": "roblox-game-builder",
-      "slug": "playtest-and-save-\u00e2\u20ac\u201d-roblox-game-builder-subskill",
-      "path": "roblox-game-builder/SKILL.md## Subskill: Playtest and Save \u00e2\u20ac\u201d roblox-game-builder subskill",
-      "description": "Subskill of roblox-game-builder: Playtest and Save \u00e2\u20ac\u201d roblox-game-builder subskill"
+      "slug": "playtest-and-save",
+      "path": "roblox-game-builder/SKILL.md## Subskill: Playtest and Save \u2014 roblox-game-builder subskill",
+      "description": "Subskill of roblox-game-builder: Playtest and Save \u2014 roblox-game-builder subskill"
     },
     {
-      "id": "roblox-game-builder.studio-place-inspection-\u00e2\u20ac\u201d-roblox-game-builder-subskill",
-      "name": "roblox-game-builder.studio-place-inspection-\u00e2\u20ac\u201d-roblox-game-builder-subskill",
+      "id": "roblox-game-builder.studio-place-inspection",
+      "name": "roblox-game-builder.studio-place-inspection",
       "parent": "roblox-game-builder",
-      "slug": "studio-place-inspection-\u00e2\u20ac\u201d-roblox-game-builder-subskill",
-      "path": "roblox-game-builder/SKILL.md## Subskill: Studio Place Inspection \u00e2\u20ac\u201d roblox-game-builder subskill",
-      "description": "Subskill of roblox-game-builder: Studio Place Inspection \u00e2\u20ac\u201d roblox-game-builder subskill"
+      "slug": "studio-place-inspection",
+      "path": "roblox-game-builder/SKILL.md## Subskill: Studio Place Inspection \u2014 roblox-game-builder subskill",
+      "description": "Subskill of roblox-game-builder: Studio Place Inspection \u2014 roblox-game-builder subskill"
     },
     {
-      "id": "roblox-game-polish.environment-polish-\u00e2\u20ac\u201d-roblox-game-polish-subskill",
-      "name": "roblox-game-polish.environment-polish-\u00e2\u20ac\u201d-roblox-game-polish-subskill",
+      "id": "roblox-game-design-scoping.core-loop-design",
+      "name": "roblox-game-design-scoping.core-loop-design",
+      "parent": "roblox-game-design-scoping",
+      "slug": "core-loop-design",
+      "path": "roblox-game-design-scoping/SKILL.md## Subskill: Core Loop Design \u2014 roblox-game-design-scoping subskill",
+      "description": "Subskill of roblox-game-design-scoping: Core Loop Design \u2014 roblox-game-design-scoping subskill"
+    },
+    {
+      "id": "roblox-game-design-scoping.scope-&-cuts",
+      "name": "roblox-game-design-scoping.scope-&-cuts",
+      "parent": "roblox-game-design-scoping",
+      "slug": "scope-&-cuts",
+      "path": "roblox-game-design-scoping/SKILL.md## Subskill: Scope & Cuts \u2014 roblox-game-design-scoping subskill",
+      "description": "Subskill of roblox-game-design-scoping: Scope & Cuts \u2014 roblox-game-design-scoping subskill"
+    },
+    {
+      "id": "roblox-game-polish.environment-polish",
+      "name": "roblox-game-polish.environment-polish",
       "parent": "roblox-game-polish",
-      "slug": "environment-polish-\u00e2\u20ac\u201d-roblox-game-polish-subskill",
-      "path": "roblox-game-polish/SKILL.md## Subskill: Environment Polish \u00e2\u20ac\u201d roblox-game-polish subskill",
-      "description": "Subskill of roblox-game-polish: Environment Polish \u00e2\u20ac\u201d roblox-game-polish subskill"
+      "slug": "environment-polish",
+      "path": "roblox-game-polish/SKILL.md## Subskill: Environment Polish \u2014 roblox-game-polish subskill",
+      "description": "Subskill of roblox-game-polish: Environment Polish \u2014 roblox-game-polish subskill"
     },
     {
-      "id": "roblox-game-polish.quality-fiver-audit-\u00e2\u20ac\u201d-roblox-game-polish-subskill",
-      "name": "roblox-game-polish.quality-fiver-audit-\u00e2\u20ac\u201d-roblox-game-polish-subskill",
+      "id": "roblox-game-polish.quality-fiver-audit",
+      "name": "roblox-game-polish.quality-fiver-audit",
       "parent": "roblox-game-polish",
-      "slug": "quality-fiver-audit-\u00e2\u20ac\u201d-roblox-game-polish-subskill",
-      "path": "roblox-game-polish/SKILL.md## Subskill: Quality Fiver Audit \u00e2\u20ac\u201d roblox-game-polish subskill",
-      "description": "Subskill of roblox-game-polish: Quality Fiver Audit \u00e2\u20ac\u201d roblox-game-polish subskill"
+      "slug": "quality-fiver-audit",
+      "path": "roblox-game-polish/SKILL.md## Subskill: Quality Fiver Audit \u2014 roblox-game-polish subskill",
+      "description": "Subskill of roblox-game-polish: Quality Fiver Audit \u2014 roblox-game-polish subskill"
     },
     {
-      "id": "roblox-gameplay-systems.game-state-machine-\u00e2\u20ac\u201d-roblox-gameplay-systems-subskill",
-      "name": "roblox-gameplay-systems.game-state-machine-\u00e2\u20ac\u201d-roblox-gameplay-systems-subskill",
+      "id": "roblox-gameplay-systems.game-state-machine",
+      "name": "roblox-gameplay-systems.game-state-machine",
       "parent": "roblox-gameplay-systems",
-      "slug": "game-state-machine-\u00e2\u20ac\u201d-roblox-gameplay-systems-subskill",
-      "path": "roblox-gameplay-systems/SKILL.md## Subskill: Game State Machine \u00e2\u20ac\u201d roblox-gameplay-systems subskill",
-      "description": "Subskill of roblox-gameplay-systems: Game State Machine \u00e2\u20ac\u201d roblox-gameplay-systems subskill"
+      "slug": "game-state-machine",
+      "path": "roblox-gameplay-systems/SKILL.md## Subskill: Game State Machine \u2014 roblox-gameplay-systems subskill",
+      "description": "Subskill of roblox-gameplay-systems: Game State Machine \u2014 roblox-gameplay-systems subskill"
     },
     {
-      "id": "roblox-gameplay-systems.round-&-reward-logic-\u00e2\u20ac\u201d-roblox-gameplay-systems-subskill",
-      "name": "roblox-gameplay-systems.round-&-reward-logic-\u00e2\u20ac\u201d-roblox-gameplay-systems-subskill",
+      "id": "roblox-gameplay-systems.round-&-reward-logic",
+      "name": "roblox-gameplay-systems.round-&-reward-logic",
       "parent": "roblox-gameplay-systems",
-      "slug": "round-&-reward-logic-\u00e2\u20ac\u201d-roblox-gameplay-systems-subskill",
-      "path": "roblox-gameplay-systems/SKILL.md## Subskill: Round & Reward Logic \u00e2\u20ac\u201d roblox-gameplay-systems subskill",
-      "description": "Subskill of roblox-gameplay-systems: Round & Reward Logic \u00e2\u20ac\u201d roblox-gameplay-systems subskill"
+      "slug": "round-&-reward-logic",
+      "path": "roblox-gameplay-systems/SKILL.md## Subskill: Round & Reward Logic \u2014 roblox-gameplay-systems subskill",
+      "description": "Subskill of roblox-gameplay-systems: Round & Reward Logic \u2014 roblox-gameplay-systems subskill"
     },
     {
-      "id": "roblox-growth-intelligence-agent.competitor-research-\u00e2\u20ac\u201d-roblox-growth-intelligence-agent-subskill",
-      "name": "roblox-growth-intelligence-agent.competitor-research-\u00e2\u20ac\u201d-roblox-growth-intelligence-agent-subskill",
-      "parent": "roblox-growth-intelligence-agent",
-      "slug": "competitor-research-\u00e2\u20ac\u201d-roblox-growth-intelligence-agent-subskill",
-      "path": "roblox-growth-intelligence-agent/SKILL.md## Subskill: Competitor Research \u00e2\u20ac\u201d roblox-growth-intelligence-agent subskill",
-      "description": "Subskill of roblox-growth-intelligence-agent: Competitor Research \u00e2\u20ac\u201d roblox-growth-intelligence-agent subskill"
-    },
-    {
-      "id": "roblox-growth-intelligence-agent.retention-diagnosis-\u00e2\u20ac\u201d-roblox-growth-intelligence-agent-subskill",
-      "name": "roblox-growth-intelligence-agent.retention-diagnosis-\u00e2\u20ac\u201d-roblox-growth-intelligence-agent-subskill",
-      "parent": "roblox-growth-intelligence-agent",
-      "slug": "retention-diagnosis-\u00e2\u20ac\u201d-roblox-growth-intelligence-agent-subskill",
-      "path": "roblox-growth-intelligence-agent/SKILL.md## Subskill: Retention Diagnosis \u00e2\u20ac\u201d roblox-growth-intelligence-agent subskill",
-      "description": "Subskill of roblox-growth-intelligence-agent: Retention Diagnosis \u00e2\u20ac\u201d roblox-growth-intelligence-agent subskill"
-    },
-    {
-      "id": "roblox-input-accessibility-engineer.accessible-controls-\u00e2\u20ac\u201d-roblox-input-accessibility-engineer-subskill",
-      "name": "roblox-input-accessibility-engineer.accessible-controls-\u00e2\u20ac\u201d-roblox-input-accessibility-engineer-subskill",
+      "id": "roblox-input-accessibility-engineer.accessible-controls",
+      "name": "roblox-input-accessibility-engineer.accessible-controls",
       "parent": "roblox-input-accessibility-engineer",
-      "slug": "accessible-controls-\u00e2\u20ac\u201d-roblox-input-accessibility-engineer-subskill",
-      "path": "roblox-input-accessibility-engineer/SKILL.md## Subskill: Accessible Controls \u00e2\u20ac\u201d roblox-input-accessibility-engineer subskill",
-      "description": "Subskill of roblox-input-accessibility-engineer: Accessible Controls \u00e2\u20ac\u201d roblox-input-accessibility-engineer subskill"
+      "slug": "accessible-controls",
+      "path": "roblox-input-accessibility-engineer/SKILL.md## Subskill: Accessible Controls \u2014 roblox-input-accessibility-engineer subskill",
+      "description": "Subskill of roblox-input-accessibility-engineer: Accessible Controls \u2014 roblox-input-accessibility-engineer subskill"
     },
     {
-      "id": "roblox-input-accessibility-engineer.input-deadzones-&-rebinding-\u00e2\u20ac\u201d-roblox-input-accessibility-engineer-subskill",
-      "name": "roblox-input-accessibility-engineer.input-deadzones-&-rebinding-\u00e2\u20ac\u201d-roblox-input-accessibility-engineer-subskill",
+      "id": "roblox-input-accessibility-engineer.input-deadzones-&-rebinding",
+      "name": "roblox-input-accessibility-engineer.input-deadzones-&-rebinding",
       "parent": "roblox-input-accessibility-engineer",
-      "slug": "input-deadzones-&-rebinding-\u00e2\u20ac\u201d-roblox-input-accessibility-engineer-subskill",
-      "path": "roblox-input-accessibility-engineer/SKILL.md## Subskill: Input Deadzones & Rebinding \u00e2\u20ac\u201d roblox-input-accessibility-engineer subskill",
-      "description": "Subskill of roblox-input-accessibility-engineer: Input Deadzones & Rebinding \u00e2\u20ac\u201d roblox-input-accessibility-engineer subskill"
+      "slug": "input-deadzones-&-rebinding",
+      "path": "roblox-input-accessibility-engineer/SKILL.md## Subskill: Input Deadzones & Rebinding \u2014 roblox-input-accessibility-engineer subskill",
+      "description": "Subskill of roblox-input-accessibility-engineer: Input Deadzones & Rebinding \u2014 roblox-input-accessibility-engineer subskill"
     },
     {
-      "id": "roblox-inventory-systems-engineer.crafting-&-trades-\u00e2\u20ac\u201d-roblox-inventory-systems-engineer-subskill",
-      "name": "roblox-inventory-systems-engineer.crafting-&-trades-\u00e2\u20ac\u201d-roblox-inventory-systems-engineer-subskill",
-      "parent": "roblox-inventory-systems-engineer",
-      "slug": "crafting-&-trades-\u00e2\u20ac\u201d-roblox-inventory-systems-engineer-subskill",
-      "path": "roblox-inventory-systems-engineer/SKILL.md## Subskill: Crafting & Trades \u00e2\u20ac\u201d roblox-inventory-systems-engineer subskill",
-      "description": "Subskill of roblox-inventory-systems-engineer: Crafting & Trades \u00e2\u20ac\u201d roblox-inventory-systems-engineer subskill"
-    },
-    {
-      "id": "roblox-inventory-systems-engineer.inventory-&-equipment-\u00e2\u20ac\u201d-roblox-inventory-systems-engineer-subskill",
-      "name": "roblox-inventory-systems-engineer.inventory-&-equipment-\u00e2\u20ac\u201d-roblox-inventory-systems-engineer-subskill",
-      "parent": "roblox-inventory-systems-engineer",
-      "slug": "inventory-&-equipment-\u00e2\u20ac\u201d-roblox-inventory-systems-engineer-subskill",
-      "path": "roblox-inventory-systems-engineer/SKILL.md## Subskill: Inventory & Equipment \u00e2\u20ac\u201d roblox-inventory-systems-engineer subskill",
-      "description": "Subskill of roblox-inventory-systems-engineer: Inventory & Equipment \u00e2\u20ac\u201d roblox-inventory-systems-engineer subskill"
-    },
-    {
-      "id": "roblox-level-design-specialist.arena-layout-\u00e2\u20ac\u201d-roblox-level-design-specialist-subskill",
-      "name": "roblox-level-design-specialist.arena-layout-\u00e2\u20ac\u201d-roblox-level-design-specialist-subskill",
-      "parent": "roblox-level-design-specialist",
-      "slug": "arena-layout-\u00e2\u20ac\u201d-roblox-level-design-specialist-subskill",
-      "path": "roblox-level-design-specialist/SKILL.md## Subskill: Arena Layout \u00e2\u20ac\u201d roblox-level-design-specialist subskill",
-      "description": "Subskill of roblox-level-design-specialist: Arena Layout \u00e2\u20ac\u201d roblox-level-design-specialist subskill"
-    },
-    {
-      "id": "roblox-level-design-specialist.obby-&-spawn-flow-\u00e2\u20ac\u201d-roblox-level-design-specialist-subskill",
-      "name": "roblox-level-design-specialist.obby-&-spawn-flow-\u00e2\u20ac\u201d-roblox-level-design-specialist-subskill",
-      "parent": "roblox-level-design-specialist",
-      "slug": "obby-&-spawn-flow-\u00e2\u20ac\u201d-roblox-level-design-specialist-subskill",
-      "path": "roblox-level-design-specialist/SKILL.md## Subskill: Obby & Spawn Flow \u00e2\u20ac\u201d roblox-level-design-specialist subskill",
-      "description": "Subskill of roblox-level-design-specialist: Obby & Spawn Flow \u00e2\u20ac\u201d roblox-level-design-specialist subskill"
-    },
-    {
-      "id": "roblox-live-incident-responder.crash-response-\u00e2\u20ac\u201d-roblox-live-incident-responder-subskill",
-      "name": "roblox-live-incident-responder.crash-response-\u00e2\u20ac\u201d-roblox-live-incident-responder-subskill",
+      "id": "roblox-live-incident-responder.crash-response",
+      "name": "roblox-live-incident-responder.crash-response",
       "parent": "roblox-live-incident-responder",
-      "slug": "crash-response-\u00e2\u20ac\u201d-roblox-live-incident-responder-subskill",
-      "path": "roblox-live-incident-responder/SKILL.md## Subskill: Crash Response \u00e2\u20ac\u201d roblox-live-incident-responder subskill",
-      "description": "Subskill of roblox-live-incident-responder: Crash Response \u00e2\u20ac\u201d roblox-live-incident-responder subskill"
+      "slug": "crash-response",
+      "path": "roblox-live-incident-responder/SKILL.md## Subskill: Crash Response \u2014 roblox-live-incident-responder subskill",
+      "description": "Subskill of roblox-live-incident-responder: Crash Response \u2014 roblox-live-incident-responder subskill"
     },
     {
-      "id": "roblox-live-incident-responder.exploit-incident-management-\u00e2\u20ac\u201d-roblox-live-incident-responder-subskill",
-      "name": "roblox-live-incident-responder.exploit-incident-management-\u00e2\u20ac\u201d-roblox-live-incident-responder-subskill",
+      "id": "roblox-live-incident-responder.exploit-incident-management",
+      "name": "roblox-live-incident-responder.exploit-incident-management",
       "parent": "roblox-live-incident-responder",
-      "slug": "exploit-incident-management-\u00e2\u20ac\u201d-roblox-live-incident-responder-subskill",
-      "path": "roblox-live-incident-responder/SKILL.md## Subskill: Exploit Incident Management \u00e2\u20ac\u201d roblox-live-incident-responder subskill",
-      "description": "Subskill of roblox-live-incident-responder: Exploit Incident Management \u00e2\u20ac\u201d roblox-live-incident-responder subskill"
+      "slug": "exploit-incident-management",
+      "path": "roblox-live-incident-responder/SKILL.md## Subskill: Exploit Incident Management \u2014 roblox-live-incident-responder subskill",
+      "description": "Subskill of roblox-live-incident-responder: Exploit Incident Management \u2014 roblox-live-incident-responder subskill"
     },
     {
-      "id": "roblox-liveops-manager.live-events-\u00e2\u20ac\u201d-roblox-liveops-manager-subskill",
-      "name": "roblox-liveops-manager.live-events-\u00e2\u20ac\u201d-roblox-liveops-manager-subskill",
+      "id": "roblox-liveops-manager.live-events",
+      "name": "roblox-liveops-manager.live-events",
       "parent": "roblox-liveops-manager",
-      "slug": "live-events-\u00e2\u20ac\u201d-roblox-liveops-manager-subskill",
-      "path": "roblox-liveops-manager/SKILL.md## Subskill: Live Events \u00e2\u20ac\u201d roblox-liveops-manager subskill",
-      "description": "Subskill of roblox-liveops-manager: Live Events \u00e2\u20ac\u201d roblox-liveops-manager subskill"
+      "slug": "live-events",
+      "path": "roblox-liveops-manager/SKILL.md## Subskill: Live Events \u2014 roblox-liveops-manager subskill",
+      "description": "Subskill of roblox-liveops-manager: Live Events \u2014 roblox-liveops-manager subskill"
     },
     {
-      "id": "roblox-liveops-manager.season-management-\u00e2\u20ac\u201d-roblox-liveops-manager-subskill",
-      "name": "roblox-liveops-manager.season-management-\u00e2\u20ac\u201d-roblox-liveops-manager-subskill",
+      "id": "roblox-liveops-manager.season-management",
+      "name": "roblox-liveops-manager.season-management",
       "parent": "roblox-liveops-manager",
-      "slug": "season-management-\u00e2\u20ac\u201d-roblox-liveops-manager-subskill",
-      "path": "roblox-liveops-manager/SKILL.md## Subskill: Season Management \u00e2\u20ac\u201d roblox-liveops-manager subskill",
-      "description": "Subskill of roblox-liveops-manager: Season Management \u00e2\u20ac\u201d roblox-liveops-manager subskill"
+      "slug": "season-management",
+      "path": "roblox-liveops-manager/SKILL.md## Subskill: Season Management \u2014 roblox-liveops-manager subskill",
+      "description": "Subskill of roblox-liveops-manager: Season Management \u2014 roblox-liveops-manager subskill"
     },
     {
-      "id": "roblox-localization-specialist.locale-adaptation-\u00e2\u20ac\u201d-roblox-localization-specialist-subskill",
-      "name": "roblox-localization-specialist.locale-adaptation-\u00e2\u20ac\u201d-roblox-localization-specialist-subskill",
+      "id": "roblox-localization-specialist.locale-adaptation",
+      "name": "roblox-localization-specialist.locale-adaptation",
       "parent": "roblox-localization-specialist",
-      "slug": "locale-adaptation-\u00e2\u20ac\u201d-roblox-localization-specialist-subskill",
-      "path": "roblox-localization-specialist/SKILL.md## Subskill: Locale Adaptation \u00e2\u20ac\u201d roblox-localization-specialist subskill",
-      "description": "Subskill of roblox-localization-specialist: Locale Adaptation \u00e2\u20ac\u201d roblox-localization-specialist subskill"
+      "slug": "locale-adaptation",
+      "path": "roblox-localization-specialist/SKILL.md## Subskill: Locale Adaptation \u2014 roblox-localization-specialist subskill",
+      "description": "Subskill of roblox-localization-specialist: Locale Adaptation \u2014 roblox-localization-specialist subskill"
     },
     {
-      "id": "roblox-localization-specialist.text-translation-\u00e2\u20ac\u201d-roblox-localization-specialist-subskill",
-      "name": "roblox-localization-specialist.text-translation-\u00e2\u20ac\u201d-roblox-localization-specialist-subskill",
+      "id": "roblox-localization-specialist.text-translation",
+      "name": "roblox-localization-specialist.text-translation",
       "parent": "roblox-localization-specialist",
-      "slug": "text-translation-\u00e2\u20ac\u201d-roblox-localization-specialist-subskill",
-      "path": "roblox-localization-specialist/SKILL.md## Subskill: Text Translation \u00e2\u20ac\u201d roblox-localization-specialist subskill",
-      "description": "Subskill of roblox-localization-specialist: Text Translation \u00e2\u20ac\u201d roblox-localization-specialist subskill"
+      "slug": "text-translation",
+      "path": "roblox-localization-specialist/SKILL.md## Subskill: Text Translation \u2014 roblox-localization-specialist subskill",
+      "description": "Subskill of roblox-localization-specialist: Text Translation \u2014 roblox-localization-specialist subskill"
     },
     {
-      "id": "roblox-luau-engineer.luau-performance-patterns-\u00e2\u20ac\u201d-roblox-luau-engineer-subskill",
-      "name": "roblox-luau-engineer.luau-performance-patterns-\u00e2\u20ac\u201d-roblox-luau-engineer-subskill",
+      "id": "roblox-luau-engineer.luau-performance-patterns",
+      "name": "roblox-luau-engineer.luau-performance-patterns",
       "parent": "roblox-luau-engineer",
-      "slug": "luau-performance-patterns-\u00e2\u20ac\u201d-roblox-luau-engineer-subskill",
-      "path": "roblox-luau-engineer/SKILL.md## Subskill: Luau Performance Patterns \u00e2\u20ac\u201d roblox-luau-engineer subskill",
-      "description": "Subskill of roblox-luau-engineer: Luau Performance Patterns \u00e2\u20ac\u201d roblox-luau-engineer subskill"
+      "slug": "luau-performance-patterns",
+      "path": "roblox-luau-engineer/SKILL.md## Subskill: Luau Performance Patterns \u2014 roblox-luau-engineer subskill",
+      "description": "Subskill of roblox-luau-engineer: Luau Performance Patterns \u2014 roblox-luau-engineer subskill"
     },
     {
-      "id": "roblox-luau-engineer.typed-modules-\u00e2\u20ac\u201d-roblox-luau-engineer-subskill",
-      "name": "roblox-luau-engineer.typed-modules-\u00e2\u20ac\u201d-roblox-luau-engineer-subskill",
+      "id": "roblox-luau-engineer.typed-modules",
+      "name": "roblox-luau-engineer.typed-modules",
       "parent": "roblox-luau-engineer",
-      "slug": "typed-modules-\u00e2\u20ac\u201d-roblox-luau-engineer-subskill",
-      "path": "roblox-luau-engineer/SKILL.md## Subskill: Typed Modules \u00e2\u20ac\u201d roblox-luau-engineer subskill",
-      "description": "Subskill of roblox-luau-engineer: Typed Modules \u00e2\u20ac\u201d roblox-luau-engineer subskill"
+      "slug": "typed-modules",
+      "path": "roblox-luau-engineer/SKILL.md## Subskill: Typed Modules \u2014 roblox-luau-engineer subskill",
+      "description": "Subskill of roblox-luau-engineer: Typed Modules \u2014 roblox-luau-engineer subskill"
     },
     {
-      "id": "roblox-matchmaking-engineer.queues-&-parties-\u00e2\u20ac\u201d-roblox-matchmaking-engineer-subskill",
-      "name": "roblox-matchmaking-engineer.queues-&-parties-\u00e2\u20ac\u201d-roblox-matchmaking-engineer-subskill",
+      "id": "roblox-matchmaking-engineer.queues-&-parties",
+      "name": "roblox-matchmaking-engineer.queues-&-parties",
       "parent": "roblox-matchmaking-engineer",
-      "slug": "queues-&-parties-\u00e2\u20ac\u201d-roblox-matchmaking-engineer-subskill",
-      "path": "roblox-matchmaking-engineer/SKILL.md## Subskill: Queues & Parties \u00e2\u20ac\u201d roblox-matchmaking-engineer subskill",
-      "description": "Subskill of roblox-matchmaking-engineer: Queues & Parties \u00e2\u20ac\u201d roblox-matchmaking-engineer subskill"
+      "slug": "queues-&-parties",
+      "path": "roblox-matchmaking-engineer/SKILL.md## Subskill: Queues & Parties \u2014 roblox-matchmaking-engineer subskill",
+      "description": "Subskill of roblox-matchmaking-engineer: Queues & Parties \u2014 roblox-matchmaking-engineer subskill"
     },
     {
-      "id": "roblox-matchmaking-engineer.team-balancing-&-reserved-servers-\u00e2\u20ac\u201d-roblox-matchmaking-engineer-subskill",
-      "name": "roblox-matchmaking-engineer.team-balancing-&-reserved-servers-\u00e2\u20ac\u201d-roblox-matchmaking-engineer-subskill",
+      "id": "roblox-matchmaking-engineer.team-balancing-&-reserved-servers",
+      "name": "roblox-matchmaking-engineer.team-balancing-&-reserved-servers",
       "parent": "roblox-matchmaking-engineer",
-      "slug": "team-balancing-&-reserved-servers-\u00e2\u20ac\u201d-roblox-matchmaking-engineer-subskill",
-      "path": "roblox-matchmaking-engineer/SKILL.md## Subskill: Team Balancing & Reserved Servers \u00e2\u20ac\u201d roblox-matchmaking-engineer subskill",
-      "description": "Subskill of roblox-matchmaking-engineer: Team Balancing & Reserved Servers \u00e2\u20ac\u201d roblox-matchmaking-engineer subskill"
+      "slug": "team-balancing-&-reserved-servers",
+      "path": "roblox-matchmaking-engineer/SKILL.md## Subskill: Team Balancing & Reserved Servers \u2014 roblox-matchmaking-engineer subskill",
+      "description": "Subskill of roblox-matchmaking-engineer: Team Balancing & Reserved Servers \u2014 roblox-matchmaking-engineer subskill"
     },
     {
-      "id": "roblox-monetization-engineer.developer-products-\u00e2\u20ac\u201d-roblox-monetization-engineer-subskill",
-      "name": "roblox-monetization-engineer.developer-products-\u00e2\u20ac\u201d-roblox-monetization-engineer-subskill",
+      "id": "roblox-monetization-engineer.developer-products",
+      "name": "roblox-monetization-engineer.developer-products",
       "parent": "roblox-monetization-engineer",
-      "slug": "developer-products-\u00e2\u20ac\u201d-roblox-monetization-engineer-subskill",
-      "path": "roblox-monetization-engineer/SKILL.md## Subskill: Developer Products \u00e2\u20ac\u201d roblox-monetization-engineer subskill",
-      "description": "Subskill of roblox-monetization-engineer: Developer Products \u00e2\u20ac\u201d roblox-monetization-engineer subskill"
+      "slug": "developer-products",
+      "path": "roblox-monetization-engineer/SKILL.md## Subskill: Developer Products \u2014 roblox-monetization-engineer subskill",
+      "description": "Subskill of roblox-monetization-engineer: Developer Products \u2014 roblox-monetization-engineer subskill"
     },
     {
-      "id": "roblox-monetization-engineer.game-passes-\u00e2\u20ac\u201d-roblox-monetization-engineer-subskill",
-      "name": "roblox-monetization-engineer.game-passes-\u00e2\u20ac\u201d-roblox-monetization-engineer-subskill",
+      "id": "roblox-monetization-engineer.game-passes",
+      "name": "roblox-monetization-engineer.game-passes",
       "parent": "roblox-monetization-engineer",
-      "slug": "game-passes-\u00e2\u20ac\u201d-roblox-monetization-engineer-subskill",
-      "path": "roblox-monetization-engineer/SKILL.md## Subskill: Game Passes \u00e2\u20ac\u201d roblox-monetization-engineer subskill",
-      "description": "Subskill of roblox-monetization-engineer: Game Passes \u00e2\u20ac\u201d roblox-monetization-engineer subskill"
+      "slug": "game-passes",
+      "path": "roblox-monetization-engineer/SKILL.md## Subskill: Game Passes \u2014 roblox-monetization-engineer subskill",
+      "description": "Subskill of roblox-monetization-engineer: Game Passes \u2014 roblox-monetization-engineer subskill"
     },
     {
-      "id": "roblox-networking-engineer.remote-events-\u00e2\u20ac\u201d-roblox-networking-engineer-subskill",
-      "name": "roblox-networking-engineer.remote-events-\u00e2\u20ac\u201d-roblox-networking-engineer-subskill",
+      "id": "roblox-networking-engineer.remote-events",
+      "name": "roblox-networking-engineer.remote-events",
       "parent": "roblox-networking-engineer",
-      "slug": "remote-events-\u00e2\u20ac\u201d-roblox-networking-engineer-subskill",
-      "path": "roblox-networking-engineer/SKILL.md## Subskill: Remote Events \u00e2\u20ac\u201d roblox-networking-engineer subskill",
-      "description": "Subskill of roblox-networking-engineer: Remote Events \u00e2\u20ac\u201d roblox-networking-engineer subskill"
+      "slug": "remote-events",
+      "path": "roblox-networking-engineer/SKILL.md## Subskill: Remote Events \u2014 roblox-networking-engineer subskill",
+      "description": "Subskill of roblox-networking-engineer: Remote Events \u2014 roblox-networking-engineer subskill"
     },
     {
-      "id": "roblox-networking-engineer.replication-&-latency-\u00e2\u20ac\u201d-roblox-networking-engineer-subskill",
-      "name": "roblox-networking-engineer.replication-&-latency-\u00e2\u20ac\u201d-roblox-networking-engineer-subskill",
+      "id": "roblox-networking-engineer.replication-&-latency",
+      "name": "roblox-networking-engineer.replication-&-latency",
       "parent": "roblox-networking-engineer",
-      "slug": "replication-&-latency-\u00e2\u20ac\u201d-roblox-networking-engineer-subskill",
-      "path": "roblox-networking-engineer/SKILL.md## Subskill: Replication & Latency \u00e2\u20ac\u201d roblox-networking-engineer subskill",
-      "description": "Subskill of roblox-networking-engineer: Replication & Latency \u00e2\u20ac\u201d roblox-networking-engineer subskill"
+      "slug": "replication-&-latency",
+      "path": "roblox-networking-engineer/SKILL.md## Subskill: Replication & Latency \u2014 roblox-networking-engineer subskill",
+      "description": "Subskill of roblox-networking-engineer: Replication & Latency \u2014 roblox-networking-engineer subskill"
     },
     {
-      "id": "roblox-npc-ai-engineer.npc-state-machines-\u00e2\u20ac\u201d-roblox-npc-ai-engineer-subskill",
-      "name": "roblox-npc-ai-engineer.npc-state-machines-\u00e2\u20ac\u201d-roblox-npc-ai-engineer-subskill",
+      "id": "roblox-npc-ai-engineer.npc-state-machines",
+      "name": "roblox-npc-ai-engineer.npc-state-machines",
       "parent": "roblox-npc-ai-engineer",
-      "slug": "npc-state-machines-\u00e2\u20ac\u201d-roblox-npc-ai-engineer-subskill",
-      "path": "roblox-npc-ai-engineer/SKILL.md## Subskill: NPC State Machines \u00e2\u20ac\u201d roblox-npc-ai-engineer subskill",
-      "description": "Subskill of roblox-npc-ai-engineer: NPC State Machines \u00e2\u20ac\u201d roblox-npc-ai-engineer subskill"
+      "slug": "npc-state-machines",
+      "path": "roblox-npc-ai-engineer/SKILL.md## Subskill: NPC State Machines \u2014 roblox-npc-ai-engineer subskill",
+      "description": "Subskill of roblox-npc-ai-engineer: NPC State Machines \u2014 roblox-npc-ai-engineer subskill"
     },
     {
-      "id": "roblox-npc-ai-engineer.pathfinding-&-crowd-\u00e2\u20ac\u201d-roblox-npc-ai-engineer-subskill",
-      "name": "roblox-npc-ai-engineer.pathfinding-&-crowd-\u00e2\u20ac\u201d-roblox-npc-ai-engineer-subskill",
+      "id": "roblox-npc-ai-engineer.pathfinding-&-crowd",
+      "name": "roblox-npc-ai-engineer.pathfinding-&-crowd",
       "parent": "roblox-npc-ai-engineer",
-      "slug": "pathfinding-&-crowd-\u00e2\u20ac\u201d-roblox-npc-ai-engineer-subskill",
-      "path": "roblox-npc-ai-engineer/SKILL.md## Subskill: Pathfinding & Crowd \u00e2\u20ac\u201d roblox-npc-ai-engineer subskill",
-      "description": "Subskill of roblox-npc-ai-engineer: Pathfinding & Crowd \u00e2\u20ac\u201d roblox-npc-ai-engineer subskill"
+      "slug": "pathfinding-&-crowd",
+      "path": "roblox-npc-ai-engineer/SKILL.md## Subskill: Pathfinding & Crowd \u2014 roblox-npc-ai-engineer subskill",
+      "description": "Subskill of roblox-npc-ai-engineer: Pathfinding & Crowd \u2014 roblox-npc-ai-engineer subskill"
     },
     {
-      "id": "roblox-onboarding-designer.first-time-user-experience-\u00e2\u20ac\u201d-roblox-onboarding-designer-subskill",
-      "name": "roblox-onboarding-designer.first-time-user-experience-\u00e2\u20ac\u201d-roblox-onboarding-designer-subskill",
+      "id": "roblox-onboarding-designer.first-time-user-experience",
+      "name": "roblox-onboarding-designer.first-time-user-experience",
       "parent": "roblox-onboarding-designer",
-      "slug": "first-time-user-experience-\u00e2\u20ac\u201d-roblox-onboarding-designer-subskill",
-      "path": "roblox-onboarding-designer/SKILL.md## Subskill: First-Time User Experience \u00e2\u20ac\u201d roblox-onboarding-designer subskill",
-      "description": "Subskill of roblox-onboarding-designer: First-Time User Experience \u00e2\u20ac\u201d roblox-onboarding-designer subskill"
+      "slug": "first-time-user-experience",
+      "path": "roblox-onboarding-designer/SKILL.md## Subskill: First-Time User Experience \u2014 roblox-onboarding-designer subskill",
+      "description": "Subskill of roblox-onboarding-designer: First-Time User Experience \u2014 roblox-onboarding-designer subskill"
     },
     {
-      "id": "roblox-onboarding-designer.tutorial-flow-\u00e2\u20ac\u201d-roblox-onboarding-designer-subskill",
-      "name": "roblox-onboarding-designer.tutorial-flow-\u00e2\u20ac\u201d-roblox-onboarding-designer-subskill",
+      "id": "roblox-onboarding-designer.tutorial-flow",
+      "name": "roblox-onboarding-designer.tutorial-flow",
       "parent": "roblox-onboarding-designer",
-      "slug": "tutorial-flow-\u00e2\u20ac\u201d-roblox-onboarding-designer-subskill",
-      "path": "roblox-onboarding-designer/SKILL.md## Subskill: Tutorial Flow \u00e2\u20ac\u201d roblox-onboarding-designer subskill",
-      "description": "Subskill of roblox-onboarding-designer: Tutorial Flow \u00e2\u20ac\u201d roblox-onboarding-designer subskill"
+      "slug": "tutorial-flow",
+      "path": "roblox-onboarding-designer/SKILL.md## Subskill: Tutorial Flow \u2014 roblox-onboarding-designer subskill",
+      "description": "Subskill of roblox-onboarding-designer: Tutorial Flow \u2014 roblox-onboarding-designer subskill"
     },
     {
-      "id": "roblox-performance-engineer.profiling-&-memory-\u00e2\u20ac\u201d-roblox-performance-engineer-subskill",
-      "name": "roblox-performance-engineer.profiling-&-memory-\u00e2\u20ac\u201d-roblox-performance-engineer-subskill",
+      "id": "roblox-performance-engineer.profiling-&-memory",
+      "name": "roblox-performance-engineer.profiling-&-memory",
       "parent": "roblox-performance-engineer",
-      "slug": "profiling-&-memory-\u00e2\u20ac\u201d-roblox-performance-engineer-subskill",
-      "path": "roblox-performance-engineer/SKILL.md## Subskill: Profiling & Memory \u00e2\u20ac\u201d roblox-performance-engineer subskill",
-      "description": "Subskill of roblox-performance-engineer: Profiling & Memory \u00e2\u20ac\u201d roblox-performance-engineer subskill"
+      "slug": "profiling-&-memory",
+      "path": "roblox-performance-engineer/SKILL.md## Subskill: Profiling & Memory \u2014 roblox-performance-engineer subskill",
+      "description": "Subskill of roblox-performance-engineer: Profiling & Memory \u2014 roblox-performance-engineer subskill"
     },
     {
-      "id": "roblox-performance-engineer.streaming-&-mobile-performance-\u00e2\u20ac\u201d-roblox-performance-engineer-subskill",
-      "name": "roblox-performance-engineer.streaming-&-mobile-performance-\u00e2\u20ac\u201d-roblox-performance-engineer-subskill",
+      "id": "roblox-performance-engineer.streaming-&-mobile-performance",
+      "name": "roblox-performance-engineer.streaming-&-mobile-performance",
       "parent": "roblox-performance-engineer",
-      "slug": "streaming-&-mobile-performance-\u00e2\u20ac\u201d-roblox-performance-engineer-subskill",
-      "path": "roblox-performance-engineer/SKILL.md## Subskill: Streaming & Mobile Performance \u00e2\u20ac\u201d roblox-performance-engineer subskill",
-      "description": "Subskill of roblox-performance-engineer: Streaming & Mobile Performance \u00e2\u20ac\u201d roblox-performance-engineer subskill"
+      "slug": "streaming-&-mobile-performance",
+      "path": "roblox-performance-engineer/SKILL.md## Subskill: Streaming & Mobile Performance \u2014 roblox-performance-engineer subskill",
+      "description": "Subskill of roblox-performance-engineer: Streaming & Mobile Performance \u2014 roblox-performance-engineer subskill"
     },
     {
-      "id": "roblox-player-analytics.funnel-&-cohort-\u00e2\u20ac\u201d-roblox-player-analytics-subskill",
-      "name": "roblox-player-analytics.funnel-&-cohort-\u00e2\u20ac\u201d-roblox-player-analytics-subskill",
+      "id": "roblox-player-analytics.funnel-&-cohort",
+      "name": "roblox-player-analytics.funnel-&-cohort",
       "parent": "roblox-player-analytics",
-      "slug": "funnel-&-cohort-\u00e2\u20ac\u201d-roblox-player-analytics-subskill",
-      "path": "roblox-player-analytics/SKILL.md## Subskill: Funnel & Cohort \u00e2\u20ac\u201d roblox-player-analytics subskill",
-      "description": "Subskill of roblox-player-analytics: Funnel & Cohort \u00e2\u20ac\u201d roblox-player-analytics subskill"
+      "slug": "funnel-&-cohort",
+      "path": "roblox-player-analytics/SKILL.md## Subskill: Funnel & Cohort \u2014 roblox-player-analytics subskill",
+      "description": "Subskill of roblox-player-analytics: Funnel & Cohort \u2014 roblox-player-analytics subskill"
     },
     {
-      "id": "roblox-player-analytics.metric-&-experiment-tracking-\u00e2\u20ac\u201d-roblox-player-analytics-subskill",
-      "name": "roblox-player-analytics.metric-&-experiment-tracking-\u00e2\u20ac\u201d-roblox-player-analytics-subskill",
+      "id": "roblox-player-analytics.metric-&-experiment-tracking",
+      "name": "roblox-player-analytics.metric-&-experiment-tracking",
       "parent": "roblox-player-analytics",
-      "slug": "metric-&-experiment-tracking-\u00e2\u20ac\u201d-roblox-player-analytics-subskill",
-      "path": "roblox-player-analytics/SKILL.md## Subskill: Metric & Experiment Tracking \u00e2\u20ac\u201d roblox-player-analytics subskill",
-      "description": "Subskill of roblox-player-analytics: Metric & Experiment Tracking \u00e2\u20ac\u201d roblox-player-analytics subskill"
+      "slug": "metric-&-experiment-tracking",
+      "path": "roblox-player-analytics/SKILL.md## Subskill: Metric & Experiment Tracking \u2014 roblox-player-analytics subskill",
+      "description": "Subskill of roblox-player-analytics: Metric & Experiment Tracking \u2014 roblox-player-analytics subskill"
     },
     {
-      "id": "roblox-player-communication-safety-engineer.chat-safety-\u00e2\u20ac\u201d-roblox-player-communication-safety-engineer-subskill",
-      "name": "roblox-player-communication-safety-engineer.chat-safety-\u00e2\u20ac\u201d-roblox-player-communication-safety-engineer-subskill",
+      "id": "roblox-player-communication-safety-engineer.chat-safety",
+      "name": "roblox-player-communication-safety-engineer.chat-safety",
       "parent": "roblox-player-communication-safety-engineer",
-      "slug": "chat-safety-\u00e2\u20ac\u201d-roblox-player-communication-safety-engineer-subskill",
-      "path": "roblox-player-communication-safety-engineer/SKILL.md## Subskill: Chat Safety \u00e2\u20ac\u201d roblox-player-communication-safety-engineer subskill",
-      "description": "Subskill of roblox-player-communication-safety-engineer: Chat Safety \u00e2\u20ac\u201d roblox-player-communication-safety-engineer subskill"
+      "slug": "chat-safety",
+      "path": "roblox-player-communication-safety-engineer/SKILL.md## Subskill: Chat Safety \u2014 roblox-player-communication-safety-engineer subskill",
+      "description": "Subskill of roblox-player-communication-safety-engineer: Chat Safety \u2014 roblox-player-communication-safety-engineer subskill"
     },
     {
-      "id": "roblox-player-communication-safety-engineer.text-filtering-&-moderation-\u00e2\u20ac\u201d-roblox-player-communication-safety-engineer-subskill",
-      "name": "roblox-player-communication-safety-engineer.text-filtering-&-moderation-\u00e2\u20ac\u201d-roblox-player-communication-safety-engineer-subskill",
+      "id": "roblox-player-communication-safety-engineer.text-filtering-&-moderation",
+      "name": "roblox-player-communication-safety-engineer.text-filtering-&-moderation",
       "parent": "roblox-player-communication-safety-engineer",
-      "slug": "text-filtering-&-moderation-\u00e2\u20ac\u201d-roblox-player-communication-safety-engineer-subskill",
-      "path": "roblox-player-communication-safety-engineer/SKILL.md## Subskill: Text Filtering & Moderation \u00e2\u20ac\u201d roblox-player-communication-safety-engineer subskill",
-      "description": "Subskill of roblox-player-communication-safety-engineer: Text Filtering & Moderation \u00e2\u20ac\u201d roblox-player-communication-safety-engineer subskill"
+      "slug": "text-filtering-&-moderation",
+      "path": "roblox-player-communication-safety-engineer/SKILL.md## Subskill: Text Filtering & Moderation \u2014 roblox-player-communication-safety-engineer subskill",
+      "description": "Subskill of roblox-player-communication-safety-engineer: Text Filtering & Moderation \u2014 roblox-player-communication-safety-engineer subskill"
     },
     {
-      "id": "roblox-pro-developer.project-orchestration-\u00e2\u20ac\u201d-roblox-pro-developer-subskill",
-      "name": "roblox-pro-developer.project-orchestration-\u00e2\u20ac\u201d-roblox-pro-developer-subskill",
-      "parent": "roblox-pro-developer",
-      "slug": "project-orchestration-\u00e2\u20ac\u201d-roblox-pro-developer-subskill",
-      "path": "roblox-pro-developer/SKILL.md## Subskill: Project Orchestration \u00e2\u20ac\u201d roblox-pro-developer subskill",
-      "description": "Subskill of roblox-pro-developer: Project Orchestration \u00e2\u20ac\u201d roblox-pro-developer subskill"
-    },
-    {
-      "id": "roblox-pro-developer.specialist-routing-\u00e2\u20ac\u201d-roblox-pro-developer-subskill",
-      "name": "roblox-pro-developer.specialist-routing-\u00e2\u20ac\u201d-roblox-pro-developer-subskill",
-      "parent": "roblox-pro-developer",
-      "slug": "specialist-routing-\u00e2\u20ac\u201d-roblox-pro-developer-subskill",
-      "path": "roblox-pro-developer/SKILL.md## Subskill: Specialist Routing \u00e2\u20ac\u201d roblox-pro-developer subskill",
-      "description": "Subskill of roblox-pro-developer: Specialist Routing \u00e2\u20ac\u201d roblox-pro-developer subskill"
-    },
-    {
-      "id": "roblox-procedural-content-engineer.dungeon-generation-\u00e2\u20ac\u201d-roblox-procedural-content-engineer-subskill",
-      "name": "roblox-procedural-content-engineer.dungeon-generation-\u00e2\u20ac\u201d-roblox-procedural-content-engineer-subskill",
+      "id": "roblox-procedural-content-engineer.dungeon-generation",
+      "name": "roblox-procedural-content-engineer.dungeon-generation",
       "parent": "roblox-procedural-content-engineer",
-      "slug": "dungeon-generation-\u00e2\u20ac\u201d-roblox-procedural-content-engineer-subskill",
-      "path": "roblox-procedural-content-engineer/SKILL.md## Subskill: Dungeon Generation \u00e2\u20ac\u201d roblox-procedural-content-engineer subskill",
-      "description": "Subskill of roblox-procedural-content-engineer: Dungeon Generation \u00e2\u20ac\u201d roblox-procedural-content-engineer subskill"
+      "slug": "dungeon-generation",
+      "path": "roblox-procedural-content-engineer/SKILL.md## Subskill: Dungeon Generation \u2014 roblox-procedural-content-engineer subskill",
+      "description": "Subskill of roblox-procedural-content-engineer: Dungeon Generation \u2014 roblox-procedural-content-engineer subskill"
     },
     {
-      "id": "roblox-procedural-content-engineer.loot-table-design-\u00e2\u20ac\u201d-roblox-procedural-content-engineer-subskill",
-      "name": "roblox-procedural-content-engineer.loot-table-design-\u00e2\u20ac\u201d-roblox-procedural-content-engineer-subskill",
+      "id": "roblox-procedural-content-engineer.loot-table-design",
+      "name": "roblox-procedural-content-engineer.loot-table-design",
       "parent": "roblox-procedural-content-engineer",
-      "slug": "loot-table-design-\u00e2\u20ac\u201d-roblox-procedural-content-engineer-subskill",
-      "path": "roblox-procedural-content-engineer/SKILL.md## Subskill: Loot Table Design \u00e2\u20ac\u201d roblox-procedural-content-engineer subskill",
-      "description": "Subskill of roblox-procedural-content-engineer: Loot Table Design \u00e2\u20ac\u201d roblox-procedural-content-engineer subskill"
+      "slug": "loot-table-design",
+      "path": "roblox-procedural-content-engineer/SKILL.md## Subskill: Loot Table Design \u2014 roblox-procedural-content-engineer subskill",
+      "description": "Subskill of roblox-procedural-content-engineer: Loot Table Design \u2014 roblox-procedural-content-engineer subskill"
     },
     {
-      "id": "roblox-progression-builder.core-loops-\u00e2\u20ac\u201d-roblox-progression-builder-subskill",
-      "name": "roblox-progression-builder.core-loops-\u00e2\u20ac\u201d-roblox-progression-builder-subskill",
+      "id": "roblox-progression-builder.core-loops",
+      "name": "roblox-progression-builder.core-loops",
       "parent": "roblox-progression-builder",
-      "slug": "core-loops-\u00e2\u20ac\u201d-roblox-progression-builder-subskill",
-      "path": "roblox-progression-builder/SKILL.md## Subskill: Core Loops \u00e2\u20ac\u201d roblox-progression-builder subskill",
-      "description": "Subskill of roblox-progression-builder: Core Loops \u00e2\u20ac\u201d roblox-progression-builder subskill"
+      "slug": "core-loops",
+      "path": "roblox-progression-builder/SKILL.md## Subskill: Core Loops \u2014 roblox-progression-builder subskill",
+      "description": "Subskill of roblox-progression-builder: Core Loops \u2014 roblox-progression-builder subskill"
     },
     {
-      "id": "roblox-progression-builder.onboarding-quests-&-mastery-\u00e2\u20ac\u201d-roblox-progression-builder-subskill",
-      "name": "roblox-progression-builder.onboarding-quests-&-mastery-\u00e2\u20ac\u201d-roblox-progression-builder-subskill",
+      "id": "roblox-progression-builder.onboarding-quests-&-mastery",
+      "name": "roblox-progression-builder.onboarding-quests-&-mastery",
       "parent": "roblox-progression-builder",
-      "slug": "onboarding-quests-&-mastery-\u00e2\u20ac\u201d-roblox-progression-builder-subskill",
-      "path": "roblox-progression-builder/SKILL.md## Subskill: Onboarding Quests & Mastery \u00e2\u20ac\u201d roblox-progression-builder subskill",
-      "description": "Subskill of roblox-progression-builder: Onboarding Quests & Mastery \u00e2\u20ac\u201d roblox-progression-builder subskill"
+      "slug": "onboarding-quests-&-mastery",
+      "path": "roblox-progression-builder/SKILL.md## Subskill: Onboarding Quests & Mastery \u2014 roblox-progression-builder subskill",
+      "description": "Subskill of roblox-progression-builder: Onboarding Quests & Mastery \u2014 roblox-progression-builder subskill"
     },
     {
-      "id": "roblox-quest-systems-designer.achievements-&-event-objectives-\u00e2\u20ac\u201d-roblox-quest-systems-designer-subskill",
-      "name": "roblox-quest-systems-designer.achievements-&-event-objectives-\u00e2\u20ac\u201d-roblox-quest-systems-designer-subskill",
-      "parent": "roblox-quest-systems-designer",
-      "slug": "achievements-&-event-objectives-\u00e2\u20ac\u201d-roblox-quest-systems-designer-subskill",
-      "path": "roblox-quest-systems-designer/SKILL.md## Subskill: Achievements & Event Objectives \u00e2\u20ac\u201d roblox-quest-systems-designer subskill",
-      "description": "Subskill of roblox-quest-systems-designer: Achievements & Event Objectives \u00e2\u20ac\u201d roblox-quest-systems-designer subskill"
-    },
-    {
-      "id": "roblox-quest-systems-designer.daily-quests-\u00e2\u20ac\u201d-roblox-quest-systems-designer-subskill",
-      "name": "roblox-quest-systems-designer.daily-quests-\u00e2\u20ac\u201d-roblox-quest-systems-designer-subskill",
-      "parent": "roblox-quest-systems-designer",
-      "slug": "daily-quests-\u00e2\u20ac\u201d-roblox-quest-systems-designer-subskill",
-      "path": "roblox-quest-systems-designer/SKILL.md## Subskill: Daily Quests \u00e2\u20ac\u201d roblox-quest-systems-designer subskill",
-      "description": "Subskill of roblox-quest-systems-designer: Daily Quests \u00e2\u20ac\u201d roblox-quest-systems-designer subskill"
-    },
-    {
-      "id": "roblox-security-engineer.remote-validation-\u00e2\u20ac\u201d-roblox-security-engineer-subskill",
-      "name": "roblox-security-engineer.remote-validation-\u00e2\u20ac\u201d-roblox-security-engineer-subskill",
+      "id": "roblox-security-engineer.remote-validation",
+      "name": "roblox-security-engineer.remote-validation",
       "parent": "roblox-security-engineer",
-      "slug": "remote-validation-\u00e2\u20ac\u201d-roblox-security-engineer-subskill",
-      "path": "roblox-security-engineer/SKILL.md## Subskill: Remote Validation \u00e2\u20ac\u201d roblox-security-engineer subskill",
-      "description": "Subskill of roblox-security-engineer: Remote Validation \u00e2\u20ac\u201d roblox-security-engineer subskill"
+      "slug": "remote-validation",
+      "path": "roblox-security-engineer/SKILL.md## Subskill: Remote Validation \u2014 roblox-security-engineer subskill",
+      "description": "Subskill of roblox-security-engineer: Remote Validation \u2014 roblox-security-engineer subskill"
     },
     {
-      "id": "roblox-security-engineer.server-authority-&-data-protection-\u00e2\u20ac\u201d-roblox-security-engineer-subskill",
-      "name": "roblox-security-engineer.server-authority-&-data-protection-\u00e2\u20ac\u201d-roblox-security-engineer-subskill",
+      "id": "roblox-security-engineer.server-authority-&-data-protection",
+      "name": "roblox-security-engineer.server-authority-&-data-protection",
       "parent": "roblox-security-engineer",
-      "slug": "server-authority-&-data-protection-\u00e2\u20ac\u201d-roblox-security-engineer-subskill",
-      "path": "roblox-security-engineer/SKILL.md## Subskill: Server Authority & Data Protection \u00e2\u20ac\u201d roblox-security-engineer subskill",
-      "description": "Subskill of roblox-security-engineer: Server Authority & Data Protection \u00e2\u20ac\u201d roblox-security-engineer subskill"
+      "slug": "server-authority-&-data-protection",
+      "path": "roblox-security-engineer/SKILL.md## Subskill: Server Authority & Data Protection \u2014 roblox-security-engineer subskill",
+      "description": "Subskill of roblox-security-engineer: Server Authority & Data Protection \u2014 roblox-security-engineer subskill"
     },
     {
-      "id": "roblox-social-systems-engineer.cooperative-play-&-invitations-\u00e2\u20ac\u201d-roblox-social-systems-engineer-subskill",
-      "name": "roblox-social-systems-engineer.cooperative-play-&-invitations-\u00e2\u20ac\u201d-roblox-social-systems-engineer-subskill",
+      "id": "roblox-social-systems-engineer.cooperative-play-&-invitations",
+      "name": "roblox-social-systems-engineer.cooperative-play-&-invitations",
       "parent": "roblox-social-systems-engineer",
-      "slug": "cooperative-play-&-invitations-\u00e2\u20ac\u201d-roblox-social-systems-engineer-subskill",
-      "path": "roblox-social-systems-engineer/SKILL.md## Subskill: Cooperative Play & Invitations \u00e2\u20ac\u201d roblox-social-systems-engineer subskill",
-      "description": "Subskill of roblox-social-systems-engineer: Cooperative Play & Invitations \u00e2\u20ac\u201d roblox-social-systems-engineer subskill"
+      "slug": "cooperative-play-&-invitations",
+      "path": "roblox-social-systems-engineer/SKILL.md## Subskill: Cooperative Play & Invitations \u2014 roblox-social-systems-engineer subskill",
+      "description": "Subskill of roblox-social-systems-engineer: Cooperative Play & Invitations \u2014 roblox-social-systems-engineer subskill"
     },
     {
-      "id": "roblox-social-systems-engineer.parties-&-groups-\u00e2\u20ac\u201d-roblox-social-systems-engineer-subskill",
-      "name": "roblox-social-systems-engineer.parties-&-groups-\u00e2\u20ac\u201d-roblox-social-systems-engineer-subskill",
+      "id": "roblox-social-systems-engineer.parties-&-groups",
+      "name": "roblox-social-systems-engineer.parties-&-groups",
       "parent": "roblox-social-systems-engineer",
-      "slug": "parties-&-groups-\u00e2\u20ac\u201d-roblox-social-systems-engineer-subskill",
-      "path": "roblox-social-systems-engineer/SKILL.md## Subskill: Parties & Groups \u00e2\u20ac\u201d roblox-social-systems-engineer subskill",
-      "description": "Subskill of roblox-social-systems-engineer: Parties & Groups \u00e2\u20ac\u201d roblox-social-systems-engineer subskill"
+      "slug": "parties-&-groups",
+      "path": "roblox-social-systems-engineer/SKILL.md## Subskill: Parties & Groups \u2014 roblox-social-systems-engineer subskill",
+      "description": "Subskill of roblox-social-systems-engineer: Parties & Groups \u2014 roblox-social-systems-engineer subskill"
     },
     {
-      "id": "roblox-sprite-art-director.sprite-&-pixel-art-\u00e2\u20ac\u201d-roblox-sprite-art-director-subskill",
-      "name": "roblox-sprite-art-director.sprite-&-pixel-art-\u00e2\u20ac\u201d-roblox-sprite-art-director-subskill",
-      "parent": "roblox-sprite-art-director",
-      "slug": "sprite-&-pixel-art-\u00e2\u20ac\u201d-roblox-sprite-art-director-subskill",
-      "path": "roblox-sprite-art-director/SKILL.md## Subskill: Sprite & Pixel Art \u00e2\u20ac\u201d roblox-sprite-art-director subskill",
-      "description": "Subskill of roblox-sprite-art-director: Sprite & Pixel Art \u00e2\u20ac\u201d roblox-sprite-art-director subskill"
+      "id": "roblox-ui.shop-and-inventory-ui",
+      "name": "roblox-ui.shop-and-inventory-ui",
+      "parent": "roblox-ui",
+      "slug": "shop-and-inventory-ui",
+      "path": "roblox-ui/SKILL.md## Subskill: Shop and Inventory UI \u2014 roblox-ui subskill",
+      "description": "Subskill of roblox-ui: Shop and Inventory UI \u2014 roblox-ui subskill"
     },
     {
-      "id": "roblox-sprite-art-director.ui-sprite-sheets-\u00e2\u20ac\u201d-roblox-sprite-art-director-subskill",
-      "name": "roblox-sprite-art-director.ui-sprite-sheets-\u00e2\u20ac\u201d-roblox-sprite-art-director-subskill",
-      "parent": "roblox-sprite-art-director",
-      "slug": "ui-sprite-sheets-\u00e2\u20ac\u201d-roblox-sprite-art-director-subskill",
-      "path": "roblox-sprite-art-director/SKILL.md## Subskill: UI Sprite Sheets \u00e2\u20ac\u201d roblox-sprite-art-director subskill",
-      "description": "Subskill of roblox-sprite-art-director: UI Sprite Sheets \u00e2\u20ac\u201d roblox-sprite-art-director subskill"
+      "id": "roblox-ui.stylized-hud-design",
+      "name": "roblox-ui.stylized-hud-design",
+      "parent": "roblox-ui",
+      "slug": "stylized-hud-design",
+      "path": "roblox-ui/SKILL.md## Subskill: Stylized HUD Design \u2014 roblox-ui subskill",
+      "description": "Subskill of roblox-ui: Stylized HUD Design \u2014 roblox-ui subskill"
     },
     {
-      "id": "roblox-terrain-builder.biome-creation-\u00e2\u20ac\u201d-roblox-terrain-builder-subskill",
-      "name": "roblox-terrain-builder.biome-creation-\u00e2\u20ac\u201d-roblox-terrain-builder-subskill",
-      "parent": "roblox-terrain-builder",
-      "slug": "biome-creation-\u00e2\u20ac\u201d-roblox-terrain-builder-subskill",
-      "path": "roblox-terrain-builder/SKILL.md## Subskill: Biome Creation \u00e2\u20ac\u201d roblox-terrain-builder subskill",
-      "description": "Subskill of roblox-terrain-builder: Biome Creation \u00e2\u20ac\u201d roblox-terrain-builder subskill"
-    },
-    {
-      "id": "roblox-terrain-builder.terrain-sculpting-\u00e2\u20ac\u201d-roblox-terrain-builder-subskill",
-      "name": "roblox-terrain-builder.terrain-sculpting-\u00e2\u20ac\u201d-roblox-terrain-builder-subskill",
-      "parent": "roblox-terrain-builder",
-      "slug": "terrain-sculpting-\u00e2\u20ac\u201d-roblox-terrain-builder-subskill",
-      "path": "roblox-terrain-builder/SKILL.md## Subskill: Terrain Sculpting \u00e2\u20ac\u201d roblox-terrain-builder subskill",
-      "description": "Subskill of roblox-terrain-builder: Terrain Sculpting \u00e2\u20ac\u201d roblox-terrain-builder subskill"
-    },
-    {
-      "id": "roblox-ui-motion-designer.motion-transitions-\u00e2\u20ac\u201d-roblox-ui-motion-designer-subskill",
-      "name": "roblox-ui-motion-designer.motion-transitions-\u00e2\u20ac\u201d-roblox-ui-motion-designer-subskill",
-      "parent": "roblox-ui-motion-designer",
-      "slug": "motion-transitions-\u00e2\u20ac\u201d-roblox-ui-motion-designer-subskill",
-      "path": "roblox-ui-motion-designer/SKILL.md## Subskill: Motion Transitions \u00e2\u20ac\u201d roblox-ui-motion-designer subskill",
-      "description": "Subskill of roblox-ui-motion-designer: Motion Transitions \u00e2\u20ac\u201d roblox-ui-motion-designer subskill"
-    },
-    {
-      "id": "roblox-ui-motion-designer.ui-animation-\u00e2\u20ac\u201d-roblox-ui-motion-designer-subskill",
-      "name": "roblox-ui-motion-designer.ui-animation-\u00e2\u20ac\u201d-roblox-ui-motion-designer-subskill",
-      "parent": "roblox-ui-motion-designer",
-      "slug": "ui-animation-\u00e2\u20ac\u201d-roblox-ui-motion-designer-subskill",
-      "path": "roblox-ui-motion-designer/SKILL.md## Subskill: UI Animation \u00e2\u20ac\u201d roblox-ui-motion-designer subskill",
-      "description": "Subskill of roblox-ui-motion-designer: UI Animation \u00e2\u20ac\u201d roblox-ui-motion-designer subskill"
-    },
-    {
-      "id": "roblox-vehicle-systems-engineer.chassis-&-constraints-\u00e2\u20ac\u201d-roblox-vehicle-systems-engineer-subskill",
-      "name": "roblox-vehicle-systems-engineer.chassis-&-constraints-\u00e2\u20ac\u201d-roblox-vehicle-systems-engineer-subskill",
+      "id": "roblox-vehicle-systems-engineer.chassis-&-constraints",
+      "name": "roblox-vehicle-systems-engineer.chassis-&-constraints",
       "parent": "roblox-vehicle-systems-engineer",
-      "slug": "chassis-&-constraints-\u00e2\u20ac\u201d-roblox-vehicle-systems-engineer-subskill",
-      "path": "roblox-vehicle-systems-engineer/SKILL.md## Subskill: Chassis & Constraints \u00e2\u20ac\u201d roblox-vehicle-systems-engineer subskill",
-      "description": "Subskill of roblox-vehicle-systems-engineer: Chassis & Constraints \u00e2\u20ac\u201d roblox-vehicle-systems-engineer subskill"
+      "slug": "chassis-&-constraints",
+      "path": "roblox-vehicle-systems-engineer/SKILL.md## Subskill: Chassis & Constraints \u2014 roblox-vehicle-systems-engineer subskill",
+      "description": "Subskill of roblox-vehicle-systems-engineer: Chassis & Constraints \u2014 roblox-vehicle-systems-engineer subskill"
     },
     {
-      "id": "roblox-vehicle-systems-engineer.steering-&-suspension-\u00e2\u20ac\u201d-roblox-vehicle-systems-engineer-subskill",
-      "name": "roblox-vehicle-systems-engineer.steering-&-suspension-\u00e2\u20ac\u201d-roblox-vehicle-systems-engineer-subskill",
+      "id": "roblox-vehicle-systems-engineer.steering-&-suspension",
+      "name": "roblox-vehicle-systems-engineer.steering-&-suspension",
       "parent": "roblox-vehicle-systems-engineer",
-      "slug": "steering-&-suspension-\u00e2\u20ac\u201d-roblox-vehicle-systems-engineer-subskill",
-      "path": "roblox-vehicle-systems-engineer/SKILL.md## Subskill: Steering & Suspension \u00e2\u20ac\u201d roblox-vehicle-systems-engineer subskill",
-      "description": "Subskill of roblox-vehicle-systems-engineer: Steering & Suspension \u00e2\u20ac\u201d roblox-vehicle-systems-engineer subskill"
+      "slug": "steering-&-suspension",
+      "path": "roblox-vehicle-systems-engineer/SKILL.md## Subskill: Steering & Suspension \u2014 roblox-vehicle-systems-engineer subskill",
+      "description": "Subskill of roblox-vehicle-systems-engineer: Steering & Suspension \u2014 roblox-vehicle-systems-engineer subskill"
     },
     {
-      "id": "roblox-world-architect.spatial-flow-\u00e2\u20ac\u201d-roblox-world-architect-subskill",
-      "name": "roblox-world-architect.spatial-flow-\u00e2\u20ac\u201d-roblox-world-architect-subskill",
+      "id": "roblox-world-architect.spatial-flow",
+      "name": "roblox-world-architect.spatial-flow",
       "parent": "roblox-world-architect",
-      "slug": "spatial-flow-\u00e2\u20ac\u201d-roblox-world-architect-subskill",
-      "path": "roblox-world-architect/SKILL.md## Subskill: Spatial Flow \u00e2\u20ac\u201d roblox-world-architect subskill",
-      "description": "Subskill of roblox-world-architect: Spatial Flow \u00e2\u20ac\u201d roblox-world-architect subskill"
+      "slug": "spatial-flow",
+      "path": "roblox-world-architect/SKILL.md## Subskill: Spatial Flow \u2014 roblox-world-architect subskill",
+      "description": "Subskill of roblox-world-architect: Spatial Flow \u2014 roblox-world-architect subskill"
     },
     {
-      "id": "roblox-world-architect.world-layout-&-map-design-\u00e2\u20ac\u201d-roblox-world-architect-subskill",
-      "name": "roblox-world-architect.world-layout-&-map-design-\u00e2\u20ac\u201d-roblox-world-architect-subskill",
+      "id": "roblox-world-architect.world-layout-&-map-design",
+      "name": "roblox-world-architect.world-layout-&-map-design",
       "parent": "roblox-world-architect",
-      "slug": "world-layout-&-map-design-\u00e2\u20ac\u201d-roblox-world-architect-subskill",
-      "path": "roblox-world-architect/SKILL.md## Subskill: World Layout & Map Design \u00e2\u20ac\u201d roblox-world-architect subskill",
-      "description": "Subskill of roblox-world-architect: World Layout & Map Design \u00e2\u20ac\u201d roblox-world-architect subskill"
+      "slug": "world-layout-&-map-design",
+      "path": "roblox-world-architect/SKILL.md## Subskill: World Layout & Map Design \u2014 roblox-world-architect subskill",
+      "description": "Subskill of roblox-world-architect: World Layout & Map Design \u2014 roblox-world-architect subskill"
     }
   ]
 }

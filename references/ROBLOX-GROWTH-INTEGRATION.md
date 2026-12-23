@@ -4,9 +4,9 @@
 
 Growth intelligence, Studio implementation and specialist skills are maintained in this single repository:
 
-- `roblox-growth-intelligence-agent/` — discovery, concept, research, analytics, retention, economy, progression architecture and experiments.
+- `roblox-player-analytics/` — discovery, concept, research, analytics, retention, economy, progression architecture and experiments.
 - `roblox-game-builder/` — live Studio inspection, implementation, playtesting, repair and reporting.
-- `roblox-gameplay-systems/`, `roblox-progression-builder/`, `roblox-cartoon-ui/`, `roblox-custom-vfx/`, `roblox-detailed-modeling/`, `roblox-animation-rig/`, `roblox-quality-fiver/` — implementation specialists.
+- `roblox-gameplay-systems/`, `roblox-progression-builder/`, `roblox-ui/`, `roblox-custom-vfx/`, `roblox-3d-modeling/`, `roblox-animation-rig/`, `roblox-game-polish/` — implementation specialists.
 
 There is no companion-repository dependency. Install relevant skill folders from this repository in the same agent skill environment.
 
@@ -49,8 +49,8 @@ The Studio builder must verify all paths and current behavior before applying th
 - Implement a growth/progression recommendation → growth diagnosis → `roblox-game-builder` → relevant specialist skills.
 - Build a new feature → `roblox-game-builder`, then matching specialist skill.
 - Fix a bug → inspect actual scripts, make the smallest fix and test normal/regression paths.
-- Polish the map → `roblox-quality-fiver`; read-only scan first, targeted approved batches after.
-- Shop/quest/progression UI → `roblox-cartoon-ui` plus the skill owning the underlying state.
+- Polish the map → `roblox-game-polish`; read-only scan first, targeted approved batches after.
+- Shop/quest/progression UI → `roblox-ui` plus the skill owning the underlying state.
 
 ## Studio actions
 

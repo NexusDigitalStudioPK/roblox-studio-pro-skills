@@ -74,9 +74,9 @@ Then:
 
 If write tools exist but a specific action fails, report the exact tool error and attempt a safe, supported alternative once.
 
-## 6. Skill routing - 51-skill system
+## 6. Skill routing - 41-skill system
 
-Start every request with `roblox-pro-developer/SKILL.md`. It is the single orchestrator for the repository.
+Start every request with `roblox-game-builder/SKILL.md`. It is the single orchestrator for the repository.
 
 For actual Studio implementation, add `roblox-game-builder/SKILL.md`. For every nontrivial implementation, also load `roblox-automated-qa/SKILL.md`. Then load only the minimum specialist skills selected from `SKILL_ROUTER.md` and `configs/skill-catalog.json`, including recursive dependencies declared in the catalog.
 
@@ -108,7 +108,7 @@ To create an installable focused folder or ZIP in a local checkout:
 ```bash
 python scripts/build_skill_subset.py --list-packs
 python scripts/build_skill_subset.py --pack combat-and-abilities --output dist/combat-team --zip
-python scripts/build_skill_subset.py --skills roblox-terrain-builder,roblox-environment-lighting-artist --output dist/environment-team
+python scripts/build_skill_subset.py --skills roblox-world-architect,roblox-environment-lighting-artist --output dist/environment-team
 ```
 
 The subset generator includes the core baseline, dependency closure, shared execution contract, research, templates, helper scripts and filtered catalog/pack configuration. If the local agent has a context limit, install or activate one focused bundle rather than loading all specialists.
@@ -132,7 +132,7 @@ For live-game tasks, a recommendation is not the deliverable. The changed and ve
 
 ## Unified Roblox Pro Developer brain — 50 skills
 
-This repository is the single source of truth. The main entry skill is `roblox-pro-developer/SKILL.md`; the task map is `SKILL_ROUTER.md`; the machine-readable registry is `configs/skill-catalog.json`; and ready-made subsets live in `configs/skill-packs.json`.
+This repository is the single source of truth. The main entry skill is `roblox-game-builder/SKILL.md`; the task map is `SKILL_ROUTER.md`; the machine-readable registry is `configs/skill-catalog.json`; and ready-made subsets live in `configs/skill-packs.json`.
 
 The pack contains 50 skills: 24 existing core/domain skills and 26 focused specialists. The 26 focused additions cover Luau architecture, networking, persistence, build/release, combat, matchmaking, inventory, quests, economy balancing, social systems, onboarding, retention experiments, accessibility, UI motion, localization, discovery packaging, level design, terrain, lighting, character art, asset pipelines, sprites, VFX QA, SFX, cutscenes and incident response.
 

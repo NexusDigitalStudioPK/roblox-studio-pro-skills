@@ -8,7 +8,7 @@ description: >
 
 # Roblox Game Polish & Critique
 
-Read `../AGENT_EXECUTION_CONTRACT.md` first. This skill is the holistic presentation and player-experience layer for an existing Roblox game. It complements rather than replaces `roblox-quality-fiver`, the UI/VFX/animation/modeling specialists, and the main builder.
+Read `../AGENT_EXECUTION_CONTRACT.md` first. This skill is the holistic presentation and player-experience layer for an existing Roblox game. It complements rather than replaces `roblox-game-polish`, the UI/VFX/animation/modeling specialists, and the main builder.
 
 ## Mission
 
@@ -24,7 +24,7 @@ Use it when the user asks to:
 - Improve visual consistency, game feel, clarity, presentation, feedback, or perceived quality.
 - Perform a broad quality pass across multiple systems.
 
-For a narrow map/environment-only audit, also use `../roblox-quality-fiver/SKILL.md`. For a feature build, the main builder orchestrates implementation and loads only the specialists required by inspected findings.
+For a narrow map/environment-only audit, also use `../roblox-game-polish/SKILL.md`. For a feature build, the main builder orchestrates implementation and loads only the specialists required by inspected findings.
 
 ## Evidence boundary for the source Reel
 
@@ -106,11 +106,11 @@ Prioritize player impact, frequency, confidence, dependency, and effort. Do not 
 | Finding / work | Specialist |
 |---|---|
 | Overall orchestration, safe live-place edits, playtesting | `../roblox-game-builder/SKILL.md` |
-| Map, environment, Lighting, geometry, materials, collision and spatial quality | `../roblox-quality-fiver/SKILL.md` |
-| HUD, menus, shop, inventory, settings, tutorial/interface responsiveness | `../roblox-cartoon-ui/SKILL.md` |
+| Map, environment, Lighting, geometry, materials, collision and spatial quality | `../roblox-game-polish/SKILL.md` |
+| HUD, menus, shop, inventory, settings, tutorial/interface responsiveness | `../roblox-ui/SKILL.md` |
 | Combat telegraphs, impacts, auras, trails, reveals, temporary effects | `../roblox-custom-vfx/SKILL.md` |
 | Character/prop motion, rigging, retargeting, cutscenes and timing | `../roblox-animation-rig/SKILL.md` |
-| Props, weapons, buildings, pets, vehicles, models and material detail | `../roblox-detailed-modeling/SKILL.md` |
+| Props, weapons, buildings, pets, vehicles, models and material detail | `../roblox-3d-modeling/SKILL.md` |
 | Core-loop clarity, onboarding, upgrades, rewards, quests and progression pacing | `../roblox-progression-builder/SKILL.md` |
 | Combat, rounds, scoring, server-side event/state correctness | `../roblox-gameplay-systems/SKILL.md` |
 | Character ability presentation and behavior | `../roblox-character-abilities/SKILL.md` |

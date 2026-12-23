@@ -15,7 +15,7 @@ Design player communication and user-generated text features that respect Roblox
 
 Load for custom chat windows, bubbles, direct/team/party messages, radios, phones, quick messages, player-authored signs, pet names, guild descriptions, bulletin boards, admin messaging, report flows or any feature where a player's text can be seen by another player. Load this skill before implementing any new messaging surface. For party membership and group roles, also use Social Systems Engineer. For account-level security, remotes and exploit controls, use Security Engineer.
 
-Start with ../roblox-pro-developer/SKILL.md, ../roblox-game-builder/SKILL.md for actual Studio work and ../roblox-automated-qa/SKILL.md for substantive changes.
+Start with ../roblox-game-builder/SKILL.md, ../roblox-game-builder/SKILL.md for actual Studio work and ../roblox-automated-qa/SKILL.md for substantive changes.
 
 ## Scope boundaries
 
@@ -180,7 +180,7 @@ Do not include real harmful phrase lists or store unfiltered examples in test lo
 - ../roblox-social-systems-engineer/SKILL.md — parties, guild roles, group membership and invitation lifecycle.
 - ../roblox-security-engineer/SKILL.md — remote validation, rate limits, abuse resistance and privacy.
 - ../roblox-matchmaking-engineer/SKILL.md — server hops and group transfer.
-- ../roblox-cartoon-ui/SKILL.md — safe chat/communication presentation.
+- ../roblox-ui/SKILL.md — safe chat/communication presentation.
 - ../roblox-localization-specialist/SKILL.md — multilingual UI and locale layout.
 - ../roblox-automated-qa/SKILL.md — filtering failure, permissions and abusive-flow tests.
 

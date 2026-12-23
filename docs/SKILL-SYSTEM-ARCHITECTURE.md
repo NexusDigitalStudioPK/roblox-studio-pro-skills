@@ -1,4 +1,4 @@
-# Skill Router — Roblox Studio Pro (55-skill edition)
+# Skill Router — Roblox Studio Pro (51-skill edition)
 
 Use roblox-pro-developer as the entry point for broad tasks. For focused work, load the core baseline plus the smallest sufficient specialist set. The canonical registry and packs are in configs/skill-catalog.json and configs/skill-packs.json.
 

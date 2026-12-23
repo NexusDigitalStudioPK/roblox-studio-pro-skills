@@ -42,6 +42,8 @@ Templates are optional working tools, not prerequisites or substitutes for imple
 ## Security, QA, performance and operations
 - SECURITY-THREAT-MODEL.md, QA-TEST-PLAN.md, QA-TEST-MATRIX.csv
 - PERFORMANCE-BASELINE.md, LIVE-INCIDENT-RUNBOOK.md
+- DEBUG-REPORT.md — defect reproduction, stack trace capture, layer isolation, fix handoff.
+- COMPLIANCE-REVIEW.md — maturity questionnaire, PolicyService, paid random items, asset rights.
 
 ## Player communication and safety
 - PLAYER-COMMUNICATION-SAFETY-REVIEW.md — classify every text surface, document TextChatService/filtering path, privacy, rate limits and failure tests.

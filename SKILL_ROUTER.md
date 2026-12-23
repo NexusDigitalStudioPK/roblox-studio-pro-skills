@@ -1,4 +1,4 @@
-# Skill Router — Roblox Studio Pro (55-skill edition)
+# Skill Router — Roblox Studio Pro (51-skill edition)
 
 Use roblox-pro-developer as the entry point for broad tasks. For focused work, load the core baseline plus the smallest sufficient specialist set. Read research/README.md for the shared research foundation. The canonical registry and packs are in configs/skill-catalog.json and configs/skill-packs.json.
 
@@ -13,16 +13,18 @@ Use roblox-pro-developer as the entry point for broad tasks. For focused work, l
 | Multiplayer / replication / lag | `roblox-networking-engineer` | `roblox-security-engineer`, `roblox-performance-engineer` |
 | Terrain / map / world layout | `roblox-world-architect` | `roblox-terrain-builder`, `roblox-level-design-specialist`, `roblox-performance-engineer` |
 | UI / menus / HUD | `roblox-cartoon-ui` | `roblox-ui-motion-designer`, `roblox-input-accessibility-engineer`, `roblox-localization-specialist` |
-| VFX / particles / beams | `roblox-custom-vfx` | `roblox-vfx-qa-engineer`, `roblox-performance-engineer` |
-| Audio / cinematics | `roblox-audio-cinematic-director` | `roblox-sfx-designer`, `roblox-cutscene-director` |
+| VFX / particles / beams | `roblox-custom-vfx` | `roblox-performance-engineer` |
+| Audio / cinematics | `roblox-audio-cinematic-director` | `roblox-cutscene-director` |
 | Combat / abilities | `roblox-combat-systems-engineer` | `roblox-character-abilities`, `roblox-security-engineer`, `roblox-networking-engineer` |
 | NPC / AI | `roblox-npc-ai-engineer` | `roblox-pathfinding-crowd` (subskill), `roblox-security-engineer` |
 | Vehicles | `roblox-vehicle-systems-engineer` | `roblox-networking-engineer`, `roblox-security-engineer` |
-| Growth / analytics / retention | `roblox-growth-intelligence-agent` | `roblox-player-analytics`, `roblox-retention-experiment-designer` |
+| Bug / defect / stack trace / regression | `roblox-debugging-engineer` | Relevant domain skill + `roblox-automated-qa` |
+| Maturity questionnaire / paid items / asset rights / PolicyService | `roblox-policy-compliance-engineer` | `roblox-monetization-engineer`, `roblox-security-engineer` |
+| Growth / analytics / retention | `roblox-growth-intelligence-agent` | `roblox-player-analytics` |
 | LiveOps / events / release | `roblox-liveops-manager` | `roblox-build-release-engineer`, `roblox-live-incident-responder` |
 
 When in doubt, start with `roblox-pro-developer` and let it route to the smallest
-sufficient specialist set. Do not load all 55 skills at once.
+sufficient specialist set. Do not load all 51 skills at once.
 
 ## Core baseline
 
@@ -46,8 +48,6 @@ sufficient specialist set. Do not load all 55 skills at once.
 |---|---|
 | [roblox-growth-intelligence-agent](roblox-growth-intelligence-agent/SKILL.md) | Growth strategy and player research. |
 | [roblox-player-analytics](roblox-player-analytics/SKILL.md) | Real player data analysis. |
-| [roblox-reel-playbooks](roblox-reel-playbooks/SKILL.md) | Creator reference analysis. |
-| [roblox-retention-experiment-designer](roblox-retention-experiment-designer/SKILL.md) | Testing retention, progression, reward cadence or feature changes. |
 | [roblox-discovery-packaging-specialist](roblox-discovery-packaging-specialist/SKILL.md) | Launch packaging, store art and actual click-through diagnosis. |
 
 ### Server-authoritative gameplay, progression, economy and social systems
@@ -71,6 +71,7 @@ sufficient specialist set. Do not load all 55 skills at once.
 | Skill | When to load |
 |---|---|
 | [roblox-security-engineer](roblox-security-engineer/SKILL.md) | Remotes, rewards, purchases and data. |
+| [roblox-debugging-engineer](roblox-debugging-engineer/SKILL.md) | Bug reproduction, stack traces, client vs server faults, MicroProfiler. |
 | [roblox-automated-qa](roblox-automated-qa/SKILL.md) | Substantive changes and releases. |
 | [roblox-performance-engineer](roblox-performance-engineer/SKILL.md) | Lag, mobile and scale work. |
 
@@ -79,6 +80,7 @@ sufficient specialist set. Do not load all 55 skills at once.
 | Skill | When to load |
 |---|---|
 | [roblox-monetization-engineer](roblox-monetization-engineer/SKILL.md) | Passes, products and purchases. |
+| [roblox-policy-compliance-engineer](roblox-policy-compliance-engineer/SKILL.md) | Maturity questionnaire, PolicyService, paid random items, asset rights. |
 
 ### LiveOps, release and incident operations
 
@@ -93,7 +95,6 @@ sufficient specialist set. Do not load all 55 skills at once.
 | Skill | When to load |
 |---|---|
 | [roblox-world-architect](roblox-world-architect/SKILL.md) | World layout and maps. |
-| [roblox-quality-fiver](roblox-quality-fiver/SKILL.md) | Environment quality. |
 | [roblox-detailed-modeling](roblox-detailed-modeling/SKILL.md) | 3D asset creation. |
 | [roblox-blender-creature](roblox-blender-creature/SKILL.md) | Blender asset work. |
 | [roblox-level-design-specialist](roblox-level-design-specialist/SKILL.md) | New arenas, obstacle courses, map flow and spawn layouts. |
@@ -121,11 +122,8 @@ sufficient specialist set. Do not load all 55 skills at once.
 |---|---|
 | [roblox-animation-rig](roblox-animation-rig/SKILL.md) | Rigging and animation. |
 | [roblox-custom-vfx](roblox-custom-vfx/SKILL.md) | Gameplay effects. |
-| [roblox-ai-anime-vfx](roblox-ai-anime-vfx/SKILL.md) | 2D/2.5D effects. |
 | [roblox-audio-cinematic-director](roblox-audio-cinematic-director/SKILL.md) | Audio and cinematics. |
 | [roblox-sprite-art-director](roblox-sprite-art-director/SKILL.md) | Sprite sheets, flipbooks, animated UI and 2D effects. |
-| [roblox-vfx-qa-engineer](roblox-vfx-qa-engineer/SKILL.md) | VFX looks weak, cluttered, inconsistent or expensive. |
-| [roblox-sfx-designer](roblox-sfx-designer/SKILL.md) | Original SFX, combat cues, ambience and audio mix. |
 | [roblox-cutscene-director](roblox-cutscene-director/SKILL.md) | Intros, dialogue, scripted camera sequences and cutscenes. |
 
 ### Luau, networking, persistence and build systems

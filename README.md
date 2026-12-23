@@ -32,30 +32,28 @@ Use [`docs/QUICKSTART.md`](docs/QUICKSTART.md) for installation, validation and 
 | `roblox-automated-qa` | [Open skill](roblox-automated-qa/SKILL.md) | Functional, integration, regression, persistence and multiplayer tests |
 | `roblox-performance-engineer` | [Open skill](roblox-performance-engineer/SKILL.md) | Profiling, memory, replication, streaming and mobile performance |
 | `roblox-monetization-engineer` | [Open skill](roblox-monetization-engineer/SKILL.md) | Secure purchases, receipts, entitlements and fairness |
+| `roblox-policy-compliance-engineer` | [Open skill](roblox-policy-compliance-engineer/SKILL.md) | Maturity questionnaire, PolicyService, paid random items, asset rights |
 | `roblox-liveops-manager` | [Open skill](roblox-liveops-manager/SKILL.md) | Events, cadence, resets and return loops |
 | `roblox-world-architect` | [Open skill](roblox-world-architect/SKILL.md) | Maps, routes, arenas, landmarks and spatial onboarding |
 | `roblox-cartoon-ui` | [Open skill](roblox-cartoon-ui/SKILL.md) | HUD, shops, inventory, menus, quests and responsive UI |
 | `roblox-game-polish` | [Open skill](roblox-game-polish/SKILL.md) | Whole-game feel, presentation and player quality |
-| `roblox-quality-fiver` | [Open skill](roblox-quality-fiver/SKILL.md) | Environment Quality Audit: lighting, materials and map polish |
 | `roblox-detailed-modeling` | [Open skill](roblox-detailed-modeling/SKILL.md) | Props, weapons, buildings, vehicles, pets and meshes |
 | `roblox-blender-creature` | [Open skill](roblox-blender-creature/SKILL.md) | Optional local creature/pet modeling pipeline |
 | `roblox-animation-rig` | [Open skill](roblox-animation-rig/SKILL.md) | Rigs, animation, retargeting and cutscenes |
 | `roblox-custom-vfx` | [Open skill](roblox-custom-vfx/SKILL.md) | Gameplay VFX/SFX architecture, readable feedback and cleanup |
-| `roblox-ai-anime-vfx` | [Open skill](roblox-ai-anime-vfx/SKILL.md) | Original 2D/2.5D art, spritesheets and flipbooks |
 | `roblox-audio-cinematic-director` | [Open skill](roblox-audio-cinematic-director/SKILL.md) | Sound design, cues, camera and cinematic sequences |
-| `roblox-reel-playbooks` | [Open skill](roblox-reel-playbooks/SKILL.md) | Turn creator techniques into original, verifiable improvements |
 | `roblox-luau-engineer` | [Open skill](roblox-luau-engineer/SKILL.md) | Maintainable Luau modules, typed contracts and runtime architecture |
 | `roblox-networking-engineer` | [Open skill](roblox-networking-engineer/SKILL.md) | Secure remotes, replication strategy, ownership and latency-tolerant multiplayer synchronization |
 | `roblox-data-persistence-engineer` | [Open skill](roblox-data-persistence-engineer/SKILL.md) | Safe player-data schemas, save lifecycle, migrations and recovery |
 | `roblox-build-release-engineer` | [Open skill](roblox-build-release-engineer/SKILL.md) | Reproducible Roblox builds, CI, staged releases and rollback |
 | `roblox-combat-systems-engineer` | [Open skill](roblox-combat-systems-engineer/SKILL.md) | Server-authoritative combat, hit detection, damage and latency-aware fairness |
+| `roblox-debugging-engineer` | [Open skill](roblox-debugging-engineer/SKILL.md) | Bug reproduction, stack traces, client vs server faults, MicroProfiler |
 | `roblox-matchmaking-engineer` | [Open skill](roblox-matchmaking-engineer/SKILL.md) | Fair queues, parties, team assignment and cross-server matching |
 | `roblox-inventory-systems-engineer` | [Open skill](roblox-inventory-systems-engineer/SKILL.md) | Secure item ownership, equipment, stacking, crafting, drops and trading |
 | `roblox-quest-systems-designer` | [Open skill](roblox-quest-systems-designer/SKILL.md) | Quest definitions, progress tracking, claim states and daily resets |
 | `roblox-economy-balancer` | [Open skill](roblox-economy-balancer/SKILL.md) | Currency sources and sinks, upgrade curves, prices and progression simulations |
 | `roblox-social-systems-engineer` | [Open skill](roblox-social-systems-engineer/SKILL.md) | Parties, guilds, co-op and friend flows with consent and privacy |
 | `roblox-onboarding-designer` | [Open skill](roblox-onboarding-designer/SKILL.md) | First-time activation, low-friction guidance and measurable onboarding |
-| `roblox-retention-experiment-designer` | [Open skill](roblox-retention-experiment-designer/SKILL.md) | Controlled retention experiments with cohorts, metrics and guardrails |
 | `roblox-input-accessibility-engineer` | [Open skill](roblox-input-accessibility-engineer/SKILL.md) | Accessible controls and readable feedback across keyboard, mouse, touch and gamepad |
 | `roblox-ui-motion-designer` | [Open skill](roblox-ui-motion-designer/SKILL.md) | Purposeful UI transitions and microinteractions that remain accessible and performant |
 | `roblox-localization-specialist` | [Open skill](roblox-localization-specialist/SKILL.md) | Multilingual text, fonts, cultural context and localized QA |
@@ -66,8 +64,6 @@ Use [`docs/QUICKSTART.md`](docs/QUICKSTART.md) for installation, validation and 
 | `roblox-character-artist` | [Open skill](roblox-character-artist/SKILL.md) | Roblox-ready characters, pets and NPCs with strong silhouettes and rig compatibility |
 | `roblox-asset-pipeline-engineer` | [Open skill](roblox-asset-pipeline-engineer/SKILL.md) | Asset provenance, import settings, naming, collision and versioned packaging |
 | `roblox-sprite-art-director` | [Open skill](roblox-sprite-art-director/SKILL.md) | Consistent spritesheets, flipbooks and 2D assets with frame and import QA |
-| `roblox-vfx-qa-engineer` | [Open skill](roblox-vfx-qa-engineer/SKILL.md) | Closed-loop VFX critique, patching and comparable re-rendering |
-| `roblox-sfx-designer` | [Open skill](roblox-sfx-designer/SKILL.md) | Rights-safe sound effects, spatial audio, mix and accessibility |
 | `roblox-cutscene-director` | [Open skill](roblox-cutscene-director/SKILL.md) | Camera and character sequences with interruption safety and player-control restoration |
 | `roblox-live-incident-responder` | [Open skill](roblox-live-incident-responder/SKILL.md) | Production incident triage, containment, evidence preservation and safe rollback |
 | `roblox-npc-ai-engineer` | [Open skill](roblox-npc-ai-engineer/SKILL.md) | NPC perception, behavior states, pathfinding and scalable navigation |
@@ -113,7 +109,7 @@ The subset builder carries shared contracts, research, references, templates, co
 - templates/README.md — specialist and project template index.
 - research/ — game-design research, Roblox platform references and skill evidence matrix.
 - core/ — orchestration, execution, memory and quality gates.
-- docs/BLOXBOT-INTEGRATION.md — installing and checking the 50-skill system in BloxBot.
+- docs/BLOXBOT-INTEGRATION.md — installing and checking the 51-skill system in BloxBot.
 - scripts/, examples/ and tests/ — helpers, examples and validation.
 
 ## BloxBot and Studio activation
@@ -122,7 +118,7 @@ A Git checkout does not automatically activate skills. Configure BloxBot skill r
 
 ### Separate PR #8 integration
 
-The additive BloxBot desktop integration is kept outside the canonical 55-skill registry under `integrations/bloxbot-desktop/`. It contains an integration skill, repository map, diagnostics and additive installer scripts. It is not counted as a Roblox specialist skill and does not replace the canonical 55-skill catalog.
+The additive BloxBot desktop integration is kept outside the canonical 51-skill registry under `integrations/bloxbot-desktop/`. It contains an integration skill, repository map, diagnostics and additive installer scripts. It is not counted as a Roblox specialist skill and does not replace the canonical 51-skill catalog.
 
 ## Zero-budget and safety defaults
 

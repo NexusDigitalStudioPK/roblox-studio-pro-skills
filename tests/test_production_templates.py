@@ -73,11 +73,11 @@ class ProductionTemplateTests(unittest.TestCase):
         progression = (ROOT / "roblox-progression-builder/SKILL.md").read_text(encoding="utf-8")
         gameplay = (ROOT / "roblox-gameplay-systems/SKILL.md").read_text(encoding="utf-8")
         vfx = (ROOT / "roblox-custom-vfx/SKILL.md").read_text(encoding="utf-8")
-        quality = (ROOT / "roblox-quality-fiver/SKILL.md").read_text(encoding="utf-8")
+        builder = (ROOT / "roblox-game-builder/SKILL.md").read_text(encoding="utf-8")
         self.assertIn("../templates/PROGRESSION-DESIGN.md", progression)
         self.assertIn("../templates/REMOTE-CONTRACT.md", gameplay)
         self.assertIn("../templates/VFX-SFX-CUE-SHEET.csv", vfx)
-        self.assertIn("../templates/QA-TEST-MATRIX.csv", quality)
+        self.assertIn("../templates/QA-TEST-MATRIX.csv", builder)
 
 
 if __name__ == "__main__":

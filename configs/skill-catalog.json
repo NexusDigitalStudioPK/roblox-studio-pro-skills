@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "target_skill_count": 55,
+  "target_skill_count": 51,
   "core_skills": [
     "roblox-pro-developer",
     "roblox-game-builder",
@@ -166,15 +166,6 @@
       "template_paths": []
     },
     {
-      "slug": "roblox-quality-fiver",
-      "title": "Quality Fiver",
-      "category": "world-art",
-      "description": "Environment audit, lighting, materials and map polish",
-      "trigger": "Environment quality.",
-      "depends_on": [],
-      "template_paths": []
-    },
-    {
       "slug": "roblox-detailed-modeling",
       "title": "Detailed Modeling",
       "category": "world-art",
@@ -211,29 +202,11 @@
       "template_paths": []
     },
     {
-      "slug": "roblox-ai-anime-vfx",
-      "title": "AI Anime VFX",
-      "category": "presentation",
-      "description": "Original 2D/2.5D art, spritesheets and flipbooks",
-      "trigger": "2D/2.5D effects.",
-      "depends_on": [],
-      "template_paths": []
-    },
-    {
       "slug": "roblox-audio-cinematic-director",
       "title": "Audio/Cinematic Director",
       "category": "presentation",
       "description": "Sound design, cues, camera and cinematic sequences",
       "trigger": "Audio and cinematics.",
-      "depends_on": [],
-      "template_paths": []
-    },
-    {
-      "slug": "roblox-reel-playbooks",
-      "title": "Reel Playbooks",
-      "category": "growth",
-      "description": "Turn creator techniques into original, verifiable improvements",
-      "trigger": "Creator reference analysis.",
       "depends_on": [],
       "template_paths": []
     },
@@ -389,19 +362,6 @@
       ]
     },
     {
-      "slug": "roblox-retention-experiment-designer",
-      "title": "Retention Experiment Designer",
-      "category": "growth",
-      "description": "Controlled retention experiments with cohorts, metrics and guardrails",
-      "trigger": "Testing retention, progression, reward cadence or feature changes.",
-      "depends_on": [
-        "roblox-player-analytics"
-      ],
-      "template_paths": [
-        "templates/RETENTION-EXPERIMENT-BRIEF.md"
-      ]
-    },
-    {
       "slug": "roblox-input-accessibility-engineer",
       "title": "Input and Accessibility Engineer",
       "category": "experience",
@@ -486,7 +446,7 @@
       "description": "Coherent lighting, atmosphere and post-processing with gameplay readability",
       "trigger": "Lighting cleanup, day/night mood and environment polish.",
       "depends_on": [
-        "roblox-quality-fiver"
+        "roblox-game-polish"
       ],
       "template_paths": [
         "templates/ENVIRONMENT-LIGHTING-BRIEF.md"
@@ -525,38 +485,9 @@
       "category": "presentation",
       "description": "Consistent spritesheets, flipbooks and 2D assets with frame and import QA",
       "trigger": "Sprite sheets, flipbooks, animated UI and 2D effects.",
-      "depends_on": [
-        "roblox-ai-anime-vfx"
-      ],
+      "depends_on": [],
       "template_paths": [
         "templates/SPRITESHEET-TECH-SPEC.md"
-      ]
-    },
-    {
-      "slug": "roblox-vfx-qa-engineer",
-      "title": "VFX Quality Assurance Engineer",
-      "category": "presentation",
-      "description": "Closed-loop VFX critique, patching and comparable re-rendering",
-      "trigger": "VFX looks weak, cluttered, inconsistent or expensive.",
-      "depends_on": [
-        "roblox-custom-vfx",
-        "roblox-performance-engineer"
-      ],
-      "template_paths": [
-        "templates/VFX-REVIEW-LOOP.md"
-      ]
-    },
-    {
-      "slug": "roblox-sfx-designer",
-      "title": "Sound Effects Designer",
-      "category": "presentation",
-      "description": "Rights-safe sound effects, spatial audio, mix and accessibility",
-      "trigger": "Original SFX, combat cues, ambience and audio mix.",
-      "depends_on": [
-        "roblox-audio-cinematic-director"
-      ],
-      "template_paths": [
-        "templates/SFX-MIX-PLAN.md"
       ]
     },
     {
@@ -662,6 +593,28 @@
       ],
       "template_paths": [
         "templates/PLAYER-COMMUNICATION-SAFETY-REVIEW.md"
+      ]
+    },
+    {
+      "slug": "roblox-debugging-engineer",
+      "title": "Debugging Engineer",
+      "category": "quality",
+      "description": "Reproduce bugs, read stack traces, isolate client vs server faults, use breakpoints and MicroProfiler.",
+      "trigger": "A bug is reported or observed, a stack trace needs interpretation, or client/server behavior diverges.",
+      "depends_on": [],
+      "template_paths": [
+        "templates/DEBUG-REPORT.md"
+      ]
+    },
+    {
+      "slug": "roblox-policy-compliance-engineer",
+      "title": "Policy & Compliance Engineer",
+      "category": "economy",
+      "description": "Maturity questionnaire, PolicyService, paid random items, asset rights, age-appropriate content and platform policy.",
+      "trigger": "Configuring maturity questionnaire, adding paid random items, using third-party assets, or preparing for moderation review.",
+      "depends_on": [],
+      "template_paths": [
+        "templates/COMPLIANCE-REVIEW.md"
       ]
     }
   ]

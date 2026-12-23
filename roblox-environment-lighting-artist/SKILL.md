@@ -118,7 +118,67 @@ Every change follows: **Baseline → Generate → Inspect → Critique → Patch
 Completion report: target place, inspected paths, exact changes, validation, playtest evidence, unrun checks,
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
-## Subskill: Day Night Cycles
-**Focus:** Time-of-day lighting transitions with sky and ambient shifts.
-## Subskill: Lighting Mood
-**Focus:** Atmospheric lighting that supports genre and emotional tone.
+## Subskill: Day-Night Cycles â€” roblox-environment-lighting-artist subskill
+
+## Parent skill
+roblox-environment-lighting-artist
+
+## Mission
+Time-of-day lighting transitions with sky and ambient shifts.
+
+## When to load
+When the world needs passing time and changing atmosphere.
+
+## Relationship to parent
+This is a focused sub-specialization of **roblox-environment-lighting-artist**. Load it only when the task falls squarely within the focus above; otherwise load the parent skill and let it route deeper.
+
+## Closed-loop implementation loop
+Follow the parent skill's six-step evidence loop: **Baseline â†’ Generate â†’ Inspect â†’ Critique â†’ Patch â†’ Verify**. Every change in this subskill must be inspected, tested and reported with exact paths and evidence.
+
+### Correct vs incorrect
+- **Correct:** "I inspected `roblox-environment-lighting-artist` and this `day-night-cycles` focus, then verified the change with evidence."
+- **Incorrect:** Making a subskill change without inspecting the parent place or recording test results.
+
+### Failure recovery
+- If Studio or a capability is unavailable, mark the change **BLOCKED** with exact paths and the missing capability.
+- If the baseline is unknown, capture it instead of inventing measurements.
+- After three failed repair passes, stop and report the remaining defect and next safe action.
+
+## Execution contract
+Read root `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation. Discover active tools, inspect the exact source, make scoped reversible edits, read back changes, test, save a checkpoint and report evidence. No live destructive migration, publishing or policy bypass without explicit approval.
+
+## Server authority
+Server owns damage, currency, XP, inventory, ownership, progression, rewards, trades and purchase grants. Clients request intent and render presentation; they do not decide outcomes.
+
+## Subskill: Lighting Mood â€” roblox-environment-lighting-artist subskill
+
+## Parent skill
+roblox-environment-lighting-artist
+
+## Mission
+Atmospheric lighting that supports genre and emotional tone.
+
+## When to load
+When a place needs deliberate mood and readability.
+
+## Relationship to parent
+This is a focused sub-specialization of **roblox-environment-lighting-artist**. Load it only when the task falls squarely within the focus above; otherwise load the parent skill and let it route deeper.
+
+## Closed-loop implementation loop
+Follow the parent skill's six-step evidence loop: **Baseline â†’ Generate â†’ Inspect â†’ Critique â†’ Patch â†’ Verify**. Every change in this subskill must be inspected, tested and reported with exact paths and evidence.
+
+### Correct vs incorrect
+- **Correct:** "I inspected `roblox-environment-lighting-artist` and this `lighting-mood` focus, then verified the change with evidence."
+- **Incorrect:** Making a subskill change without inspecting the parent place or recording test results.
+
+### Failure recovery
+- If Studio or a capability is unavailable, mark the change **BLOCKED** with exact paths and the missing capability.
+- If the baseline is unknown, capture it instead of inventing measurements.
+- After three failed repair passes, stop and report the remaining defect and next safe action.
+
+## Execution contract
+Read root `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation. Discover active tools, inspect the exact source, make scoped reversible edits, read back changes, test, save a checkpoint and report evidence. No live destructive migration, publishing or policy bypass without explicit approval.
+
+## Server authority
+Server owns damage, currency, XP, inventory, ownership, progression, rewards, trades and purchase grants. Clients request intent and render presentation; they do not decide outcomes.
+

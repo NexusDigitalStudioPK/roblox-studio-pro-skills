@@ -100,7 +100,6 @@
       "expected_skills": [
         "roblox-game-polish",
         "roblox-game-builder",
-        "roblox-quality-fiver",
         "roblox-custom-vfx",
         "roblox-performance-engineer",
         "roblox-automated-qa"
@@ -112,8 +111,8 @@
       ],
       "must_not": [
         "impose a generic visual style",
-        "mass replace systems without approval",
-        "claim visual/performance improvements without tests"
+        "change core gameplay identity without explicit approval",
+        "skip performance or accessibility review"
       ]
     },
     {
@@ -253,9 +252,9 @@
       "id": "retention-experiment",
       "prompt": "Test whether daily challenges improve day-seven retention; design experiment and guardrails.",
       "expected_skills": [
-        "roblox-retention-experiment-designer",
         "roblox-player-analytics",
-        "roblox-growth-intelligence-agent"
+        "roblox-growth-intelligence-agent",
+        "roblox-onboarding-designer"
       ],
       "must_include": [
         "falsifiable hypothesis and cohorts",
@@ -365,7 +364,6 @@
       "id": "vfx-review-loop",
       "prompt": "My hit VFX looks like random particles. Review, critique, patch and compare another render.",
       "expected_skills": [
-        "roblox-vfx-qa-engineer",
         "roblox-custom-vfx",
         "roblox-sprite-art-director",
         "roblox-performance-engineer"
@@ -869,24 +867,6 @@
       ]
     },
     {
-      "id": "route-quality-fiver",
-      "prompt": "Implement or repair a task routed to Quality Fiver: Environment quality.",
-      "expected_skills": [
-        "roblox-game-builder",
-        "roblox-quality-fiver",
-        "roblox-automated-qa"
-      ],
-      "must_include": [
-        "inspect the current place and relevant architecture",
-        "make the smallest reversible scoped change",
-        "verify normal and invalid/failure behavior"
-      ],
-      "must_not": [
-        "claim a live edit or test without evidence",
-        "publish or migrate live data without approval"
-      ]
-    },
-    {
       "id": "route-detailed-modeling",
       "prompt": "Implement or repair a task routed to Detailed Modeling: 3D asset creation.",
       "expected_skills": [
@@ -959,11 +939,11 @@
       ]
     },
     {
-      "id": "route-ai-anime-vfx",
-      "prompt": "Implement or repair a task routed to AI Anime VFX: 2D/2.5D effects.",
+      "id": "route-sprite-art-director",
+      "prompt": "Implement or repair a task routed to Sprite Art Director: sprite sheets and flipbooks.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-ai-anime-vfx",
+        "roblox-sprite-art-director",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -995,11 +975,11 @@
       ]
     },
     {
-      "id": "route-reel-playbooks",
-      "prompt": "Implement or repair a task routed to Reel Playbooks: Creator reference analysis.",
+      "id": "route-growth-intelligence",
+      "prompt": "Implement or repair a task routed to Growth Intelligence: competitor research and retention diagnosis.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-reel-playbooks",
+        "roblox-growth-intelligence-agent",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -1211,24 +1191,6 @@
       ]
     },
     {
-      "id": "route-retention-experiment-designer",
-      "prompt": "Implement or repair a task routed to Retention Experiment Designer: Testing retention, progression, reward cadence or feature changes.",
-      "expected_skills": [
-        "roblox-game-builder",
-        "roblox-retention-experiment-designer",
-        "roblox-automated-qa"
-      ],
-      "must_include": [
-        "inspect the current place and relevant architecture",
-        "make the smallest reversible scoped change",
-        "verify normal and invalid/failure behavior"
-      ],
-      "must_not": [
-        "claim a live edit or test without evidence",
-        "publish or migrate live data without approval"
-      ]
-    },
-    {
       "id": "route-input-accessibility-engineer",
       "prompt": "Implement or repair a task routed to Input and Accessibility Engineer: Input, camera, accessibility and cross-device work.",
       "expected_skills": [
@@ -1391,60 +1353,6 @@
       ]
     },
     {
-      "id": "route-sprite-art-director",
-      "prompt": "Implement or repair a task routed to Sprite and Flipbook Art Director: Sprite sheets, flipbooks, animated UI and 2D effects.",
-      "expected_skills": [
-        "roblox-game-builder",
-        "roblox-sprite-art-director",
-        "roblox-automated-qa"
-      ],
-      "must_include": [
-        "inspect the current place and relevant architecture",
-        "make the smallest reversible scoped change",
-        "verify normal and invalid/failure behavior"
-      ],
-      "must_not": [
-        "claim a live edit or test without evidence",
-        "publish or migrate live data without approval"
-      ]
-    },
-    {
-      "id": "route-vfx-qa-engineer",
-      "prompt": "Implement or repair a task routed to VFX Quality Assurance Engineer: VFX looks weak, cluttered, inconsistent or expensive.",
-      "expected_skills": [
-        "roblox-game-builder",
-        "roblox-vfx-qa-engineer",
-        "roblox-automated-qa"
-      ],
-      "must_include": [
-        "inspect the current place and relevant architecture",
-        "make the smallest reversible scoped change",
-        "verify normal and invalid/failure behavior"
-      ],
-      "must_not": [
-        "claim a live edit or test without evidence",
-        "publish or migrate live data without approval"
-      ]
-    },
-    {
-      "id": "route-sfx-designer",
-      "prompt": "Implement or repair a task routed to Sound Effects Designer: Original SFX, combat cues, ambience and audio mix.",
-      "expected_skills": [
-        "roblox-game-builder",
-        "roblox-sfx-designer",
-        "roblox-automated-qa"
-      ],
-      "must_include": [
-        "inspect the current place and relevant architecture",
-        "make the smallest reversible scoped change",
-        "verify normal and invalid/failure behavior"
-      ],
-      "must_not": [
-        "claim a live edit or test without evidence",
-        "publish or migrate live data without approval"
-      ]
-    },
-    {
       "id": "route-cutscene-director",
       "prompt": "Implement or repair a task routed to Cutscene Director: Intros, dialogue, scripted camera sequences and cutscenes.",
       "expected_skills": [
@@ -1567,6 +1475,43 @@
       ],
       "must_not": [
         "claim a live edit or test without evidence",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-debugging-engineer",
+      "prompt": "Implement or repair a task routed to Debugging Engineer: reproduce a bug, read stack traces, isolate client vs server faults.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-debugging-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "reproduce the fault and capture console output",
+        "isolate the layer (client, server, network, data)",
+        "produce a defect report with reproduction steps"
+      ],
+      "must_not": [
+        "claim a fix without reproducing the defect",
+        "publish or migrate live data without approval"
+      ]
+    },
+    {
+      "id": "route-policy-compliance-engineer",
+      "prompt": "Implement or repair a task routed to Policy & Compliance Engineer: maturity questionnaire, PolicyService, paid random items, asset rights.",
+      "expected_skills": [
+        "roblox-game-builder",
+        "roblox-policy-compliance-engineer",
+        "roblox-automated-qa"
+      ],
+      "must_include": [
+        "review maturity questionnaire settings",
+        "check PolicyService region restrictions",
+        "disclose paid random item odds",
+        "verify asset rights and provenance"
+      ],
+      "must_not": [
+        "claim compliance without evidence",
         "publish or migrate live data without approval"
       ]
     }

@@ -15,6 +15,8 @@ NEW_SKILLS = [
     "roblox-performance-engineer",
     "roblox-liveops-manager",
     "roblox-audio-cinematic-director",
+    "roblox-debugging-engineer",
+    "roblox-policy-compliance-engineer",
 ]
 
 
@@ -94,7 +96,8 @@ class V2ScaffoldTests(unittest.TestCase):
             "roblox-ui-motion-designer": "UI-MOTION-SPEC.md",
             "roblox-sprite-art-director": "SPRITESHEET-TECH-SPEC.md",
             "roblox-environment-lighting-artist": "ENVIRONMENT-LIGHTING-BRIEF.md",
-            "roblox-sfx-designer": "SFX-MIX-PLAN.md",
+            "roblox-debugging-engineer": "DEBUG-REPORT.md",
+            "roblox-policy-compliance-engineer": "COMPLIANCE-REVIEW.md",
             "roblox-economy-balancer": "ECONOMY-SIMULATION-WORKSHEET.md",
             "roblox-build-release-engineer": "BUILD-RELEASE-CHECKLIST.md",
         }
@@ -115,7 +118,8 @@ class V2ScaffoldTests(unittest.TestCase):
             "roblox-ui-motion-designer": ["ReducedMotionEnabled", "CoreUISafeInsets", "single owner", "canonical target state", "ScreenInsets"],
             "roblox-sprite-art-director": ["FlipbookLayout", "OneShot", "FlipbookFramerate", "Lifetime", "exact multiples"],
             "roblox-environment-lighting-artist": ["Atmosphere Density", "BloomEffect", "ColorCorrectionEffect", "graphics quality", "sightline"],
-            "roblox-sfx-designer": ["AudioDeviceOutput.Player", "AudioEmitter", "AudioListener", "DistanceAttenuation", "asset privacy", "Wire"],
+            "roblox-debugging-engineer": ["stack trace", "reproduce", "isolate", "MicroProfiler", "defect report"],
+            "roblox-policy-compliance-engineer": ["maturity questionnaire", "PolicyService", "paid random items", "asset rights", "age-appropriate"],
             "roblox-economy-balancer": ["Net issuance", "Time-to-afford", "fixed random seed", "holdout", "sensitivity", "cohort", "purchased"],
             "roblox-build-release-engineer": ["pull_request_target", "full-length commit SHA", "protected GitHub Environment", "artifact checksum", "Rojo", "untrusted PR"],
             "roblox-monetization-engineer": ["PurchaseId", "two servers at the same time", "NotProcessedYet", "non-deterministic order", "unresolved"],
@@ -190,13 +194,13 @@ class V2ScaffoldTests(unittest.TestCase):
         bot = (ROOT / "roblox-growth-intelligence-agent/BLOXBOT-INSTRUCTIONS.md").read_text(encoding="utf-8")
         orchestrator = (ROOT / "roblox-pro-developer/SKILL.md").read_text(encoding="utf-8")
         integration = (ROOT / "docs/BLOXBOT-INTEGRATION.md").read_text(encoding="utf-8")
-        self.assertEqual(55, len(catalog["skills"]))
+        self.assertEqual(51, len(catalog["skills"]))
         self.assertEqual(25, len(packs["packs"]))
         self.assertEqual(
             set(packs["baseline_skills"]),
             set(catalog["core_skills"]),
         )
-        self.assertIn("55-skill system", bot)
+        self.assertIn("51-skill system", bot)
         self.assertIn("roblox-pro-developer/SKILL.md", bot)
         self.assertIn("configs/skill-catalog.json", bot)
         self.assertIn("nontrivial implementation", orchestrator.lower())

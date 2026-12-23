@@ -116,7 +116,67 @@ Every change follows: **Baseline → Generate → Inspect → Critique → Patch
 Completion report: target place, inspected paths, exact changes, validation, playtest evidence, unrun checks,
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
-## Subskill: Character Modeling
-**Focus:** Original character, pet and enemy models with clean topology.
-## Subskill: Pet And Npc Assets
-**Focus:** Companion creatures and NPC models with expressive proportions.
+## Subskill: Character Modeling â€” roblox-character-artist subskill
+
+## Parent skill
+roblox-character-artist
+
+## Mission
+Original character, pet and enemy models with clean topology.
+
+## When to load
+When new character assets are needed for the place.
+
+## Relationship to parent
+This is a focused sub-specialization of **roblox-character-artist**. Load it only when the task falls squarely within the focus above; otherwise load the parent skill and let it route deeper.
+
+## Closed-loop implementation loop
+Follow the parent skill's six-step evidence loop: **Baseline â†’ Generate â†’ Inspect â†’ Critique â†’ Patch â†’ Verify**. Every change in this subskill must be inspected, tested and reported with exact paths and evidence.
+
+### Correct vs incorrect
+- **Correct:** "I inspected `roblox-character-artist` and this `character-modeling` focus, then verified the change with evidence."
+- **Incorrect:** Making a subskill change without inspecting the parent place or recording test results.
+
+### Failure recovery
+- If Studio or a capability is unavailable, mark the change **BLOCKED** with exact paths and the missing capability.
+- If the baseline is unknown, capture it instead of inventing measurements.
+- After three failed repair passes, stop and report the remaining defect and next safe action.
+
+## Execution contract
+Read root `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation. Discover active tools, inspect the exact source, make scoped reversible edits, read back changes, test, save a checkpoint and report evidence. No live destructive migration, publishing or policy bypass without explicit approval.
+
+## Server authority
+Server owns damage, currency, XP, inventory, ownership, progression, rewards, trades and purchase grants. Clients request intent and render presentation; they do not decide outcomes.
+
+## Subskill: Pet and NPC Assets â€” roblox-character-artist subskill
+
+## Parent skill
+roblox-character-artist
+
+## Mission
+Companion creatures and NPC models with expressive proportions.
+
+## When to load
+When pets or NPCs need distinct visual designs.
+
+## Relationship to parent
+This is a focused sub-specialization of **roblox-character-artist**. Load it only when the task falls squarely within the focus above; otherwise load the parent skill and let it route deeper.
+
+## Closed-loop implementation loop
+Follow the parent skill's six-step evidence loop: **Baseline â†’ Generate â†’ Inspect â†’ Critique â†’ Patch â†’ Verify**. Every change in this subskill must be inspected, tested and reported with exact paths and evidence.
+
+### Correct vs incorrect
+- **Correct:** "I inspected `roblox-character-artist` and this `pet-and-npc-assets` focus, then verified the change with evidence."
+- **Incorrect:** Making a subskill change without inspecting the parent place or recording test results.
+
+### Failure recovery
+- If Studio or a capability is unavailable, mark the change **BLOCKED** with exact paths and the missing capability.
+- If the baseline is unknown, capture it instead of inventing measurements.
+- After three failed repair passes, stop and report the remaining defect and next safe action.
+
+## Execution contract
+Read root `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation. Discover active tools, inspect the exact source, make scoped reversible edits, read back changes, test, save a checkpoint and report evidence. No live destructive migration, publishing or policy bypass without explicit approval.
+
+## Server authority
+Server owns damage, currency, XP, inventory, ownership, progression, rewards, trades and purchase grants. Clients request intent and render presentation; they do not decide outcomes.
+

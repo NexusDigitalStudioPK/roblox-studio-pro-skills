@@ -20,7 +20,7 @@ class RoutingEvalCoverageTests(unittest.TestCase):
         }
         missing = sorted(slugs - routed)
         self.assertEqual(missing, [])
-        self.assertGreaterEqual(len(evals["cases"]), 55)
+        self.assertGreaterEqual(len(evals["cases"]), 51)
 
     def test_every_routing_case_has_safe_evidence_contract(self):
         evals = json.loads((ROOT / "tests" / "evals" / "skill-routing.json").read_text(encoding="utf-8"))

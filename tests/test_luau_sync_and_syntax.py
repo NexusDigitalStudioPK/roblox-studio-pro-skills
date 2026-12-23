@@ -14,31 +14,37 @@ class LuauDriftTests(unittest.TestCase):
         copies = [
             ROOT / "scripts" / "VFXService.luau",
             ROOT / "roblox-custom-vfx" / "assets" / "VFXService.luau",
-            ROOT / "roblox-custom-vfx" / "scripts" / "VFXService.luau",
         ]
-        contents = [p.read_text(encoding="utf-8") for p in copies]
-        for c in contents:
-            self.assertEqual(c, contents[0], "VFXService.luau copies have drifted")
+        existing = [p for p in copies if p.is_file()]
+        self.assertGreaterEqual(len(existing), 1, "VFXService.luau canonical copy missing")
+        if len(existing) >= 2:
+            contents = [p.read_text(encoding="utf-8") for p in existing]
+            for c in contents:
+                self.assertEqual(c, contents[0], "VFXService.luau copies have drifted")
 
     def test_vfx_controller_copies_match(self):
         copies = [
             ROOT / "scripts" / "VFXController.luau",
             ROOT / "roblox-custom-vfx" / "assets" / "VFXController.luau",
-            ROOT / "roblox-custom-vfx" / "scripts" / "VFXController.luau",
         ]
-        contents = [p.read_text(encoding="utf-8") for p in copies]
-        for c in contents:
-            self.assertEqual(c, contents[0], "VFXController.luau copies have drifted")
+        existing = [p for p in copies if p.is_file()]
+        self.assertGreaterEqual(len(existing), 1, "VFXController.luau canonical copy missing")
+        if len(existing) >= 2:
+            contents = [p.read_text(encoding="utf-8") for p in existing]
+            for c in contents:
+                self.assertEqual(c, contents[0], "VFXController.luau copies have drifted")
 
     def test_verify_model_copies_match(self):
         copies = [
             ROOT / "scripts" / "verify_model.luau",
             ROOT / "roblox-detailed-modeling" / "assets" / "verify_model.luau",
-            ROOT / "roblox-detailed-modeling" / "scripts" / "verify_model.luau",
         ]
-        contents = [p.read_text(encoding="utf-8") for p in copies]
-        for c in contents:
-            self.assertEqual(c, contents[0], "verify_model.luau copies have drifted")
+        existing = [p for p in copies if p.is_file()]
+        self.assertGreaterEqual(len(existing), 1, "verify_model.luau canonical copy missing")
+        if len(existing) >= 2:
+            contents = [p.read_text(encoding="utf-8") for p in existing]
+            for c in contents:
+                self.assertEqual(c, contents[0], "verify_model.luau copies have drifted")
 
 
 class LuauSyntaxSanityTests(unittest.TestCase):

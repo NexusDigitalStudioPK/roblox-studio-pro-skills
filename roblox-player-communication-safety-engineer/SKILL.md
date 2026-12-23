@@ -221,7 +221,67 @@ Every change follows: **Baseline → Generate → Inspect → Critique → Patch
 Completion report: target place, inspected paths, exact changes, validation, playtest evidence, unrun checks,
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
-## Subskill: Chat Safety
-**Focus:** Text filtering, rate limits and moderation for player-to-player messages.
-## Subskill: Text Filtering Moderation
-**Focus:** Roblox filtering compliance, appeal paths and abuse reporting.
+## Subskill: Chat Safety â€” roblox-player-communication-safety-engineer subskill
+
+## Parent skill
+roblox-player-communication-safety-engineer
+
+## Mission
+Text filtering, rate limits and moderation for player-to-player messages.
+
+## When to load
+When players can send visible text to each other.
+
+## Relationship to parent
+This is a focused sub-specialization of **roblox-player-communication-safety-engineer**. Load it only when the task falls squarely within the focus above; otherwise load the parent skill and let it route deeper.
+
+## Closed-loop implementation loop
+Follow the parent skill's six-step evidence loop: **Baseline â†’ Generate â†’ Inspect â†’ Critique â†’ Patch â†’ Verify**. Every change in this subskill must be inspected, tested and reported with exact paths and evidence.
+
+### Correct vs incorrect
+- **Correct:** "I inspected `roblox-player-communication-safety-engineer` and this `chat-safety` focus, then verified the change with evidence."
+- **Incorrect:** Making a subskill change without inspecting the parent place or recording test results.
+
+### Failure recovery
+- If Studio or a capability is unavailable, mark the change **BLOCKED** with exact paths and the missing capability.
+- If the baseline is unknown, capture it instead of inventing measurements.
+- After three failed repair passes, stop and report the remaining defect and next safe action.
+
+## Execution contract
+Read root `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation. Discover active tools, inspect the exact source, make scoped reversible edits, read back changes, test, save a checkpoint and report evidence. No live destructive migration, publishing or policy bypass without explicit approval.
+
+## Server authority
+Server owns damage, currency, XP, inventory, ownership, progression, rewards, trades and purchase grants. Clients request intent and render presentation; they do not decide outcomes.
+
+## Subskill: Text Filtering & Moderation â€” roblox-player-communication-safety-engineer subskill
+
+## Parent skill
+roblox-player-communication-safety-engineer
+
+## Mission
+Roblox filtering compliance, appeal paths and abuse reporting.
+
+## When to load
+When user-generated text must meet platform policy.
+
+## Relationship to parent
+This is a focused sub-specialization of **roblox-player-communication-safety-engineer**. Load it only when the task falls squarely within the focus above; otherwise load the parent skill and let it route deeper.
+
+## Closed-loop implementation loop
+Follow the parent skill's six-step evidence loop: **Baseline â†’ Generate â†’ Inspect â†’ Critique â†’ Patch â†’ Verify**. Every change in this subskill must be inspected, tested and reported with exact paths and evidence.
+
+### Correct vs incorrect
+- **Correct:** "I inspected `roblox-player-communication-safety-engineer` and this `text-filtering-moderation` focus, then verified the change with evidence."
+- **Incorrect:** Making a subskill change without inspecting the parent place or recording test results.
+
+### Failure recovery
+- If Studio or a capability is unavailable, mark the change **BLOCKED** with exact paths and the missing capability.
+- If the baseline is unknown, capture it instead of inventing measurements.
+- After three failed repair passes, stop and report the remaining defect and next safe action.
+
+## Execution contract
+Read root `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation. Discover active tools, inspect the exact source, make scoped reversible edits, read back changes, test, save a checkpoint and report evidence. No live destructive migration, publishing or policy bypass without explicit approval.
+
+## Server authority
+Server owns damage, currency, XP, inventory, ownership, progression, rewards, trades and purchase grants. Clients request intent and render presentation; they do not decide outcomes.
+

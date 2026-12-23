@@ -39,7 +39,8 @@
       "skills": [
         "roblox-gameplay-systems",
         "roblox-luau-engineer",
-        "roblox-networking-engineer"
+        "roblox-networking-engineer",
+        "roblox-debugging-engineer"
       ]
     },
     {
@@ -52,8 +53,7 @@
         "roblox-networking-engineer",
         "roblox-security-engineer",
         "roblox-animation-rig",
-        "roblox-custom-vfx",
-        "roblox-vfx-qa-engineer"
+        "roblox-custom-vfx"
       ]
     },
     {
@@ -97,7 +97,6 @@
       "description": "First-session friction, progression activation and controlled experiments.",
       "skills": [
         "roblox-onboarding-designer",
-        "roblox-retention-experiment-designer",
         "roblox-growth-intelligence-agent",
         "roblox-player-analytics",
         "roblox-cartoon-ui"
@@ -111,8 +110,7 @@
         "roblox-world-architect",
         "roblox-level-design-specialist",
         "roblox-terrain-builder",
-        "roblox-environment-lighting-artist",
-        "roblox-quality-fiver"
+        "roblox-environment-lighting-artist"
       ]
     },
     {
@@ -144,10 +142,7 @@
       "description": "Generate, inspect, critique and refine effects and audio.",
       "skills": [
         "roblox-custom-vfx",
-        "roblox-ai-anime-vfx",
         "roblox-sprite-art-director",
-        "roblox-vfx-qa-engineer",
-        "roblox-sfx-designer",
         "roblox-audio-cinematic-director",
         "roblox-performance-engineer"
       ]
@@ -160,7 +155,6 @@
         "roblox-cutscene-director",
         "roblox-animation-rig",
         "roblox-audio-cinematic-director",
-        "roblox-sfx-designer",
         "roblox-input-accessibility-engineer"
       ]
     },
@@ -183,9 +177,7 @@
       "skills": [
         "roblox-performance-engineer",
         "roblox-automated-qa",
-        "roblox-terrain-builder",
-        "roblox-vfx-qa-engineer",
-        "roblox-sfx-designer"
+        "roblox-terrain-builder"
       ]
     },
     {
@@ -220,8 +212,8 @@
         "roblox-discovery-packaging-specialist",
         "roblox-growth-intelligence-agent",
         "roblox-player-analytics",
-        "roblox-retention-experiment-designer",
-        "roblox-onboarding-designer"
+        "roblox-onboarding-designer",
+        "roblox-policy-compliance-engineer"
       ]
     },
     {
@@ -245,14 +237,11 @@
         "roblox-world-architect",
         "roblox-cartoon-ui",
         "roblox-game-polish",
-        "roblox-quality-fiver",
         "roblox-detailed-modeling",
         "roblox-blender-creature",
         "roblox-animation-rig",
         "roblox-custom-vfx",
-        "roblox-ai-anime-vfx",
         "roblox-audio-cinematic-director",
-        "roblox-reel-playbooks",
         "roblox-luau-engineer",
         "roblox-networking-engineer",
         "roblox-data-persistence-engineer",
@@ -264,7 +253,6 @@
         "roblox-economy-balancer",
         "roblox-social-systems-engineer",
         "roblox-onboarding-designer",
-        "roblox-retention-experiment-designer",
         "roblox-input-accessibility-engineer",
         "roblox-ui-motion-designer",
         "roblox-localization-specialist",
@@ -275,8 +263,6 @@
         "roblox-character-artist",
         "roblox-asset-pipeline-engineer",
         "roblox-sprite-art-director",
-        "roblox-vfx-qa-engineer",
-        "roblox-sfx-designer",
         "roblox-cutscene-director",
         "roblox-live-incident-responder",
         "roblox-npc-ai-engineer",

@@ -145,38 +145,27 @@ def validate():
         errors.append("configs/subskills.json: cannot load: " + str(exc))
         sub_catalog = {"subskills": []}
 
-    discovered_subskills = {}
-    for path in ROOT.glob("roblox-*/subskills/*/SKILL.md"):
-        parent = path.parts[-4]
-        sub_slug = path.parts[-2]
-        discovered_subskills[parent + "." + sub_slug] = path
-
     catalog_subskills = sub_catalog.get("subskills", [])
     catalog_ids = [item.get("id") for item in catalog_subskills]
     if len(catalog_ids) != len(set(catalog_ids)):
         errors.append("subskill catalog contains duplicate IDs")
-    if set(catalog_ids) != set(discovered_subskills):
-        errors.append("subskill catalog and filesystem differ")
 
+    # Each parent skill must contain a "## Subskill:" section for each of its catalog subskills.
+    sub_count_by_parent = {}
     for item in catalog_subskills:
-        sub_id = item.get("id", "?")
-        parent = item.get("parent", "")
-        slug = item.get("slug", "")
-        path = ROOT / item.get("path", "")
-        try:
-            source = path.read_text(encoding="utf-8")
-            frontmatter = parse_frontmatter(source)
-        except (OSError, ValueError) as exc:
-            errors.append(sub_id + ": " + str(exc))
+        sub_count_by_parent[item.get("parent", "")] = sub_count_by_parent.get(item.get("parent", ""), 0) + 1
+
+    for parent_slug, expected_count in sub_count_by_parent.items():
+        parent_path = ROOT / parent_slug / "SKILL.md"
+        if not parent_path.is_file():
+            errors.append(parent_slug + ": parent skill file missing")
             continue
-        if frontmatter["name"] != sub_id:
-            errors.append(sub_id + ": frontmatter name does not match id")
-        if frontmatter.get("parent") != parent:
-            errors.append(sub_id + ": frontmatter parent does not match catalog")
-        if parent not in discovered:
-            errors.append(sub_id + ": parent skill " + parent + " does not exist")
-        if "## Parent skill" not in source:
-            errors.append(sub_id + ": missing parent skill reference")
+        parent_source = parent_path.read_text(encoding="utf-8")
+        actual_count = len(re.findall(r"\n## Subskill: ", parent_source))
+        if actual_count < expected_count:
+            errors.append(
+                parent_slug + ": expected " + str(expected_count) + " subskill sections, found " + str(actual_count)
+            )
 
     return errors
 

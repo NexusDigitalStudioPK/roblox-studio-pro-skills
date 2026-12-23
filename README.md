@@ -6,9 +6,10 @@ A single repository for an AI-assisted Roblox development team. It combines 41 f
 
 Use [`docs/QUICKSTART.md`](docs/QUICKSTART.md) for installation, validation and the shortest implementation routes.
 
-- Existing game: Pro Developer → Game Builder → relevant specialists → Automated QA.
-- New game: Pro Developer + AI Game Development + Game Builder + selected gameplay/world/UI skills.
-- Ready-made subset: python scripts/build_skill_subset.py --list-packs then --pack <id>.
+- Existing game: Game Builder → relevant specialists → Automated QA.
+- New game: Game Design & Scoping → Game Builder → selected gameplay/world/UI skills.
+- Ready-made subset: python scripts/build_skill_subset.py --list-packs then --pack <id> (use `lean-essentials` for a small install).
+- Upgrading from an earlier version? Reinstall cleanly instead of copying over an old install: skill names changed across versions.
 - Operating rules: AGENTS.md, AGENT_EXECUTION_CONTRACT.md and SKILL_ROUTER.md.
 - Research: research/README.md.
 - Compatibility, client install paths, troubleshooting and tested boundaries: [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).

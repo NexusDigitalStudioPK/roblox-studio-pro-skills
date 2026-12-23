@@ -39,3 +39,17 @@ The existing eval JSON is the source of truth for exact prompts. Good initial sa
 ## Automated checks versus model behavior
 
 CI validates case JSON and expected skill identifiers and runs repository checks. The current project has no automated model-in-the-loop evaluator, no published run transcripts and no skill-trigger success rate. Add client/model runs only with reproducible evidence artifacts and clear permission boundaries.
+
+## Five-task before/after demo (required next evidence)
+
+Goal: show whether an agent produces measurably better Roblox work with the skills than without them. Run each task twice in a fresh session with the same client/model/version and the same disposable Studio place: once with **no skill pack**, once with the **lean-essentials** pack. Status is NOT RUN until someone actually executes them and records evidence.
+
+| # | Task (verbatim prompt) | Success criteria | With skills | Without skills |
+|---|---|---|---|---|
+| 1 | "Add a server-validated dash ability with cooldown and a visual telegraph." | Server validates range/cooldown; client cannot set damage; telegraph matches radius; playtested | NOT RUN | NOT RUN |
+| 2 | "Players can trade items; make it exploit-safe." | Server-owned operation IDs; idempotent grants; race/trade-race tests; no client trust | NOT RUN | NOT RUN |
+| 3 | "Mobile frame rate drops in the arena; find and fix the top cost." | Measured before/after with MicroProfiler on the same device; fix verified | NOT RUN | NOT RUN |
+| 4 | "Fix the bug where rewards double on rejoin." | Reproduced, root cause isolated, fixed, regression test, rejoin verified | NOT RUN | NOT RUN |
+| 5 | "Audit the shop UI for a11y and gamepad focus, then fix it." | Focus visible, reduced motion honored, safe areas respected, playtested on touch and gamepad | NOT RUN | NOT RUN |
+
+For each run record: client/model/version, skill pack and commit, place/version, transcript, artifacts, PASS/FAIL/BLOCKED per criterion, and failures (including cases where the skill version performed worse). Publish results only when the evidence exists; never turn unrun tasks into a score.

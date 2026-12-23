@@ -137,13 +137,56 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: First-Person Camera — roblox-camera-systems-engineer subskill
-
 **Focus:** Stable first-person look, aim and FOV behavior with comfort settings.
 
 **When to load:** When a first-person experience needs smooth camera control.
 
-## Subskill: Third-Person Camera — roblox-camera-systems-engineer subskill
+## Architecture
 
+### Projectile validation
+- Server spawns projectiles, not clients.
+- Validate origin, direction, speed against shooter position and line of sight.
+- Reject projectiles with impossible speed or trajectory.
+
+### Hitscan & aim assist
+- Hitscan raycast runs on server from shooter position.
+- Aim assist magnitude capped; never auto-target through walls.
+- Projectile lifetime bounded; cleanup on expiration or impact.
+
+### Cooldown and rate limiting
+- Per-player fire rate token bucket.
+- Reject floods before they reach damage logic.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Valid projectile | Shooter in range, line of sight clear | Projectile spawns, hits target |
+| Impossible trajectory | Client sends impossible speed/trajectory | Rejected by server |
+| Aim assist cap | Target behind wall | No auto-target through wall |
+| Projectile lifetime | Projectile expires without impact | Cleaned up, no orphan |
+| Fire rate flood | Rapid requests beyond cooldown | Rejected by token bucket |
+
+## Subskill: Third-Person Camera — roblox-camera-systems-engineer subskill
 **Focus:** Orbit, follow, deadzone and look-ahead camera for third-person play.
 
 **When to load:** When a third-person character needs a responsive camera.
+
+## Architecture
+
+### Camera modes
+- Third-person orbit with deadzone and look-ahead.
+- First-person look with FOV and comfort settings.
+
+### Camera collision
+- Camera doesn't clip through walls; occlusion handling.
+- Cross-device comfort settings.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Third-person | Character moves | Orbit follows with deadzone |
+| First-person | Player looks around | FOV stable, comfort settings |
+| Camera collision | Wall between camera and character | No clipping through wall |
+| Reduced motion | Preference enabled | Camera movement reduced |

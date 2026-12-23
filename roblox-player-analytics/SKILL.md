@@ -132,13 +132,48 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Funnel & Cohort — roblox-player-analytics subskill
-
 **Focus:** Onboarding funnels and player cohorts segmented by behavior.
 
 **When to load:** When understanding where players drop off is the priority.
 
-## Subskill: Metric & Experiment Tracking — roblox-player-analytics subskill
+## Architecture
 
+### First-time user experience
+- First five minutes: tutorial, first win, clear next step.
+- Progressive teaching introduces mechanics just-in-time.
+
+### Tutorial flow
+- Onboarding funnel measured; drop-off points diagnosed.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| First spawn | New player joins | Tutorial starts, first win clear |
+| Tutorial flow | Player progresses | Mechanics introduced just-in-time |
+| Drop-off | Player leaves early | Point identified, fix recommended |
+| Next goal | After tutorial | Clear next step shown |
+
+## Subskill: Metric & Experiment Tracking — roblox-player-analytics subskill
 **Focus:** Event definitions, experiment design and result interpretation.
 
 **When to load:** When product decisions need data-backed evidence.
+
+## Architecture
+
+### A/B testing
+- Controlled experiments with clear hypotheses and success metrics.
+- Day-1/7/30 retention tracking and cohort analysis.
+
+### Retention metrics
+- Correlation distinguished from causation.
+- No invented algorithm weights or guaranteed results.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| A/B test | Control vs variant | Statistically significant result |
+| Cohort analysis | Players grouped by join date | Retention tracked by cohort |
+| Hypothesis | Clear hypothesis stated | Result supports or rejects |
+| No false causality | Uncontrolled comparison | Not claimed as causation |

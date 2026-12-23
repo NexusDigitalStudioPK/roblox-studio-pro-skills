@@ -146,13 +146,55 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Beam & Trail Effects — roblox-custom-vfx subskill
-
 **Focus:** Lasers, grapples, slashes and trails that connect moving points.
 
 **When to load:** When abilities need connecting visual lines or afterimages.
 
-## Subskill: Particle Systems — roblox-custom-vfx subskill
+## Architecture
 
+### Particle systems
+- Emitter-based VFX with burst, rate, size-over-life, color sequencing.
+- Bounded emitter count; cleanup on expiration.
+- Performance budget: measure emitter cost and overdraw.
+
+### Beam & trail effects
+- Beams connect moving points (lasers, grapples, slashes).
+- Trails for afterimages on fast-moving objects.
+- Clean up beams/trails when source or target is destroyed.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Normal VFX | Effect triggered | Plays, correct timing, cleans up |
+| Concurrency cap | Many simultaneous effects | Oldest stops, new plays |
+| Cleanup | Source destroyed | Beams/trails removed |
+| Performance budget | Many emitters active | Frame impact within budget |
+| Invalid asset | Missing VFX asset | Graceful fallback, no crash |
+
+## Subskill: Particle Systems — roblox-custom-vfx subskill
 **Focus:** Emitter-based VFX with burst, rate, size-over-life and color sequencing.
 
 **When to load:** When explosions, magic or ambient particles are needed.
+
+## Architecture
+
+### Particle systems
+- Emitter-based VFX with burst, rate, size-over-life, color sequencing.
+- Bounded emitter count; cleanup on expiration.
+- Performance budget: measure emitter cost and overdraw.
+
+### Beam & trail effects
+- Beams connect moving points (lasers, grapples, slashes).
+- Trails for afterimages on fast-moving objects.
+- Clean up beams/trails when source or target is destroyed.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Normal VFX | Effect triggered | Plays, correct timing, cleans up |
+| Concurrency cap | Many simultaneous effects | Oldest stops, new plays |
+| Cleanup | Source destroyed | Beams/trails removed |
+| Performance budget | Many emitters active | Frame impact within budget |
+| Invalid asset | Missing VFX asset | Graceful fallback, no crash |

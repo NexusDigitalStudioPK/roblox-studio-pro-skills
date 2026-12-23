@@ -139,13 +139,55 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Playtest and Save — roblox-game-builder subskill
-
 **Focus:** Play through changes, verify behavior and save a Studio checkpoint.
 
 **When to load:** When an edit needs verification before it is considered done.
 
-## Subskill: Studio Place Inspection — roblox-game-builder subskill
+## Architecture
 
+### Profile schema
+- Versioned schema with defaults and migration state.
+- Validate loaded records before making them live.
+- 4 MB per-object DataStore limit with headroom.
+
+### Session locking
+- UpdateAsync transforms for concurrent state.
+- Server-session token with lease expiry; renew while active.
+- Atomic UpdateAsync transforms; no side effects inside callbacks.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Valid save | Profile write with valid schema | Saved, version incremented |
+| Corrupt load | Malformed record loaded | Rejected, default not applied |
+| Concurrent write | Simultaneous UpdateAsync | Atomic transform, no data loss |
+| Session lease | Expired token used | Write rejected |
+| Migration | Old schema record loaded | Migrated deterministically |
+
+## Subskill: Studio Place Inspection — roblox-game-builder subskill
 **Focus:** Read the live DataModel, scripts, hierarchy and console before editing.
 
 **When to load:** When any change must start from accurate, inspected ground truth.
+
+## Architecture
+
+### Profile schema
+- Versioned schema with defaults and migration state.
+- Validate loaded records before making them live.
+- 4 MB per-object DataStore limit with headroom.
+
+### Session locking
+- UpdateAsync transforms for concurrent state.
+- Server-session token with lease expiry; renew while active.
+- Atomic UpdateAsync transforms; no side effects inside callbacks.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Valid save | Profile write with valid schema | Saved, version incremented |
+| Corrupt load | Malformed record loaded | Rejected, default not applied |
+| Concurrent write | Simultaneous UpdateAsync | Atomic transform, no data loss |
+| Session lease | Expired token used | Write rejected |
+| Migration | Old schema record loaded | Migrated deterministically |

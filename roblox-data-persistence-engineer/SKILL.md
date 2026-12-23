@@ -131,13 +131,49 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Profile Schema — roblox-data-persistence-engineer subskill
-
 **Focus:** Versioned player data schema with safe migration and defaults.
 
 **When to load:** When player data structure must evolve without losing progress.
+
+## Architecture
+
+### Profile schema
+- Versioned schema with defaults and migration state.
+- Validate loaded records before making them live.
+- 4 MB per-object DataStore limit with headroom.
+
+### Session locking
+- UpdateAsync transforms for concurrent state.
+- Server-session token with lease expiry; renew while active.
+- Atomic UpdateAsync transforms; no side effects inside callbacks.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Valid save | Profile write with valid schema | Saved, version incremented |
+| Corrupt load | Malformed record loaded | Rejected, default not applied |
+| Concurrent write | Simultaneous UpdateAsync | Atomic transform, no data loss |
+| Session lease | Expired token used | Write rejected |
+| Migration | Old schema record loaded | Migrated deterministically |
 
 ## Subskill: Session Locking & Saves — roblox-data-persistence-engineer subskill
 
 **Focus:** UpdateAsync transforms, retry/backoff and session-lock-safe writes.
 
 **When to load:** When concurrent data writes could corrupt player profiles.
+
+## Architecture
+
+### Session locking
+- Server-session token with lease expiry; renew while session active.
+- Atomic UpdateAsync transforms for concurrent state.
+- No side effects inside UpdateAsync callbacks.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Session token | Player joins, token issued | Token renewed while active |
+| Concurrent write | Two servers write same key | UpdateAsync atomic, no data loss |
+| Expired lease | Token expired, new server takes over | Old server cannot overwrite |

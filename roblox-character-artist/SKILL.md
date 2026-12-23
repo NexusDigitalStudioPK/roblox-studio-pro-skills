@@ -117,13 +117,49 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Character Modeling — roblox-character-artist subskill
-
 **Focus:** Original character, pet and enemy models with clean topology.
 
 **When to load:** When new character assets are needed for the place.
 
-## Subskill: Pet and NPC Assets — roblox-character-artist subskill
+## Architecture
 
+### Character rigging
+- R6/R15 and custom rigs with clean weight paint.
+- Animation-ready skeletons; consistent joint naming.
+
+### Animation retargeting
+- Retarget Mixamo and custom animations across rigs.
+- No foot sliding or joint breaks; validate on import.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Valid rig | R6/R15 character rigged | Animates without joint breaks |
+| Retarget | Mixamo animation on custom rig | No foot sliding |
+| Invalid asset | Bad animation file | Import error, no crash |
+| Weight paint | Deform test | No artifacts on extreme poses |
+
+## Subskill: Pet and NPC Assets — roblox-character-artist subskill
 **Focus:** Companion creatures and NPC models with expressive proportions.
 
 **When to load:** When pets or NPCs need distinct visual designs.
+
+## Architecture
+
+### NPC state machines
+- Idle, patrol, chase, attack, flee states with clean transitions.
+- Server-owned NPC behavior; clients render only.
+
+### Pathfinding
+- NavMesh paths with obstacle avoidance.
+- Crowd movement for groups of NPCs.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Patrol route | NPC on patrol path | Follows waypoints, no getting stuck |
+| Chase | Player in range | NPC pursues, loses at distance |
+| Pathfinding | Obstacles in path | NavMesh finds alternative route |
+| Crowd | Multiple NPCs | Group movement, no collisions |

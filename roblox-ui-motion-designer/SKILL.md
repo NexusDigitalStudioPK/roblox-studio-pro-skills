@@ -116,13 +116,49 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Motion Transitions — roblox-ui-motion-designer subskill
-
 **Focus:** Screen transitions, page slides and state-based motion design.
 
 **When to load:** When navigating between menus needs polish.
 
-## Subskill: UI Animation — roblox-ui-motion-designer subskill
+## Architecture
 
+### UI animation
+- Eased transitions, modal enters, micro-interactions.
+- Reduced motion preference honored.
+
+### Motion transitions
+- Screen transitions and page slides.
+- State-based motion design with cancellation.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| UI animation | Modal enters | Eased transition, smooth |
+| Reduced motion | Preference enabled | Motion disabled/reduced |
+| Screen transition | Page changes | Slide transition, no jump |
+| State motion | State change | Motion tied to state, cancellable |
+
+## Subskill: UI Animation — roblox-ui-motion-designer subskill
 **Focus:** Eased transitions, modal enters and micro-interactions.
 
 **When to load:** When UI needs to feel alive and responsive.
+
+## Architecture
+
+### UI animation
+- Eased transitions, modal enters, micro-interactions.
+- Reduced motion preference honored.
+
+### Motion transitions
+- Screen transitions and page slides.
+- State-based motion design with cancellation.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| UI animation | Modal enters | Eased transition, smooth |
+| Reduced motion | Preference enabled | Motion disabled/reduced |
+| Screen transition | Page changes | Slide transition, no jump |
+| State motion | State change | Motion tied to state, cancellable |

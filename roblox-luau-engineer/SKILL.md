@@ -117,13 +117,49 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Luau Performance Patterns — roblox-luau-engineer subskill
-
 **Focus:** Bounded loops, event-driven work and memory-conscious module design.
 
 **When to load:** When Luau code causes frame drops or memory growth.
 
-## Subskill: Typed Modules — roblox-luau-engineer subskill
+## Architecture
 
+### Typed modules
+- Type-annotated Luau modules with explicit contracts.
+- Pure functions; bounded loops; event-driven work.
+
+### Performance patterns
+- Bounded loops; no hidden global state.
+- Memory-conscious module design.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Typed module | Module with types | Type checking passes |
+| Pure function | Function with no side effects | Deterministic output |
+| Bounded loop | Loop with limit | Terminates, no infinite loop |
+| Memory conscious | Module under load | No memory growth |
+
+## Subskill: Typed Modules — roblox-luau-engineer subskill
 **Focus:** Type-annotated Luau modules with explicit contracts and pure functions.
 
 **When to load:** When shared game logic needs to be safe and maintainable.
+
+## Architecture
+
+### Typed modules
+- Type-annotated Luau modules with explicit contracts.
+- Pure functions; bounded loops; event-driven work.
+
+### Performance patterns
+- Bounded loops; no hidden global state.
+- Memory-conscious module design.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Typed module | Module with types | Type checking passes |
+| Pure function | Function with no side effects | Deterministic output |
+| Bounded loop | Loop with limit | Terminates, no infinite loop |
+| Memory conscious | Module under load | No memory growth |

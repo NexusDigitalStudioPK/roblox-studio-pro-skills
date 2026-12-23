@@ -128,13 +128,60 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Project Orchestration — roblox-pro-developer subskill
-
 **Focus:** Cross-skill coordination, milestone tracking and integration accountability.
 
 **When to load:** When broad tasks span multiple specialist domains.
 
-## Subskill: Specialist Routing — roblox-pro-developer subskill
+## Architecture
 
+### Server-owned attack flow
+1. Client fires a remote requesting an attack with target and timestamp.
+2. Server derives the attacker from the remote callback `player`.
+3. Server validates target is alive, in range, line of sight clear, and not on cooldown.
+4. Server applies damage, sets hurt state, starts cooldown, replicates hit effect.
+
+### Hitbox vs raycast
+- Use server-side `Part` hitbox (`CanCollide=false`, `Transparency=1`) for sweep attacks.
+- Use `Workspace:Raycast()` for thrust/stab attacks.
+- Never trust client-supplied hit lists or positions.
+
+### Cooldown and rate limiting
+- Per-player, per-attack-type token bucket with bounded storage.
+- Clean up on `PlayerRemoving` and respawn.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Valid hit | Two characters in range, attacker not on cooldown | Damage applied, hurt state set |
+| Out of range | Target beyond max range | Request rejected, no damage |
+| Dead attacker | Attacker health <= 0 | Request rejected |
+| Cooldown bypass | Rapid requests within cooldown | All but first rejected |
+| Invalid target | Dead, wrong team, or out-of-range target | Rejected independently |
+| Replay attack | Same timestamp/request sent twice | Second rejected as duplicate |
+| LOS blocked | Wall between attacker and target | Rejected (sweep weapons) |
+| Respawn mid-combat | Attacker respawns during cooldown | State cleaned up or reset |
+
+## Subskill: Specialist Routing — roblox-pro-developer subskill
 **Focus:** Route tasks to the right specialist and load the minimum sufficient set.
 
 **When to load:** When it is unclear which skill should handle a request.
+
+## Architecture
+
+### Character rigging
+- R6/R15 and custom rigs with clean weight paint.
+- Animation-ready skeletons; consistent joint naming.
+
+### Animation retargeting
+- Retarget Mixamo and custom animations across rigs.
+- No foot sliding or joint breaks; validate on import.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Valid rig | R6/R15 character rigged | Animates without joint breaks |
+| Retarget | Mixamo animation on custom rig | No foot sliding |
+| Invalid asset | Bad animation file | Import error, no crash |
+| Weight paint | Deform test | No artifacts on extreme poses |

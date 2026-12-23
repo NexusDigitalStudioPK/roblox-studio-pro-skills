@@ -113,13 +113,52 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Launch Packaging — roblox-discovery-packaging-specialist subskill
-
 **Focus:** Build metadata, place setup and store-ready assets for release.
 
 **When to load:** When preparing the experience for public launch.
 
-## Subskill: Store Page Optimization — roblox-discovery-packaging-specialist subskill
+## Architecture
 
+### Profile schema
+- Versioned schema with defaults and migration state.
+- Validate loaded records before making them live.
+- 4 MB per-object DataStore limit with headroom.
+
+### Session locking
+- UpdateAsync transforms for concurrent state.
+- Server-session token with lease expiry; renew while active.
+- Atomic UpdateAsync transforms; no side effects inside callbacks.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Valid save | Profile write with valid schema | Saved, version incremented |
+| Corrupt load | Malformed record loaded | Rejected, default not applied |
+| Concurrent write | Simultaneous UpdateAsync | Atomic transform, no data loss |
+| Session lease | Expired token used | Write rejected |
+| Migration | Old schema record loaded | Migrated deterministically |
+
+## Subskill: Store Page Optimization — roblox-discovery-packaging-specialist subskill
 **Focus:** Icon, thumbnail, description and tag choices that improve click-through.
 
 **When to load:** When the experience needs better discovery and conversion.
+
+## Architecture
+
+### NPC state machines
+- Idle, patrol, chase, attack, flee states with clean transitions.
+- Server-owned NPC behavior; clients render only.
+
+### Pathfinding
+- NavMesh paths with obstacle avoidance.
+- Crowd movement for groups of NPCs.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Patrol route | NPC on patrol path | Follows waypoints, no getting stuck |
+| Chase | Player in range | NPC pursues, loses at distance |
+| Pathfinding | Obstacles in path | NavMesh finds alternative route |
+| Crowd | Multiple NPCs | Group movement, no collisions |

@@ -100,13 +100,52 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Profiling & Memory — roblox-performance-engineer subskill
-
 **Focus:** MicroProfiler, memory leaks and asset budget tracking.
 
 **When to load:** When the place runs out of memory or stutters under load.
+
+## Architecture
+
+### Profile schema
+- Versioned schema with defaults and migration state.
+- Validate loaded records before making them live.
+- 4 MB per-object DataStore limit with headroom.
+
+### Session locking
+- UpdateAsync transforms for concurrent state.
+- Server-session token with lease expiry; renew while active.
+- Atomic UpdateAsync transforms; no side effects inside callbacks.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Valid save | Profile write with valid schema | Saved, version incremented |
+| Corrupt load | Malformed record loaded | Rejected, default not applied |
+| Concurrent write | Simultaneous UpdateAsync | Atomic transform, no data loss |
+| Session lease | Expired token used | Write rejected |
+| Migration | Old schema record loaded | Migrated deterministically |
 
 ## Subskill: Streaming & Mobile Performance — roblox-performance-engineer subskill
 
 **Focus:** StreamingEnabled tuning, LOD and mobile frame-rate targets.
 
 **When to load:** When the place must run well on phones and low-end devices.
+
+## Architecture
+
+### StreamingEnabled tuning
+- StreamingEnabled configured with appropriate StreamOutRadius.
+- LOD settings appropriate for target devices.
+
+### Mobile performance
+- Frame-rate targets met on mobile devices.
+- Memory budget respected; no leaks on long sessions.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Streaming | Client joins, streams in | Terrain loads, no floating instances |
+| Mobile frame rate | Play on mobile device | Within performance target |
+| Memory leak | Long play session | Memory stable, no growth |

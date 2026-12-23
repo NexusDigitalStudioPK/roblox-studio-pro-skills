@@ -181,13 +181,49 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Chassis & Constraints — roblox-vehicle-systems-engineer subskill
-
 **Focus:** Vehicle chassis, spring/suspension constraints and drivetrain.
 
 **When to load:** When cars, boats or aircraft need physical vehicle behavior.
 
-## Subskill: Steering & Suspension — roblox-vehicle-systems-engineer subskill
+## Architecture
 
+### Chassis & constraints
+- Vehicle chassis with spring/suspension constraints.
+- Drivetrain and VehicleSeat integration.
+
+### Network ownership
+- Server-owned vehicle physics; client predicts locally.
+- Network ownership assigned to driver.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Chassis spawn | Vehicle placed | Drives, suspension responds |
+| Steering | Player steers | Response within tuning range |
+| Network ownership | Driver assigned | Client predicts, server authoritative |
+| Multiplayer | Two vehicles | No physics desync |
+
+## Subskill: Steering & Suspension — roblox-vehicle-systems-engineer subskill
 **Focus:** Steering response, suspension tuning and network ownership for vehicles.
 
 **When to load:** When vehicles need controllable, networked driving.
+
+## Architecture
+
+### Chassis & constraints
+- Vehicle chassis with spring/suspension constraints.
+- Drivetrain and VehicleSeat integration.
+
+### Network ownership
+- Server-owned vehicle physics; client predicts locally.
+- Network ownership assigned to driver.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Chassis spawn | Vehicle placed | Drives, suspension responds |
+| Steering | Player steers | Response within tuning range |
+| Network ownership | Driver assigned | Client predicts, server authoritative |
+| Multiplayer | Two vehicles | No physics desync |

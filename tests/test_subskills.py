@@ -59,6 +59,20 @@ class SubskillCompletenessTests(unittest.TestCase):
                     self.assertTrue(has_when,
                                     f"{parent_sk.parent.name}:{title} missing When to load")
 
+    def test_all_subskill_sections_have_real_technique_content(self):
+        """Each subskill section must have Architecture or Test matrix content."""
+        for parent_sk in ROOT.glob("roblox-*/SKILL.md"):
+            source = parent_sk.read_text(encoding="utf-8")
+            sections = self._subskill_sections(source)
+            for title, body in sections.items():
+                with self.subTest(skill=parent_sk.parent.name, subskill=title):
+                    has_substance = (
+                        "## Architecture" in body or
+                        "## Test matrix" in body
+                    )
+                    self.assertTrue(has_substance,
+                                    f"{parent_sk.parent.name}:{title} section has no technique content")
+
 
 if __name__ == "__main__":
     unittest.main()

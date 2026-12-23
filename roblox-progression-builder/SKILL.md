@@ -165,13 +165,49 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Core Loops — roblox-progression-builder subskill
-
 **Focus:** The repeatable play loop that drives the core fun and retention.
 
 **When to load:** When the game needs a compelling moment-to-moment loop.
 
-## Subskill: Onboarding Quests & Mastery — roblox-progression-builder subskill
+## Architecture
 
+### A/B testing
+- Controlled experiments with clear hypotheses and success metrics.
+- Day-1/7/30 retention tracking and cohort analysis.
+
+### Retention metrics
+- Correlation distinguished from causation.
+- No invented algorithm weights or guaranteed results.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| A/B test | Control vs variant | Statistically significant result |
+| Cohort analysis | Players grouped by join date | Retention tracked by cohort |
+| Hypothesis | Clear hypothesis stated | Result supports or rejects |
+| No false causality | Uncontrolled comparison | Not claimed as causation |
+
+## Subskill: Onboarding Quests & Mastery — roblox-progression-builder subskill
 **Focus:** First quests, achievement milestones and skill-mastery tracking.
 
 **When to load:** When new players need guided progression.
+
+## Architecture
+
+### Quest systems
+- Tutorial tasks, daily quests, achievements, event objectives.
+- Event identity, deduplication, state transitions.
+
+### Reward protocol
+- Reward transaction and claim protocol.
+- Daily/weekly/event period semantics.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Daily quest | New day starts | Quest resets, streak tracked |
+| Achievement | Objective met | Badge granted, event recorded |
+| Event objective | Event active | Progress tracked, reward on completion |
+| Claim protocol | Reward claimed | Deduplicated, state transitioned |

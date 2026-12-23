@@ -114,13 +114,49 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Cinematic Sequencing — roblox-cutscene-director subskill
-
 **Focus:** Shot order, pacing and story beats for scripted sequences.
 
 **When to load:** When a cutscene needs narrative timing and flow.
 
-## Subskill: Scripted Camera Work — roblox-cutscene-director subskill
+## Architecture
 
+### Rojo source control
+- Rojo project layout with Git integration.
+- Source-controlled place files.
+
+### CI release pipeline
+- Automated builds and validation checks.
+- Release tagging and staged rollout.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Rojo layout | Project structured | Source-controlled place files |
+| CI build | Build triggered | Automated, passes validation |
+| Release tag | Release created | Tagged, staged rollout |
+| Source control | Place file versioned | Git history maintained |
+
+## Subskill: Scripted Camera Work — roblox-cutscene-director subskill
 **Focus:** Camera paths, framing and transitions for cinematic moments.
 
 **When to load:** When cutscenes need deliberate camera movement.
+
+## Architecture
+
+### Camera modes
+- Third-person orbit with deadzone and look-ahead.
+- First-person look with FOV and comfort settings.
+
+### Camera collision
+- Camera doesn't clip through walls; occlusion handling.
+- Cross-device comfort settings.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Third-person | Character moves | Orbit follows with deadzone |
+| First-person | Player looks around | FOV stable, comfort settings |
+| Camera collision | Wall between camera and character | No clipping through wall |
+| Reduced motion | Preference enabled | Camera movement reduced |

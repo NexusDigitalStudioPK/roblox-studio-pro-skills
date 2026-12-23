@@ -237,8 +237,40 @@ data/purchase/security impact, save/publish state and remaining risks. Repositor
 
 **When to load:** When deciding how to stand out in a crowded genre.
 
-## Subskill: Retention Diagnosis — roblox-growth-intelligence-agent subskill
+## Architecture
 
+### Competitor study
+- Study similar experiences for gaps and differentiation opportunities.
+- Document findings with evidence, source, and date.
+- Apply research as testable hypothesis, not guaranteed result.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Competitor analysis | Similar experience studied | Gaps and opportunities identified |
+| Evidence recording | Research documented | Source, date, limitations recorded |
+| Hypothesis | Finding applied as hypothesis | Testable, not treated as guaranteed |
+
+## Subskill: Retention Diagnosis — roblox-growth-intelligence-agent subskill
 **Focus:** Analyze drop-off points and recommend measured onboarding fixes.
 
 **When to load:** When players leave before reaching meaningful play.
+
+## Architecture
+
+### First-time user experience
+- First five minutes: tutorial, first win, clear next step.
+- Progressive teaching introduces mechanics just-in-time.
+
+### Tutorial flow
+- Onboarding funnel measured; drop-off points diagnosed.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| First spawn | New player joins | Tutorial starts, first win clear |
+| Tutorial flow | Player progresses | Mechanics introduced just-in-time |
+| Drop-off | Player leaves early | Point identified, fix recommended |
+| Next goal | After tutorial | Clear next step shown |

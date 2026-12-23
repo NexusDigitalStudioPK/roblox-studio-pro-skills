@@ -150,13 +150,55 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Shop and Inventory UI — roblox-cartoon-ui subskill
-
 **Focus:** Store, backpack and equipment screens with clear affordances.
 
 **When to load:** When players buy, equip or manage items.
 
-## Subskill: Stylized HUD Design — roblox-cartoon-ui subskill
+## Architecture
 
+### UI layout
+- Anchors and containers for responsive layout across screen sizes.
+- Safe areas respected; gamepad focus navigation configured.
+- Original icons, not emojis.
+
+### Accessibility
+- Toggle holds, input assists for players with different needs.
+- Configurable stick deadzones and key rebinding with conflict checks.
+- Reduced motion preference honored.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Responsive layout | Different screen sizes | UI adapts, no overlap |
+| Safe areas | Notched/small screens | Content respects safe areas |
+| Gamepad focus | Controller navigation | Focus moves logically |
+| Rebinding | Key remapped with conflict | Conflict detected, resolved |
+| Reduced motion | Preference enabled | Animations disabled/reduced |
+
+## Subskill: Stylized HUD Design — roblox-cartoon-ui subskill
 **Focus:** Readable, colorful HUDs matched to a cartoon art palette with original icons.
 
 **When to load:** When a game needs characterful UI that fits a cartoon style.
+
+## Architecture
+
+### UI layout
+- Anchors and containers for responsive layout across screen sizes.
+- Safe areas respected; gamepad focus navigation configured.
+- Original icons, not emojis.
+
+### Accessibility
+- Toggle holds, input assists for players with different needs.
+- Configurable stick deadzones and key rebinding with conflict checks.
+- Reduced motion preference honored.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Responsive layout | Different screen sizes | UI adapts, no overlap |
+| Safe areas | Notched/small screens | Content respects safe areas |
+| Gamepad focus | Controller navigation | Focus moves logically |
+| Rebinding | Key remapped with conflict | Conflict detected, resolved |
+| Reduced motion | Preference enabled | Animations disabled/reduced |

@@ -120,13 +120,61 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Arena Layout — roblox-level-design-specialist subskill
-
 **Focus:** Combat or objective arenas with sightlines, cover and flow.
 
 **When to load:** When PvP or objective spaces need deliberate geometry.
 
-## Subskill: Obby & Spawn Flow — roblox-level-design-specialist subskill
+## Architecture
 
+### Server-owned attack flow
+1. Client fires a remote requesting an attack with target and timestamp.
+2. Server derives the attacker from the remote callback `player`.
+3. Server validates target is alive, in range, line of sight clear, and not on cooldown.
+4. Server applies damage, sets hurt state, starts cooldown, replicates hit effect.
+
+### Hitbox vs raycast
+- Use server-side `Part` hitbox (`CanCollide=false`, `Transparency=1`) for sweep attacks.
+- Use `Workspace:Raycast()` for thrust/stab attacks.
+- Never trust client-supplied hit lists or positions.
+
+### Cooldown and rate limiting
+- Per-player, per-attack-type token bucket with bounded storage.
+- Clean up on `PlayerRemoving` and respawn.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Valid hit | Two characters in range, attacker not on cooldown | Damage applied, hurt state set |
+| Out of range | Target beyond max range | Request rejected, no damage |
+| Dead attacker | Attacker health <= 0 | Request rejected |
+| Cooldown bypass | Rapid requests within cooldown | All but first rejected |
+| Invalid target | Dead, wrong team, or out-of-range target | Rejected independently |
+| Replay attack | Same timestamp/request sent twice | Second rejected as duplicate |
+| LOS blocked | Wall between attacker and target | Rejected (sweep weapons) |
+| Respawn mid-combat | Attacker respawns during cooldown | State cleaned up or reset |
+
+## Subskill: Obby & Spawn Flow — roblox-level-design-specialist subskill
 **Focus:** Obstacle courses, checkpoints and spawn layouts that teach through play.
 
 **When to load:** When platforming or spawn progression is a core loop.
+
+## Architecture
+
+### World layout
+- Zones: spawn, safe space, primary loop, objectives, combat lanes.
+- Sightlines, cover, flank routes, height advantage for PvP.
+
+### Spawn systems
+- Safe, legible first spawn with actionable next goal.
+- Spawn exposure checked; no unavoidable spawn kills.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| First spawn | New character at spawn | Safe view, actionable goal |
+| Objective route | Player follows route | Clear, no spawn kills |
+| Wrong turn | Player deviates | Still navigable, no dead ends |
+| Mobile/small screen | Play on mobile | Landmarks distinguishable |
+| Streaming | Zones stream in | Interactions usable after streaming |

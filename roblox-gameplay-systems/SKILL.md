@@ -132,13 +132,49 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Game State Machine — roblox-gameplay-systems subskill
-
 **Focus:** Round, lobby, intermission and match-end state with clean transitions.
 
 **When to load:** When core game flow needs a reliable state controller.
 
-## Subskill: Round & Reward Logic — roblox-gameplay-systems subskill
+## Architecture
 
+### UI animation
+- Eased transitions, modal enters, micro-interactions.
+- Reduced motion preference honored.
+
+### Motion transitions
+- Screen transitions and page slides.
+- State-based motion design with cancellation.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| UI animation | Modal enters | Eased transition, smooth |
+| Reduced motion | Preference enabled | Motion disabled/reduced |
+| Screen transition | Page changes | Slide transition, no jump |
+| State motion | State change | Motion tied to state, cancellable |
+
+## Subskill: Round & Reward Logic — roblox-gameplay-systems subskill
 **Focus:** Round timers, win conditions and reward grants tied to outcomes.
 
 **When to load:** When matches need structure and fair payouts.
+
+## Architecture
+
+### Currency systems
+- Soft/hard currency flows with sinks and faucets.
+- Inflation controls and viable pacing.
+
+### Reward pacing
+- Reward cadence keeping players engaged without devaluing progress.
+- Rebirth and economy inflation analysis.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Currency grant | Player earns currency | Balance updated, no duplication |
+| Reward pacing | Time played | Rewards within expected cadence |
+| Inflation | Long-term play | Economy inflation controlled |
+| Rebirth | Player rebirths | Currency reset, progression preserved |

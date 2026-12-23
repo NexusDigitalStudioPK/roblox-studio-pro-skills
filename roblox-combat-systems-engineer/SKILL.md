@@ -129,7 +129,6 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Melee Combat — roblox-combat-systems-engineer subskill
-
 **Focus:** Implement server-authoritative melee attacks where the client requests intent and the
 server validates distance, line of sight, target eligibility, cooldown and hurt-state
 application before any damage is applied.
@@ -146,7 +145,7 @@ the attacker must be near the target.
 3. Server validates:
     - attacker and target are valid `Character` instances with `Humanoid`/`HumanoidRootPart`
     - attacker is alive, not stunned, and not on cooldown
-   - target is alive, on the same team or a valid enemy, within melee range
+   - target is a valid enemy (not same team unless friendly fire is enabled), within melee range
    - distance between attacker and target roots is <= the weapon's max range
    - line of sight is not fully blocked where the weapon requires it
    - the request timestamp is within the replay window and not a duplicate
@@ -172,13 +171,38 @@ the attacker must be near the target.
 | Out of range | Target beyond max range | Request rejected, no damage |
 | Dead attacker | Attacker's Humanoid health <= 0 | Request rejected |
 | Cooldown bypass | Rapid repeated requests within cooldown | All but first rejected |
-| Forged target | Client supplies a target it doesn't own | Rejected; server uses callback player as attacker |
+| Forged target | Client supplies a dead, out-of-range, or wrong-team target | Rejected; server validates target independently |
 | Replay attack | Same timestamp/request sent twice | Second request rejected as duplicate |
 | Line of sight blocked | Wall between attacker and target | Rejected (for sweep weapons requiring LOS) |
 | Respawn mid-combat | Attacker respawns during cooldown | Cooldown state cleaned up or reset |
 
 ## Subskill: Ranged Combat & PvP — roblox-combat-systems-engineer subskill
-
 **Focus:** Projectiles, hitscan, aim assist and player-versus-player balance.
 
 **When to load:** When ranged combat or PvP arenas are needed.
+
+## Architecture
+
+### Projectile validation
+- Server spawns projectiles, not clients.
+- Validate origin, direction, speed against shooter position and line of sight.
+- Reject projectiles with impossible speed or trajectory.
+
+### Hitscan & aim assist
+- Hitscan raycast runs on server from shooter position.
+- Aim assist magnitude capped; never auto-target through walls.
+- Projectile lifetime bounded; cleanup on expiration or impact.
+
+### Cooldown and rate limiting
+- Per-player fire rate token bucket.
+- Reject floods before they reach damage logic.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Valid projectile | Shooter in range, line of sight clear | Projectile spawns, hits target |
+| Impossible trajectory | Client sends impossible speed/trajectory | Rejected by server |
+| Aim assist cap | Target behind wall | No auto-target through wall |
+| Projectile lifetime | Projectile expires without impact | Cleaned up, no orphan |
+| Fire rate flood | Rapid requests beyond cooldown | Rejected by token bucket |

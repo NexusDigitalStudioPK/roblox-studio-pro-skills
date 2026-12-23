@@ -127,13 +127,52 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Sprite & Pixel Art — roblox-sprite-art-director subskill
-
 **Focus:** Original pixel art sprites, sheets and animation frames.
 
 **When to load:** When 2D or pixel-art visuals are needed for UI or characters.
 
-## Subskill: UI Sprite Sheets — roblox-sprite-art-director subskill
+## Architecture
 
+### Character rigging
+- R6/R15 and custom rigs with clean weight paint.
+- Animation-ready skeletons; consistent joint naming.
+
+### Animation retargeting
+- Retarget Mixamo and custom animations across rigs.
+- No foot sliding or joint breaks; validate on import.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Valid rig | R6/R15 character rigged | Animates without joint breaks |
+| Retarget | Mixamo animation on custom rig | No foot sliding |
+| Invalid asset | Bad animation file | Import error, no crash |
+| Weight paint | Deform test | No artifacts on extreme poses |
+
+## Subskill: UI Sprite Sheets — roblox-sprite-art-director subskill
 **Focus:** Packed sprite sheets for buttons, icons and HUD elements.
 
 **When to load:** When many UI graphics need efficient atlasing.
+
+## Architecture
+
+### UI layout
+- Anchors and containers for responsive layout across screen sizes.
+- Safe areas respected; gamepad focus navigation configured.
+- Original icons, not emojis.
+
+### Accessibility
+- Toggle holds, input assists for players with different needs.
+- Configurable stick deadzones and key rebinding with conflict checks.
+- Reduced motion preference honored.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Responsive layout | Different screen sizes | UI adapts, no overlap |
+| Safe areas | Notched/small screens | Content respects safe areas |
+| Gamepad focus | Controller navigation | Focus moves logically |
+| Rebinding | Key remapped with conflict | Conflict detected, resolved |
+| Reduced motion | Preference enabled | Animations disabled/reduced |

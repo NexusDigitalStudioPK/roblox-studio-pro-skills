@@ -146,13 +146,53 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Crafting & Trades — roblox-inventory-systems-engineer subskill
-
 **Focus:** Recipes, material costs and player-to-player trade flows.
 
 **When to load:** When the economy includes crafting or player trading.
 
-## Subskill: Inventory & Equipment — roblox-inventory-systems-engineer subskill
+## Architecture
 
+### World layout
+- Zones: spawn, safe space, primary loop, objectives, combat lanes.
+- Sightlines, cover, flank routes, height advantage for PvP.
+
+### Spawn systems
+- Safe, legible first spawn with actionable next goal.
+- Spawn exposure checked; no unavoidable spawn kills.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| First spawn | New character at spawn | Safe view, actionable goal |
+| Objective route | Player follows route | Clear, no spawn kills |
+| Wrong turn | Player deviates | Still navigable, no dead ends |
+| Mobile/small screen | Play on mobile | Landmarks distinguishable |
+| Streaming | Zones stream in | Interactions usable after streaming |
+
+## Subskill: Inventory & Equipment — roblox-inventory-systems-engineer subskill
 **Focus:** Backpack, equipped items and quick-swap with persistent ownership.
 
 **When to load:** When players collect, equip and manage gear.
+
+## Architecture
+
+### UI layout
+- Anchors and containers for responsive layout across screen sizes.
+- Safe areas respected; gamepad focus navigation configured.
+- Original icons, not emojis.
+
+### Accessibility
+- Toggle holds, input assists for players with different needs.
+- Configurable stick deadzones and key rebinding with conflict checks.
+- Reduced motion preference honored.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Responsive layout | Different screen sizes | UI adapts, no overlap |
+| Safe areas | Notched/small screens | Content respects safe areas |
+| Gamepad focus | Controller navigation | Focus moves logically |
+| Rebinding | Key remapped with conflict | Conflict detected, resolved |
+| Reduced motion | Preference enabled | Animations disabled/reduced |

@@ -116,13 +116,55 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Multiplayer Test Harness — roblox-automated-qa subskill
-
 **Focus:** Tests that spawn multiple clients and verify server authority under latency.
 
 **When to load:** When networked gameplay must behave correctly with multiple players.
 
-## Subskill: Regression Test Suite — roblox-automated-qa subskill
+## Architecture
 
+### Remote validation
+- Server derives acting player from remote callback `player`.
+- Validate every argument: type, range, instance ancestry, ownership, cooldown.
+- Never accept caller-supplied UserId as identity.
+
+### Rate limiting
+- Per-player, per-action token bucket with bounded storage.
+- Clean up on `PlayerRemoving`.
+
+### Data protection
+- Player-data writes inside profile/session-lock layer.
+- Reward and receipt grants idempotent with stable operation IDs.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Valid request | Well-formed remote call | Processed normally |
+| Forged argument | Invalid type/range/ownership | Rejected by server |
+| Caller-supplied UserId | Client sends fake UserId | Ignored; callback player used |
+| Rate limit flood | Rapid requests beyond bucket | Rejected |
+| Replay attack | Same timestamp twice | Second rejected |
+
+## Subskill: Regression Test Suite — roblox-automated-qa subskill
 **Focus:** Automated tests that catch breakages across releases and refactors.
 
 **When to load:** When the codebase changes frequently and regressions must be caught early.
+
+## Architecture
+
+### Rojo source control
+- Rojo project layout with Git integration.
+- Source-controlled place files.
+
+### CI release pipeline
+- Automated builds and validation checks.
+- Release tagging and staged rollout.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Rojo layout | Project structured | Source-controlled place files |
+| CI build | Build triggered | Automated, passes validation |
+| Release tag | Release created | Tagged, staged rollout |
+| Source control | Place file versioned | Git history maintained |

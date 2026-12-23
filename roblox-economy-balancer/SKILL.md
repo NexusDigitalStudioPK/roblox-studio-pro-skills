@@ -155,13 +155,53 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Currency Systems — roblox-economy-balancer subskill
-
 **Focus:** Soft/hard currency flows, sinks and faucets with inflation controls.
 
 **When to load:** When the game needs in-game money with stable pacing.
 
-## Subskill: Reward Pacing & Inflation — roblox-economy-balancer subskill
+## Architecture
 
+### World layout
+- Zones: spawn, safe space, primary loop, objectives, combat lanes.
+- Sightlines, cover, flank routes, height advantage for PvP.
+
+### Spawn systems
+- Safe, legible first spawn with actionable next goal.
+- Spawn exposure checked; no unavoidable spawn kills.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| First spawn | New character at spawn | Safe view, actionable goal |
+| Objective route | Player follows route | Clear, no spawn kills |
+| Wrong turn | Player deviates | Still navigable, no dead ends |
+| Mobile/small screen | Play on mobile | Landmarks distinguishable |
+| Streaming | Zones stream in | Interactions usable after streaming |
+
+## Subskill: Reward Pacing & Inflation — roblox-economy-balancer subskill
 **Focus:** Reward cadence that keeps players engaged without devaluing progress.
 
 **When to load:** When progression rewards feel too fast or too slow.
+
+## Architecture
+
+### UI layout
+- Anchors and containers for responsive layout across screen sizes.
+- Safe areas respected; gamepad focus navigation configured.
+- Original icons, not emojis.
+
+### Accessibility
+- Toggle holds, input assists for players with different needs.
+- Configurable stick deadzones and key rebinding with conflict checks.
+- Reduced motion preference honored.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Responsive layout | Different screen sizes | UI adapts, no overlap |
+| Safe areas | Notched/small screens | Content respects safe areas |
+| Gamepad focus | Controller navigation | Focus moves logically |
+| Rebinding | Key remapped with conflict | Conflict detected, resolved |
+| Reduced motion | Preference enabled | Animations disabled/reduced |

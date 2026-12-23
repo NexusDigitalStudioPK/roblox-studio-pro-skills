@@ -109,13 +109,58 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Crash Response — roblox-live-incident-responder subskill
-
 **Focus:** Triage, reproduce and roll back place crashes quickly.
 
 **When to load:** When the live place is crashing for players.
 
-## Subskill: Exploit Incident Management — roblox-live-incident-responder subskill
+## Architecture
 
+### UI layout
+- Anchors and containers for responsive layout across screen sizes.
+- Safe areas respected; gamepad focus navigation configured.
+- Original icons, not emojis.
+
+### Accessibility
+- Toggle holds, input assists for players with different needs.
+- Configurable stick deadzones and key rebinding with conflict checks.
+- Reduced motion preference honored.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Responsive layout | Different screen sizes | UI adapts, no overlap |
+| Safe areas | Notched/small screens | Content respects safe areas |
+| Gamepad focus | Controller navigation | Focus moves logically |
+| Rebinding | Key remapped with conflict | Conflict detected, resolved |
+| Reduced motion | Preference enabled | Animations disabled/reduced |
+
+## Subskill: Exploit Incident Management — roblox-live-incident-responder subskill
 **Focus:** Contain exploitation, preserve evidence and deploy server-side mitigations.
 
 **When to load:** When live exploitation or abuse is detected.
+
+## Architecture
+
+### Remote validation
+- Server derives acting player from remote callback `player`.
+- Validate every argument: type, range, instance ancestry, ownership, cooldown.
+- Never accept caller-supplied UserId as identity.
+
+### Rate limiting
+- Per-player, per-action token bucket with bounded storage.
+- Clean up on `PlayerRemoving`.
+
+### Data protection
+- Player-data writes inside profile/session-lock layer.
+- Reward and receipt grants idempotent with stable operation IDs.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Valid request | Well-formed remote call | Processed normally |
+| Forged argument | Invalid type/range/ownership | Rejected by server |
+| Caller-supplied UserId | Client sends fake UserId | Ignored; callback player used |
+| Rate limit flood | Rapid requests beyond bucket | Rejected |
+| Replay attack | Same timestamp twice | Second rejected |

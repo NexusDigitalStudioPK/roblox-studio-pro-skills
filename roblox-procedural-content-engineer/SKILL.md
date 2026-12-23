@@ -161,13 +161,50 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Dungeon Generation — roblox-procedural-content-engineer subskill
-
 **Focus:** Seeded room and corridor layouts with placed encounters and loot.
 
 **When to load:** When replayable, procedurally built spaces are needed.
 
-## Subskill: Loot Table Design — roblox-procedural-content-engineer subskill
+## Architecture
 
+### World layout
+- Zones: spawn, safe space, primary loop, objectives, combat lanes.
+- Sightlines, cover, flank routes, height advantage for PvP.
+
+### Spawn systems
+- Safe, legible first spawn with actionable next goal.
+- Spawn exposure checked; no unavoidable spawn kills.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| First spawn | New character at spawn | Safe view, actionable goal |
+| Objective route | Player follows route | Clear, no spawn kills |
+| Wrong turn | Player deviates | Still navigable, no dead ends |
+| Mobile/small screen | Play on mobile | Landmarks distinguishable |
+| Streaming | Zones stream in | Interactions usable after streaming |
+
+## Subskill: Loot Table Design — roblox-procedural-content-engineer subskill
 **Focus:** Weighted drop tables, rarity tiers and reward balancing.
 
 **When to load:** When enemies or chests need randomized rewards.
+
+## Architecture
+
+### Currency systems
+- Soft/hard currency flows with sinks and faucets.
+- Inflation controls and viable pacing.
+
+### Reward pacing
+- Reward cadence keeping players engaged without devaluing progress.
+- Rebirth and economy inflation analysis.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Currency grant | Player earns currency | Balance updated, no duplication |
+| Reward pacing | Time played | Rewards within expected cadence |
+| Inflation | Long-term play | Economy inflation controlled |
+| Rebirth | Player rebirths | Currency reset, progression preserved |

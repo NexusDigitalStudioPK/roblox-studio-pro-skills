@@ -119,13 +119,49 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Day-Night Cycles — roblox-environment-lighting-artist subskill
-
 **Focus:** Time-of-day lighting transitions with sky and ambient shifts.
 
 **When to load:** When the world needs passing time and changing atmosphere.
 
-## Subskill: Lighting Mood — roblox-environment-lighting-artist subskill
+## Architecture
 
+### UI animation
+- Eased transitions, modal enters, micro-interactions.
+- Reduced motion preference honored.
+
+### Motion transitions
+- Screen transitions and page slides.
+- State-based motion design with cancellation.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| UI animation | Modal enters | Eased transition, smooth |
+| Reduced motion | Preference enabled | Motion disabled/reduced |
+| Screen transition | Page changes | Slide transition, no jump |
+| State motion | State change | Motion tied to state, cancellable |
+
+## Subskill: Lighting Mood — roblox-environment-lighting-artist subskill
 **Focus:** Atmospheric lighting that supports genre and emotional tone.
 
 **When to load:** When a place needs deliberate mood and readability.
+
+## Architecture
+
+### UI animation
+- Eased transitions, modal enters, micro-interactions.
+- Reduced motion preference honored.
+
+### Motion transitions
+- Screen transitions and page slides.
+- State-based motion design with cancellation.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| UI animation | Modal enters | Eased transition, smooth |
+| Reduced motion | Preference enabled | Motion disabled/reduced |
+| Screen transition | Page changes | Slide transition, no jump |
+| State motion | State change | Motion tied to state, cancellable |

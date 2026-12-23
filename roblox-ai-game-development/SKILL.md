@@ -298,8 +298,44 @@ data/purchase/security impact, save/publish state and remaining risks. Repositor
 
 **When to load:** When starting a new game or vertical slice and needing a phased plan.
 
-## Subskill: Vertical Slice Execution — roblox-ai-game-development subskill
+## Architecture
 
+### Milestone planning
+- Break the game idea into tested, shippable milestones.
+- Each milestone has clear acceptance gates.
+- Milestones build on each other; earlier milestones are complete before later ones start.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Milestone definition | Game idea reviewed | Milestones identified with acceptance gates |
+| Dependency order | Milestones sequenced | Earlier milestones complete before later ones |
+| Milestone completion | Milestone criteria met | Gate passed, next milestone can start |
+
+## Subskill: Vertical Slice Execution — roblox-ai-game-development subskill
 **Focus:** Build one playable, polished slice end-to-end with core loop verified.
 
 **When to load:** When proving a game concept before full production.
+
+## Architecture
+
+### UI layout
+- Anchors and containers for responsive layout across screen sizes.
+- Safe areas respected; gamepad focus navigation configured.
+- Original icons, not emojis.
+
+### Accessibility
+- Toggle holds, input assists for players with different needs.
+- Configurable stick deadzones and key rebinding with conflict checks.
+- Reduced motion preference honored.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Responsive layout | Different screen sizes | UI adapts, no overlap |
+| Safe areas | Notched/small screens | Content respects safe areas |
+| Gamepad focus | Controller navigation | Focus moves logically |
+| Rebinding | Key remapped with conflict | Conflict detected, resolved |
+| Reduced motion | Preference enabled | Animations disabled/reduced |

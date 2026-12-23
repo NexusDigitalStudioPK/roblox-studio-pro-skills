@@ -149,13 +149,49 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Creature Sculpting — roblox-blender-creature subskill
-
 **Focus:** High-detail creature sculpts with clean topology for animation.
 
 **When to load:** When original monster or creature assets are needed.
+
+## Architecture
+
+### Character rigging
+- R6/R15 and custom rigs with clean weight paint.
+- Animation-ready skeletons; consistent joint naming.
+
+### Animation retargeting
+- Retarget Mixamo and custom animations across rigs.
+- No foot sliding or joint breaks; validate on import.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Valid rig | R6/R15 character rigged | Animates without joint breaks |
+| Retarget | Mixamo animation on custom rig | No foot sliding |
+| Invalid asset | Bad animation file | Import error, no crash |
+| Weight paint | Deform test | No artifacts on extreme poses |
 
 ## Subskill: Rigging and Export — roblox-blender-creature subskill
 
 **Focus:** Blender armature setup and FBX/glTF export tuned for Roblox Studio.
 
 **When to load:** When creature models must be rigged and imported into Studio.
+
+## Architecture
+
+### Blender armature
+- Armature with consistent joint naming, clean weight paint.
+- R6/R15 or custom rig compatible with Roblox avatar standards.
+
+### FBX/glTF export
+- Export settings tuned for Roblox Studio import.
+- Scale, orientation, and animation settings verified before export.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Armature import | Rig imported into Studio | Joints correct, no deformation issues |
+| Weight paint | Character deforms | No artifacts on extreme poses |
+| FBX export | Creature exported to Studio | Imports correctly, animations play |

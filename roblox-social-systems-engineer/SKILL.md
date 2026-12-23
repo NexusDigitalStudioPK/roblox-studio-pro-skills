@@ -118,13 +118,49 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Cooperative Play & Invitations — roblox-social-systems-engineer subskill
-
 **Focus:** Friend invites, co-op matchmaking and shared progression.
 
 **When to load:** When players need to play together easily.
 
-## Subskill: Parties & Groups — roblox-social-systems-engineer subskill
+## Architecture
 
+### Queues & parties
+- Party formation and queue matchmaking.
+- Reserved-server assignment for custom matches.
+
+### Team balancing
+- Fair team splits based on skill/rating.
+- Cross-server teleport lifecycle.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Queue match | Players in queue | Matched into reserved server |
+| Party | Friends queue together | Placed in same server |
+| Team balance | Players with different ratings | Fair team split |
+| Reserved server | Custom match created | Private instance, correct settings |
+
+## Subskill: Parties & Groups — roblox-social-systems-engineer subskill
 **Focus:** Player groups, clan-style organization and group activities.
 
 **When to load:** When players need persistent social structures.
+
+## Architecture
+
+### Parties & groups
+- Player groups and clan-style organization.
+- Group activities with shared progression.
+
+### Cooperative play
+- Friend invites and co-op matchmaking.
+- Communication and text boundary with safety filtering.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Party formation | Players form party | Shared progression, group activities |
+| Friend invite | Player invites friend | Friend joins, co-op matchmaking |
+| Group activity | Party in activity | Shared state, synchronization |
+| Text boundary | Player sends message | Filtered, moderation applied |

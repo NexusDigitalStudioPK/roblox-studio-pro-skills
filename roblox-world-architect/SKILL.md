@@ -113,13 +113,53 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Spatial Flow — roblox-world-architect subskill
-
 **Focus:** Sightlines, paths and navigation that guide players through space.
 
 **When to load:** When players get lost or areas feel disconnected.
 
-## Subskill: World Layout & Map Design — roblox-world-architect subskill
+## Architecture
 
+### UI layout
+- Anchors and containers for responsive layout across screen sizes.
+- Safe areas respected; gamepad focus navigation configured.
+- Original icons, not emojis.
+
+### Accessibility
+- Toggle holds, input assists for players with different needs.
+- Configurable stick deadzones and key rebinding with conflict checks.
+- Reduced motion preference honored.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Responsive layout | Different screen sizes | UI adapts, no overlap |
+| Safe areas | Notched/small screens | Content respects safe areas |
+| Gamepad focus | Controller navigation | Focus moves logically |
+| Rebinding | Key remapped with conflict | Conflict detected, resolved |
+| Reduced motion | Preference enabled | Animations disabled/reduced |
+
+## Subskill: World Layout & Map Design — roblox-world-architect subskill
 **Focus:** Overall place layout, zones, landmarks and player flow.
 
 **When to load:** When the full world structure needs planning.
+
+## Architecture
+
+### World layout
+- Zones: spawn, safe space, primary loop, objectives, combat lanes.
+- Sightlines, cover, flank routes, height advantage for PvP.
+
+### Spawn systems
+- Safe, legible first spawn with actionable next goal.
+- Spawn exposure checked; no unavoidable spawn kills.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| First spawn | New character at spawn | Safe view, actionable goal |
+| Objective route | Player follows route | Clear, no spawn kills |
+| Wrong turn | Player deviates | Still navigable, no dead ends |
+| Mobile/small screen | Play on mobile | Landmarks distinguishable |
+| Streaming | Zones stream in | Interactions usable after streaming |

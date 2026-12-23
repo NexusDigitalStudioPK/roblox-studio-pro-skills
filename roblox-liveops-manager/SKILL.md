@@ -113,13 +113,55 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Live Events — roblox-liveops-manager subskill
-
 **Focus:** Timed events, rewards and seasonal themes with server-owned state.
 
 **When to load:** When running recurring events or seasonal content.
 
-## Subskill: Season Management — roblox-liveops-manager subskill
+## Architecture
 
+### Remote validation
+- Server derives acting player from remote callback `player`.
+- Validate every argument: type, range, instance ancestry, ownership, cooldown.
+- Never accept caller-supplied UserId as identity.
+
+### Rate limiting
+- Per-player, per-action token bucket with bounded storage.
+- Clean up on `PlayerRemoving`.
+
+### Data protection
+- Player-data writes inside profile/session-lock layer.
+- Reward and receipt grants idempotent with stable operation IDs.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Valid request | Well-formed remote call | Processed normally |
+| Forged argument | Invalid type/range/ownership | Rejected by server |
+| Caller-supplied UserId | Client sends fake UserId | Ignored; callback player used |
+| Rate limit flood | Rapid requests beyond bucket | Rejected |
+| Replay attack | Same timestamp twice | Second rejected |
+
+## Subskill: Season Management — roblox-liveops-manager subskill
 **Focus:** Season passes, rotations and expiry with fair player communication.
 
 **When to load:** When the game operates in seasons or battle-pass cycles.
+
+## Architecture
+
+### NPC state machines
+- Idle, patrol, chase, attack, flee states with clean transitions.
+- Server-owned NPC behavior; clients render only.
+
+### Pathfinding
+- NavMesh paths with obstacle avoidance.
+- Crowd movement for groups of NPCs.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Patrol route | NPC on patrol path | Follows waypoints, no getting stuck |
+| Chase | Player in range | NPC pursues, loses at distance |
+| Pathfinding | Obstacles in path | NavMesh finds alternative route |
+| Crowd | Multiple NPCs | Group movement, no collisions |

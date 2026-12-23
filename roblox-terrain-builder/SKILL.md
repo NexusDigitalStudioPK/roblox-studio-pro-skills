@@ -105,7 +105,6 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Biome Creation — roblox-terrain-builder subskill
-
 **Focus:** Create distinct, readable terrain biomes (forest, desert, tundra, swamp, etc.)
 using the Terrain tools, where each biome has a defined material palette, height
 range, foliage density and smooth transitions at biome boundaries.
@@ -154,7 +153,26 @@ Each biome is defined by:
 | Cleanup | Remove biome definition | Tagged foliage instances cleaned up, no orphans |
 
 ## Subskill: Terrain Sculpting — roblox-terrain-builder subskill
-
 **Focus:** Hills, valleys and natural landscapes with the Terrain tools.
 
 **When to load:** When the world needs organic, sculpted terrain.
+
+## Architecture
+
+### Terrain sculpting
+- Hills, valleys with Terrain tools; 2-3 materials per biome.
+- Material palette with consistent Material and Color values.
+
+### Biome transitions
+- Smooth material blending over transition width.
+- Foliage slope limits; no floating instances on cliffs.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Material palette | Biome painted | Only palette materials, max 3 |
+| Height range | Terrain sampled | Within min/max elevation |
+| Foliage density | Trees per 100x100 stud cell | Within tolerance |
+| Slope rule | Foliage on 60-degree cliff | None above limit |
+| Streaming | Client joins, streams biome | Loads, no floating instances |

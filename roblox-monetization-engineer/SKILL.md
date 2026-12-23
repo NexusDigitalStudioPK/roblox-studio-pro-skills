@@ -133,13 +133,49 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Developer Products — roblox-monetization-engineer subskill
-
 **Focus:** Repeatable consumable purchases with idempotent grants.
 
 **When to load:** When selling currency, boosts or repeat consumables.
 
-## Subskill: Game Passes — roblox-monetization-engineer subskill
+## Architecture
 
+### NPC state machines
+- Idle, patrol, chase, attack, flee states with clean transitions.
+- Server-owned NPC behavior; clients render only.
+
+### Pathfinding
+- NavMesh paths with obstacle avoidance.
+- Crowd movement for groups of NPCs.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Game pass | Permanent perk purchased | Granted, fair pricing |
+| Developer product | Consumable purchased | Idempotent grant |
+| Paid random items | Odds disclosed | Sum to 100%, accurate |
+| ArePaidRandomItemsRestricted | Player restricted | UI not shown to restricted player |
+
+## Subskill: Game Passes — roblox-monetization-engineer subskill
 **Focus:** Permanent perks and access passes with clear value and fair pricing.
 
 **When to load:** When selling one-time purchases that enhance gameplay.
+
+## Architecture
+
+### NPC state machines
+- Idle, patrol, chase, attack, flee states with clean transitions.
+- Server-owned NPC behavior; clients render only.
+
+### Pathfinding
+- NavMesh paths with obstacle avoidance.
+- Crowd movement for groups of NPCs.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Patrol route | NPC on patrol path | Follows waypoints, no getting stuck |
+| Chase | Player in range | NPC pursues, loses at distance |
+| Pathfinding | Obstacles in path | NavMesh finds alternative route |
+| Crowd | Multiple NPCs | Group movement, no collisions |

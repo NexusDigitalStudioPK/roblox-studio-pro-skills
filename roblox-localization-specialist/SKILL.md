@@ -125,13 +125,52 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Locale Adaptation — roblox-localization-specialist subskill
-
 **Focus:** Date, number and format adaptation plus right-to-left layout checks.
 
 **When to load:** When text must feel native in each target region.
 
-## Subskill: Text Translation — roblox-localization-specialist subskill
+## Architecture
 
+### Character rigging
+- R6/R15 and custom rigs with clean weight paint.
+- Animation-ready skeletons; consistent joint naming.
+
+### Animation retargeting
+- Retarget Mixamo and custom animations across rigs.
+- No foot sliding or joint breaks; validate on import.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Valid rig | R6/R15 character rigged | Animates without joint breaks |
+| Retarget | Mixamo animation on custom rig | No foot sliding |
+| Invalid asset | Bad animation file | Import error, no crash |
+| Weight paint | Deform test | No artifacts on extreme poses |
+
+## Subskill: Text Translation — roblox-localization-specialist subskill
 **Focus:** Localize UI, dialogue and store text with context-aware phrasing.
 
 **When to load:** When the experience needs to support multiple languages.
+
+## Architecture
+
+### UI layout
+- Anchors and containers for responsive layout across screen sizes.
+- Safe areas respected; gamepad focus navigation configured.
+- Original icons, not emojis.
+
+### Accessibility
+- Toggle holds, input assists for players with different needs.
+- Configurable stick deadzones and key rebinding with conflict checks.
+- Reduced motion preference honored.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Responsive layout | Different screen sizes | UI adapts, no overlap |
+| Safe areas | Notched/small screens | Content respects safe areas |
+| Gamepad focus | Controller navigation | Focus moves logically |
+| Rebinding | Key remapped with conflict | Conflict detected, resolved |
+| Reduced motion | Preference enabled | Animations disabled/reduced |

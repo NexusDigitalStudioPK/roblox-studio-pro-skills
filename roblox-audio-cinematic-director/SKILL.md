@@ -105,13 +105,52 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Cinematic Audio Direction — roblox-audio-cinematic-director subskill
-
 **Focus:** Score and mix cinematic moments with intentional dynamics and silence.
 
 **When to load:** When cutscenes or story beats need emotional audio direction.
 
-## Subskill: Spatial Audio Cues — roblox-audio-cinematic-director subskill
+## Architecture
 
+### Rojo source control
+- Rojo project layout with Git integration.
+- Source-controlled place files.
+
+### CI release pipeline
+- Automated builds and validation checks.
+- Release tagging and staged rollout.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Rojo layout | Project structured | Source-controlled place files |
+| CI build | Build triggered | Automated, passes validation |
+| Release tag | Release created | Tagged, staged rollout |
+| Source control | Place file versioned | Git history maintained |
+
+## Subskill: Spatial Audio Cues — roblox-audio-cinematic-director subskill
 **Focus:** Positional audio that communicates gameplay state and player location.
 
 **When to load:** When players need audio feedback for nearby events or threats.
+
+## Architecture
+
+### Audio object graph
+- AudioPlayer produces stream; AudioEmitter emits into 3D space.
+- AudioListener receives spatial audio; Wire connects streams.
+- AudioEffects modify streams; prefer modular Audio objects over legacy Sound.
+
+### Spatial cues
+- 3D spatialization for world sources; 2D for UI/music.
+- Distance attenuation and reverb zones position audio in 3D world.
+- Max concurrency caps; cooldowns prevent audio stack overflow.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Spatial cue | 3D world source triggered | Attenuation with distance |
+| 2D UI cue | UI button clicked | Flat volume, no attenuation |
+| Muted player | Master volume muted | No playback, visual feedback |
+| Concurrency | Many sounds triggered | Cap enforced, no stack overflow |
+| Invalid asset | Missing audio ID | Blocked, rights UNKNOWN |

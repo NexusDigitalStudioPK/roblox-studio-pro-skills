@@ -117,13 +117,49 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Accessible Controls — roblox-input-accessibility-engineer subskill
-
 **Focus:** Toggle holds, input assists and options for players with different needs.
 
 **When to load:** When the game should be playable by a wider audience.
 
-## Subskill: Input Deadzones & Rebinding — roblox-input-accessibility-engineer subskill
+## Architecture
 
+### Input handling
+- Configurable stick deadzones and key rebinding.
+- Conflict checks for rebound inputs.
+
+### Accessibility
+- Toggle holds and input assists.
+- Options for players with different needs.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Deadzone | Stick at center | No drift, no unintended input |
+| Rebinding | Key remapped | Conflict check, new binding works |
+| Toggle hold | Hold converted to toggle | Works as toggle |
+| Input assist | Player with different needs | Assist applied, fair gameplay |
+
+## Subskill: Input Deadzones & Rebinding — roblox-input-accessibility-engineer subskill
 **Focus:** Configurable stick deadzones, key rebinding and conflict checks.
 
 **When to load:** When controls need to feel precise and support remapping.
+
+## Architecture
+
+### Input handling
+- Configurable stick deadzones and key rebinding.
+- Conflict checks for rebound inputs.
+
+### Accessibility
+- Toggle holds and input assists.
+- Options for players with different needs.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Deadzone | Stick at center | No drift, no unintended input |
+| Rebinding | Key remapped | Conflict check, new binding works |
+| Toggle hold | Hold converted to toggle | Works as toggle |
+| Input assist | Player with different needs | Assist applied, fair gameplay |

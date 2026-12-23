@@ -237,13 +237,49 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Environment Polish — roblox-game-polish subskill
-
 **Focus:** Trim, decals, lighting fixes and small details that raise perceived quality.
 
 **When to load:** When a level feels flat or unfinished after the blockout.
 
-## Subskill: Quality Fiver Audit — roblox-game-polish subskill
+## Architecture
 
+### NPC state machines
+- Idle, patrol, chase, attack, flee states with clean transitions.
+- Server-owned NPC behavior; clients render only.
+
+### Pathfinding
+- NavMesh paths with obstacle avoidance.
+- Crowd movement for groups of NPCs.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Patrol route | NPC on patrol path | Follows waypoints, no getting stuck |
+| Chase | Player in range | NPC pursues, loses at distance |
+| Pathfinding | Obstacles in path | NavMesh finds alternative route |
+| Crowd | Multiple NPCs | Group movement, no collisions |
+
+## Subskill: Quality Fiver Audit — roblox-game-polish subskill
 **Focus:** Structured polish pass removing z-fighting, default plastic and flat lighting.
 
 **When to load:** When a place needs a full visual quality pass.
+
+## Architecture
+
+### Game passes
+- Permanent perks with clear value and fair pricing.
+- ProcessReceipt with PurchaseId; idempotent grants.
+
+### Developer products
+- Repeatable consumable purchases with idempotent grants.
+- ArePaidRandomItemsRestricted checked before paid random items.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Game pass | Permanent perk purchased | Granted, fair pricing |
+| Developer product | Consumable purchased | Idempotent grant |
+| Paid random items | Odds disclosed | Sum to 100%, accurate |
+| ArePaidRandomItemsRestricted | Player restricted | UI not shown to restricted player |

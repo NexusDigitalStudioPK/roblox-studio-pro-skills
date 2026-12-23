@@ -124,13 +124,45 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: First-Time User Experience — roblox-onboarding-designer subskill
-
 **Focus:** The first five minutes: tutorial, first win and clear next step.
 
 **When to load:** When new players need to understand the game quickly.
+
+## Architecture
+
+### First-time user experience
+- First five minutes: tutorial, first win, clear next step.
+- Progressive teaching introduces mechanics just-in-time.
+
+### Tutorial flow
+- Onboarding funnel measured; drop-off points diagnosed.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| First spawn | New player joins | Tutorial starts, first win clear |
+| Tutorial flow | Player progresses | Mechanics introduced just-in-time |
+| Drop-off | Player leaves early | Point identified, fix recommended |
+| Next goal | After tutorial | Clear next step shown |
 
 ## Subskill: Tutorial Flow — roblox-onboarding-designer subskill
 
 **Focus:** Progressive teaching that introduces mechanics just-in-time.
 
 **When to load:** When mechanics are too complex to explain upfront.
+
+## Architecture
+
+### Tutorial flow
+- Progressive teaching introduces mechanics just-in-time.
+- First five minutes: tutorial, first win, clear next step.
+- Onboarding funnel measured; drop-off points diagnosed.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| First win | New player completes first win | Clear next step shown |
+| Just-in-time teaching | Mechanics introduced as needed | No tutorial wall upfront |
+| Drop-off diagnosis | Player leaves early | Point identified, fix recommended |

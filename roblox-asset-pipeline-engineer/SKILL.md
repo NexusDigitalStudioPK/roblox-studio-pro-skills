@@ -122,13 +122,52 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Asset Import Workflow — roblox-asset-pipeline-engineer subskill
-
 **Focus:** Consistent FBX/glTF import, naming, scale and LOD pipeline into Studio.
 
 **When to load:** When bringing external 3D assets into the place.
 
-## Subskill: Pipeline Automation — roblox-asset-pipeline-engineer subskill
+## Architecture
 
+### Rojo source control
+- Rojo project layout with Git integration.
+- Source-controlled place files.
+
+### CI release pipeline
+- Automated builds and validation checks.
+- Release tagging and staged rollout.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Rojo layout | Project structured | Source-controlled place files |
+| CI build | Build triggered | Automated, passes validation |
+| Release tag | Release created | Tagged, staged rollout |
+| Source control | Place file versioned | Git history maintained |
+
+## Subskill: Pipeline Automation — roblox-asset-pipeline-engineer subskill
 **Focus:** Automate repetitive asset processing, naming checks and build steps.
 
 **When to load:** When manual asset handling is slow or error-prone.
+
+## Architecture
+
+### UI layout
+- Anchors and containers for responsive layout across screen sizes.
+- Safe areas respected; gamepad focus navigation configured.
+- Original icons, not emojis.
+
+### Accessibility
+- Toggle holds, input assists for players with different needs.
+- Configurable stick deadzones and key rebinding with conflict checks.
+- Reduced motion preference honored.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Responsive layout | Different screen sizes | UI adapts, no overlap |
+| Safe areas | Notched/small screens | Content respects safe areas |
+| Gamepad focus | Controller navigation | Focus moves logically |
+| Rebinding | Key remapped with conflict | Conflict detected, resolved |
+| Reduced motion | Preference enabled | Animations disabled/reduced |

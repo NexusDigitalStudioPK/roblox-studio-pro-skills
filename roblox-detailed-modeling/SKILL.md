@@ -134,8 +134,45 @@ data/purchase/security impact, save/publish state and remaining risks. Repositor
 
 **When to load:** When weapons, props or buildings need detailed geometry.
 
-## Subskill: PBR Texturing & UVs — roblox-detailed-modeling subskill
+## Architecture
 
+### Hard-surface modeling
+- Weapons, props, architecture with beveled edges and clean UVs.
+- Consistent scale and naming conventions for Studio import.
+
+### PBR texturing
+- Physically based textures with correct UV layout.
+- Studio-ready materials with appropriate texture budgets.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Model import | Model imported into Studio | Correct scale, no deformation |
+| UV layout | Textures applied | No stretching, correct mapping |
+| Material assignment | PBR materials assigned | Correct appearance in Studio |
+
+## Subskill: PBR Texturing & UVs — roblox-detailed-modeling subskill
 **Focus:** Physically based textures, UV layout and studio-ready material setup.
 
 **When to load:** When models need realistic, performant materials.
+
+## Architecture
+
+### World layout
+- Zones: spawn, safe space, primary loop, objectives, combat lanes.
+- Sightlines, cover, flank routes, height advantage for PvP.
+
+### Spawn systems
+- Safe, legible first spawn with actionable next goal.
+- Spawn exposure checked; no unavoidable spawn kills.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| First spawn | New character at spawn | Safe view, actionable goal |
+| Objective route | Player follows route | Clear, no spawn kills |
+| Wrong turn | Player deviates | Still navigable, no dead ends |
+| Mobile/small screen | Play on mobile | Landmarks distinguishable |
+| Streaming | Zones stream in | Interactions usable after streaming |

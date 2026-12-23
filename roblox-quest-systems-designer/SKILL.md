@@ -139,13 +139,49 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Achievements & Event Objectives — roblox-quest-systems-designer subskill
-
 **Focus:** Badge-like goals, event progress and limited-time objectives.
 
 **When to load:** When long-term goals or event-driven play are desired.
 
-## Subskill: Daily Quests — roblox-quest-systems-designer subskill
+## Architecture
 
+### Quest systems
+- Tutorial tasks, daily quests, achievements, event objectives.
+- Event identity, deduplication, state transitions.
+
+### Reward protocol
+- Reward transaction and claim protocol.
+- Daily/weekly/event period semantics.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Daily quest | New day starts | Quest resets, streak tracked |
+| Achievement | Objective met | Badge granted, event recorded |
+| Event objective | Event active | Progress tracked, reward on completion |
+| Claim protocol | Reward claimed | Deduplicated, state transitioned |
+
+## Subskill: Daily Quests — roblox-quest-systems-designer subskill
 **Focus:** Repeatable daily objectives with reward schedules and streaks.
 
 **When to load:** When players need reasons to return each day.
+
+## Architecture
+
+### NPC state machines
+- Idle, patrol, chase, attack, flee states with clean transitions.
+- Server-owned NPC behavior; clients render only.
+
+### Pathfinding
+- NavMesh paths with obstacle avoidance.
+- Crowd movement for groups of NPCs.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Patrol route | NPC on patrol path | Follows waypoints, no getting stuck |
+| Chase | Player in range | NPC pursues, loses at distance |
+| Pathfinding | Obstacles in path | NavMesh finds alternative route |
+| Crowd | Multiple NPCs | Group movement, no collisions |

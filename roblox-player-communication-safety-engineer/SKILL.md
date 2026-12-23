@@ -222,13 +222,51 @@ Completion report: target place, inspected paths, exact changes, validation, pla
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
 ## Subskill: Chat Safety — roblox-player-communication-safety-engineer subskill
-
 **Focus:** Text filtering, rate limits and moderation for player-to-player messages.
 
 **When to load:** When players can send visible text to each other.
+
+## Architecture
+
+### Text translation
+- UI, dialogue, store text localized with context-aware phrasing.
+- LocalizationTable and translator lifecycle.
+
+### Locale adaptation
+- Date, number, format adaptation; right-to-left layout checks.
+- Automatic text capture and translation.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Text translation | UI text localized | Context-aware phrasing |
+| RTL layout | Right-to-left language | Layout adapted |
+| Date/number format | Locale set | Format matches locale |
+| Text capture | Automatic capture | All UI text captured |
 
 ## Subskill: Text Filtering & Moderation — roblox-player-communication-safety-engineer subskill
 
 **Focus:** Roblox filtering compliance, appeal paths and abuse reporting.
 
 **When to load:** When user-generated text must meet platform policy.
+
+## Architecture
+
+### Text filtering
+- Player-to-player text filtered through TextChatService.
+- Appeal paths and abuse reporting available.
+- Privacy respected; minimal personal data logged.
+
+### Moderation
+- Abuse reporting available to players.
+- Rate limits prevent spam without rejecting legitimate input.
+- Reject → observe → corroborate → escalate under owner policy.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Text filtering | Player sends message | Filtered appropriately |
+| Appeal path | Player appeals moderation | Appeal process available |
+| Rate limit | Player spams messages | Rate limited, legitimate input allowed |

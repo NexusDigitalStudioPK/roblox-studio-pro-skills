@@ -124,67 +124,14 @@ Every change follows: **Baseline → Generate → Inspect → Critique → Patch
 Completion report: target place, inspected paths, exact changes, validation, playtest evidence, unrun checks,
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
-## Subskill: Locale Adaptation â€” roblox-localization-specialist subskill
+## Subskill: Locale Adaptation — roblox-localization-specialist subskill
 
-## Parent skill
-roblox-localization-specialist
+**Focus:** Date, number and format adaptation plus right-to-left layout checks.
 
-## Mission
-Date, number and format adaptation plus right-to-left layout checks.
+**When to load:** When text must feel native in each target region.
 
-## When to load
-When text must feel native in each target region.
+## Subskill: Text Translation — roblox-localization-specialist subskill
 
-## Relationship to parent
-This is a focused sub-specialization of **roblox-localization-specialist**. Load it only when the task falls squarely within the focus above; otherwise load the parent skill and let it route deeper.
+**Focus:** Localize UI, dialogue and store text with context-aware phrasing.
 
-## Closed-loop implementation loop
-Follow the parent skill's six-step evidence loop: **Baseline â†’ Generate â†’ Inspect â†’ Critique â†’ Patch â†’ Verify**. Every change in this subskill must be inspected, tested and reported with exact paths and evidence.
-
-### Correct vs incorrect
-- **Correct:** "I inspected `roblox-localization-specialist` and this `locale-adaptation` focus, then verified the change with evidence."
-- **Incorrect:** Making a subskill change without inspecting the parent place or recording test results.
-
-### Failure recovery
-- If Studio or a capability is unavailable, mark the change **BLOCKED** with exact paths and the missing capability.
-- If the baseline is unknown, capture it instead of inventing measurements.
-- After three failed repair passes, stop and report the remaining defect and next safe action.
-
-## Execution contract
-Read root `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation. Discover active tools, inspect the exact source, make scoped reversible edits, read back changes, test, save a checkpoint and report evidence. No live destructive migration, publishing or policy bypass without explicit approval.
-
-## Server authority
-Server owns damage, currency, XP, inventory, ownership, progression, rewards, trades and purchase grants. Clients request intent and render presentation; they do not decide outcomes.
-
-## Subskill: Text Translation â€” roblox-localization-specialist subskill
-
-## Parent skill
-roblox-localization-specialist
-
-## Mission
-Localize UI, dialogue and store text with context-aware phrasing.
-
-## When to load
-When the experience needs to support multiple languages.
-
-## Relationship to parent
-This is a focused sub-specialization of **roblox-localization-specialist**. Load it only when the task falls squarely within the focus above; otherwise load the parent skill and let it route deeper.
-
-## Closed-loop implementation loop
-Follow the parent skill's six-step evidence loop: **Baseline â†’ Generate â†’ Inspect â†’ Critique â†’ Patch â†’ Verify**. Every change in this subskill must be inspected, tested and reported with exact paths and evidence.
-
-### Correct vs incorrect
-- **Correct:** "I inspected `roblox-localization-specialist` and this `text-translation` focus, then verified the change with evidence."
-- **Incorrect:** Making a subskill change without inspecting the parent place or recording test results.
-
-### Failure recovery
-- If Studio or a capability is unavailable, mark the change **BLOCKED** with exact paths and the missing capability.
-- If the baseline is unknown, capture it instead of inventing measurements.
-- After three failed repair passes, stop and report the remaining defect and next safe action.
-
-## Execution contract
-Read root `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation. Discover active tools, inspect the exact source, make scoped reversible edits, read back changes, test, save a checkpoint and report evidence. No live destructive migration, publishing or policy bypass without explicit approval.
-
-## Server authority
-Server owns damage, currency, XP, inventory, ownership, progression, rewards, trades and purchase grants. Clients request intent and render presentation; they do not decide outcomes.
-
+**When to load:** When the experience needs to support multiple languages.

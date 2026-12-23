@@ -131,67 +131,14 @@ Every change follows: **Baseline → Generate → Inspect → Critique → Patch
 Completion report: target place, inspected paths, exact changes, validation, playtest evidence, unrun checks,
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
-## Subskill: Game State Machine â€” roblox-gameplay-systems subskill
+## Subskill: Game State Machine — roblox-gameplay-systems subskill
 
-## Parent skill
-roblox-gameplay-systems
+**Focus:** Round, lobby, intermission and match-end state with clean transitions.
 
-## Mission
-Round, lobby, intermission and match-end state with clean transitions.
+**When to load:** When core game flow needs a reliable state controller.
 
-## When to load
-When core game flow needs a reliable state controller.
+## Subskill: Round & Reward Logic — roblox-gameplay-systems subskill
 
-## Relationship to parent
-This is a focused sub-specialization of **roblox-gameplay-systems**. Load it only when the task falls squarely within the focus above; otherwise load the parent skill and let it route deeper.
+**Focus:** Round timers, win conditions and reward grants tied to outcomes.
 
-## Closed-loop implementation loop
-Follow the parent skill's six-step evidence loop: **Baseline â†’ Generate â†’ Inspect â†’ Critique â†’ Patch â†’ Verify**. Every change in this subskill must be inspected, tested and reported with exact paths and evidence.
-
-### Correct vs incorrect
-- **Correct:** "I inspected `roblox-gameplay-systems` and this `game-state-machine` focus, then verified the change with evidence."
-- **Incorrect:** Making a subskill change without inspecting the parent place or recording test results.
-
-### Failure recovery
-- If Studio or a capability is unavailable, mark the change **BLOCKED** with exact paths and the missing capability.
-- If the baseline is unknown, capture it instead of inventing measurements.
-- After three failed repair passes, stop and report the remaining defect and next safe action.
-
-## Execution contract
-Read root `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation. Discover active tools, inspect the exact source, make scoped reversible edits, read back changes, test, save a checkpoint and report evidence. No live destructive migration, publishing or policy bypass without explicit approval.
-
-## Server authority
-Server owns damage, currency, XP, inventory, ownership, progression, rewards, trades and purchase grants. Clients request intent and render presentation; they do not decide outcomes.
-
-## Subskill: Round & Reward Logic â€” roblox-gameplay-systems subskill
-
-## Parent skill
-roblox-gameplay-systems
-
-## Mission
-Round timers, win conditions and reward grants tied to outcomes.
-
-## When to load
-When matches need structure and fair payouts.
-
-## Relationship to parent
-This is a focused sub-specialization of **roblox-gameplay-systems**. Load it only when the task falls squarely within the focus above; otherwise load the parent skill and let it route deeper.
-
-## Closed-loop implementation loop
-Follow the parent skill's six-step evidence loop: **Baseline â†’ Generate â†’ Inspect â†’ Critique â†’ Patch â†’ Verify**. Every change in this subskill must be inspected, tested and reported with exact paths and evidence.
-
-### Correct vs incorrect
-- **Correct:** "I inspected `roblox-gameplay-systems` and this `round-and-reward-logic` focus, then verified the change with evidence."
-- **Incorrect:** Making a subskill change without inspecting the parent place or recording test results.
-
-### Failure recovery
-- If Studio or a capability is unavailable, mark the change **BLOCKED** with exact paths and the missing capability.
-- If the baseline is unknown, capture it instead of inventing measurements.
-- After three failed repair passes, stop and report the remaining defect and next safe action.
-
-## Execution contract
-Read root `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation. Discover active tools, inspect the exact source, make scoped reversible edits, read back changes, test, save a checkpoint and report evidence. No live destructive migration, publishing or policy bypass without explicit approval.
-
-## Server authority
-Server owns damage, currency, XP, inventory, ownership, progression, rewards, trades and purchase grants. Clients request intent and render presentation; they do not decide outcomes.
-
+**When to load:** When matches need structure and fair payouts.

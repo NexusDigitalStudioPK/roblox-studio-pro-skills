@@ -148,67 +148,14 @@ Every change follows: **Baseline → Generate → Inspect → Critique → Patch
 Completion report: target place, inspected paths, exact changes, validation, playtest evidence, unrun checks,
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
-## Subskill: Creature Sculpting â€” roblox-blender-creature subskill
+## Subskill: Creature Sculpting — roblox-blender-creature subskill
 
-## Parent skill
-roblox-blender-creature
+**Focus:** High-detail creature sculpts with clean topology for animation.
 
-## Mission
-High-detail creature sculpts with clean topology for animation.
+**When to load:** When original monster or creature assets are needed.
 
-## When to load
-When original monster or creature assets are needed.
+## Subskill: Rigging and Export — roblox-blender-creature subskill
 
-## Relationship to parent
-This is a focused sub-specialization of **roblox-blender-creature**. Load it only when the task falls squarely within the focus above; otherwise load the parent skill and let it route deeper.
+**Focus:** Blender armature setup and FBX/glTF export tuned for Roblox Studio.
 
-## Closed-loop implementation loop
-Follow the parent skill's six-step evidence loop: **Baseline â†’ Generate â†’ Inspect â†’ Critique â†’ Patch â†’ Verify**. Every change in this subskill must be inspected, tested and reported with exact paths and evidence.
-
-### Correct vs incorrect
-- **Correct:** "I inspected `roblox-blender-creature` and this `creature-sculpting` focus, then verified the change with evidence."
-- **Incorrect:** Making a subskill change without inspecting the parent place or recording test results.
-
-### Failure recovery
-- If Studio or a capability is unavailable, mark the change **BLOCKED** with exact paths and the missing capability.
-- If the baseline is unknown, capture it instead of inventing measurements.
-- After three failed repair passes, stop and report the remaining defect and next safe action.
-
-## Execution contract
-Read root `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation. Discover active tools, inspect the exact source, make scoped reversible edits, read back changes, test, save a checkpoint and report evidence. No live destructive migration, publishing or policy bypass without explicit approval.
-
-## Server authority
-Server owns damage, currency, XP, inventory, ownership, progression, rewards, trades and purchase grants. Clients request intent and render presentation; they do not decide outcomes.
-
-## Subskill: Rigging and Export â€” roblox-blender-creature subskill
-
-## Parent skill
-roblox-blender-creature
-
-## Mission
-Blender armature setup and FBX/glTF export tuned for Roblox Studio.
-
-## When to load
-When creature models must be rigged and imported into Studio.
-
-## Relationship to parent
-This is a focused sub-specialization of **roblox-blender-creature**. Load it only when the task falls squarely within the focus above; otherwise load the parent skill and let it route deeper.
-
-## Closed-loop implementation loop
-Follow the parent skill's six-step evidence loop: **Baseline â†’ Generate â†’ Inspect â†’ Critique â†’ Patch â†’ Verify**. Every change in this subskill must be inspected, tested and reported with exact paths and evidence.
-
-### Correct vs incorrect
-- **Correct:** "I inspected `roblox-blender-creature` and this `rigging-and-export` focus, then verified the change with evidence."
-- **Incorrect:** Making a subskill change without inspecting the parent place or recording test results.
-
-### Failure recovery
-- If Studio or a capability is unavailable, mark the change **BLOCKED** with exact paths and the missing capability.
-- If the baseline is unknown, capture it instead of inventing measurements.
-- After three failed repair passes, stop and report the remaining defect and next safe action.
-
-## Execution contract
-Read root `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation. Discover active tools, inspect the exact source, make scoped reversible edits, read back changes, test, save a checkpoint and report evidence. No live destructive migration, publishing or policy bypass without explicit approval.
-
-## Server authority
-Server owns damage, currency, XP, inventory, ownership, progression, rewards, trades and purchase grants. Clients request intent and render presentation; they do not decide outcomes.
-
+**When to load:** When creature models must be rigged and imported into Studio.

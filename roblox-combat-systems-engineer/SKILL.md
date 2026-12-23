@@ -128,34 +128,24 @@ Every change follows: **Baseline → Generate → Inspect → Critique → Patch
 Completion report: target place, inspected paths, exact changes, validation, playtest evidence, unrun checks,
 data/purchase/security impact, save/publish state and remaining risks. Repository validation ≠ live Studio change.
 
-## Subskill: Melee Combat â€” roblox-combat-systems-engineer subskill
+## Subskill: Melee Combat — roblox-combat-systems-engineer subskill
 
-## Parent skill
-roblox-combat-systems-engineer
-
-## Mission
-Implement server-authoritative melee attacks where the client requests intent and the
+**Focus:** Implement server-authoritative melee attacks where the client requests intent and the
 server validates distance, line of sight, target eligibility, cooldown and hurt-state
 application before any damage is applied.
 
-## When to load
-Close-quarters combat is a core pillar: swords, fists, claws or any melee ability where
+**When to load:** Close-quarters combat is a core pillar: swords, fists, claws or any melee ability where
 the attacker must be near the target.
-
-## Relationship to parent
-This is a focused sub-specialization of **roblox-combat-systems-engineer**. Load it only
-for melee hitbox, swing timing and hurt-state work; otherwise load the parent skill and
-let it route deeper.
 
 ## Architecture
 
 ### Server-owned attack flow
-1. Client fires a remote requesting an attack with `attacker`, `target` and `timestamp`.
-2. Server derives the attacker from the remote callback `player` â€” never trusts a
+1. Client fires a remote requesting an attack with `target` and `timestamp`.
+2. Server derives the attacker from the remote callback `player` — never trusts a
    caller-supplied UserId or character reference.
 3. Server validates:
-   - attacker and target are valid `Character` instances with `Humanoid`/`HumanoidRootPart`
-   - attacker is alive, not stunned, and not on cooldown
+    - attacker and target are valid `Character` instances with `Humanoid`/`HumanoidRootPart`
+    - attacker is alive, not stunned, and not on cooldown
    - target is alive, on the same team or a valid enemy, within melee range
    - distance between attacker and target roots is <= the weapon's max range
    - line of sight is not fully blocked where the weapon requires it
@@ -187,65 +177,8 @@ let it route deeper.
 | Line of sight blocked | Wall between attacker and target | Rejected (for sweep weapons requiring LOS) |
 | Respawn mid-combat | Attacker respawns during cooldown | Cooldown state cleaned up or reset |
 
-## Closed-loop implementation loop
+## Subskill: Ranged Combat & PvP — roblox-combat-systems-engineer subskill
 
-Follow the parent skill's six-step evidence loop: **Baseline â†’ Generate â†’ Inspect â†’ Critique â†’ Patch â†’ Verify**.
+**Focus:** Projectiles, hitscan, aim assist and player-versus-player balance.
 
-### Correct vs incorrect
-- **Correct:** "I inspected `roblox-combat-systems-engineer`, validated server distance
-  and cooldown, and verified the melee hit with evidence."
-- **Incorrect:** Letting the client calculate damage or send a hit list to the server.
-
-### Failure recovery
-- If Studio or a capability is unavailable, mark the change **BLOCKED** with exact paths.
-- If the baseline is unknown, capture it instead of inventing range or timing values.
-- After three failed repair passes, stop and report the remaining defect.
-
-## Execution contract
-Read root `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation. Discover active
-tools, inspect the exact source, make scoped reversible edits, read back changes, test,
-save a checkpoint and report evidence. No live destructive migration, publishing or policy
-bypass without explicit approval.
-
-## Server authority
-Server owns damage, currency, XP, inventory, ownership, progression, rewards, trades and
-purchase grants. Clients request intent and render presentation; they do not decide
-outcomes.
-
-## Platform references
-- [RemoteEvent security](https://create.roblox.com/docs/scripting/security/client-server-boundary)
-- [Raycast](https://create.roblox.com/docs/workspace/raycasting)
-- [Humanoid](https://create.roblox.com/docs/characters/humanoid)
-
-## Subskill: Ranged Combat & PvP â€” roblox-combat-systems-engineer subskill
-
-## Parent skill
-roblox-combat-systems-engineer
-
-## Mission
-Projectiles, hitscan, aim assist and player-versus-player balance.
-
-## When to load
-When ranged combat or PvP arenas are needed.
-
-## Relationship to parent
-This is a focused sub-specialization of **roblox-combat-systems-engineer**. Load it only when the task falls squarely within the focus above; otherwise load the parent skill and let it route deeper.
-
-## Closed-loop implementation loop
-Follow the parent skill's six-step evidence loop: **Baseline â†’ Generate â†’ Inspect â†’ Critique â†’ Patch â†’ Verify**. Every change in this subskill must be inspected, tested and reported with exact paths and evidence.
-
-### Correct vs incorrect
-- **Correct:** "I inspected `roblox-combat-systems-engineer` and this `ranged-combat-pvp` focus, then verified the change with evidence."
-- **Incorrect:** Making a subskill change without inspecting the parent place or recording test results.
-
-### Failure recovery
-- If Studio or a capability is unavailable, mark the change **BLOCKED** with exact paths and the missing capability.
-- If the baseline is unknown, capture it instead of inventing measurements.
-- After three failed repair passes, stop and report the remaining defect and next safe action.
-
-## Execution contract
-Read root `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation. Discover active tools, inspect the exact source, make scoped reversible edits, read back changes, test, save a checkpoint and report evidence. No live destructive migration, publishing or policy bypass without explicit approval.
-
-## Server authority
-Server owns damage, currency, XP, inventory, ownership, progression, rewards, trades and purchase grants. Clients request intent and render presentation; they do not decide outcomes.
-
+**When to load:** When ranged combat or PvP arenas are needed.

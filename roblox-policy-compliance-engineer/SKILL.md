@@ -52,10 +52,13 @@ maturity questionnaire settings, paid item inventory, and asset provenance recor
   targeting.
 
 ### PolicyService
-- Use `PolicyService` to check `GetPolicyInfoForPlayerAsync()` for region-specific
+- Use `PolicyService:GetPolicyInfoForPlayerAsync()` to check region-specific
   restrictions before offering paid items or content.
-- Respect `AllowedExternalLinkReferences`, `CreateVipServersAllowed`,
-  `CreateVipServersAllowed` and `StudioAccessAllowed` flags where relevant.
+- Check `ArePaidRandomItemsRestricted` on the returned `PolicyInfo` to determine
+  whether the player may use paid random items at all — never show paid random
+  item UI to a restricted player.
+- `AllowedExternalLinkReferences` is a legacy field that always returns an empty
+  array; do not rely on it for compliance decisions.
 - Never bypass or work around PolicyService restrictions.
 
 ### Paid random items (loot boxes)
@@ -95,7 +98,7 @@ maturity questionnaire settings, paid item inventory, and asset provenance recor
 | Test | Setup | Expected |
 |------|-------|----------|
 | Maturity questionnaire | Review all descriptors against actual content | Settings match experience content, no over/under-rating |
-| PolicyService call | Call GetPolicyInfoForPlayerAsync in test place | Region restrictions respected, no bypass |
+| PolicyService call | Call GetPolicyInfoForPlayerAsync in test place | Region restrictions respected, ArePaidRandomItemsRestricted checked, no bypass |
 | Paid random odds | View odds disclosure before purchase | Odds displayed, sum to 100%, accurate |
 | Asset rights | Review each third-party asset | Provenance and license recorded for each |
 | Text filtering | Send player-visible text through TextChatService | Filtered appropriately, no unfiltered UGC |

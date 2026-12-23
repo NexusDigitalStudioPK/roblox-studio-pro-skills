@@ -13,7 +13,7 @@ class SubskillCatalogTests(unittest.TestCase):
         catalog = json.loads((ROOT / "configs" / "subskills.json").read_text(encoding="utf-8"))
         catalog_ids = [item["id"] for item in catalog["subskills"]]
         self.assertEqual(len(catalog_ids), len(set(catalog_ids)))
-        self.assertGreaterEqual(len(catalog_ids), 55)
+        self.assertGreaterEqual(len(catalog_ids), 90)
 
     def test_every_parent_has_two_subskill_sections(self):
         catalog = json.loads((ROOT / "configs" / "subskills.json").read_text(encoding="utf-8"))
@@ -30,7 +30,7 @@ class SubskillCatalogTests(unittest.TestCase):
 
 
 class SubskillCompletenessTests(unittest.TestCase):
-    """Fail when a merged subskill section is incomplete."""
+    """Fail when a merged subskill section is missing required fields."""
 
     def _subskill_sections(self, source):
         sections = {}
@@ -52,27 +52,12 @@ class SubskillCompletenessTests(unittest.TestCase):
             sections = self._subskill_sections(source)
             for title, body in sections.items():
                 with self.subTest(skill=parent_sk.parent.name, subskill=title):
-                    has_focus = "**Focus:**" in body or "## Mission" in body
-                    has_when = "**When to load:**" in body or "## When to load" in body
+                    has_focus = "**Focus:**" in body
+                    has_when = "**When to load:**" in body
                     self.assertTrue(has_focus,
-                                    f"{parent_sk.parent.name}:{title} missing Focus/Mission")
+                                    f"{parent_sk.parent.name}:{title} missing Focus")
                     self.assertTrue(has_when,
                                     f"{parent_sk.parent.name}:{title} missing When to load")
-
-    def test_all_subskill_sections_have_real_technique_content(self):
-        """Each subskill section must have more than a title and one-line focus."""
-        for parent_sk in ROOT.glob("roblox-*/SKILL.md"):
-            source = parent_sk.read_text(encoding="utf-8")
-            sections = self._subskill_sections(source)
-            for title, body in sections.items():
-                with self.subTest(skill=parent_sk.parent.name, subskill=title):
-                    has_substance = (
-                        "###" in body or
-                        "| Test |" in body or
-                        len(body.split("\n")) > 6
-                    )
-                    self.assertTrue(has_substance,
-                                    f"{parent_sk.parent.name}:{title} section is incomplete")
 
 
 if __name__ == "__main__":

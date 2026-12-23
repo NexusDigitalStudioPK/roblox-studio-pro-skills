@@ -7,8 +7,6 @@ on:
       - "scripts/blender_*.py"
       - "scripts/blender_smoke.py"
       - "roblox-blender-creature/scripts/*.py"
-      - "roblox-detailed-modeling/scripts/*.py"
-      - "roblox-detailed-modeling/assets/*.py"
       - ".github/workflows/blender-validation.yml"
   push:
     branches: [main, v2-upgrade]
@@ -16,8 +14,6 @@ on:
       - "scripts/blender_*.py"
       - "scripts/blender_smoke.py"
       - "roblox-blender-creature/scripts/*.py"
-      - "roblox-detailed-modeling/scripts/*.py"
-      - "roblox-detailed-modeling/assets/*.py"
       - ".github/workflows/blender-validation.yml"
 
 permissions:

@@ -49,7 +49,7 @@ jobs:
       - name: Check Luau formatting
         run: stylua --check examples/territory-demo/src tests/typecheck roblox-blender-creature/scripts/roblox_studs.luau
       - name: Lint Luau scripts
-        run: selene scripts examples/territory-demo/src roblox-blender-creature/scripts/roblox_studs.luau roblox-custom-vfx/scripts roblox-custom-vfx/assets roblox-detailed-modeling/scripts roblox-detailed-modeling/assets roblox-quality-fiver/scripts roblox-quality-fiver/assets
+        run: selene scripts examples/territory-demo/src roblox-blender-creature/scripts/roblox_studs.luau
       - name: Strict type-check pure Luau contracts
         run: luau-analyze tests/typecheck/strict-contracts.luau examples/territory-demo/src/ReplicatedStorage/Shared/CaptureValidation.luau
       - name: Build demo place file
@@ -74,4 +74,4 @@ jobs:
       - name: Check Blender Python syntax and scope
         run: python scripts/check_blender_scripts.py
       - name: Compile Python source (syntax only)
-        run: python -m compileall -q scripts roblox-blender-creature/scripts roblox-detailed-modeling/scripts roblox-detailed-modeling/assets roblox-growth-intelligence-agent/tools
+        run: python -m compileall -q scripts roblox-blender-creature/scripts roblox-growth-intelligence-agent/tools

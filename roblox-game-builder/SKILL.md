@@ -179,6 +179,6 @@ Keep the evidence so before/after comparison is possible. If a tool is unavailab
 | Console baseline | Output inspected | Existing errors documented |
 | Remote inventory | Remotes enumerated | Each remote's handler located |
 
-For folded `roblox-game-builder` detail, load `references/merged-roblox-game-builder.md` only when needed.
+For folded `roblox-game-builder` detail, load `references/orchestration-and-routing.md` only when needed.
 
-For folded `roblox-game-builder` detail, load `references/merged-roblox-game-builder-2.md` only when needed.
+For folded `roblox-game-builder` detail, load `references/ai-assisted-production-workflow.md` only when needed.

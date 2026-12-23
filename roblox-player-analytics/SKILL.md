@@ -116,7 +116,7 @@ Load the focused playbook that matches the task (they complement the audit, anal
 
 For implementation of any growth recommendation, hand off to `../roblox-game-builder/SKILL.md` and convert the recommendation into an implementation packet: player problem, evidence label, exact paths, acceptance criteria, analytics event plan and rollback.
 
-Deeper operator material (runbook, attribution rules, audit phases) is in `references/merged-growth-intelligence-agent.md`; load it only when running a full audit.
+Deeper operator material (runbook, attribution rules, audit phases) is in `references/growth-operator-runbook.md`; load it only when running a full audit.
 
 ## How we work
 
@@ -169,4 +169,4 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Hypothesis | Clear hypothesis stated | Result supports or rejects |
 | No false causality | Uncontrolled comparison | Not claimed as causation |
 
-For folded `roblox-player-analytics` detail, load `references/merged-roblox-player-analytics.md` only when needed.
+For folded `roblox-player-analytics` detail, load `references/growth-operator-runbook.md` only when needed.

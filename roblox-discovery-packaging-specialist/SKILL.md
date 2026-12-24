@@ -95,21 +95,26 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** Build metadata, place setup and store-ready assets for release.
 
 **When to load:** When preparing the experience for public launch.
-
 ## Architecture
 
-Owned by `roblox-data-persistence-engineer`; see the `## Architecture` block in `roblox-data-persistence-engineer/SKILL.md`.
+### Launch packaging
+- Define discovery metadata, thumbnails, experience promise, and reason-for-you packaging.
+- Prepare store-page assets: focal point, readable-at-small-size test, contrast, distinctiveness.
+### Store page optimization
+- Specify one hypothesis per creative; preserve editable source files and export versions.
+
 ## Test matrix
 
-Owned by `roblox-data-persistence-engineer`; see the `## Test matrix` block in `roblox-data-persistence-engineer/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| Discovery metadata | Experience page configured | Promise clear, thumbnail crop-safe |
+| Store page | Creative assets reviewed | Each has hypothesis and rights proof |
+
 ## Subskill: Store Page Optimization — roblox-discovery-packaging-specialist subskill
 **Focus:** Icon, thumbnail, description and tag choices that improve click-through.
 
 **When to load:** When the experience needs better discovery and conversion.
 
-## Architecture
-
-Owned by `roblox-npc-ai-engineer`; see the `## Architecture` block in `roblox-npc-ai-engineer/SKILL.md`.
 ## Test matrix
 
 | Test | Setup | Expected |

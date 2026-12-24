@@ -104,21 +104,36 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** Consistent FBX/glTF import, naming, scale and LOD pipeline into Studio.
 
 **When to load:** When bringing external 3D assets into the place.
-
 ## Architecture
 
-Owned by `roblox-build-release-engineer`; see the `## Architecture` block in `roblox-build-release-engineer/SKILL.md`.
+### Asset import workflow
+- Record stable internal IDs, source hashes, and creator/rights evidence for each asset.
+- Normalize exports into a separate versioned folder; keep original sources immutable.
+### Pipeline automation
+- Automate repetitive import and conversion steps with bounded, inspectable scripts.
+
 ## Test matrix
 
-Owned by `roblox-build-release-engineer`; see the `## Test matrix` block in `roblox-build-release-engineer/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| Asset import | Source file with metadata | Imported with stable ID and provenance |
+| Immutable source | Original file untouched | Source remains read-only after import |
+
 ## Subskill: Pipeline Automation — roblox-asset-pipeline-engineer subskill
 **Focus:** Automate repetitive asset processing, naming checks and build steps.
 
 **When to load:** When manual asset handling is slow or error-prone.
-
 ## Architecture
 
-Owned by `roblox-ui`; see the `## Architecture` block in `roblox-ui/SKILL.md`.
+### Asset import workflow
+- Record stable internal IDs, source hashes, and creator/rights evidence for each asset.
+- Normalize exports into a separate versioned folder; keep original sources immutable.
+### Pipeline automation
+- Automate repetitive import and conversion steps with bounded, inspectable scripts.
+
 ## Test matrix
 
-Owned by `roblox-ui`; see the `## Test matrix` block in `roblox-ui/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| Asset import | Source file with metadata | Imported with stable ID and provenance |
+| Immutable source | Original file untouched | Source remains read-only after import |

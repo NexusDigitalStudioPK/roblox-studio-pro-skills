@@ -137,21 +137,25 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** Soft/hard currency flows, sinks and faucets with inflation controls.
 
 **When to load:** When the game needs in-game money with stable pacing.
-
 ## Architecture
 
-Owned by `roblox-world-architect`; see the `## Architecture` block in `roblox-world-architect/SKILL.md`.
+### Economy model and invariants
+- Define soft/hard currency flows with sinks, faucets, and inflation controls.
+- Establish conservation rules: items in + created minus consumed = items out.
+### Reproducible simulation protocol
+- Simulate economy under load; record reproducible tuning and rollout decisions.
+
 ## Test matrix
 
-Owned by `roblox-world-architect`; see the `## Test matrix` block in `roblox-world-architect/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| Currency grant | Player earns currency | Balance updated, no duplication |
+| Inflation | Long-term play | Economy inflation controlled |
+
 ## Subskill: Reward Pacing & Inflation — roblox-economy-balancer subskill
 **Focus:** Reward cadence that keeps players engaged without devaluing progress.
 
 **When to load:** When progression rewards feel too fast or too slow.
-
-## Test matrix
-
-Owned by `roblox-ui`; see the `## Test matrix` block in `roblox-ui/SKILL.md`.
 
 ## Architecture
 

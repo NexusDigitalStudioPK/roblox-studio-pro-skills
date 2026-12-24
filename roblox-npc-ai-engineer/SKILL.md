@@ -154,10 +154,18 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** NavMesh paths, obstacle avoidance and group movement for crowds.
 
 **When to load:** When many NPCs need to move intelligently together.
-
 ## Architecture
 
-See the first `## Architecture` block in this skill. Add subskill-specific deltas here if any.
+### NPC state machines
+- Idle, patrol, chase, attack, flee states with clean transitions.
+- Server-owned NPC behavior; clients render only.
+### Navigation engineering
+- NavMesh paths with obstacle avoidance; crowd movement for groups.
+
 ## Test matrix
 
-See the first `## Test matrix` block in this skill. Add subskill-specific test rows here if any.
+| Test | Setup | Expected |
+|---|---|---|
+| Patrol route | NPC on patrol path | Follows waypoints, no getting stuck |
+| Chase | Player in range | NPC pursues, loses at distance |
+| Pathfinding | Obstacles in path | NavMesh finds alternative route |

@@ -156,13 +156,21 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** Automated builds, validation checks and release tagging workflows.
 
 **When to load:** When releases need consistent, repeatable builds.
-
 ## Architecture
 
-Owned by `roblox-security-engineer`; see the `## Architecture` block in `roblox-security-engineer/SKILL.md`.
+### CI release pipeline
+- Automated builds and validation checks run on every commit.
+- Release tagging with staged rollout to catch regressions early.
+### Open Cloud automation boundary
+- Use Open Cloud APIs only for approved automation; never bypass owner approval for releases.
+
 ## Test matrix
 
-Owned by `roblox-security-engineer`; see the `## Test matrix` block in `roblox-security-engineer/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| CI build | Commit pushed | Automated build passes validation |
+| Release tag | Release created | Tagged, staged rollout initiated |
+
 ## Subskill: Rojo Source Control — roblox-build-release-engineer subskill
 **Focus:** Rojo project layout, Git integration and source-controlled place files.
 

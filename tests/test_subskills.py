@@ -82,7 +82,7 @@ class SkillFilePresenceTests(unittest.TestCase):
     _EXTENSIONS = (".luau", ".md", ".json", ".py", ".csv", ".toml", ".yml", ".yaml", ".sh", ".txt")
 
     def _listed_skill_files(self, source):
-        """Return skill-local asset paths (assets/...) listed in inline code or markdown links."""
+        """Return skill-local file paths listed in inline code or markdown links."""
         listed = []
         for span in self._PATH_LIKE.findall(source):
             candidate = span.strip()
@@ -94,10 +94,13 @@ class SkillFilePresenceTests(unittest.TestCase):
                 continue
             if any(ch in candidate for ch in ("<", ">", "{", "}", "*", "$", "|", "%")):
                 continue
-            # Only skill-local assets under assets/ must exist in the skill folder.
-            if not candidate.startswith("assets/"):
-                continue
-            listed.append(candidate)
+            # Skill-local assets under assets/ must exist in the skill folder.
+            # scripts/ and references/ may resolve to the skill folder or the repo root
+            # (shared templates), so those are checked against both locations.
+            if candidate.startswith("assets/"):
+                listed.append((candidate, "skill"))
+            elif candidate.startswith(("scripts/", "references/")):
+                listed.append((candidate, "either"))
         for _text, url in self._MD_LINK.findall(source):
             candidate = url.strip()
             if not candidate.endswith(self._EXTENSIONS):
@@ -108,9 +111,10 @@ class SkillFilePresenceTests(unittest.TestCase):
                 continue
             if any(ch in candidate for ch in ("<", ">", "{", "}", "*", "$", "|", "%")):
                 continue
-            if not candidate.startswith("assets/"):
-                continue
-            listed.append(candidate)
+            if candidate.startswith("assets/"):
+                listed.append((candidate, "skill"))
+            elif candidate.startswith(("scripts/", "references/")):
+                listed.append((candidate, "either"))
         return listed
 
     def test_files_listed_in_skill_exist_in_skill_folder(self):
@@ -118,12 +122,16 @@ class SkillFilePresenceTests(unittest.TestCase):
             skill_dir = parent_sk.parent
             source = parent_sk.read_text(encoding="utf-8")
             missing = []
-            for rel in self._listed_skill_files(source):
-                if not (skill_dir / rel).is_file():
+            for rel, mode in self._listed_skill_files(source):
+                in_skill = (skill_dir / rel).is_file()
+                in_root = (ROOT / rel).is_file()
+                if mode == "skill" and not in_skill:
+                    missing.append(rel)
+                elif mode == "either" and not in_skill and not in_root:
                     missing.append(rel)
             self.assertEqual(
                 missing, [],
-                f"{parent_sk.parent.name}: files listed but missing from skill folder: {missing}",
+                f"{parent_sk.parent.name}: files listed but missing from skill folder (or repo root): {missing}",
             )
 
 

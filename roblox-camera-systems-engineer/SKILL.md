@@ -119,13 +119,22 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** Stable first-person look, aim and FOV behavior with comfort settings.
 
 **When to load:** When a first-person experience needs smooth camera control.
-
 ## Architecture
 
-Owned by `roblox-combat-systems-engineer`; see the `## Architecture` block in `roblox-combat-systems-engineer/SKILL.md`.
+### Camera modes
+- Third-person orbit with deadzone and look-ahead; first-person look with FOV and comfort settings.
+### Camera collision
+- Camera does not clip through walls; occlusion handling keeps the subject visible.
+- Cross-device comfort settings respected.
+
 ## Test matrix
 
-Owned by `roblox-combat-systems-engineer`; see the `## Test matrix` block in `roblox-combat-systems-engineer/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| Third-person | Character moves | Orbit follows with deadzone |
+| First-person | Player looks around | FOV stable, comfort settings |
+| Camera collision | Wall between camera and character | No clipping through wall |
+
 ## Subskill: Third-Person Camera — roblox-camera-systems-engineer subskill
 **Focus:** Orbit, follow, deadzone and look-ahead camera for third-person play.
 

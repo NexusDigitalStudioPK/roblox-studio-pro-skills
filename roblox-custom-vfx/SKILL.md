@@ -152,12 +152,6 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 **When to load:** When explosions, magic or ambient particles are needed.
 
-## Architecture
-
-See the first `## Architecture` block in this skill. Add subskill-specific deltas here if any.
-## Test matrix
-
-See the first `## Test matrix` block in this skill. Add subskill-specific test rows here if any.
 ## Required template
 
 Use `../templates/SPRITESHEET-TECH-SPEC.md` for sprite sheet and flipbook artifacts. Templates are optional aids, never a substitute for implementation.
@@ -169,4 +163,19 @@ Texture dimensions must be exact multiples of the declared grid; frame cells equ
 ## Runtime and memory budget
 
 Measure texture memory, particle overdraw, emitter rate, Lifetime and simultaneous active count on the target device; set concurrency and lifetime bounds. Prefer a small clear atlas over one giant atlas loaded everywhere. Provide a static/non-flashing alternative where high-frequency motion could harm comfort.
+## Architecture
 
+### Particle systems
+- Emitter-based VFX with burst, rate, size-over-life, and color sequencing.
+- Bounded emitter count with cleanup on expiration; measure performance budget.
+### Beam and trail effects
+- Beams connect moving points; trails for afterimages on fast-moving objects.
+- Clean up beams and trails when source or target is destroyed.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| Normal VFX | Effect triggered | Plays with correct timing, cleans up |
+| Concurrency cap | Many simultaneous effects | Oldest stops, new plays |
+| Cleanup | Source destroyed | Beams and trails removed |

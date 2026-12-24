@@ -97,21 +97,36 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** Tests that spawn multiple clients and verify server authority under latency.
 
 **When to load:** When networked gameplay must behave correctly with multiple players.
-
 ## Architecture
 
-Owned by `roblox-security-engineer`; see the `## Architecture` block in `roblox-security-engineer/SKILL.md`.
+### Test harness
+- Record ID, requirement, risk, environment, actor count, fixtures, setup, action, expected result.
+- Status must be PASS, FAIL, BLOCKED or NOT RUN; never infer PASS from absence of error.
+### Regression suite
+- Maintain a deterministic set of regression cases re-run on every change.
+
 ## Test matrix
 
-Owned by `roblox-security-engineer`; see the `## Test matrix` block in `roblox-security-engineer/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| Reproducible fault | Exact bug-report steps | Fault occurs consistently or with documented conditions |
+| Stack trace | Console error with full trace | Faulting script, line and call chain identified |
+
 ## Subskill: Regression Test Suite — roblox-automated-qa subskill
 **Focus:** Automated tests that catch breakages across releases and refactors.
 
 **When to load:** When the codebase changes frequently and regressions must be caught early.
-
 ## Architecture
 
-Owned by `roblox-build-release-engineer`; see the `## Architecture` block in `roblox-build-release-engineer/SKILL.md`.
+### Test harness
+- Record ID, requirement, risk, environment, actor count, fixtures, setup, action, expected result.
+- Status must be PASS, FAIL, BLOCKED or NOT RUN; never infer PASS from absence of error.
+### Regression suite
+- Maintain a deterministic set of regression cases re-run on every change.
+
 ## Test matrix
 
-Owned by `roblox-build-release-engineer`; see the `## Test matrix` block in `roblox-build-release-engineer/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| Reproducible fault | Exact bug-report steps | Fault occurs consistently or with documented conditions |
+| Stack trace | Console error with full trace | Faulting script, line and call chain identified |

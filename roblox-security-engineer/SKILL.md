@@ -103,10 +103,18 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** Server-owned outcomes and protected player data with session locking.
 
 **When to load:** When damage, currency or purchases must never be client-trusted.
-
 ## Architecture
 
-See the first `## Architecture` block in this skill. Add subskill-specific deltas here if any.
+### Remote validation
+- Server derives acting player from remote callback player.
+- Validate every argument: type, range, instance ancestry, ownership, cooldown.
+### Server authority and data protection
+- Player-data writes inside profile/session-lock layer; idempotent grants.
+
 ## Test matrix
 
-See the first `## Test matrix` block in this skill. Add subskill-specific test rows here if any.
+| Test | Setup | Expected |
+|---|---|---|
+| Valid request | Well-formed remote call | Processed normally |
+| Forged argument | Invalid type/range/ownership | Rejected by server |
+| Rate limit flood | Rapid requests beyond bucket | Rejected |

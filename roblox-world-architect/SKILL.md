@@ -103,13 +103,22 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** Sightlines, paths and navigation that guide players through space.
 
 **When to load:** When players get lost or areas feel disconnected.
-
 ## Architecture
 
-Owned by `roblox-ui`; see the `## Architecture` block in `roblox-ui/SKILL.md`.
+### Blockout and playability procedure
+- Record game mode, player count, round duration, spawn rules, movement abilities, camera.
+- Block out with simple geometry; test critical path before decoration.
+### Failure recovery
+- Revert blockout changes if playtest reveals unsafe spawn or out-of-bounds outcomes.
+
 ## Test matrix
 
-Owned by `roblox-ui`; see the `## Test matrix` block in `roblox-ui/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| First spawn | New character at spawn | Safe view, actionable goal |
+| Objective route | Player follows route | Clear, no spawn kills |
+| Out of bounds | Attempt to leave play area | Safe outcome, no exploit perches |
+
 ## Subskill: World Layout & Map Design — roblox-world-architect subskill
 **Focus:** Overall place layout, zones, landmarks and player flow.
 

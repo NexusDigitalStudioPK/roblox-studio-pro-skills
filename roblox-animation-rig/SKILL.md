@@ -125,10 +125,19 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** Build R6/R15 and custom rigs with clean weight paint and animation-ready skeletons.
 
 **When to load:** When a character or creature needs rigging before animation.
-
 ## Architecture
 
-Owned by `roblox-ui`; see the `## Architecture` block in `roblox-ui/SKILL.md`.
+### Rig construction
+- Build R6/R15 and custom rigs with clean weight paint and joint naming.
+- Prepare animation-ready skeletons with consistent pivot placement.
+### Retargeting pipeline
+- Retarget Mixamo and custom animations across rigs without foot sliding.
+- Validate animation import on target rigs before use.
+
 ## Test matrix
 
-Owned by `roblox-ui`; see the `## Test matrix` block in `roblox-ui/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| Valid rig | R6/R15 character rigged | Animates without joint breaks |
+| Retarget | Mixamo animation on custom rig | No foot sliding |
+| Invalid asset | Bad animation file | Import error, no crash |

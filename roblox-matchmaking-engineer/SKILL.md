@@ -102,21 +102,36 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** Party formation, queue matchmaking and reserved-server assignment.
 
 **When to load:** When players need to match into sessions together.
-
 ## Architecture
 
-Owned by `roblox-security-engineer`; see the `## Architecture` block in `roblox-security-engineer/SKILL.md`.
+### Cross-server queue protocol
+- Party formation and queue matchmaking with reserved-server assignment.
+- Server derives player from remote callback; validate every argument.
+### Match formation and fairness
+- Fair team splits based on skill/rating; teleport and reserved-server lifecycle.
+
 ## Test matrix
 
-Owned by `roblox-security-engineer`; see the `## Test matrix` block in `roblox-security-engineer/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| Queue match | Players in queue | Matched into reserved server |
+| Team balance | Players with different ratings | Fair team split |
+
 ## Subskill: Team Balancing & Reserved Servers — roblox-matchmaking-engineer subskill
 **Focus:** Fair team splits and private server hosting for custom matches.
 
 **When to load:** When matches need balanced teams or private instances.
-
 ## Architecture
 
-See the first `## Architecture` block in this skill. Add subskill-specific deltas here if any.
+### Cross-server queue protocol
+- Party formation and queue matchmaking with reserved-server assignment.
+- Server derives player from remote callback; validate every argument.
+### Match formation and fairness
+- Fair team splits based on skill/rating; teleport and reserved-server lifecycle.
+
 ## Test matrix
 
-See the first `## Test matrix` block in this skill. Add subskill-specific test rows here if any.
+| Test | Setup | Expected |
+|---|---|---|
+| Queue match | Players in queue | Matched into reserved server |
+| Team balance | Players with different ratings | Fair team split |

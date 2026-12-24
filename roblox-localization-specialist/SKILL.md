@@ -107,21 +107,36 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** Date, number and format adaptation plus right-to-left layout checks.
 
 **When to load:** When text must feel native in each target region.
-
 ## Architecture
 
-Owned by `roblox-animation-rig`; see the `## Architecture` block in `roblox-animation-rig/SKILL.md`.
+### LocalizationTable and translator lifecycle
+- Route all UI text through stable keys and the localization pipeline.
+- Automatic text capture and translation with context-aware phrasing.
+### Locale adaptation
+- Adapt date, number, format; right-to-left layout checks for supported locales.
+
 ## Test matrix
 
-Owned by `roblox-animation-rig`; see the `## Test matrix` block in `roblox-animation-rig/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| Text translation | UI text localized | Context-aware phrasing applied |
+| RTL layout | Right-to-left language | Layout adapted, no clipping |
+
 ## Subskill: Text Translation — roblox-localization-specialist subskill
 **Focus:** Localize UI, dialogue and store text with context-aware phrasing.
 
 **When to load:** When the experience needs to support multiple languages.
-
 ## Architecture
 
-Owned by `roblox-ui`; see the `## Architecture` block in `roblox-ui/SKILL.md`.
+### LocalizationTable and translator lifecycle
+- Route all UI text through stable keys and the localization pipeline.
+- Automatic text capture and translation with context-aware phrasing.
+### Locale adaptation
+- Adapt date, number, format; right-to-left layout checks for supported locales.
+
 ## Test matrix
 
-Owned by `roblox-ui`; see the `## Test matrix` block in `roblox-ui/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| Text translation | UI text localized | Context-aware phrasing applied |
+| RTL layout | Right-to-left language | Layout adapted, no clipping |

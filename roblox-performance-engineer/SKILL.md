@@ -81,13 +81,20 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** MicroProfiler, memory leaks and asset budget tracking.
 
 **When to load:** When the place runs out of memory or stutters under load.
-
 ## Architecture
 
-Owned by `roblox-data-persistence-engineer`; see the `## Architecture` block in `roblox-data-persistence-engineer/SKILL.md`.
+### Required task contract and example
+- Profile with MicroProfiler; identify dominant frame-time and memory contributors.
+- Configure StreamingEnabled, LOD, and memory budgets for target devices.
+
 ## Test matrix
 
-Owned by `roblox-data-persistence-engineer`; see the `## Test matrix` block in `roblox-data-persistence-engineer/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| Streaming | Client joins, streams in zones | Terrain loads, no floating instances |
+| Mobile frame rate | Play on mobile device | Within performance target |
+| Memory leak | Long play session | Memory stable, no growth |
+
 ## Subskill: Streaming & Mobile Performance — roblox-performance-engineer subskill
 
 **Focus:** StreamingEnabled tuning, LOD and mobile frame-rate targets.

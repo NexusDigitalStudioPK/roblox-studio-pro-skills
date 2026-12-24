@@ -87,13 +87,23 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** Score and mix cinematic moments with intentional dynamics and silence.
 
 **When to load:** When cutscenes or story beats need emotional audio direction.
-
 ## Architecture
 
-Owned by `roblox-build-release-engineer`; see the `## Architecture` block in `roblox-build-release-engineer/SKILL.md`.
+### Audio object graph
+- Use modular Audio objects (AudioPlayer, AudioEmitter, AudioListener, Wire) over legacy Sound.
+- Prefer 3D spatialization for world sources; 2D for UI and music.
+### Spatial cues
+- Apply distance attenuation and reverb zones to position audio in the 3D world.
+- Cap max concurrency to prevent audio stack overflow.
+
 ## Test matrix
 
-Owned by `roblox-build-release-engineer`; see the `## Test matrix` block in `roblox-build-release-engineer/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| Normal cue trigger | Valid gameplay event | Sound plays once, correct spatial mode |
+| Invalid asset ID | Forged/missing Audio asset ID | Cue rejected, fallback or silence |
+| Concurrency cap | Rapid repeated triggers | Oldest cue stops, new cue plays |
+
 ## Subskill: Spatial Audio Cues — roblox-audio-cinematic-director subskill
 **Focus:** Positional audio that communicates gameplay state and player location.
 

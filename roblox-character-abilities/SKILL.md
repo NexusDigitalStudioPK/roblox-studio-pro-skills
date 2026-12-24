@@ -297,13 +297,23 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** Chained attacks, cooldowns and combo timers with responsive input.
 
 **When to load:** When a character needs a skill or attack combo system.
-
 ## Architecture
 
-Owned by `roblox-npc-ai-engineer`; see the `## Architecture` block in `roblox-npc-ai-engineer/SKILL.md`.
+### Ability combo systems
+- Server-validated attack flow: client requests, server derives attacker, validates target.
+- Use server-side hitbox Parts or raycasts; never trust client-supplied hit lists.
+### Hitbox vs raycast
+- Sweep attacks use short-lived server-side Parts; thrust/stab attacks use Workspace:Raycast().
+- Cooldown and rate limiting per player and attack type.
+
 ## Test matrix
 
-Owned by `roblox-npc-ai-engineer`; see the `## Test matrix` block in `roblox-npc-ai-engineer/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| Valid hit | Two characters in range, attacker not on cooldown | Damage applied, hurt state set |
+| Out of range | Target beyond max range | Request rejected, no damage |
+| Forged target | Dead, wrong team, or out-of-range target | Rejected independently |
+
 ## Subskill: Hitbox & Projectile Logic — roblox-character-abilities subskill
 **Focus:** Server-validated hitboxes, projectiles and damage application.
 

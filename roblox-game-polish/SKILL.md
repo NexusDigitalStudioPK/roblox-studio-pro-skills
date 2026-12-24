@@ -218,13 +218,21 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** Trim, decals, lighting fixes and small details that raise perceived quality.
 
 **When to load:** When a level feels flat or unfinished after the blockout.
-
 ## Architecture
 
-Owned by `roblox-npc-ai-engineer`; see the `## Architecture` block in `roblox-npc-ai-engineer/SKILL.md`.
+### Polish process
+- Audit map, environment, and UI for consistency with the established visual language.
+- Apply the quality fiver: eliminate z-fighting, unanchored parts, default plastic spam.
+### Quality fiver audit
+- Add architectural trim, atmospheric depth, accent lighting, and interactive guidance.
+
 ## Test matrix
 
-Owned by `roblox-npc-ai-engineer`; see the `## Test matrix` block in `roblox-npc-ai-engineer/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| Environment polish | Map audited | Visual inconsistencies resolved |
+| Quality fiver | Place reviewed | No z-fighting, unanchored parts, or default spam |
+
 ## Subskill: Quality Fiver Audit — roblox-game-polish subskill
 **Focus:** Structured polish pass removing z-fighting, default plastic and flat lighting.
 
@@ -239,7 +247,3 @@ Owned by `roblox-npc-ai-engineer`; see the `## Test matrix` block in `roblox-npc
 ### Developer products
 - Repeatable consumable purchases with idempotent grants.
 - ArePaidRandomItemsRestricted checked before paid random items.
-
-## Test matrix
-
-Owned by `roblox-monetization-engineer`; see the `## Test matrix` block in `roblox-monetization-engineer/SKILL.md`.

@@ -95,21 +95,32 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** Timed events, rewards and seasonal themes with server-owned state.
 
 **When to load:** When running recurring events or seasonal content.
-
 ## Architecture
 
-Owned by `roblox-security-engineer`; see the `## Architecture` block in `roblox-security-engineer/SKILL.md`.
+### Experience configs and staged event operations
+- Define staged event operations with controlled rollout and rollback.
+- Shared reward, progress, and analytics ownership across events.
+
 ## Test matrix
 
-Owned by `roblox-security-engineer`; see the `## Test matrix` block in `roblox-security-engineer/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| Live event | Event staged | Config applies, reward granted correctly |
+| Season management | Season transitions | Progress and rewards carried over |
+
 ## Subskill: Season Management — roblox-liveops-manager subskill
 **Focus:** Season passes, rotations and expiry with fair player communication.
 
 **When to load:** When the game operates in seasons or battle-pass cycles.
-
 ## Architecture
 
-Owned by `roblox-npc-ai-engineer`; see the `## Architecture` block in `roblox-npc-ai-engineer/SKILL.md`.
+### Experience configs and staged event operations
+- Define staged event operations with controlled rollout and rollback.
+- Shared reward, progress, and analytics ownership across events.
+
 ## Test matrix
 
-Owned by `roblox-npc-ai-engineer`; see the `## Test matrix` block in `roblox-npc-ai-engineer/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| Live event | Event staged | Config applies, reward granted correctly |
+| Season management | Season transitions | Progress and rewards carried over |

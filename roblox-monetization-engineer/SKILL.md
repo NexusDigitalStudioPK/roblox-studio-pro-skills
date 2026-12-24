@@ -115,9 +115,6 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 **When to load:** When selling currency, boosts or repeat consumables.
 
-## Architecture
-
-Owned by `roblox-npc-ai-engineer`; see the `## Architecture` block in `roblox-npc-ai-engineer/SKILL.md`.
 ## Test matrix
 
 | Test | Setup | Expected |
@@ -131,10 +128,15 @@ Owned by `roblox-npc-ai-engineer`; see the `## Architecture` block in `roblox-np
 **Focus:** Permanent perks and access passes with clear value and fair pricing.
 
 **When to load:** When selling one-time purchases that enhance gameplay.
-
 ## Architecture
 
-See the first `## Architecture` block in this skill. Add subskill-specific deltas here if any.
+### Required task contract and example
+- ProcessReceipt with PurchaseId; idempotent grants for game passes and developer products.
+- Check ArePaidRandomItemsRestricted before paid random items; disclose odds.
+
 ## Test matrix
 
-Owned by `roblox-npc-ai-engineer`; see the `## Test matrix` block in `roblox-npc-ai-engineer/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| Game pass | Permanent perk purchased | Granted, fair pricing |
+| Paid random items | Odds disclosed | Sum to 100%, accurate |

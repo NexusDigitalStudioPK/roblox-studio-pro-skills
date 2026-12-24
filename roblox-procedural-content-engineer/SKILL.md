@@ -143,21 +143,26 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** Seeded room and corridor layouts with placed encounters and loot.
 
 **When to load:** When replayable, procedurally built spaces are needed.
-
 ## Architecture
 
-Owned by `roblox-world-architect`; see the `## Architecture` block in `roblox-world-architect/SKILL.md`.
+### Generation architecture
+- Seeded RNG for deterministic dungeon layouts and loot tables.
+- Determinism, constraints, and safety checks on generated content.
+### Evaluation
+- Measure quality, diversity, and controllability of generated output.
+
 ## Test matrix
 
-Owned by `roblox-world-architect`; see the `## Test matrix` block in `roblox-world-architect/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| Dungeon generation | Seed provided | Deterministic, playable layout |
+| Loot table design | Table sampled | Items within rarity and balance bounds |
+
 ## Subskill: Loot Table Design — roblox-procedural-content-engineer subskill
 **Focus:** Weighted drop tables, rarity tiers and reward balancing.
 
 **When to load:** When enemies or chests need randomized rewards.
 
-## Architecture
-
-Owned by `roblox-economy-balancer`; see the `## Architecture` block in `roblox-economy-balancer/SKILL.md`.
 ## Test matrix
 
 | Test | Setup | Expected |

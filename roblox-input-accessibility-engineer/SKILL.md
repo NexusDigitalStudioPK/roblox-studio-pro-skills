@@ -123,10 +123,18 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** Configurable stick deadzones, key rebinding and conflict checks.
 
 **When to load:** When controls need to feel precise and support remapping.
-
 ## Architecture
 
-See the first `## Architecture` block in this skill. Add subskill-specific deltas here if any.
+### Input action and access procedure
+- Configurable stick deadzones and key rebinding with conflict checks.
+- Toggle holds and input assists for players with different needs.
+### Failure recovery
+- Revert to defaults if rebound input breaks navigation; preserve access on respawn.
+
 ## Test matrix
 
-See the first `## Test matrix` block in this skill. Add subskill-specific test rows here if any.
+| Test | Setup | Expected |
+|---|---|---|
+| Deadzone | Stick at center | No drift, no unintended input |
+| Rebinding | Key remapped with conflict | Conflict detected and resolved |
+| Toggle hold | Hold converted to toggle | Works as toggle |

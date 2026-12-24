@@ -91,21 +91,36 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** Triage, reproduce and roll back place crashes quickly.
 
 **When to load:** When the live place is crashing for players.
-
 ## Architecture
 
-Owned by `roblox-ui`; see the `## Architecture` block in `roblox-ui/SKILL.md`.
+### Incident response runbook
+- Record attacker capability, precondition, request, expected rejection, server state before/after.
+- Reject, observe, corroborate, escalate under owner policy.
+### Recovery acceptance checks
+- Restore service after rollback; verify no data loss or duplication.
+
 ## Test matrix
 
-Owned by `roblox-ui`; see the `## Test matrix` block in `roblox-ui/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| Crash response | Fault reproduced | Incident logged, mitigation applied |
+| Exploit incident | Malicious request sent | Request rejected, attacker limited |
+
 ## Subskill: Exploit Incident Management — roblox-live-incident-responder subskill
 **Focus:** Contain exploitation, preserve evidence and deploy server-side mitigations.
 
 **When to load:** When live exploitation or abuse is detected.
-
 ## Architecture
 
-Owned by `roblox-security-engineer`; see the `## Architecture` block in `roblox-security-engineer/SKILL.md`.
+### Incident response runbook
+- Record attacker capability, precondition, request, expected rejection, server state before/after.
+- Reject, observe, corroborate, escalate under owner policy.
+### Recovery acceptance checks
+- Restore service after rollback; verify no data loss or duplication.
+
 ## Test matrix
 
-Owned by `roblox-security-engineer`; see the `## Test matrix` block in `roblox-security-engineer/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| Crash response | Fault reproduced | Incident logged, mitigation applied |
+| Exploit incident | Malicious request sent | Request rejected, attacker limited |

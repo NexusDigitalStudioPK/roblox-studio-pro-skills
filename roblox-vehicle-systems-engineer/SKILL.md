@@ -187,10 +187,18 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** Steering response, suspension tuning and network ownership for vehicles.
 
 **When to load:** When vehicles need controllable, networked driving.
-
 ## Architecture
 
-See the first `## Architecture` block in this skill. Add subskill-specific deltas here if any.
+### Physics and assembly architecture
+- Server-owned vehicle physics; client predicts locally.
+- VehicleSeat and custom controls with network ownership assigned to driver.
+### Handling, feel and performance
+- Tuning for handling, feel, and performance on target devices.
+
 ## Test matrix
 
-See the first `## Test matrix` block in this skill. Add subskill-specific test rows here if any.
+| Test | Setup | Expected |
+|---|---|---|
+| Chassis spawn | Vehicle placed | Drives, suspension responds |
+| Network ownership | Driver assigned | Client predicts, server authoritative |
+| Multiplayer | Two vehicles | No physics desync |

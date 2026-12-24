@@ -83,13 +83,22 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** Client-to-server requests with server validation and rate limits.
 
 **When to load:** When the client must ask the server to do something.
-
 ## Architecture
 
-Owned by `roblox-security-engineer`; see the `## Architecture` block in `roblox-security-engineer/SKILL.md`.
+### Remote events
+- Client-to-server requests with server validation and rate limits.
+- Server derives player from remote callback; never trust caller-supplied UserId.
+### Replication and latency
+- Network ownership and interpolation for smooth multiplayer.
+- Lag compensation and ownership reassignment.
+
 ## Test matrix
 
-Owned by `roblox-security-engineer`; see the `## Test matrix` block in `roblox-security-engineer/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| Remote request | Client sends request | Server validates and processes |
+| Replication | Server state changes | Clients receive update |
+
 ## Subskill: Replication & Latency — roblox-networking-engineer subskill
 **Focus:** Ownership, interpolation and lag compensation for smooth multiplayer.
 

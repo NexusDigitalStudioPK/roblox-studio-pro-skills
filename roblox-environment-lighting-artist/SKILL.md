@@ -101,21 +101,36 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** Time-of-day lighting transitions with sky and ambient shifts.
 
 **When to load:** When the world needs passing time and changing atmosphere.
-
 ## Architecture
 
-Owned by `roblox-ui`; see the `## Architecture` block in `roblox-ui/SKILL.md`.
+### Lighting ownership
+- Define lighting and post-processing ownership per zone; avoid global changes without approval.
+- Configure StreamingEnabled, StreamOutRadius, and LOD for target devices.
+### Lighting review matrix
+- Review color contrast, camera exposure, and readability across lighting changes.
+
 ## Test matrix
 
-Owned by `roblox-ui`; see the `## Test matrix` block in `roblox-ui/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| Lighting review | Global Lighting modified | Gameplay readability and contrast preserved |
+| Streaming | Client joins, streams in zones | Terrain loads, no floating instances |
+
 ## Subskill: Lighting Mood — roblox-environment-lighting-artist subskill
 **Focus:** Atmospheric lighting that supports genre and emotional tone.
 
 **When to load:** When a place needs deliberate mood and readability.
-
 ## Architecture
 
-See the first `## Architecture` block in this skill. Add subskill-specific deltas here if any.
+### Lighting ownership
+- Define lighting and post-processing ownership per zone; avoid global changes without approval.
+- Configure StreamingEnabled, StreamOutRadius, and LOD for target devices.
+### Lighting review matrix
+- Review color contrast, camera exposure, and readability across lighting changes.
+
 ## Test matrix
 
-See the first `## Test matrix` block in this skill. Add subskill-specific test rows here if any.
+| Test | Setup | Expected |
+|---|---|---|
+| Lighting review | Global Lighting modified | Gameplay readability and contrast preserved |
+| Streaming | Client joins, streams in zones | Terrain loads, no floating instances |

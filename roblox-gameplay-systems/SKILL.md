@@ -122,21 +122,26 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** Round, lobby, intermission and match-end state with clean transitions.
 
 **When to load:** When core game flow needs a reliable state controller.
-
 ## Architecture
 
-Owned by `roblox-ui`; see the `## Architecture` block in `roblox-ui/SKILL.md`.
+### Game state machine
+- Define round/state machine with all transition paths (lobby, round, intermission, end).
+- Track spawn, arena entry, teams, matchmaking, alive/spectator state.
+### Round and reward logic
+- Server-authoritative reward currency with anti-farm logic and conservation rules.
+
 ## Test matrix
 
-Owned by `roblox-ui`; see the `## Test matrix` block in `roblox-ui/SKILL.md`.
+| Test | Setup | Expected |
+|---|---|---|
+| Round transition | State machine advances | Correct next state, players respawned |
+| Currency grant | Player earns reward | Balance updated, no duplication |
+
 ## Subskill: Round & Reward Logic — roblox-gameplay-systems subskill
 **Focus:** Round timers, win conditions and reward grants tied to outcomes.
 
 **When to load:** When matches need structure and fair payouts.
 
-## Architecture
-
-Owned by `roblox-economy-balancer`; see the `## Architecture` block in `roblox-economy-balancer/SKILL.md`.
 ## Test matrix
 
 | Test | Setup | Expected |

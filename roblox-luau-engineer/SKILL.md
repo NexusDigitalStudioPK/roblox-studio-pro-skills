@@ -122,10 +122,18 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **Focus:** Type-annotated Luau modules with explicit contracts and pure functions.
 
 **When to load:** When shared game logic needs to be safe and maintainable.
-
 ## Architecture
 
-See the first `## Architecture` block in this skill. Add subskill-specific deltas here if any.
+### Typed modules
+- Type-annotated Luau modules with explicit contracts and pure functions.
+- Bounded loops; no hidden global state; event-driven work.
+### Performance patterns
+- Memory-conscious module design; avoid hidden allocations in hot paths.
+
 ## Test matrix
 
-See the first `## Test matrix` block in this skill. Add subskill-specific test rows here if any.
+| Test | Setup | Expected |
+|---|---|---|
+| Typed module | Module with types | Type checking passes |
+| Bounded loop | Loop with limit | Terminates, no infinite loop |
+| Memory conscious | Module under load | No memory growth |

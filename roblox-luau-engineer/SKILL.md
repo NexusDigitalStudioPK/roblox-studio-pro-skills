@@ -94,7 +94,7 @@ Use the target project's existing package and toolchain manifests as the source 
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Luau Performance Patterns — roblox-luau-engineer subskill
+## Subskill: Luau Performance Patterns
 **Focus:** Bounded loops, event-driven work and memory-conscious module design.
 
 **When to load:** When Luau code causes frame drops or memory growth.
@@ -118,7 +118,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Bounded loop | Loop with limit | Terminates, no infinite loop |
 | Memory conscious | Module under load | No memory growth |
 
-## Subskill: Typed Modules — roblox-luau-engineer subskill
+## Subskill: Typed Modules
 **Focus:** Type-annotated Luau modules with explicit contracts and pure functions.
 
 **When to load:** When shared game logic needs to be safe and maintainable.

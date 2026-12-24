@@ -24,6 +24,13 @@ All notable skill-pack changes are recorded here. Game changes belong here only 
 - Existing builder, growth, progression, gameplay, ability, UI, VFX, modeling, animation, quality and Reel playbook skills.
 - Existing execution contract, scripts, references, tests and workflow.
 
+### Maintenance
+- Normalized subskill headings in SKILL.md and skill reference files (removed the redundant — roblox-<skill> subskill suffix) and updated configs/subskills.json paths and descriptions to match; fixed the router's stale folded-skill reference, wrong example subskills and shorthand skill names in routing tables; corrected the subskill count claim (82, not 110).
+- Fixed stale skill-count references (55/51 → 41) across README, BloxBot integration docs, the game-builder orchestration reference and the changelog.
+- Kept the four VFX scripts installed in 
+oblox-custom-vfx/assets/ and pointed the skill at them; broadened the skill file-presence test to ssets/, scripts/ and 
+eferences/ paths.
+
 ### Scope note
 This release changes the skill repository. It does not edit a live Roblox experience or prove runtime behavior.
 

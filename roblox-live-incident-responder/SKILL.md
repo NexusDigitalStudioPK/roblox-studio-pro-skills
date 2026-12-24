@@ -87,7 +87,7 @@ Write a timeline, impact scope, root cause evidence, mitigation, recovery, unres
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Crash Response — roblox-live-incident-responder subskill
+## Subskill: Crash Response
 **Focus:** Triage, reproduce and roll back place crashes quickly.
 
 **When to load:** When the live place is crashing for players.
@@ -106,7 +106,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Crash response | Fault reproduced | Incident logged, mitigation applied |
 | Exploit incident | Malicious request sent | Request rejected, attacker limited |
 
-## Subskill: Exploit Incident Management — roblox-live-incident-responder subskill
+## Subskill: Exploit Incident Management
 **Focus:** Contain exploitation, preserve evidence and deploy server-side mitigations.
 
 **When to load:** When live exploitation or abuse is detected.

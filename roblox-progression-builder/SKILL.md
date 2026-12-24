@@ -140,7 +140,7 @@ Apply only what fits the inspected project. Separate verified facts, observation
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Core Loops — roblox-progression-builder subskill
+## Subskill: Core Loops
 **Focus:** The repeatable play loop that drives the core fun and retention.
 
 **When to load:** When the game needs a compelling moment-to-moment loop.
@@ -164,7 +164,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Hypothesis | Clear hypothesis stated | Result supports or rejects |
 | No false causality | Uncontrolled comparison | Not claimed as causation |
 
-## Subskill: Onboarding Quests & Mastery — roblox-progression-builder subskill
+## Subskill: Onboarding Quests & Mastery
 **Focus:** First quests, achievement milestones and skill-mastery tracking.
 
 **When to load:** When new players need guided progression.

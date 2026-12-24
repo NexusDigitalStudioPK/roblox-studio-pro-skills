@@ -88,7 +88,7 @@ Block out with simple geometry and test the critical path before decoration. Mar
 - All required routes pass with intended movement, collision and streaming settings.
 - Spawn, out-of-bounds, timeout and low-population scenarios have safe outcomes.
 
-### Subskill: Arena Layout — roblox-world-architect subskill
+### Subskill: Arena Layout
 
 **Focus:** Combat or objective arenas with sightlines, cover and flow.
 
@@ -124,7 +124,7 @@ Block out with simple geometry and test the critical path before decoration. Mar
 | LOS blocked | Wall between attacker and target | Rejected (sweep weapons) |
 | Respawn mid-combat | Attacker respawns during cooldown | State cleaned up or reset |
 
-### Subskill: Obby & Spawn Flow — roblox-world-architect subskill
+### Subskill: Obby & Spawn Flow
 
 **Focus:** Obstacle courses, checkpoints and spawn layouts that teach through play.
 

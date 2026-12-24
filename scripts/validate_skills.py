@@ -110,7 +110,7 @@ def validate():
             errors.append("router missing " + slug)
     if "research/README.md" not in router:
         errors.append("router missing shared research pointer")
-    if "nontrivial" not in router.lower() or "automated qa" not in router.lower():
+    if "nontrivial" not in router.lower() or "roblox-automated-qa" not in router.lower():
         errors.append("router must route nontrivial implementations through Automated QA")
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")

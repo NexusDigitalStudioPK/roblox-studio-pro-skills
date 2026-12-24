@@ -83,7 +83,7 @@ Before a Studio edit, read `../AGENT_EXECUTION_CONTRACT.md`. Inspect the existin
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Cinematic Audio Direction — roblox-audio-cinematic-director subskill
+## Subskill: Cinematic Audio Direction
 **Focus:** Score and mix cinematic moments with intentional dynamics and silence.
 
 **When to load:** When cutscenes or story beats need emotional audio direction.
@@ -104,7 +104,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Invalid asset ID | Forged/missing Audio asset ID | Cue rejected, fallback or silence |
 | Concurrency cap | Rapid repeated triggers | Oldest cue stops, new cue plays |
 
-## Subskill: Spatial Audio Cues — roblox-audio-cinematic-director subskill
+## Subskill: Spatial Audio Cues
 **Focus:** Positional audio that communicates gameplay state and player location.
 
 **When to load:** When players need audio feedback for nearby events or threats.

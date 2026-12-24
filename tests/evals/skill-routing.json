@@ -1263,8 +1263,8 @@
       ]
     },
     {
-      "id": "route-level-design-specialist",
-      "prompt": "Implement or repair a task routed to Level Design Specialist: New arenas, obstacle courses, map flow and spawn layouts.",
+      "id": "route-world-architect-level-design",
+      "prompt": "Implement or repair a task routed to World Architect: New arenas, obstacle courses, map flow and spawn layouts.",
       "expected_skills": [
         "roblox-game-builder",
         "roblox-world-architect",

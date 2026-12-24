@@ -103,7 +103,7 @@ This skill defines design scope, not server behavior. Server owns damage, curren
 
 ---
 
-## Subskill: Core Loop Design — roblox-game-design-scoping subskill
+## Subskill: Core Loop Design
 
 **Focus:** Define the repeated player action pattern (action → challenge → feedback → reward → renewed motivation).
 
@@ -133,7 +133,7 @@ This skill defines design scope, not server behavior. Server owns damage, curren
 
 ---
 
-## Subskill: Scope & Cuts — roblox-game-design-scoping subskill
+## Subskill: Scope & Cuts
 
 **Focus:** Decide what NOT to build and maintain a cut list with return conditions.
 

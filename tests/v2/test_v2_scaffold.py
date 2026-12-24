@@ -184,7 +184,7 @@ class V2ScaffoldTests(unittest.TestCase):
     def test_router_loads_qa_for_substantive_implementation_and_relevant_risk(self) -> None:
         router = (ROOT / "SKILL_ROUTER.md").read_text(encoding="utf-8").lower()
         self.assertIn("nontrivial", router)
-        self.assertIn("automated qa", router)
+        self.assertIn("roblox-automated-qa", router)
         self.assertIn("persistence", router)
         self.assertIn("multiplayer", router)
         self.assertIn("purchase", router)

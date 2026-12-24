@@ -99,7 +99,7 @@ Before a Studio edit, read `../AGENT_EXECUTION_CONTRACT.md`. Inspect actual path
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Spatial Flow — roblox-world-architect subskill
+## Subskill: Spatial Flow
 **Focus:** Sightlines, paths and navigation that guide players through space.
 
 **When to load:** When players get lost or areas feel disconnected.
@@ -119,7 +119,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Objective route | Player follows route | Clear, no spawn kills |
 | Out of bounds | Attempt to leave play area | Safe outcome, no exploit perches |
 
-## Subskill: World Layout & Map Design — roblox-world-architect subskill
+## Subskill: World Layout & Map Design
 **Focus:** Overall place layout, zones, landmarks and player flow.
 
 **When to load:** When the full world structure needs planning.

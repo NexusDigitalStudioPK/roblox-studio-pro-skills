@@ -293,7 +293,7 @@ Apply only the principles relevant to the inspected game. Label observed facts, 
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Ability Combo Systems — roblox-character-abilities subskill
+## Subskill: Ability Combo Systems
 **Focus:** Chained attacks, cooldowns and combo timers with responsive input.
 
 **When to load:** When a character needs a skill or attack combo system.
@@ -314,7 +314,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Out of range | Target beyond max range | Request rejected, no damage |
 | Forged target | Dead, wrong team, or out-of-range target | Rejected independently |
 
-## Subskill: Hitbox & Projectile Logic — roblox-character-abilities subskill
+## Subskill: Hitbox & Projectile Logic
 **Focus:** Server-validated hitboxes, projectiles and damage application.
 
 **When to load:** When abilities must hit targets securely and predictably.

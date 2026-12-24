@@ -139,7 +139,7 @@ Report the content layer and generator method; seed/version/parameters; hard con
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Dungeon Generation — roblox-procedural-content-engineer subskill
+## Subskill: Dungeon Generation
 **Focus:** Seeded room and corridor layouts with placed encounters and loot.
 
 **When to load:** When replayable, procedurally built spaces are needed.
@@ -158,7 +158,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Dungeon generation | Seed provided | Deterministic, playable layout |
 | Loot table design | Table sampled | Items within rarity and balance bounds |
 
-## Subskill: Loot Table Design — roblox-procedural-content-engineer subskill
+## Subskill: Loot Table Design
 **Focus:** Weighted drop tables, rarity tiers and reward balancing.
 
 **When to load:** When enemies or chests need randomized rewards.

@@ -102,7 +102,7 @@ Run moderated sessions first to find confusion, then use a controlled experiment
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: First-Time User Experience — roblox-onboarding-designer subskill
+## Subskill: First-Time User Experience
 **Focus:** The first five minutes: tutorial, first win and clear next step.
 
 **When to load:** When new players need to understand the game quickly.
@@ -125,7 +125,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Drop-off | Player leaves early | Point identified, fix recommended |
 | Next goal | After tutorial | Clear next step shown |
 
-## Subskill: Tutorial Flow — roblox-onboarding-designer subskill
+## Subskill: Tutorial Flow
 
 **Focus:** Progressive teaching that introduces mechanics just-in-time.
 

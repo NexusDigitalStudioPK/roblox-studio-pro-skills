@@ -244,7 +244,7 @@ For every milestone, return:
 
 Source inspiration: YorusDevs, “FULL AI GUIDE to make a ROBLOX game or ANY GAME (no experience needed),” public YouTube tutorial: https://youtu.be/1ooI4ouMFbs. The creator's chapter headings identify the 12-stage sequence. This skill's Roblox-specific safety, architecture, test and approval rules are original integration guidance for this repository.
 
-### Subskill: Milestone Planning — roblox-game-builder subskill
+### Subskill: Milestone Planning
 
 **Focus:** Break a game idea into tested, shippable milestones with clear acceptance gates.
 
@@ -265,7 +265,7 @@ Source inspiration: YorusDevs, “FULL AI GUIDE to make a ROBLOX game or ANY GAM
 | Dependency order | Milestones sequenced | Earlier milestones complete before later ones |
 | Milestone completion | Milestone criteria met | Gate passed, next milestone can start |
 
-### Subskill: Vertical Slice Execution — roblox-game-builder subskill
+### Subskill: Vertical Slice Execution
 
 **Focus:** Build one playable, polished slice end-to-end with core loop verified.
 

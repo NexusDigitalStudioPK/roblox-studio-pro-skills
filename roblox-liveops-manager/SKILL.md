@@ -91,7 +91,7 @@ Before a Studio edit, read `../AGENT_EXECUTION_CONTRACT.md`. Inspect existing ev
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Live Events — roblox-liveops-manager subskill
+## Subskill: Live Events
 **Focus:** Timed events, rewards and seasonal themes with server-owned state.
 
 **When to load:** When running recurring events or seasonal content.
@@ -108,7 +108,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Live event | Event staged | Config applies, reward granted correctly |
 | Season management | Season transitions | Progress and rewards carried over |
 
-## Subskill: Season Management — roblox-liveops-manager subskill
+## Subskill: Season Management
 **Focus:** Season passes, rotations and expiry with fair player communication.
 
 **When to load:** When the game operates in seasons or battle-pass cycles.

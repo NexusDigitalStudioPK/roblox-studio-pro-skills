@@ -107,7 +107,7 @@ Every task, connection, hitbox and temporary instance gets an owner and cleanup 
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Melee Combat — roblox-combat-systems-engineer subskill
+## Subskill: Melee Combat
 **Focus:** Implement server-authoritative melee attacks where the client requests intent and the
 server validates distance, line of sight, target eligibility, cooldown and hurt-state
 application before any damage is applied.
@@ -155,7 +155,7 @@ the attacker must be near the target.
 | Line of sight blocked | Wall between attacker and target | Rejected (for sweep weapons requiring LOS) |
 | Respawn mid-combat | Attacker respawns during cooldown | Cooldown state cleaned up or reset |
 
-## Subskill: Ranged Combat & PvP — roblox-combat-systems-engineer subskill
+## Subskill: Ranged Combat & PvP
 **Focus:** Projectiles, hitscan, aim assist and player-versus-player balance.
 
 **When to load:** When ranged combat or PvP arenas are needed.

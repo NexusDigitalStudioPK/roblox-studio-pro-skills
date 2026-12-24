@@ -117,7 +117,7 @@ Transitions validate server-side, ownership persists, conservation passes failur
 
 Use ../templates/INVENTORY-ITEM-SCHEMA.md when a task needs a formal artifact or handoff. Templates are optional aids, never a prerequisite or substitute for implementation.
 
-### Subskill: Crafting & Trades — roblox-gameplay-systems subskill
+### Subskill: Crafting & Trades
 
 **Focus:** Recipes, material costs and player-to-player trade flows.
 
@@ -143,7 +143,7 @@ Use ../templates/INVENTORY-ITEM-SCHEMA.md when a task needs a formal artifact or
 | Mobile/small screen | Play on mobile | Landmarks distinguishable |
 | Streaming | Zones stream in | Interactions usable after streaming |
 
-### Subskill: Inventory & Equipment — roblox-gameplay-systems subskill
+### Subskill: Inventory & Equipment
 
 **Focus:** Backpack, equipped items and quick-swap with persistent ownership.
 

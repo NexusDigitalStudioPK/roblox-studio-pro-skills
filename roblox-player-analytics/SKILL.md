@@ -122,7 +122,7 @@ Deeper operator material (runbook, attribution rules, audit phases) is in `refer
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Funnel & Cohort — roblox-player-analytics subskill
+## Subskill: Funnel & Cohort
 **Focus:** Onboarding funnels and player cohorts segmented by behavior.
 
 **When to load:** When understanding where players drop off is the priority.
@@ -145,7 +145,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Drop-off | Player leaves early | Point identified, fix recommended |
 | Next goal | After tutorial | Clear next step shown |
 
-## Subskill: Metric & Experiment Tracking — roblox-player-analytics subskill
+## Subskill: Metric & Experiment Tracking
 **Focus:** Event definitions, experiment design and result interpretation.
 
 **When to load:** When product decisions need data-backed evidence.

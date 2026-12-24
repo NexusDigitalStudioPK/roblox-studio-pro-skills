@@ -100,7 +100,7 @@ Use measured device and scene budgets supplied by the project. Track mesh/textur
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Asset Import Workflow — roblox-asset-pipeline-engineer subskill
+## Subskill: Asset Import Workflow
 **Focus:** Consistent FBX/glTF import, naming, scale and LOD pipeline into Studio.
 
 **When to load:** When bringing external 3D assets into the place.
@@ -119,7 +119,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Asset import | Source file with metadata | Imported with stable ID and provenance |
 | Immutable source | Original file untouched | Source remains read-only after import |
 
-## Subskill: Pipeline Automation — roblox-asset-pipeline-engineer subskill
+## Subskill: Pipeline Automation
 **Focus:** Automate repetitive asset processing, naming checks and build steps.
 
 **When to load:** When manual asset handling is slow or error-prone.

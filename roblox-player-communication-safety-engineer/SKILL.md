@@ -200,7 +200,7 @@ Report every relevant text surface and its classification; authors, audiences an
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Chat Safety — roblox-player-communication-safety-engineer subskill
+## Subskill: Chat Safety
 **Focus:** Text filtering, rate limits and moderation for player-to-player messages.
 
 **When to load:** When players can send visible text to each other.
@@ -224,7 +224,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Date/number format | Locale set | Format matches locale |
 | Text capture | Automatic capture | All UI text captured |
 
-## Subskill: Text Filtering & Moderation — roblox-player-communication-safety-engineer subskill
+## Subskill: Text Filtering & Moderation
 
 **Focus:** Roblox filtering compliance, appeal paths and abuse reporting.
 

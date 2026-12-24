@@ -126,7 +126,7 @@ Report the NPC role and exact rig/controller paths inspected; state and navigati
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: NPC State Machines — roblox-npc-ai-engineer subskill
+## Subskill: NPC State Machines
 **Focus:** Idle, patrol, chase, attack and flee states with clean transitions.
 
 **When to load:** When NPCs need believable, reactive behavior.
@@ -150,7 +150,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Pathfinding | Obstacles in path | NavMesh finds alternative route |
 | Crowd | Multiple NPCs | Group movement, no collisions |
 
-## Subskill: Pathfinding & Crowd — roblox-npc-ai-engineer subskill
+## Subskill: Pathfinding & Crowd
 **Focus:** NavMesh paths, obstacle avoidance and group movement for crowds.
 
 **When to load:** When many NPCs need to move intelligently together.

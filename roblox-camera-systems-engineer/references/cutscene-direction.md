@@ -90,7 +90,7 @@ On any error, stop owned tracks/audio, disconnect signals, destroy only cutscene
 - Repeated start/stop does not leak connections, bindings, tracks or instances.
 - Late join/disconnect behavior is defined for synchronized scenes; unsupported sync claims are marked NOT RUN.
 
-### Subskill: Cinematic Sequencing — roblox-camera-systems-engineer subskill
+### Subskill: Cinematic Sequencing
 
 **Focus:** Shot order, pacing and story beats for scripted sequences.
 
@@ -115,7 +115,7 @@ On any error, stop owned tracks/audio, disconnect signals, destroy only cutscene
 | Release tag | Release created | Tagged, staged rollout |
 | Source control | Place file versioned | Git history maintained |
 
-### Subskill: Scripted Camera Work — roblox-camera-systems-engineer subskill
+### Subskill: Scripted Camera Work
 
 **Focus:** Camera paths, framing and transitions for cinematic moments.
 

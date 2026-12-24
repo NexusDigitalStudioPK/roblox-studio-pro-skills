@@ -110,7 +110,7 @@ Expected result: inspect the current handler and persistence layer, trace an unk
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Developer Products — roblox-monetization-engineer subskill
+## Subskill: Developer Products
 **Focus:** Repeatable consumable purchases with idempotent grants.
 
 **When to load:** When selling currency, boosts or repeat consumables.
@@ -124,7 +124,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Paid random items | Odds disclosed | Sum to 100%, accurate |
 | ArePaidRandomItemsRestricted | Player restricted | UI not shown to restricted player |
 
-## Subskill: Game Passes — roblox-monetization-engineer subskill
+## Subskill: Game Passes
 **Focus:** Permanent perks and access passes with clear value and fair pricing.
 
 **When to load:** When selling one-time purchases that enhance gameplay.

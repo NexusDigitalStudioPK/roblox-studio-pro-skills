@@ -103,7 +103,7 @@ Deliver a scoped implementation or clearly identified blocker, plus paths, confi
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Locale Adaptation — roblox-localization-specialist subskill
+## Subskill: Locale Adaptation
 **Focus:** Date, number and format adaptation plus right-to-left layout checks.
 
 **When to load:** When text must feel native in each target region.
@@ -122,7 +122,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Text translation | UI text localized | Context-aware phrasing applied |
 | RTL layout | Right-to-left language | Layout adapted, no clipping |
 
-## Subskill: Text Translation — roblox-localization-specialist subskill
+## Subskill: Text Translation
 **Focus:** Localize UI, dialogue and store text with context-aware phrasing.
 
 **When to load:** When the experience needs to support multiple languages.

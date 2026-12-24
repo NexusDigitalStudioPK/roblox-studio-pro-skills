@@ -152,7 +152,7 @@ Before changing package dependencies or CI, inspect the target repo's `rokit.tom
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: CI Release Pipeline — roblox-build-release-engineer subskill
+## Subskill: CI Release Pipeline
 **Focus:** Automated builds, validation checks and release tagging workflows.
 
 **When to load:** When releases need consistent, repeatable builds.
@@ -171,7 +171,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | CI build | Commit pushed | Automated build passes validation |
 | Release tag | Release created | Tagged, staged rollout initiated |
 
-## Subskill: Rojo Source Control — roblox-build-release-engineer subskill
+## Subskill: Rojo Source Control
 **Focus:** Rojo project layout, Git integration and source-controlled place files.
 
 **When to load:** When the place needs to be developed as version-controlled source.

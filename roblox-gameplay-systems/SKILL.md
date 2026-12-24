@@ -118,7 +118,7 @@ Before implementation, capture: target place/version, requested player outcome, 
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Game State Machine — roblox-gameplay-systems subskill
+## Subskill: Game State Machine
 **Focus:** Round, lobby, intermission and match-end state with clean transitions.
 
 **When to load:** When core game flow needs a reliable state controller.
@@ -137,7 +137,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Round transition | State machine advances | Correct next state, players respawned |
 | Currency grant | Player earns reward | Balance updated, no duplication |
 
-## Subskill: Round & Reward Logic — roblox-gameplay-systems subskill
+## Subskill: Round & Reward Logic
 **Focus:** Round timers, win conditions and reward grants tied to outcomes.
 
 **When to load:** When matches need structure and fair payouts.

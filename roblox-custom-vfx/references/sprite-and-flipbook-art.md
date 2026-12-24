@@ -99,7 +99,7 @@ Frames align and loop as specified; pivot/settings documented; runtime preview r
 
 Use ../templates/SPRITESHEET-TECH-SPEC.md when a task needs a formal artifact or handoff. Templates are optional aids, never a prerequisite or substitute for implementation.
 
-### Subskill: Sprite & Pixel Art — roblox-custom-vfx subskill
+### Subskill: Sprite & Pixel Art
 
 **Focus:** Original pixel art sprites, sheets and animation frames.
 
@@ -124,7 +124,7 @@ Use ../templates/SPRITESHEET-TECH-SPEC.md when a task needs a formal artifact or
 | Invalid asset | Bad animation file | Import error, no crash |
 | Weight paint | Deform test | No artifacts on extreme poses |
 
-### Subskill: UI Sprite Sheets — roblox-custom-vfx subskill
+### Subskill: UI Sprite Sheets
 
 **Focus:** Packed sprite sheets for buttons, icons and HUD elements.
 

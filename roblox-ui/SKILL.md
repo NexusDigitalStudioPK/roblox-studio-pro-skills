@@ -124,7 +124,7 @@ Expected result: inspect the actual UI and event flow, make a bounded layout cha
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Shop and Inventory UI — roblox-ui subskill
+## Subskill: Shop and Inventory UI
 **Focus:** Store, backpack and equipment screens with clear affordances.
 
 **When to load:** When players buy, equip or manage items.
@@ -151,7 +151,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Rebinding | Key remapped with conflict | Conflict detected, resolved |
 | Reduced motion | Preference enabled | Animations disabled/reduced |
 
-## Subskill: Stylized HUD Design — roblox-ui subskill
+## Subskill: Stylized HUD Design
 **Focus:** Readable, colorful HUDs matched to a cartoon art palette with original icons.
 
 **When to load:** When a game needs characterful UI that fits a cartoon style.

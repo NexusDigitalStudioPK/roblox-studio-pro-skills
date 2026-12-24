@@ -133,7 +133,7 @@ Deliver a scoped implementation or clearly identified blocker, plus paths, confi
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Currency Systems — roblox-economy-balancer subskill
+## Subskill: Currency Systems
 **Focus:** Soft/hard currency flows, sinks and faucets with inflation controls.
 
 **When to load:** When the game needs in-game money with stable pacing.
@@ -152,7 +152,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Currency grant | Player earns currency | Balance updated, no duplication |
 | Inflation | Long-term play | Economy inflation controlled |
 
-## Subskill: Reward Pacing & Inflation — roblox-economy-balancer subskill
+## Subskill: Reward Pacing & Inflation
 **Focus:** Reward cadence that keeps players engaged without devaluing progress.
 
 **When to load:** When progression rewards feel too fast or too slow.

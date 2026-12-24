@@ -120,7 +120,7 @@ Apply only the principles relevant to the inspected game. Label observed facts, 
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Beam & Trail Effects — roblox-custom-vfx subskill
+## Subskill: Beam & Trail Effects
 **Focus:** Lasers, grapples, slashes and trails that connect moving points.
 
 **When to load:** When abilities need connecting visual lines or afterimages.
@@ -147,7 +147,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Performance budget | Many emitters active | Frame impact within budget |
 | Invalid asset | Missing VFX asset | Graceful fallback, no crash |
 
-## Subskill: Particle Systems — roblox-custom-vfx subskill
+## Subskill: Particle Systems
 **Focus:** Emitter-based VFX with burst, rate, size-over-life and color sequencing.
 
 **When to load:** When explosions, magic or ambient particles are needed.

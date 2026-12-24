@@ -88,7 +88,7 @@ A task is complete only when acceptance criteria are met in the intended environ
 
 See root `SKILL_ROUTER.md` for specialist selection. Load the minimum sufficient set; the orchestrator remains accountable for integration.
 
-### Subskill: Project Orchestration — roblox-game-builder subskill
+### Subskill: Project Orchestration
 
 **Focus:** Cross-skill coordination, milestone tracking and integration accountability.
 
@@ -124,7 +124,7 @@ See root `SKILL_ROUTER.md` for specialist selection. Load the minimum sufficient
 | LOS blocked | Wall between attacker and target | Rejected (sweep weapons) |
 | Respawn mid-combat | Attacker respawns during cooldown | State cleaned up or reset |
 
-### Subskill: Specialist Routing — roblox-game-builder subskill
+### Subskill: Specialist Routing
 
 **Focus:** Route tasks to the right specialist and load the minimum sufficient set.
 

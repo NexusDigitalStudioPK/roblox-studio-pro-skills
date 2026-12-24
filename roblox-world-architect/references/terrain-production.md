@@ -79,7 +79,7 @@ Region is scoped; routes playable; transitions coherent; collision/streaming/per
 
 Use ../templates/TERRAIN-BIOME-SPEC.md when a task needs a formal artifact or handoff. Templates are optional aids, never a prerequisite or substitute for implementation.
 
-### Subskill: Biome Creation — roblox-world-architect subskill
+### Subskill: Biome Creation
 
 **Focus:** Create distinct, readable terrain biomes (forest, desert, tundra, swamp, etc.)
 using the Terrain tools, where each biome has a defined material palette, height
@@ -128,7 +128,7 @@ Each biome is defined by:
 | Streaming | Client joins, streams biome in | Terrain loads, foliage appears, no floating instances |
 | Cleanup | Remove biome definition | Tagged foliage instances cleaned up, no orphans |
 
-### Subskill: Terrain Sculpting — roblox-world-architect subskill
+### Subskill: Terrain Sculpting
 
 **Focus:** Hills, valleys and natural landscapes with the Terrain tools.
 

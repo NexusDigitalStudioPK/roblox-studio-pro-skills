@@ -79,7 +79,7 @@ Deliver a scoped implementation or clearly identified blocker, plus paths, confi
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Remote Events — roblox-networking-engineer subskill
+## Subskill: Remote Events
 **Focus:** Client-to-server requests with server validation and rate limits.
 
 **When to load:** When the client must ask the server to do something.
@@ -99,7 +99,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Remote request | Client sends request | Server validates and processes |
 | Replication | Server state changes | Clients receive update |
 
-## Subskill: Replication & Latency — roblox-networking-engineer subskill
+## Subskill: Replication & Latency
 **Focus:** Ownership, interpolation and lag compensation for smooth multiplayer.
 
 **When to load:** When networked objects feel choppy or desync.

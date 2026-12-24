@@ -13,7 +13,7 @@ Use roblox-game-builder as the entry point for broad tasks. For focused work, lo
 | Reviewing or refactoring existing code | `roblox-code-review-refactoring` | `roblox-automated-qa`, `roblox-security-engineer` |
 | Remotes, damage, currency, purchases, data | `roblox-security-engineer` | `roblox-networking-engineer`, `roblox-data-persistence-engineer` |
 | Multiplayer / replication / lag | `roblox-networking-engineer` | `roblox-security-engineer`, `roblox-performance-engineer` |
-| Terrain / map / world layout | `roblox-world-architect` | `roblox-performance-engineer`, `roblox-level-design-specialist` (folded section) |
+| Terrain / map / world layout | `roblox-world-architect` | `roblox-performance-engineer` |
 | UI / menus / HUD | `roblox-ui` | `roblox-input-accessibility-engineer`, `roblox-localization-specialist` |
 | VFX / particles / beams | `roblox-custom-vfx` | `roblox-performance-engineer` |
 | Audio / cinematics | `roblox-audio-cinematic-director` | `roblox-camera-systems-engineer` |
@@ -132,17 +132,16 @@ sufficient specialist set. Do not load all 41 skills at once.
 | [roblox-player-communication-safety-engineer](roblox-player-communication-safety-engineer/SKILL.md) | Custom chat, direct/team messages, radios, phones, admin messaging, player-authored public text or chat-policy safety. |
 ## Subskills
 
-Each specialist skill exposes two focused subskills under `<skill>/subskills/<subslug>/SKILL.md`. Load a subskill only when the task falls squarely within its narrow focus; otherwise load the parent skill and let it route deeper. Subskills are thin pointers into the parent — their full content lives in the parent's **"Subskill: <name>"** section.
+Most specialist skills expose two focused subskills under `<skill>/SKILL.md` (## Subskill: sections). `roblox-3d-modeling` exposes six. Load a subskill only when the task falls squarely within its narrow focus; otherwise load the parent skill and let it route deeper. Subskills are thin pointers into the parent — their full content lives in the parent's **"Subskill: <name>"** section.
 
-The full subskill registry is in `configs/subskills.json` (110 subskills, two per skill). Example subskills:
+The full subskill registry is in `configs/subskills.json` (82 subskills, two per skill except roblox-3d-modeling, which carries six). Example subskills:
 
 | Parent skill | Subskills |
 |---|---|
-| roblox-game-builder | project-orchestration, specialist-routing |
 | roblox-game-builder | playtest-and-save, studio-place-inspection |
-| roblox-security-engineer | remote-validation, server-authority-data-protection |
-| roblox-world-architect | biome-creation, terrain-sculpting |
-| roblox-combat-systems-engineer | melee-combat, ranged-combat-pvp |
+| roblox-security-engineer | remote-validation, server-authority-&-data-protection |
+| roblox-world-architect | spatial-flow, world-layout-&-map-design |
+| roblox-combat-systems-engineer | melee-combat, ranged-combat-&-pvp |
 
 (See `configs/subskills.json` for the complete list.)
 
@@ -152,12 +151,12 @@ Run python scripts/build_skill_subset.py --list-packs. Packs cover core implemen
 
 ## Routing rules
 
-- For every nontrivial implementation, load Automated QA alongside the core baseline and relevant specialist. Builder inspects, writes, reads back, tests, repairs and reports.
-- Remotes, combat, rewards, purchase flows, inventory, persistence or player data: add Security; add Networking/Persistence when those boundaries change. Multiplayer changes require explicit network and disconnect testing.
-- Many instances, meshes, particles, audio sources, loops or network calls: add Performance and compare before/after measures.
-- UI/input: add UX, input/accessibility and localization only where relevant.
-- Map/art changes: prototype first; add world, terrain, lighting, asset pipeline and QA by touched domain.
-- Releases/incidents: add Build/Release or Incident Response; publishing and production data operations still need owner approval.
+- For every nontrivial implementation, load `roblox-automated-qa` alongside the core baseline and relevant specialist. Builder inspects, writes, reads back, tests, repairs and reports.
+- Remotes, combat, rewards, purchase flows, inventory, persistence or player data: add `roblox-security-engineer`; add `roblox-networking-engineer` / `roblox-data-persistence-engineer` when those boundaries change. Multiplayer changes require explicit network and disconnect testing.
+- Many instances, meshes, particles, audio sources, loops or network calls: add `roblox-performance-engineer` and compare before/after measures.
+- UI/input: add `roblox-input-accessibility-engineer`, `roblox-localization-specialist` and `roblox-ui` only where relevant.
+- Map/art changes: prototype first; add world, terrain, lighting, asset pipeline and QA skills by touched domain.
+- Releases/incidents: add build/release or incident response skills; publishing and production data operations still need owner approval.
 - Growth: use real analytics; never invent private metrics, algorithm weights or guaranteed reach.
 
 ## Zero-budget and evidence rules
@@ -168,11 +167,11 @@ Default budget is $0 / 0 Robux. Do not use paid assets, plugins, services or cre
 
 | User task | Load first | Add when relevant |
 |---|---|---|
-| Rigid-body physics, vehicles, mechanisms, ragdolls, projectiles, collision or network ownership | `roblox-networking-engineer/SKILL.md` | `roblox-gameplay-systems`, `roblox-security-engineer`, `roblox-performance-engineer`, Automated QA |
-| Procedural terrain, biomes, heightmaps, caves, water or traversal | `roblox-world-architect/SKILL.md` | `roblox-world-architect`, `roblox-world-architect`, `roblox-performance-engineer` |
-| Blender-to-Studio 3D props, characters, vehicles, weapons or environment meshes | `roblox-3d-modeling/SKILL.md` | `roblox-3d-modeling`, `roblox-3d-modeling`, `roblox-asset-pipeline-engineer`, Animation Rig |
-| UI windows, overlays, modal stacks, focus, responsive panels or multi-window state | `roblox-ui/SKILL.md` | `roblox-ui`, `roblox-input-accessibility-engineer`, Localization |
-| Generate/inspect/revise VFX and SFX | `roblox-custom-vfx/SKILL.md` | `roblox-custom-vfx`, `roblox-audio-cinematic-director`, Sprite Art Director, Performance |
+| Rigid-body physics, vehicles, mechanisms, ragdolls, projectiles, collision or network ownership | `roblox-networking-engineer/SKILL.md` | `roblox-gameplay-systems`, `roblox-security-engineer`, `roblox-performance-engineer`, `roblox-automated-qa` |
+| Procedural terrain, biomes, heightmaps, caves, water or traversal | `roblox-world-architect/SKILL.md` | `roblox-performance-engineer` |
+| Blender-to-Studio 3D props, characters, vehicles, weapons or environment meshes | `roblox-3d-modeling/SKILL.md` | `roblox-3d-modeling`, `roblox-asset-pipeline-engineer`, `roblox-animation-rig` |
+| UI windows, overlays, modal stacks, focus, responsive panels or multi-window state | `roblox-ui/SKILL.md` | `roblox-ui`, `roblox-input-accessibility-engineer`, `roblox-localization-specialist` |
+| Generate/inspect/revise VFX and SFX | `roblox-custom-vfx/SKILL.md` | `roblox-custom-vfx`, `roblox-audio-cinematic-director`, `roblox-performance-engineer` |
 
 For physics and 3D-world work, consult `research/PHYSICS-TERRAIN-3D-WORLD.md` and use the matching templates. Roblox uses its own rigid-body physics engine. Jolt is a separate C++ library and is not a supported drop-in Luau runtime replacement; do not invent a Jolt Roblox service or API.
 
@@ -181,21 +180,21 @@ For physics and 3D-world work, consult `research/PHYSICS-TERRAIN-3D-WORLD.md` an
 
 | User task | Load first | Add when relevant |
 |---|---|---|
-| NPC patrol/chase/flee, companions, perception, route failure or crowded AI | `roblox-npc-ai-engineer/SKILL.md` | Gameplay Systems, Combat Systems, Networking, Security, Performance, Automated QA |
-| Procedural rooms, dungeons, arenas, encounters, seeded prop placement or parameterized models | `roblox-procedural-content-engineer/SKILL.md` | Terrain Builder for terrain; Level Design, World Architect, Asset Pipeline, Performance, Automated QA |
-| Gameplay camera modes, follow/shoulder/lock-on, occlusion, camera-relative movement or shake | `roblox-camera-systems-engineer/SKILL.md` | Input/Accessibility, UI, Performance; Cutscene Director for authored cinematic sequences |
+| NPC patrol/chase/flee, companions, perception, route failure or crowded AI | `roblox-npc-ai-engineer/SKILL.md` | `roblox-gameplay-systems`, `roblox-combat-systems-engineer`, `roblox-networking-engineer`, `roblox-security-engineer`, `roblox-performance-engineer`, `roblox-automated-qa` |
+| Procedural rooms, dungeons, arenas, encounters, seeded prop placement or parameterized models | `roblox-procedural-content-engineer/SKILL.md` | `roblox-world-architect`, `roblox-asset-pipeline-engineer`, `roblox-performance-engineer`, `roblox-automated-qa` |
+| Gameplay camera modes, follow/shoulder/lock-on, occlusion, camera-relative movement or shake | `roblox-camera-systems-engineer/SKILL.md` | `roblox-input-accessibility-engineer`, `roblox-ui`, `roblox-performance-engineer`; `roblox-camera-systems-engineer` for authored cinematic sequences |
 
-The responsibilities are deliberately separated: NPC AI owns decision/navigation, not damage resolution; procedural content owns reproducible generation, not terrain sculpting or all level design; Camera Systems owns gameplay camera behavior, not remapping or cinematic choreography.
+The responsibilities are deliberately separated: `roblox-npc-ai-engineer` owns decision/navigation, not damage resolution; `roblox-procedural-content-engineer` owns reproducible generation, not terrain sculpting or all level design; `roblox-camera-systems-engineer` owns gameplay camera behavior, not remapping or cinematic choreography.
 
-| Custom chat, direct/team messages, radios/phones, admin messaging, player-authored signs/names or communication safety | `roblox-player-communication-safety-engineer/SKILL.md` | Social Systems, Security, UI, Localization and Automated QA |
-| Player-operated vehicle, chassis, suspension, steering, propulsion, VehicleSeat or vehicle physics exploit | `roblox-vehicle-systems-engineer/SKILL.md` | Gameplay Systems, Networking, Security, Input/Accessibility, Camera Systems, Performance and Automated QA |
+| Custom chat, direct/team messages, radios/phones, admin messaging, player-authored signs/names or communication safety | `roblox-player-communication-safety-engineer/SKILL.md` | `roblox-social-systems-engineer`, `roblox-security-engineer`, `roblox-ui`, `roblox-localization-specialist`, `roblox-automated-qa` |
+| Player-operated vehicle, chassis, suspension, steering, propulsion, VehicleSeat or vehicle physics exploit | `roblox-vehicle-systems-engineer/SKILL.md` | `roblox-gameplay-systems`, `roblox-networking-engineer`, `roblox-security-engineer`, `roblox-input-accessibility-engineer`, `roblox-camera-systems-engineer`, `roblox-performance-engineer`, `roblox-automated-qa` |
 
 
 ## Communication safety routing
 
 | User task | Load first | Add when relevant |
 |---|---|---|
-| Any player-to-player messaging surface, including chat windows, bubbles, radios, phones, custom direct/team messages or admin messaging | `roblox-player-communication-safety-engineer/SKILL.md` | Social Systems, Security, UI, Localization, Automated QA |
-| Player-authored public text (signs, pet names, labels, bulletin boards) | `roblox-player-communication-safety-engineer/SKILL.md` | Security, Localization, UI, Automated QA |
+| Any player-to-player messaging surface, including chat windows, bubbles, radios, phones, custom direct/team messages or admin messaging | `roblox-player-communication-safety-engineer/SKILL.md` | `roblox-social-systems-engineer`, `roblox-security-engineer`, `roblox-ui`, `roblox-localization-specialist`, `roblox-automated-qa` |
+| Player-authored public text (signs, pet names, labels, bulletin boards) | `roblox-player-communication-safety-engineer/SKILL.md` | `roblox-security-engineer`, `roblox-localization-specialist`, `roblox-ui`, `roblox-automated-qa` |
 
-Do not route a rapid back-and-forth messaging feature to Social Systems alone. Social Systems owns membership; Communication Safety owns platform chat classification and filtering boundaries.
+Do not route a rapid back-and-forth messaging feature to `roblox-social-systems-engineer` alone. `roblox-social-systems-engineer` owns membership; `roblox-player-communication-safety-engineer` owns platform chat classification and filtering boundaries.

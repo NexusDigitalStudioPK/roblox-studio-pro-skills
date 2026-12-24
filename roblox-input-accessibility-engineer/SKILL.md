@@ -95,7 +95,7 @@ Test actual devices when available: touch with thumb reach and occlusion, gamepa
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Accessible Controls — roblox-input-accessibility-engineer subskill
+## Subskill: Accessible Controls
 **Focus:** Toggle holds, input assists and options for players with different needs.
 
 **When to load:** When the game should be playable by a wider audience.
@@ -119,7 +119,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Toggle hold | Hold converted to toggle | Works as toggle |
 | Input assist | Player with different needs | Assist applied, fair gameplay |
 
-## Subskill: Input Deadzones & Rebinding — roblox-input-accessibility-engineer subskill
+## Subskill: Input Deadzones & Rebinding
 **Focus:** Configurable stick deadzones, key rebinding and conflict checks.
 
 **When to load:** When controls need to feel precise and support remapping.

@@ -108,7 +108,7 @@ Expected result: inspect the active schema and persistence owner, define a backw
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Profile Schema — roblox-data-persistence-engineer subskill
+## Subskill: Profile Schema
 **Focus:** Versioned player data schema with safe migration and defaults.
 
 **When to load:** When player data structure must evolve without losing progress.
@@ -135,7 +135,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Session lease | Expired token used | Write rejected |
 | Migration | Old schema record loaded | Migrated deterministically |
 
-## Subskill: Session Locking & Saves — roblox-data-persistence-engineer subskill
+## Subskill: Session Locking & Saves
 
 **Focus:** UpdateAsync transforms, retry/backoff and session-lock-safe writes.
 

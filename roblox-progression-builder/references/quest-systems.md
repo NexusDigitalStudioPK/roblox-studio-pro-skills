@@ -110,7 +110,7 @@ Definitions validate; progress is trusted; claims are idempotent; reset/rejoin p
 
 Use ../templates/QUEST-STATE-MACHINE.md when a task needs a formal artifact or handoff. Templates are optional aids, never a prerequisite or substitute for implementation.
 
-### Subskill: Achievements & Event Objectives — roblox-progression-builder subskill
+### Subskill: Achievements & Event Objectives
 
 **Focus:** Badge-like goals, event progress and limited-time objectives.
 
@@ -135,7 +135,7 @@ Use ../templates/QUEST-STATE-MACHINE.md when a task needs a formal artifact or h
 | Event objective | Event active | Progress tracked, reward on completion |
 | Claim protocol | Reward claimed | Deduplicated, state transitioned |
 
-### Subskill: Daily Quests — roblox-progression-builder subskill
+### Subskill: Daily Quests
 
 **Focus:** Repeatable daily objectives with reward schedules and streaks.
 

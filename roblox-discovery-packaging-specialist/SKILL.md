@@ -91,7 +91,7 @@ If clicks rise but early exits, reports or confusion also rise, pause rollout an
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Launch Packaging — roblox-discovery-packaging-specialist subskill
+## Subskill: Launch Packaging
 **Focus:** Build metadata, place setup and store-ready assets for release.
 
 **When to load:** When preparing the experience for public launch.
@@ -110,7 +110,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Discovery metadata | Experience page configured | Promise clear, thumbnail crop-safe |
 | Store page | Creative assets reviewed | Each has hypothesis and rights proof |
 
-## Subskill: Store Page Optimization — roblox-discovery-packaging-specialist subskill
+## Subskill: Store Page Optimization
 **Focus:** Icon, thumbnail, description and tag choices that improve click-through.
 
 **When to load:** When the experience needs better discovery and conversion.

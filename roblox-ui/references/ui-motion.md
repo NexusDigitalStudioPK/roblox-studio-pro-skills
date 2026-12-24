@@ -87,7 +87,7 @@ Animations have purpose and cancellable lifecycle; accessibility and responsive/
 
 Use ../templates/UI-MOTION-SPEC.md when a task needs a formal artifact or handoff. Templates are optional aids, never a prerequisite or substitute for implementation.
 
-### Subskill: Motion Transitions — roblox-ui subskill
+### Subskill: Motion Transitions
 
 **Focus:** Screen transitions, page slides and state-based motion design.
 
@@ -112,7 +112,7 @@ Use ../templates/UI-MOTION-SPEC.md when a task needs a formal artifact or handof
 | Screen transition | Page changes | Slide transition, no jump |
 | State motion | State change | Motion tied to state, cancellable |
 
-### Subskill: UI Animation — roblox-ui subskill
+### Subskill: UI Animation
 
 **Focus:** Eased transitions, modal enters and micro-interactions.
 

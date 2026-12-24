@@ -93,7 +93,7 @@ This repository currently pins Luau CLI, StyLua, Selene and Rojo for static chec
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Multiplayer Test Harness — roblox-automated-qa subskill
+## Subskill: Multiplayer Test Harness
 **Focus:** Tests that spawn multiple clients and verify server authority under latency.
 
 **When to load:** When networked gameplay must behave correctly with multiple players.
@@ -112,7 +112,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Reproducible fault | Exact bug-report steps | Fault occurs consistently or with documented conditions |
 | Stack trace | Console error with full trace | Faulting script, line and call chain identified |
 
-## Subskill: Regression Test Suite — roblox-automated-qa subskill
+## Subskill: Regression Test Suite
 **Focus:** Automated tests that catch breakages across releases and refactors.
 
 **When to load:** When the codebase changes frequently and regressions must be caught early.

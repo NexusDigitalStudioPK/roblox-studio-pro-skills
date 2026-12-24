@@ -77,7 +77,7 @@ Expected output includes the exact capture/tool and device or emulator, time ran
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Profiling & Memory — roblox-performance-engineer subskill
+## Subskill: Profiling & Memory
 **Focus:** MicroProfiler, memory leaks and asset budget tracking.
 
 **When to load:** When the place runs out of memory or stutters under load.
@@ -95,7 +95,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Mobile frame rate | Play on mobile device | Within performance target |
 | Memory leak | Long play session | Memory stable, no growth |
 
-## Subskill: Streaming & Mobile Performance — roblox-performance-engineer subskill
+## Subskill: Streaming & Mobile Performance
 
 **Focus:** StreamingEnabled tuning, LOD and mobile frame-rate targets.
 

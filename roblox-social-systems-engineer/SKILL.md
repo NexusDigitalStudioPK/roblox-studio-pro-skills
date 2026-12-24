@@ -96,7 +96,7 @@ Deliver a scoped implementation or clearly identified blocker, plus paths, confi
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Cooperative Play & Invitations — roblox-social-systems-engineer subskill
+## Subskill: Cooperative Play & Invitations
 **Focus:** Friend invites, co-op matchmaking and shared progression.
 
 **When to load:** When players need to play together easily.
@@ -120,7 +120,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Team balance | Players with different ratings | Fair team split |
 | Reserved server | Custom match created | Private instance, correct settings |
 
-## Subskill: Parties & Groups — roblox-social-systems-engineer subskill
+## Subskill: Parties & Groups
 **Focus:** Player groups, clan-style organization and group activities.
 
 **When to load:** When players need persistent social structures.

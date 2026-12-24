@@ -97,7 +97,7 @@ Deliver a scoped implementation or clearly identified blocker, plus paths, confi
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Day-Night Cycles — roblox-environment-lighting-artist subskill
+## Subskill: Day-Night Cycles
 **Focus:** Time-of-day lighting transitions with sky and ambient shifts.
 
 **When to load:** When the world needs passing time and changing atmosphere.
@@ -116,7 +116,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Lighting review | Global Lighting modified | Gameplay readability and contrast preserved |
 | Streaming | Client joins, streams in zones | Terrain loads, no floating instances |
 
-## Subskill: Lighting Mood — roblox-environment-lighting-artist subskill
+## Subskill: Lighting Mood
 **Focus:** Atmospheric lighting that supports genre and emotional tone.
 
 **When to load:** When a place needs deliberate mood and readability.

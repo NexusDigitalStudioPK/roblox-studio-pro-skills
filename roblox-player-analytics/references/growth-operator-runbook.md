@@ -198,7 +198,7 @@ When using funnel analytics, inspect the official current AnalyticsService API a
 
 When auditing maturity, do not evade Roblox review or misrepresent content. When preparing for pre-roll ads, verify the current rollout and Player API semantics; do not invent dates or assume all players are affected. All actions remain under the $0 / 0 Robux budget and the repository execution contract.
 
-### Subskill: Competitor Research — roblox-player-analytics subskill
+### Subskill: Competitor Research
 
 **Focus:** Study similar experiences to identify gaps and differentiation opportunities.
 
@@ -219,7 +219,7 @@ When auditing maturity, do not evade Roblox review or misrepresent content. When
 | Evidence recording | Research documented | Source, date, limitations recorded |
 | Hypothesis | Finding applied as hypothesis | Testable, not treated as guaranteed |
 
-### Subskill: Retention Diagnosis — roblox-player-analytics subskill
+### Subskill: Retention Diagnosis
 
 **Focus:** Analyze drop-off points and recommend measured onboarding fixes.
 

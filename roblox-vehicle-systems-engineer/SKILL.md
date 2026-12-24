@@ -159,7 +159,7 @@ Report vehicle class and exact model/controller paths inspected; assembly/constr
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Chassis & Constraints — roblox-vehicle-systems-engineer subskill
+## Subskill: Chassis & Constraints
 **Focus:** Vehicle chassis, spring/suspension constraints and drivetrain.
 
 **When to load:** When cars, boats or aircraft need physical vehicle behavior.
@@ -183,7 +183,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Network ownership | Driver assigned | Client predicts, server authoritative |
 | Multiplayer | Two vehicles | No physics desync |
 
-## Subskill: Steering & Suspension — roblox-vehicle-systems-engineer subskill
+## Subskill: Steering & Suspension
 **Focus:** Steering response, suspension tuning and network ownership for vehicles.
 
 **When to load:** When vehicles need controllable, networked driving.

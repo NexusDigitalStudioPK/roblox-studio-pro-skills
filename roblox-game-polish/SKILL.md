@@ -214,7 +214,7 @@ Apply only what fits the inspected project. Separate verified facts, observation
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Environment Polish — roblox-game-polish subskill
+## Subskill: Environment Polish
 **Focus:** Trim, decals, lighting fixes and small details that raise perceived quality.
 
 **When to load:** When a level feels flat or unfinished after the blockout.
@@ -233,7 +233,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Environment polish | Map audited | Visual inconsistencies resolved |
 | Quality fiver | Place reviewed | No z-fighting, unanchored parts, or default spam |
 
-## Subskill: Quality Fiver Audit — roblox-game-polish subskill
+## Subskill: Quality Fiver Audit
 **Focus:** Structured polish pass removing z-fighting, default plastic and flat lighting.
 
 **When to load:** When a place needs a full visual quality pass.

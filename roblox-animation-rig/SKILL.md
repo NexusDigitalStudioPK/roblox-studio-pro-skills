@@ -97,7 +97,7 @@ Definition of done: a teammate can identify the intended rig, clip/version, mark
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Animation Retargeting — roblox-animation-rig subskill
+## Subskill: Animation Retargeting
 **Focus:** Retarget Mixamo and custom animations across rigs without foot sliding or joint breaks.
 
 **When to load:** When reusing animations across different character rigs.
@@ -121,7 +121,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Invalid asset | Bad animation file | Import error, no crash |
 | Weight paint | Deform test | No artifacts on extreme poses |
 
-## Subskill: Character Rigging — roblox-animation-rig subskill
+## Subskill: Character Rigging
 **Focus:** Build R6/R15 and custom rigs with clean weight paint and animation-ready skeletons.
 
 **When to load:** When a character or creature needs rigging before animation.

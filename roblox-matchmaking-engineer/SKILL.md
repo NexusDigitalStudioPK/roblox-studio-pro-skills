@@ -98,7 +98,7 @@ Deliver a scoped implementation or clearly identified blocker, plus paths, confi
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Queues & Parties — roblox-matchmaking-engineer subskill
+## Subskill: Queues & Parties
 **Focus:** Party formation, queue matchmaking and reserved-server assignment.
 
 **When to load:** When players need to match into sessions together.
@@ -117,7 +117,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Queue match | Players in queue | Matched into reserved server |
 | Team balance | Players with different ratings | Fair team split |
 
-## Subskill: Team Balancing & Reserved Servers — roblox-matchmaking-engineer subskill
+## Subskill: Team Balancing & Reserved Servers
 **Focus:** Fair team splits and private server hosting for custom matches.
 
 **When to load:** When matches need balanced teams or private instances.

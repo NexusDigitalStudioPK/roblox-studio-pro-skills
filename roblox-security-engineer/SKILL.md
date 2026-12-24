@@ -69,7 +69,7 @@ Before a Studio mutation, read `../AGENT_EXECUTION_CONTRACT.md`. Discover the ac
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: Remote Validation — roblox-security-engineer subskill
+## Subskill: Remote Validation
 **Focus:** Server-side validation of every client request before state changes.
 
 **When to load:** When remotes must be protected from forged or invalid arguments.
@@ -99,7 +99,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | Rate limit flood | Rapid requests beyond bucket | Rejected |
 | Replay attack | Same timestamp twice | Second rejected |
 
-## Subskill: Server Authority & Data Protection — roblox-security-engineer subskill
+## Subskill: Server Authority & Data Protection
 **Focus:** Server-owned outcomes and protected player data with session locking.
 
 **When to load:** When damage, currency or purchases must never be client-trusted.

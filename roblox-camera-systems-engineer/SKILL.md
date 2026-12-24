@@ -115,7 +115,7 @@ Report camera modes, exact camera writers/paths inspected and changed, ownership
 
 Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
 
-## Subskill: First-Person Camera — roblox-camera-systems-engineer subskill
+## Subskill: First-Person Camera
 **Focus:** Stable first-person look, aim and FOV behavior with comfort settings.
 
 **When to load:** When a first-person experience needs smooth camera control.
@@ -135,7 +135,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 | First-person | Player looks around | FOV stable, comfort settings |
 | Camera collision | Wall between camera and character | No clipping through wall |
 
-## Subskill: Third-Person Camera — roblox-camera-systems-engineer subskill
+## Subskill: Third-Person Camera
 **Focus:** Orbit, follow, deadzone and look-ahead camera for third-person play.
 
 **When to load:** When a third-person character needs a responsive camera.

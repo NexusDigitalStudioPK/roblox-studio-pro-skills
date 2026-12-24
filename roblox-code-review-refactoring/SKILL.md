@@ -99,7 +99,7 @@ Server owns damage, currency, XP, inventory, ownership, progression, rewards, tr
 
 ---
 
-## Subskill: Risk Inspection — roblox-code-review-refactoring subskill
+## Subskill: Risk Inspection
 
 **Focus:** Read existing code and identify duplication, untyped contracts, unsafe mutation, hidden dependencies, missing cleanup.
 
@@ -125,7 +125,7 @@ Server owns damage, currency, XP, inventory, ownership, progression, rewards, tr
 
 ---
 
-## Subskill: Safe Refactor — roblox-code-review-refactoring subskill
+## Subskill: Safe Refactor
 
 **Focus:** Make small reversible changes that reduce duplication or risk without changing behavior.
 

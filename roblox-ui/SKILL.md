@@ -158,28 +158,10 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### UI layout
-- Anchors and containers for responsive layout across screen sizes.
-- Safe areas respected; gamepad focus navigation configured.
-- Original icons, not emojis.
-
-### Accessibility
-- Toggle holds, input assists for players with different needs.
-- Configurable stick deadzones and key rebinding with conflict checks.
-- Reduced motion preference honored.
-
+See the first `## Architecture` block in this skill. Add subskill-specific deltas here if any.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Responsive layout | Different screen sizes | UI adapts, no overlap |
-| Safe areas | Notched/small screens | Content respects safe areas |
-| Gamepad focus | Controller navigation | Focus moves logically |
-| Rebinding | Key remapped with conflict | Conflict detected, resolved |
-| Reduced motion | Preference enabled | Animations disabled/reduced |
-
-For ui motion detail, load `references/ui-motion.md` only when needed.
-
+See the first `## Test matrix` block in this skill. Add subskill-specific test rows here if any.
 ## Required template
 
 Use `../templates/UI-MOTION-SPEC.md` for motion artifacts and `../templates/UI-WINDOW-SYSTEM-SPEC.md` for window/modal state. Templates are optional aids, never a substitute for implementation.
@@ -191,3 +173,22 @@ Use `../templates/UI-MOTION-SPEC.md` for motion artifacts and `../templates/UI-W
 - Use `ScreenInsets.CoreUISafeInsets` for interactive UI; reserve `ScreenInsets.None` for non-interactive background art.
 - Respect `GuiService.ReducedMotionEnabled`: snap transitions or remove non-essential movement, and react if the preference changes mid-animation.
 - Motion is presentation-only: never gate a purchase, reward or required input on an animation finishing.
+
+## Architecture
+
+### UI animation
+- Eased transitions, modal enters, micro-interactions.
+- Reduced motion preference honored.
+
+### Motion transitions
+- Screen transitions and page slides.
+- State-based motion design with cancellation.
+
+## Test matrix
+
+| Test | Setup | Expected |
+|---|---|---|
+| UI animation | Modal enters | Eased transition, smooth |
+| Reduced motion | Preference enabled | Motion disabled/reduced |
+| Screen transition | Page changes | Slide transition, no jump |
+| State motion | State change | Motion tied to state, cancellable |

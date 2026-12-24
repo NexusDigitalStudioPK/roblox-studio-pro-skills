@@ -90,23 +90,10 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### Rojo source control
-- Rojo project layout with Git integration.
-- Source-controlled place files.
-
-### CI release pipeline
-- Automated builds and validation checks.
-- Release tagging and staged rollout.
-
+Owned by `roblox-build-release-engineer`; see the `## Architecture` block in `roblox-build-release-engineer/SKILL.md`.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Rojo layout | Project structured | Source-controlled place files |
-| CI build | Build triggered | Automated, passes validation |
-| Release tag | Release created | Tagged, staged rollout |
-| Source control | Place file versioned | Git history maintained |
-
+Owned by `roblox-build-release-engineer`; see the `## Test matrix` block in `roblox-build-release-engineer/SKILL.md`.
 ## Subskill: Spatial Audio Cues — roblox-audio-cinematic-director subskill
 **Focus:** Positional audio that communicates gameplay state and player location.
 

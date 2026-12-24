@@ -125,19 +125,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### Typed modules
-- Type-annotated Luau modules with explicit contracts.
-- Pure functions; bounded loops; event-driven work.
-
-### Performance patterns
-- Bounded loops; no hidden global state.
-- Memory-conscious module design.
-
+See the first `## Architecture` block in this skill. Add subskill-specific deltas here if any.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Typed module | Module with types | Type checking passes |
-| Pure function | Function with no side effects | Deterministic output |
-| Bounded loop | Loop with limit | Terminates, no infinite loop |
-| Memory conscious | Module under load | No memory growth |
+See the first `## Test matrix` block in this skill. Add subskill-specific test rows here if any.

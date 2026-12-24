@@ -221,23 +221,10 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### NPC state machines
-- Idle, patrol, chase, attack, flee states with clean transitions.
-- Server-owned NPC behavior; clients render only.
-
-### Pathfinding
-- NavMesh paths with obstacle avoidance.
-- Crowd movement for groups of NPCs.
-
+Owned by `roblox-npc-ai-engineer`; see the `## Architecture` block in `roblox-npc-ai-engineer/SKILL.md`.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Patrol route | NPC on patrol path | Follows waypoints, no getting stuck |
-| Chase | Player in range | NPC pursues, loses at distance |
-| Pathfinding | Obstacles in path | NavMesh finds alternative route |
-| Crowd | Multiple NPCs | Group movement, no collisions |
-
+Owned by `roblox-npc-ai-engineer`; see the `## Test matrix` block in `roblox-npc-ai-engineer/SKILL.md`.
 ## Subskill: Quality Fiver Audit — roblox-game-polish subskill
 **Focus:** Structured polish pass removing z-fighting, default plastic and flat lighting.
 
@@ -255,9 +242,4 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Game pass | Permanent perk purchased | Granted, fair pricing |
-| Developer product | Consumable purchased | Idempotent grant |
-| Paid random items | Odds disclosed | Sum to 100%, accurate |
-| ArePaidRandomItemsRestricted | Player restricted | UI not shown to restricted player |
+Owned by `roblox-monetization-engineer`; see the `## Test matrix` block in `roblox-monetization-engineer/SKILL.md`.

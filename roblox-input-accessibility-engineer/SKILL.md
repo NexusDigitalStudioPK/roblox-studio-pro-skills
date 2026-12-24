@@ -126,19 +126,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### Input handling
-- Configurable stick deadzones and key rebinding.
-- Conflict checks for rebound inputs.
-
-### Accessibility
-- Toggle holds and input assists.
-- Options for players with different needs.
-
+See the first `## Architecture` block in this skill. Add subskill-specific deltas here if any.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Deadzone | Stick at center | No drift, no unintended input |
-| Rebinding | Key remapped | Conflict check, new binding works |
-| Toggle hold | Hold converted to toggle | Works as toggle |
-| Input assist | Player with different needs | Assist applied, fair gameplay |
+See the first `## Test matrix` block in this skill. Add subskill-specific test rows here if any.

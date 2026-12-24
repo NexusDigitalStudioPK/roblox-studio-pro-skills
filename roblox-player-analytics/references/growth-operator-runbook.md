@@ -82,7 +82,7 @@ Compare equivalent cohorts and sources. Separate traffic-mix changes from behavi
 
 ### Original concept and launch differentiation
 
-Before concept selection, naming, creative production, or launch promotion, follow `docs/ORIGINAL-GAME-CONCEPT.md`. It prevents renamed clones, requires a meaningful player-facing differentiator, prioritizes truthful gameplay visuals, and uses authentic gameplay proof for organic promotion. Treat the Instagram Reel reference as caption/comment-derived context only; its video was not accessible, so do not claim to know its complete five-point transcript.
+Before concept selection, naming, creative production, or launch promotion, follow `../docs/ORIGINAL-GAME-CONCEPT.md`. It prevents renamed clones, requires a meaningful player-facing differentiator, prioritizes truthful gameplay visuals, and uses authentic gameplay proof for organic promotion. Treat the Instagram Reel reference as caption/comment-derived context only; its video was not accessible, so do not claim to know its complete five-point transcript.
 
 ### Progression architecture and implementation
 
@@ -111,10 +111,10 @@ Did I use current official docs? Did I isolate RFY cohorts? Are metric names/win
 ### Growth playbook routing
 
 Load the focused playbook that matches the task; these complement rather than replace the audit, analytics, experiment, and growth-operator workflows:
-- Discovery metadata, thumbnails, experience promise, or RFY packaging: `playbooks/DISCOVERY-PACKAGING-PLAYBOOK.md`.
-- Join-to-first-action, onboarding, first payoff, or tutorial friction: `playbooks/FIRST-SESSION-ACTIVATION-PLAYBOOK.md`.
-- D1, D2–7, D8–28 return behavior, core-loop depth, economy pacing, or progression walls: `playbooks/RETENTION-PROGRESSION-PLAYBOOK.md`.
-- Passes, products, shop offers, purchase integrity, or nonpayer fairness: `playbooks/FAIR-MONETIZATION-PLAYBOOK.md`.
+- Discovery metadata, thumbnails, experience promise, or RFY packaging: `../playbooks/DISCOVERY-PACKAGING-PLAYBOOK.md`.
+- Join-to-first-action, onboarding, first payoff, or tutorial friction: `../playbooks/FIRST-SESSION-ACTIVATION-PLAYBOOK.md`.
+- D1, D2–7, D8–28 return behavior, core-loop depth, economy pacing, or progression walls: `../playbooks/RETENTION-PROGRESSION-PLAYBOOK.md`.
+- Passes, products, shop offers, purchase integrity, or nonpayer fairness: `../playbooks/FAIR-MONETIZATION-PLAYBOOK.md`.
 
 Each playbook requires current official Roblox documentation, owner-provided private analytics where necessary, evidence labels, measurable guardrails, and the repository's $0 / 0 Robux policy.
 
@@ -145,18 +145,18 @@ When the user is building a game over multiple sessions, maintain a project-spec
 
 This repository contains both the Growth Intelligence skill and the Roblox Studio Builder/specialist skills. There is no companion-repository dependency.
 
-Read `../AGENT_EXECUTION_CONTRACT.md` before Studio edits. Read `docs/BUILD-IMPLEMENTATION-HANDOFF.md` for the responsibility split, routing, required implementation packet, safety boundaries and reporting.
+Read `../../AGENT_EXECUTION_CONTRACT.md` before Studio edits. Read `../docs/BUILD-IMPLEMENTATION-HANDOFF.md` for the responsibility split, routing, required implementation packet, safety boundaries and reporting.
 
 **Intent routing:**
 - Research, audit, concept, analytics or growth-strategy request: use this skill and its runbook; do not edit the place unless asked.
-- Explicit request to build, add, fix, improve or implement: load `../roblox-game-builder/SKILL.md`, then the relevant local specialist skills:
-  - `../roblox-gameplay-systems/SKILL.md` for rounds, territory capture, combat, matchmaking, score and game mechanics.
-  - `../roblox-progression-builder/SKILL.md` for onboarding, upgrades, quests, economy, mastery, unlocks and prestige.
-  - `../roblox-ui/SKILL.md` for HUD, shop, inventory and quest presentation.
-  - `../roblox-custom-vfx/SKILL.md` for cosmetic feedback after server validation.
-  - `../roblox-3d-modeling/SKILL.md` for 3D assets and skins.
-  - `../roblox-animation-rig/SKILL.md` for rigs, animation and cutscenes.
-  - `../roblox-game-polish/SKILL.md` for map/environment audit and polish.
+- Explicit request to build, add, fix, improve or implement: load `../../roblox-game-builder/SKILL.md`, then the relevant local specialist skills:
+  - `../../roblox-gameplay-systems/SKILL.md` for rounds, territory capture, combat, matchmaking, score and game mechanics.
+  - `../../roblox-progression-builder/SKILL.md` for onboarding, upgrades, quests, economy, mastery, unlocks and prestige.
+  - `../../roblox-ui/SKILL.md` for HUD, shop, inventory and quest presentation.
+  - `../../roblox-custom-vfx/SKILL.md` for cosmetic feedback after server validation.
+  - `../../roblox-3d-modeling/SKILL.md` for 3D assets and skins.
+  - `../../roblox-animation-rig/SKILL.md` for rigs, animation and cutscenes.
+  - `../../roblox-game-polish/SKILL.md` for map/environment audit and polish.
 
 The builder must inspect the real Studio place and scripts, use current tool schemas and the correct `studio_id`, implement the requested scoped change, playtest it, inspect output/screenshots, repair observed defects and report exact paths changed. The explicit user request authorizes small reversible in-scope changes after inspection. It does not authorize publishing, destructive mass edits, live data resets/migrations, live monetization changes or paid actions; seek approval for those.
 
@@ -168,7 +168,7 @@ All growth and builder skills are maintained in this repository. When operating 
 
 ### Mandatory execution runbook
 
-For any substantive game audit, growth strategy, or analytics task, follow `workflows/GROWTH-OPERATOR-RUNBOOK.md` in order. Do not skip directly to recommendations. The report must distinguish what was directly observed from what is inferred.
+For any substantive game audit, growth strategy, or analytics task, follow `../workflows/GROWTH-OPERATOR-RUNBOOK.md` in order. Do not skip directly to recommendations. The report must distinguish what was directly observed from what is inferred.
 
 ### Roblox-specific attribution rules
 
@@ -187,17 +187,12 @@ For every research-derived recommendation, include (a) the paper's actual contex
 
 ### Game Intelligence collector
 
-When the user supplies a Roblox experience URL or place ID and asks for a game/competitor investigation, use the optional read-only collector in `tools/game_intelligence/` as a first-pass evidence gatherer. Read `tools/game_intelligence/README.md` and `docs/GAME-INTELLIGENCE-MODULE.md` before using it. Run it with Python 3.10+ from the repository root; it has no third-party dependencies. Validate that the resolved title and place ID match the intended game. Use `--competitor` only for candidates justified by player intent and core-loop similarity. Inspect referenced images before describing them. The collector is not an analytics scraper: never infer PTR, bounce, retention, revenue, RFY attribution, or ranking performance from its output. Record collection time and preserve warnings. If public endpoints fail, report the failure and continue with manual public-page research rather than bypassing controls.
+When the user supplies a Roblox experience URL or place ID and asks for a game/competitor investigation, use the optional read-only collector in `tools/game_intelligence/` as a first-pass evidence gatherer. Read `../tools/game_intelligence/README.md` and `../docs/GAME-INTELLIGENCE-MODULE.md` before using it. Run it with Python 3.10+ from the repository root; it has no third-party dependencies. Validate that the resolved title and place ID match the intended game. Use `--competitor` only for candidates justified by player intent and core-loop similarity. Inspect referenced images before describing them. The collector is not an analytics scraper: never infer PTR, bounce, retention, revenue, RFY attribution, or ranking performance from its output. Record collection time and preserve warnings. If public endpoints fail, report the failure and continue with manual public-page research rather than bypassing controls.
 
 ### Creator Reel playbook routing (unified repository)
 
-For implementation ideas derived from creator Reels, load `../roblox-discovery-packaging-specialist/SKILL.md` and the relevant playbook under `../roblox-discovery-packaging-specialist/playbooks/`. The Reel skill is part of this same repository; do not clone or create a separate repo.
+For implementation ideas derived from creator Reels, load `../../roblox-discovery-packaging-specialist/SKILL.md` and the relevant playbook under `../roblox-discovery-packaging-specialist/playbooks/`. The Reel skill is part of this same repository; do not clone or create a separate repo.
 
-- Funnel analytics / tutorial or console drop-off: `playbooks/FUNNEL-ANALYTICS.md`.
-- Unexpected maturity rating / questionnaire audit: `playbooks/CONTENT-MATURITY.md`.
-- Pre-roll ads / Player.Presence join readiness: `playbooks/PRE-ROLL-READINESS.md`.
-- Experience-page CTR / creative audit: `playbooks/DISCOVERY-CTR.md`.
-- Blender chest hinge: `playbooks/BLENDER-HINGED-CHEST.md`.
 
 When using funnel analytics, inspect the official current AnalyticsService API and Creator Hub Funnel documentation. Do not infer console-specific friction from an overall completion rate: segment by device where available, reproduce the journey with gamepad controls, and use the first funnel event's cohort attribution correctly. Log milestones only after server-confirmed player actions. Treat small samples as directional, not conclusive. Never promise a specific retention or CCU improvement.
 

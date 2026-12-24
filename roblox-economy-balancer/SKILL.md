@@ -140,24 +140,10 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### World layout
-- Zones: spawn, safe space, primary loop, objectives, combat lanes.
-- Sightlines, cover, flank routes, height advantage for PvP.
-
-### Spawn systems
-- Safe, legible first spawn with actionable next goal.
-- Spawn exposure checked; no unavoidable spawn kills.
-
+Owned by `roblox-world-architect`; see the `## Architecture` block in `roblox-world-architect/SKILL.md`.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| First spawn | New character at spawn | Safe view, actionable goal |
-| Objective route | Player follows route | Clear, no spawn kills |
-| Wrong turn | Player deviates | Still navigable, no dead ends |
-| Mobile/small screen | Play on mobile | Landmarks distinguishable |
-| Streaming | Zones stream in | Interactions usable after streaming |
-
+Owned by `roblox-world-architect`; see the `## Test matrix` block in `roblox-world-architect/SKILL.md`.
 ## Subskill: Reward Pacing & Inflation — roblox-economy-balancer subskill
 **Focus:** Reward cadence that keeps players engaged without devaluing progress.
 
@@ -165,22 +151,17 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### UI layout
-- Anchors and containers for responsive layout across screen sizes.
-- Safe areas respected; gamepad focus navigation configured.
-- Original icons, not emojis.
-
-### Accessibility
-- Toggle holds, input assists for players with different needs.
-- Configurable stick deadzones and key rebinding with conflict checks.
-- Reduced motion preference honored.
-
+Owned by `roblox-ui`; see the `## Architecture` block in `roblox-ui/SKILL.md`.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Responsive layout | Different screen sizes | UI adapts, no overlap |
-| Safe areas | Notched/small screens | Content respects safe areas |
-| Gamepad focus | Controller navigation | Focus moves logically |
-| Rebinding | Key remapped with conflict | Conflict detected, resolved |
-| Reduced motion | Preference enabled | Animations disabled/reduced |
+Owned by `roblox-ui`; see the `## Test matrix` block in `roblox-ui/SKILL.md`.
+
+## Architecture
+
+### Currency systems
+- Soft/hard currency flows with sinks and faucets.
+- Inflation controls and viable pacing.
+
+### Reward pacing
+- Reward cadence keeping players engaged without devaluing progress.
+- Rebirth and economy inflation analysis.

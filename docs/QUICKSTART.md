@@ -52,9 +52,9 @@ python scripts/validate_skill_pack.py --json
 | Combat / abilities | `roblox-character-abilities/SKILL.md` |
 | UI or shop | `roblox-ui/SKILL.md` |
 | VFX / SFX | `roblox-custom-vfx/SKILL.md` |
-| Server DataStores | `roblox-data-persistence/SKILL.md` |
-| Remotes / exploit review | `roblox-networking-security/SKILL.md` |
-| Cross-server matchmaking | `roblox-matchmaking/SKILL.md` |
-| Localization | `roblox-localization/SKILL.md` |
+| Server DataStores | `roblox-data-persistence-engineer/SKILL.md` |
+| Remotes / exploit review | `roblox-security-engineer/SKILL.md` |
+| Cross-server matchmaking | `roblox-matchmaking-engineer/SKILL.md` |
+| Localization | `roblox-localization-specialist/SKILL.md` |
 | Polish / final QA | `roblox-game-polish/SKILL.md` |
-| Release / publish | `roblox-publishing-release/SKILL.md` |
+| Release / publish | `roblox-build-release-engineer/SKILL.md` |

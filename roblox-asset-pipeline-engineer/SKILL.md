@@ -107,23 +107,10 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### Rojo source control
-- Rojo project layout with Git integration.
-- Source-controlled place files.
-
-### CI release pipeline
-- Automated builds and validation checks.
-- Release tagging and staged rollout.
-
+Owned by `roblox-build-release-engineer`; see the `## Architecture` block in `roblox-build-release-engineer/SKILL.md`.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Rojo layout | Project structured | Source-controlled place files |
-| CI build | Build triggered | Automated, passes validation |
-| Release tag | Release created | Tagged, staged rollout |
-| Source control | Place file versioned | Git history maintained |
-
+Owned by `roblox-build-release-engineer`; see the `## Test matrix` block in `roblox-build-release-engineer/SKILL.md`.
 ## Subskill: Pipeline Automation — roblox-asset-pipeline-engineer subskill
 **Focus:** Automate repetitive asset processing, naming checks and build steps.
 
@@ -131,22 +118,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### UI layout
-- Anchors and containers for responsive layout across screen sizes.
-- Safe areas respected; gamepad focus navigation configured.
-- Original icons, not emojis.
-
-### Accessibility
-- Toggle holds, input assists for players with different needs.
-- Configurable stick deadzones and key rebinding with conflict checks.
-- Reduced motion preference honored.
-
+Owned by `roblox-ui`; see the `## Architecture` block in `roblox-ui/SKILL.md`.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Responsive layout | Different screen sizes | UI adapts, no overlap |
-| Safe areas | Notched/small screens | Content respects safe areas |
-| Gamepad focus | Controller navigation | Focus moves logically |
-| Rebinding | Key remapped with conflict | Conflict detected, resolved |
-| Reduced motion | Preference enabled | Animations disabled/reduced |
+Owned by `roblox-ui`; see the `## Test matrix` block in `roblox-ui/SKILL.md`.

@@ -125,23 +125,10 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### UI animation
-- Eased transitions, modal enters, micro-interactions.
-- Reduced motion preference honored.
-
-### Motion transitions
-- Screen transitions and page slides.
-- State-based motion design with cancellation.
-
+Owned by `roblox-ui`; see the `## Architecture` block in `roblox-ui/SKILL.md`.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| UI animation | Modal enters | Eased transition, smooth |
-| Reduced motion | Preference enabled | Motion disabled/reduced |
-| Screen transition | Page changes | Slide transition, no jump |
-| State motion | State change | Motion tied to state, cancellable |
-
+Owned by `roblox-ui`; see the `## Test matrix` block in `roblox-ui/SKILL.md`.
 ## Subskill: Round & Reward Logic — roblox-gameplay-systems subskill
 **Focus:** Round timers, win conditions and reward grants tied to outcomes.
 
@@ -149,14 +136,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### Currency systems
-- Soft/hard currency flows with sinks and faucets.
-- Inflation controls and viable pacing.
-
-### Reward pacing
-- Reward cadence keeping players engaged without devaluing progress.
-- Rebirth and economy inflation analysis.
-
+Owned by `roblox-economy-balancer`; see the `## Architecture` block in `roblox-economy-balancer/SKILL.md`.
 ## Test matrix
 
 | Test | Setup | Expected |

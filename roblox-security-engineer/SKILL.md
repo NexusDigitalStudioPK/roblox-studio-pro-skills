@@ -106,25 +106,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### Remote validation
-- Server derives acting player from remote callback `player`.
-- Validate every argument: type, range, instance ancestry, ownership, cooldown.
-- Never accept caller-supplied UserId as identity.
-
-### Rate limiting
-- Per-player, per-action token bucket with bounded storage.
-- Clean up on `PlayerRemoving`.
-
-### Data protection
-- Player-data writes inside profile/session-lock layer.
-- Reward and receipt grants idempotent with stable operation IDs.
-
+See the first `## Architecture` block in this skill. Add subskill-specific deltas here if any.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Valid request | Well-formed remote call | Processed normally |
-| Forged argument | Invalid type/range/ownership | Rejected by server |
-| Caller-supplied UserId | Client sends fake UserId | Ignored; callback player used |
-| Rate limit flood | Rapid requests beyond bucket | Rejected |
-| Replay attack | Same timestamp twice | Second rejected |
+See the first `## Test matrix` block in this skill. Add subskill-specific test rows here if any.

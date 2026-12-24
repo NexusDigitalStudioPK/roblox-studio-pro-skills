@@ -36,7 +36,7 @@ This is the single entry point. Knowledge, evidence rules, execution contract, r
 
 ### Research discipline
 
-Use `../research/GAME-DESIGN-RESEARCH.md` for peer-reviewed theory and study summaries, `../research/ROBLOX-PLATFORM-KNOWLEDGE.md` for official platform references, and `../research/SKILL-RESEARCH-MATRIX.md` to route evidence to specialists.
+Use `../../research/GAME-DESIGN-RESEARCH.md` for peer-reviewed theory and study summaries, `../../research/ROBLOX-PLATFORM-KNOWLEDGE.md` for official platform references, and `../../research/SKILL-RESEARCH-MATRIX.md` to route evidence to specialists.
 
 For material recommendations, state evidence type (VERIFIED, OBSERVED, OWNER-PROVIDED, RESEARCH, HYPOTHESIS or UNKNOWN), source/date, what it supports, limitations and a game-specific test. General game research is not proof of a Roblox-specific outcome. Re-check evolving APIs and platform policy immediately before use.
 

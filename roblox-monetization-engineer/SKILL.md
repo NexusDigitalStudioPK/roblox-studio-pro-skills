@@ -117,14 +117,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### NPC state machines
-- Idle, patrol, chase, attack, flee states with clean transitions.
-- Server-owned NPC behavior; clients render only.
-
-### Pathfinding
-- NavMesh paths with obstacle avoidance.
-- Crowd movement for groups of NPCs.
-
+Owned by `roblox-npc-ai-engineer`; see the `## Architecture` block in `roblox-npc-ai-engineer/SKILL.md`.
 ## Test matrix
 
 | Test | Setup | Expected |
@@ -141,19 +134,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### NPC state machines
-- Idle, patrol, chase, attack, flee states with clean transitions.
-- Server-owned NPC behavior; clients render only.
-
-### Pathfinding
-- NavMesh paths with obstacle avoidance.
-- Crowd movement for groups of NPCs.
-
+See the first `## Architecture` block in this skill. Add subskill-specific deltas here if any.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Patrol route | NPC on patrol path | Follows waypoints, no getting stuck |
-| Chase | Player in range | NPC pursues, loses at distance |
-| Pathfinding | Obstacles in path | NavMesh finds alternative route |
-| Crowd | Multiple NPCs | Group movement, no collisions |
+Owned by `roblox-npc-ai-engineer`; see the `## Test matrix` block in `roblox-npc-ai-engineer/SKILL.md`.

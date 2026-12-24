@@ -98,26 +98,10 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### Profile schema
-- Versioned schema with defaults and migration state.
-- Validate loaded records before making them live.
-- 4 MB per-object DataStore limit with headroom.
-
-### Session locking
-- UpdateAsync transforms for concurrent state.
-- Server-session token with lease expiry; renew while active.
-- Atomic UpdateAsync transforms; no side effects inside callbacks.
-
+Owned by `roblox-data-persistence-engineer`; see the `## Architecture` block in `roblox-data-persistence-engineer/SKILL.md`.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Valid save | Profile write with valid schema | Saved, version incremented |
-| Corrupt load | Malformed record loaded | Rejected, default not applied |
-| Concurrent write | Simultaneous UpdateAsync | Atomic transform, no data loss |
-| Session lease | Expired token used | Write rejected |
-| Migration | Old schema record loaded | Migrated deterministically |
-
+Owned by `roblox-data-persistence-engineer`; see the `## Test matrix` block in `roblox-data-persistence-engineer/SKILL.md`.
 ## Subskill: Store Page Optimization — roblox-discovery-packaging-specialist subskill
 **Focus:** Icon, thumbnail, description and tag choices that improve click-through.
 
@@ -125,14 +109,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### NPC state machines
-- Idle, patrol, chase, attack, flee states with clean transitions.
-- Server-owned NPC behavior; clients render only.
-
-### Pathfinding
-- NavMesh paths with obstacle avoidance.
-- Crowd movement for groups of NPCs.
-
+Owned by `roblox-npc-ai-engineer`; see the `## Architecture` block in `roblox-npc-ai-engineer/SKILL.md`.
 ## Test matrix
 
 | Test | Setup | Expected |

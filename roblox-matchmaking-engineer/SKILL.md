@@ -105,29 +105,10 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### Remote validation
-- Server derives acting player from remote callback `player`.
-- Validate every argument: type, range, instance ancestry, ownership, cooldown.
-- Never accept caller-supplied UserId as identity.
-
-### Rate limiting
-- Per-player, per-action token bucket with bounded storage.
-- Clean up on `PlayerRemoving`.
-
-### Data protection
-- Player-data writes inside profile/session-lock layer.
-- Reward and receipt grants idempotent with stable operation IDs.
-
+Owned by `roblox-security-engineer`; see the `## Architecture` block in `roblox-security-engineer/SKILL.md`.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Valid request | Well-formed remote call | Processed normally |
-| Forged argument | Invalid type/range/ownership | Rejected by server |
-| Caller-supplied UserId | Client sends fake UserId | Ignored; callback player used |
-| Rate limit flood | Rapid requests beyond bucket | Rejected |
-| Replay attack | Same timestamp twice | Second rejected |
-
+Owned by `roblox-security-engineer`; see the `## Test matrix` block in `roblox-security-engineer/SKILL.md`.
 ## Subskill: Team Balancing & Reserved Servers — roblox-matchmaking-engineer subskill
 **Focus:** Fair team splits and private server hosting for custom matches.
 
@@ -135,25 +116,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### Remote validation
-- Server derives acting player from remote callback `player`.
-- Validate every argument: type, range, instance ancestry, ownership, cooldown.
-- Never accept caller-supplied UserId as identity.
-
-### Rate limiting
-- Per-player, per-action token bucket with bounded storage.
-- Clean up on `PlayerRemoving`.
-
-### Data protection
-- Player-data writes inside profile/session-lock layer.
-- Reward and receipt grants idempotent with stable operation IDs.
-
+See the first `## Architecture` block in this skill. Add subskill-specific deltas here if any.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Valid request | Well-formed remote call | Processed normally |
-| Forged argument | Invalid type/range/ownership | Rejected by server |
-| Caller-supplied UserId | Client sends fake UserId | Ignored; callback player used |
-| Rate limit flood | Rapid requests beyond bucket | Rejected |
-| Replay attack | Same timestamp twice | Second rejected |
+See the first `## Test matrix` block in this skill. Add subskill-specific test rows here if any.

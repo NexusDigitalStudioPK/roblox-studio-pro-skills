@@ -122,30 +122,10 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### Projectile validation
-- Server spawns projectiles, not clients.
-- Validate origin, direction, speed against shooter position and line of sight.
-- Reject projectiles with impossible speed or trajectory.
-
-### Hitscan & aim assist
-- Hitscan raycast runs on server from shooter position.
-- Aim assist magnitude capped; never auto-target through walls.
-- Projectile lifetime bounded; cleanup on expiration or impact.
-
-### Cooldown and rate limiting
-- Per-player fire rate token bucket.
-- Reject floods before they reach damage logic.
-
+Owned by `roblox-combat-systems-engineer`; see the `## Architecture` block in `roblox-combat-systems-engineer/SKILL.md`.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Valid projectile | Shooter in range, line of sight clear | Projectile spawns, hits target |
-| Impossible trajectory | Client sends impossible speed/trajectory | Rejected by server |
-| Aim assist cap | Target behind wall | No auto-target through wall |
-| Projectile lifetime | Projectile expires without impact | Cleaned up, no orphan |
-| Fire rate flood | Rapid requests beyond cooldown | Rejected by token bucket |
-
+Owned by `roblox-combat-systems-engineer`; see the `## Test matrix` block in `roblox-combat-systems-engineer/SKILL.md`.
 ## Subskill: Third-Person Camera — roblox-camera-systems-engineer subskill
 **Focus:** Orbit, follow, deadzone and look-ahead camera for third-person play.
 

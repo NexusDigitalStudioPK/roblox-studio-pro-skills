@@ -98,29 +98,10 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### Remote validation
-- Server derives acting player from remote callback `player`.
-- Validate every argument: type, range, instance ancestry, ownership, cooldown.
-- Never accept caller-supplied UserId as identity.
-
-### Rate limiting
-- Per-player, per-action token bucket with bounded storage.
-- Clean up on `PlayerRemoving`.
-
-### Data protection
-- Player-data writes inside profile/session-lock layer.
-- Reward and receipt grants idempotent with stable operation IDs.
-
+Owned by `roblox-security-engineer`; see the `## Architecture` block in `roblox-security-engineer/SKILL.md`.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Valid request | Well-formed remote call | Processed normally |
-| Forged argument | Invalid type/range/ownership | Rejected by server |
-| Caller-supplied UserId | Client sends fake UserId | Ignored; callback player used |
-| Rate limit flood | Rapid requests beyond bucket | Rejected |
-| Replay attack | Same timestamp twice | Second rejected |
-
+Owned by `roblox-security-engineer`; see the `## Test matrix` block in `roblox-security-engineer/SKILL.md`.
 ## Subskill: Season Management — roblox-liveops-manager subskill
 **Focus:** Season passes, rotations and expiry with fair player communication.
 
@@ -128,19 +109,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### NPC state machines
-- Idle, patrol, chase, attack, flee states with clean transitions.
-- Server-owned NPC behavior; clients render only.
-
-### Pathfinding
-- NavMesh paths with obstacle avoidance.
-- Crowd movement for groups of NPCs.
-
+Owned by `roblox-npc-ai-engineer`; see the `## Architecture` block in `roblox-npc-ai-engineer/SKILL.md`.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Patrol route | NPC on patrol path | Follows waypoints, no getting stuck |
-| Chase | Player in range | NPC pursues, loses at distance |
-| Pathfinding | Obstacles in path | NavMesh finds alternative route |
-| Crowd | Multiple NPCs | Group movement, no collisions |
+Owned by `roblox-npc-ai-engineer`; see the `## Test matrix` block in `roblox-npc-ai-engineer/SKILL.md`.

@@ -94,26 +94,10 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### UI layout
-- Anchors and containers for responsive layout across screen sizes.
-- Safe areas respected; gamepad focus navigation configured.
-- Original icons, not emojis.
-
-### Accessibility
-- Toggle holds, input assists for players with different needs.
-- Configurable stick deadzones and key rebinding with conflict checks.
-- Reduced motion preference honored.
-
+Owned by `roblox-ui`; see the `## Architecture` block in `roblox-ui/SKILL.md`.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Responsive layout | Different screen sizes | UI adapts, no overlap |
-| Safe areas | Notched/small screens | Content respects safe areas |
-| Gamepad focus | Controller navigation | Focus moves logically |
-| Rebinding | Key remapped with conflict | Conflict detected, resolved |
-| Reduced motion | Preference enabled | Animations disabled/reduced |
-
+Owned by `roblox-ui`; see the `## Test matrix` block in `roblox-ui/SKILL.md`.
 ## Subskill: Exploit Incident Management — roblox-live-incident-responder subskill
 **Focus:** Contain exploitation, preserve evidence and deploy server-side mitigations.
 
@@ -121,25 +105,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### Remote validation
-- Server derives acting player from remote callback `player`.
-- Validate every argument: type, range, instance ancestry, ownership, cooldown.
-- Never accept caller-supplied UserId as identity.
-
-### Rate limiting
-- Per-player, per-action token bucket with bounded storage.
-- Clean up on `PlayerRemoving`.
-
-### Data protection
-- Player-data writes inside profile/session-lock layer.
-- Reward and receipt grants idempotent with stable operation IDs.
-
+Owned by `roblox-security-engineer`; see the `## Architecture` block in `roblox-security-engineer/SKILL.md`.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Valid request | Well-formed remote call | Processed normally |
-| Forged argument | Invalid type/range/ownership | Rejected by server |
-| Caller-supplied UserId | Client sends fake UserId | Ignored; callback player used |
-| Rate limit flood | Rapid requests beyond bucket | Rejected |
-| Replay attack | Same timestamp twice | Second rejected |
+Owned by `roblox-security-engineer`; see the `## Test matrix` block in `roblox-security-engineer/SKILL.md`.

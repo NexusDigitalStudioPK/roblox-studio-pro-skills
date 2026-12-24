@@ -39,7 +39,7 @@ Start with a bounded, reversible region. Roblox Terrain uses 4×4×4-stud voxels
 6. Verify streaming boundaries, memory, draw calls, physics cost and mobile readability in the actual target build.
 7. Preserve a backup/checkpoint and read back the edited region before expanding the footprint.
 
-A procedural result is a draft until a human-readable traversal/fairness pass and playtest pass. Do not optimize terrain solely for editor-camera screenshots. Consult `../research/PHYSICS-TERRAIN-3D-WORLD.md` and `../templates/PHYSICS-SYSTEM-DESIGN.md` where terrain interacts with dynamic bodies.
+A procedural result is a draft until a human-readable traversal/fairness pass and playtest pass. Do not optimize terrain solely for editor-camera screenshots. Consult `../../research/PHYSICS-TERRAIN-3D-WORLD.md` and `../../templates/PHYSICS-SYSTEM-DESIGN.md` where terrain interacts with dynamic bodies.
 
 ### Non-negotiable invariants
 

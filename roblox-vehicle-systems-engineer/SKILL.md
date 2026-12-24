@@ -190,19 +190,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### Chassis & constraints
-- Vehicle chassis with spring/suspension constraints.
-- Drivetrain and VehicleSeat integration.
-
-### Network ownership
-- Server-owned vehicle physics; client predicts locally.
-- Network ownership assigned to driver.
-
+See the first `## Architecture` block in this skill. Add subskill-specific deltas here if any.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Chassis spawn | Vehicle placed | Drives, suspension responds |
-| Steering | Player steers | Response within tuning range |
-| Network ownership | Driver assigned | Client predicts, server authoritative |
-| Multiplayer | Two vehicles | No physics desync |
+See the first `## Test matrix` block in this skill. Add subskill-specific test rows here if any.

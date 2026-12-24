@@ -146,24 +146,10 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### World layout
-- Zones: spawn, safe space, primary loop, objectives, combat lanes.
-- Sightlines, cover, flank routes, height advantage for PvP.
-
-### Spawn systems
-- Safe, legible first spawn with actionable next goal.
-- Spawn exposure checked; no unavoidable spawn kills.
-
+Owned by `roblox-world-architect`; see the `## Architecture` block in `roblox-world-architect/SKILL.md`.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| First spawn | New character at spawn | Safe view, actionable goal |
-| Objective route | Player follows route | Clear, no spawn kills |
-| Wrong turn | Player deviates | Still navigable, no dead ends |
-| Mobile/small screen | Play on mobile | Landmarks distinguishable |
-| Streaming | Zones stream in | Interactions usable after streaming |
-
+Owned by `roblox-world-architect`; see the `## Test matrix` block in `roblox-world-architect/SKILL.md`.
 ## Subskill: Loot Table Design — roblox-procedural-content-engineer subskill
 **Focus:** Weighted drop tables, rarity tiers and reward balancing.
 
@@ -171,14 +157,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### Currency systems
-- Soft/hard currency flows with sinks and faucets.
-- Inflation controls and viable pacing.
-
-### Reward pacing
-- Reward cadence keeping players engaged without devaluing progress.
-- Rebirth and economy inflation analysis.
-
+Owned by `roblox-economy-balancer`; see the `## Architecture` block in `roblox-economy-balancer/SKILL.md`.
 ## Test matrix
 
 | Test | Setup | Expected |

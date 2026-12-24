@@ -12,8 +12,8 @@ This skill adapts the 12-stage workflow in YorusDevs' public tutorial, [FULL AI 
 
 ### Non-negotiable rules
 
-1. Read `../AGENT_EXECUTION_CONTRACT.md` before editing a live place.
-2. For implementation, use `../roblox-game-builder/SKILL.md` as the execution orchestrator. Do not create a competing builder pipeline.
+1. Read `../../AGENT_EXECUTION_CONTRACT.md` before editing a live place.
+2. For implementation, use `../../roblox-game-builder/SKILL.md` as the execution orchestrator. Do not create a competing builder pipeline.
 3. Preserve the existing game's identity, architecture, player data, remotes, profile/DataStore system, and working features.
 4. Do not fabricate code execution, test results, API behavior, metrics, or assets.
 5. Never put secrets, API keys, access tokens, or private credentials in Luau, ReplicatedStorage, client code, Git, screenshots, or prompts sent to untrusted services.
@@ -31,7 +31,7 @@ This skill adapts the 12-stage workflow in YorusDevs' public tutorial, [FULL AI 
 - Reworking a chaotic AI-generated project into a maintainable structure.
 - Establishing a repeatable build → test → checkpoint → iterate process.
 
-For an existing feature request, start with `../roblox-game-builder/SKILL.md` and load this skill only if the user also needs the end-to-end production workflow.
+For an existing feature request, start with `../../roblox-game-builder/SKILL.md` and load this skill only if the user also needs the end-to-end production workflow.
 
 ### The 12-stage workflow
 
@@ -56,7 +56,7 @@ The agent must read the relevant project files before suggesting edits:
 - README, architecture notes, folder tree, and project-specific instructions.
 - Relevant scripts, remotes, UI, assets, attributes, tags, and persistence code in the live place.
 
-Start from `../templates/PROJECT-BRIEF.md` and `../templates/CORE-LOOP.md`; keep them concise and update them from verified project evidence. Create or maintain a concise project brief containing:
+Start from `../../templates/PROJECT-BRIEF.md` and `../../templates/CORE-LOOP.md`; keep them concise and update them from verified project evidence. Create or maintain a concise project brief containing:
 - Game name, genre, fantasy, target audience, and platform/device targets.
 - One-sentence player promise and primary differentiator.
 - Core loop, session length target, progression, and social structure.
@@ -81,7 +81,7 @@ Do not ask an AI to "make a full Roblox game" in one unbounded instruction. Firs
 9. MVP scope, explicit non-goals, milestones, and acceptance tests.
 10. Budget and approval gates.
 
-Use `../templates/FEATURE-IMPLEMENTATION-PLAN.md` for each implementation milestone and `../templates/RELEASE-READINESS.md` before a release review.
+Use `../../templates/FEATURE-IMPLEMENTATION-PLAN.md` for each implementation milestone and `../../templates/RELEASE-READINESS.md` before a release review.
 
 Use this prompt scaffold:
 
@@ -212,16 +212,16 @@ After the MVP works:
 - Expand content only when the current loop is stable.
 
 Use these existing specialists rather than duplicating them:
-- Game implementation: `../roblox-game-builder/SKILL.md`
-- Game planning, discovery, retention and analytics: `../roblox-player-analytics/SKILL.md`
-- Core loops, onboarding and progression: `../roblox-progression-builder/SKILL.md`
-- Gameplay and server systems: `../roblox-gameplay-systems/SKILL.md`
-- Modeling and props: `../roblox-3d-modeling/SKILL.md`
-- UI: `../roblox-ui/SKILL.md`
-- VFX/SFX: `../roblox-custom-vfx/SKILL.md`
-- Rigging and animation: `../roblox-animation-rig/SKILL.md`
-- Quality/environment audit: `../roblox-game-polish/SKILL.md`
-- Full-experience polish: `../roblox-game-polish/SKILL.md`
+- Game implementation: `../../roblox-game-builder/SKILL.md`
+- Game planning, discovery, retention and analytics: `../../roblox-player-analytics/SKILL.md`
+- Core loops, onboarding and progression: `../../roblox-progression-builder/SKILL.md`
+- Gameplay and server systems: `../../roblox-gameplay-systems/SKILL.md`
+- Modeling and props: `../../roblox-3d-modeling/SKILL.md`
+- UI: `../../roblox-ui/SKILL.md`
+- VFX/SFX: `../../roblox-custom-vfx/SKILL.md`
+- Rigging and animation: `../../roblox-animation-rig/SKILL.md`
+- Quality/environment audit: `../../roblox-game-polish/SKILL.md`
+- Full-experience polish: `../../roblox-game-polish/SKILL.md`
 
 Do not scale scope to chase vanity metrics. Never claim improved retention, discovery, CCU or revenue without valid measured evidence.
 

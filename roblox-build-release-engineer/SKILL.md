@@ -159,29 +159,10 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### Remote validation
-- Server derives acting player from remote callback `player`.
-- Validate every argument: type, range, instance ancestry, ownership, cooldown.
-- Never accept caller-supplied UserId as identity.
-
-### Rate limiting
-- Per-player, per-action token bucket with bounded storage.
-- Clean up on `PlayerRemoving`.
-
-### Data protection
-- Player-data writes inside profile/session-lock layer.
-- Reward and receipt grants idempotent with stable operation IDs.
-
+Owned by `roblox-security-engineer`; see the `## Architecture` block in `roblox-security-engineer/SKILL.md`.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Valid request | Well-formed remote call | Processed normally |
-| Forged argument | Invalid type/range/ownership | Rejected by server |
-| Caller-supplied UserId | Client sends fake UserId | Ignored; callback player used |
-| Rate limit flood | Rapid requests beyond bucket | Rejected |
-| Replay attack | Same timestamp twice | Second rejected |
-
+Owned by `roblox-security-engineer`; see the `## Test matrix` block in `roblox-security-engineer/SKILL.md`.
 ## Subskill: Rojo Source Control — roblox-build-release-engineer subskill
 **Focus:** Rojo project layout, Git integration and source-controlled place files.
 
@@ -189,20 +170,26 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### World layout
-- Zones: spawn, safe space, primary loop, objectives, combat lanes.
-- Sightlines, cover, flank routes, height advantage for PvP.
+Owned by `roblox-world-architect`; see the `## Architecture` block in `roblox-world-architect/SKILL.md`.
+## Test matrix
 
-### Spawn systems
-- Safe, legible first spawn with actionable next goal.
-- Spawn exposure checked; no unavoidable spawn kills.
+Owned by `roblox-world-architect`; see the `## Test matrix` block in `roblox-world-architect/SKILL.md`.
+
+## Architecture
+
+### Rojo source control
+- Rojo project layout with Git integration.
+- Source-controlled place files.
+
+### CI release pipeline
+- Automated builds and validation checks.
+- Release tagging and staged rollout.
 
 ## Test matrix
 
 | Test | Setup | Expected |
 |---|---|---|
-| First spawn | New character at spawn | Safe view, actionable goal |
-| Objective route | Player follows route | Clear, no spawn kills |
-| Wrong turn | Player deviates | Still navigable, no dead ends |
-| Mobile/small screen | Play on mobile | Landmarks distinguishable |
-| Streaming | Zones stream in | Interactions usable after streaming |
+| Rojo layout | Project structured | Source-controlled place files |
+| CI build | Build triggered | Automated, passes validation |
+| Release tag | Release created | Tagged, staged rollout |
+| Source control | Place file versioned | Git history maintained |

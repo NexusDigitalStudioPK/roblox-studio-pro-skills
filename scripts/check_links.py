@@ -24,6 +24,38 @@ def strip_code_blocks(text: str) -> str:
     return re.sub(r"```.*?```", "", text, flags=re.S)
 
 
+# Inline-code file paths: `some/path.ext` written in prose.
+PATH_EXTENSIONS = (
+    ".md", ".py", ".json", ".luau", ".csv", ".toml", ".yml", ".yaml", ".sh", ".txt",
+)
+PLACEHOLDER_CHARS = ("<", ">", "{", "}", "*", "$", "|", "...", "://", "%")
+
+
+def check_inline_paths(md: Path, text: str, errors: list[str]) -> int:
+    checked = 0
+    for span in re.findall(r"`([^`\n]+)`", text):
+        candidate_str = span.strip()
+        if not candidate_str.endswith(PATH_EXTENSIONS):
+            continue
+        if " " in candidate_str:  # shell commands like `python scripts/x.py`
+            continue
+        if any(ch in candidate_str for ch in PLACEHOLDER_CHARS):
+            continue
+        if candidate_str.startswith(("http", "#")):
+            continue
+        # Only treat spans that look repo-relative (contain a separator or known prefix).
+        if "/" not in candidate_str and "\\" not in candidate_str:
+            continue
+        normalized = candidate_str.replace("\\", "/")
+        while normalized.startswith("./"):
+            normalized = normalized[2:]
+        options = [(md.parent / normalized), (ROOT / normalized)]
+        checked += 1
+        if not any(opt.exists() for opt in options):
+            errors.append(f"{md.relative_to(ROOT)}: broken inline path: {candidate_str}")
+    return checked
+
+
 def main() -> int:
     errors: list[str] = []
     pattern = re.compile(r"(?<!!)\[[^\]]*\]\(([^)]+)\)")
@@ -49,6 +81,7 @@ def main() -> int:
             checked += 1
             if not candidate.exists():
                 errors.append(f"{md.relative_to(ROOT)}: broken local link: {target}")
+        checked += check_inline_paths(md, text, errors)
     if errors:
         for error in errors:
             print(f"ERROR: {error}")

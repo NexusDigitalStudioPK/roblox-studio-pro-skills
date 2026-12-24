@@ -104,23 +104,10 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### UI animation
-- Eased transitions, modal enters, micro-interactions.
-- Reduced motion preference honored.
-
-### Motion transitions
-- Screen transitions and page slides.
-- State-based motion design with cancellation.
-
+Owned by `roblox-ui`; see the `## Architecture` block in `roblox-ui/SKILL.md`.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| UI animation | Modal enters | Eased transition, smooth |
-| Reduced motion | Preference enabled | Motion disabled/reduced |
-| Screen transition | Page changes | Slide transition, no jump |
-| State motion | State change | Motion tied to state, cancellable |
-
+Owned by `roblox-ui`; see the `## Test matrix` block in `roblox-ui/SKILL.md`.
 ## Subskill: Lighting Mood — roblox-environment-lighting-artist subskill
 **Focus:** Atmospheric lighting that supports genre and emotional tone.
 
@@ -128,19 +115,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### UI animation
-- Eased transitions, modal enters, micro-interactions.
-- Reduced motion preference honored.
-
-### Motion transitions
-- Screen transitions and page slides.
-- State-based motion design with cancellation.
-
+See the first `## Architecture` block in this skill. Add subskill-specific deltas here if any.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| UI animation | Modal enters | Eased transition, smooth |
-| Reduced motion | Preference enabled | Motion disabled/reduced |
-| Screen transition | Page changes | Slide transition, no jump |
-| State motion | State change | Motion tied to state, cancellable |
+See the first `## Test matrix` block in this skill. Add subskill-specific test rows here if any.

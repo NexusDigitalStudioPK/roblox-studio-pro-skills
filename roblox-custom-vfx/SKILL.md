@@ -30,15 +30,15 @@ Read `../AGENT_EXECUTION_CONTRACT.md`. Build effects in the actual place when St
 
 ## Bundled skill assets
 
-The four portable templates are in `assets/`:
-- `assets/VFXService.luau` — server-side ModuleScript; only validated server gameplay calls may broadcast.
-- `assets/VFXServerBootstrap.server.luau` — server Script that initializes the RemoteEvent.
-- `assets/VFXController.luau` — client-side cosmetic presentation module.
-- `assets/VFXClient.client.luau` — allowlisted remote-to-controller LocalScript bridge.
-- `assets/README.md` — asset roles, canonical-source relationship, and safe integration notes.
+The four portable VFX templates live in the repository-root `scripts/` folder (the subset builder includes it in every install):
+- `scripts/VFXService.luau` — server-side ModuleScript; only validated server gameplay calls may broadcast.
+- `scripts/VFXServerBootstrap.server.luau` — server Script that initializes the RemoteEvent.
+- `scripts/VFXController.luau` — client-side cosmetic presentation module.
+- `scripts/VFXClient.client.luau` — allowlisted remote-to-controller LocalScript bridge.
+- `assets/README.md` — asset roles and safe integration notes.
 - `../references/vfx-recipes-and-budgets.md` — effect recipes, audio design, performance and cleanup guidance.
 
-These skill-local files are synchronized copies of the repository-root `scripts/` templates. CI checks that they stay identical. When using a full repository checkout, either copy may be used; do not install duplicate remotes/controllers into an existing game.
+There is one canonical copy of each script in `scripts/`; do not install duplicate remotes/controllers into an existing game.
 
 ## Asset implementation notes
 
@@ -154,28 +154,10 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### Particle systems
-- Emitter-based VFX with burst, rate, size-over-life, color sequencing.
-- Bounded emitter count; cleanup on expiration.
-- Performance budget: measure emitter cost and overdraw.
-
-### Beam & trail effects
-- Beams connect moving points (lasers, grapples, slashes).
-- Trails for afterimages on fast-moving objects.
-- Clean up beams/trails when source or target is destroyed.
-
+See the first `## Architecture` block in this skill. Add subskill-specific deltas here if any.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Normal VFX | Effect triggered | Plays, correct timing, cleans up |
-| Concurrency cap | Many simultaneous effects | Oldest stops, new plays |
-| Cleanup | Source destroyed | Beams/trails removed |
-| Performance budget | Many emitters active | Frame impact within budget |
-| Invalid asset | Missing VFX asset | Graceful fallback, no crash |
-
-For sprite and flipbook art detail, load `references/sprite-and-flipbook-art.md` only when needed.
-
+See the first `## Test matrix` block in this skill. Add subskill-specific test rows here if any.
 ## Required template
 
 Use `../templates/SPRITESHEET-TECH-SPEC.md` for sprite sheet and flipbook artifacts. Templates are optional aids, never a substitute for implementation.

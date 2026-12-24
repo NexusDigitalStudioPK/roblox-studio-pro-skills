@@ -110,23 +110,10 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### Character rigging
-- R6/R15 and custom rigs with clean weight paint.
-- Animation-ready skeletons; consistent joint naming.
-
-### Animation retargeting
-- Retarget Mixamo and custom animations across rigs.
-- No foot sliding or joint breaks; validate on import.
-
+Owned by `roblox-animation-rig`; see the `## Architecture` block in `roblox-animation-rig/SKILL.md`.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Valid rig | R6/R15 character rigged | Animates without joint breaks |
-| Retarget | Mixamo animation on custom rig | No foot sliding |
-| Invalid asset | Bad animation file | Import error, no crash |
-| Weight paint | Deform test | No artifacts on extreme poses |
-
+Owned by `roblox-animation-rig`; see the `## Test matrix` block in `roblox-animation-rig/SKILL.md`.
 ## Subskill: Text Translation — roblox-localization-specialist subskill
 **Focus:** Localize UI, dialogue and store text with context-aware phrasing.
 
@@ -134,22 +121,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### UI layout
-- Anchors and containers for responsive layout across screen sizes.
-- Safe areas respected; gamepad focus navigation configured.
-- Original icons, not emojis.
-
-### Accessibility
-- Toggle holds, input assists for players with different needs.
-- Configurable stick deadzones and key rebinding with conflict checks.
-- Reduced motion preference honored.
-
+Owned by `roblox-ui`; see the `## Architecture` block in `roblox-ui/SKILL.md`.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Responsive layout | Different screen sizes | UI adapts, no overlap |
-| Safe areas | Notched/small screens | Content respects safe areas |
-| Gamepad focus | Controller navigation | Focus moves logically |
-| Rebinding | Key remapped with conflict | Conflict detected, resolved |
-| Reduced motion | Preference enabled | Animations disabled/reduced |
+Owned by `roblox-ui`; see the `## Test matrix` block in `roblox-ui/SKILL.md`.

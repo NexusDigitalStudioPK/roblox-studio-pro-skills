@@ -265,7 +265,7 @@ Use the shared execution contract's report format. In addition, state:
 
 ## Contextual ability expression and flipping
 
-When the design brief is about a power system where creativity matters more than raw damage, load `../roblox-discovery-packaging-specialist/playbooks/ABILITY-EXPRESSION-FLIPPING.md`. This playbook is inspired by the caption of Eternal's "Zentho Flipping" Reel, but the exact mechanic was not accessible; never claim the original rules are known or copied.
+When the design brief is about a power system where creativity matters more than raw damage, keep the ability expression original and player-readable: distinct silhouettes, clear telegraphs and server-validated effects. Do not copy another creator's exact rules; never claim the original rules are known or copied.
 
 Implement one original contextual transformation at a time:
 - Define base and transformed behavior, exact trigger condition/window, cost, failure state, counterplay and mastery rule.
@@ -300,23 +300,10 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ## Architecture
 
-### NPC state machines
-- Idle, patrol, chase, attack, flee states with clean transitions.
-- Server-owned NPC behavior; clients render only.
-
-### Pathfinding
-- NavMesh paths with obstacle avoidance.
-- Crowd movement for groups of NPCs.
-
+Owned by `roblox-npc-ai-engineer`; see the `## Architecture` block in `roblox-npc-ai-engineer/SKILL.md`.
 ## Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| Patrol route | NPC on patrol path | Follows waypoints, no getting stuck |
-| Chase | Player in range | NPC pursues, loses at distance |
-| Pathfinding | Obstacles in path | NavMesh finds alternative route |
-| Crowd | Multiple NPCs | Group movement, no collisions |
-
+Owned by `roblox-npc-ai-engineer`; see the `## Test matrix` block in `roblox-npc-ai-engineer/SKILL.md`.
 ## Subskill: Hitbox & Projectile Logic — roblox-character-abilities subskill
 **Focus:** Server-validated hitboxes, projectiles and damage application.
 

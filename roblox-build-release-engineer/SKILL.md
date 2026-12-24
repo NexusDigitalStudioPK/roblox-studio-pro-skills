@@ -170,13 +170,6 @@ Owned by `roblox-security-engineer`; see the `## Test matrix` block in `roblox-s
 
 ## Architecture
 
-Owned by `roblox-world-architect`; see the `## Architecture` block in `roblox-world-architect/SKILL.md`.
-## Test matrix
-
-Owned by `roblox-world-architect`; see the `## Test matrix` block in `roblox-world-architect/SKILL.md`.
-
-## Architecture
-
 ### Rojo source control
 - Rojo project layout with Git integration.
 - Source-controlled place files.

@@ -156,12 +156,6 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 **When to load:** When a game needs characterful UI that fits a cartoon style.
 
-## Architecture
-
-See the first `## Architecture` block in this skill. Add subskill-specific deltas here if any.
-## Test matrix
-
-See the first `## Test matrix` block in this skill. Add subskill-specific test rows here if any.
 ## Required template
 
 Use `../templates/UI-MOTION-SPEC.md` for motion artifacts and `../templates/UI-WINDOW-SYSTEM-SPEC.md` for window/modal state. Templates are optional aids, never a substitute for implementation.

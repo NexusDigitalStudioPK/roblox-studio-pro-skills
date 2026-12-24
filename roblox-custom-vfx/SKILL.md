@@ -30,19 +30,19 @@ Read `../AGENT_EXECUTION_CONTRACT.md`. Build effects in the actual place when St
 
 ## Bundled skill assets
 
-The four portable VFX templates live in the repository-root `scripts/` folder (the subset builder includes it in every install):
-- `scripts/VFXService.luau` — server-side ModuleScript; only validated server gameplay calls may broadcast.
-- `scripts/VFXServerBootstrap.server.luau` — server Script that initializes the RemoteEvent.
-- `scripts/VFXController.luau` — client-side cosmetic presentation module.
-- `scripts/VFXClient.client.luau` — allowlisted remote-to-controller LocalScript bridge.
+The four portable VFX templates live in this skill's `assets/` folder so the skill installs standalone:
+- `assets/VFXService.luau` — server-side ModuleScript; only validated server gameplay calls may broadcast.
+- `assets/VFXServerBootstrap.server.luau` — server Script that initializes the RemoteEvent.
+- `assets/VFXController.luau` — client-side cosmetic presentation module.
+- `assets/VFXClient.client.luau` — allowlisted remote-to-controller LocalScript bridge.
 - `assets/README.md` — asset roles and safe integration notes.
 - `../references/vfx-recipes-and-budgets.md` — effect recipes, audio design, performance and cleanup guidance.
 
-There is one canonical copy of each script in `scripts/`; do not install duplicate remotes/controllers into an existing game.
+A repository-root canonical copy is also kept in `scripts/` for whole-project installs. CI verifies each copy remains byte-for-byte synchronized. Do not install duplicate remotes/controllers into an existing game.
 
 ## Asset implementation notes
 
-The starter assets are in `scripts/` and `references/`. Treat them as examples to adapt, not drop-in production systems. Inspect and reuse the game's existing remotes, folders, SoundGroups and effect controllers before installing. `VFXService` broadcasts only allowlisted cosmetic packets; call it only after the authoritative gameplay system has validated the action. The included client controller uses simple placeholder geometry and must be replaced or extended with the project's approved visual assets. Validate every Luau script in Studio before use.
+The starter assets are in `assets/` and `references/`. Treat them as examples to adapt, not drop-in production systems. Inspect and reuse the game's existing remotes, folders, SoundGroups and effect controllers before installing. `VFXService` broadcasts only allowlisted cosmetic packets; call it only after the authoritative gameplay system has validated the action. The included client controller uses simple placeholder geometry and must be replaced or extended with the project's approved visual assets. Validate every Luau script in Studio before use.
 
 ## Extended VFX design standards (reviewed from the supplied source pack)
 

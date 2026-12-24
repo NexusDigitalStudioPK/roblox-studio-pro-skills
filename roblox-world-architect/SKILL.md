@@ -150,7 +150,3 @@ Record game mode, player count, round duration, spawn rules, movement abilities,
 - All required routes pass with intended movement, collision and streaming settings.
 - Spawn, out-of-bounds, timeout and low-population scenarios have safe outcomes.
 
-
-## Test matrix
-
-See the first `## Test matrix` block in this skill. Add subskill-specific test rows here if any.

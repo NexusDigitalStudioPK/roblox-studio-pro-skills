@@ -149,9 +149,6 @@ Owned by `roblox-world-architect`; see the `## Test matrix` block in `roblox-wor
 
 **When to load:** When progression rewards feel too fast or too slow.
 
-## Architecture
-
-Owned by `roblox-ui`; see the `## Architecture` block in `roblox-ui/SKILL.md`.
 ## Test matrix
 
 Owned by `roblox-ui`; see the `## Test matrix` block in `roblox-ui/SKILL.md`.

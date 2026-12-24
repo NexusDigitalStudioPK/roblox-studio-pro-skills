@@ -74,5 +74,58 @@ class SubskillCompletenessTests(unittest.TestCase):
                                     f"{parent_sk.parent.name}:{title} section has no technique content")
 
 
+class SkillFilePresenceTests(unittest.TestCase):
+    """Fail when a skill lists an inline-code file path that is missing from its own folder."""
+
+    _PATH_LIKE = re.compile(r"`([^`\n]+)`")
+    _MD_LINK = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")
+    _EXTENSIONS = (".luau", ".md", ".json", ".py", ".csv", ".toml", ".yml", ".yaml", ".sh", ".txt")
+
+    def _listed_skill_files(self, source):
+        """Return skill-local asset paths (assets/...) listed in inline code or markdown links."""
+        listed = []
+        for span in self._PATH_LIKE.findall(source):
+            candidate = span.strip()
+            if not candidate.endswith(self._EXTENSIONS):
+                continue
+            if " " in candidate:
+                continue
+            if candidate.startswith(("http", "#", "../", "./", "/")):
+                continue
+            if any(ch in candidate for ch in ("<", ">", "{", "}", "*", "$", "|", "%")):
+                continue
+            # Only skill-local assets under assets/ must exist in the skill folder.
+            if not candidate.startswith("assets/"):
+                continue
+            listed.append(candidate)
+        for _text, url in self._MD_LINK.findall(source):
+            candidate = url.strip()
+            if not candidate.endswith(self._EXTENSIONS):
+                continue
+            if " " in candidate:
+                continue
+            if candidate.startswith(("http", "#", "../", "./", "/")):
+                continue
+            if any(ch in candidate for ch in ("<", ">", "{", "}", "*", "$", "|", "%")):
+                continue
+            if not candidate.startswith("assets/"):
+                continue
+            listed.append(candidate)
+        return listed
+
+    def test_files_listed_in_skill_exist_in_skill_folder(self):
+        for parent_sk in ROOT.glob("roblox-*/SKILL.md"):
+            skill_dir = parent_sk.parent
+            source = parent_sk.read_text(encoding="utf-8")
+            missing = []
+            for rel in self._listed_skill_files(source):
+                if not (skill_dir / rel).is_file():
+                    missing.append(rel)
+            self.assertEqual(
+                missing, [],
+                f"{parent_sk.parent.name}: files listed but missing from skill folder: {missing}",
+            )
+
+
 if __name__ == "__main__":
     unittest.main()

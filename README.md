@@ -90,13 +90,13 @@ The subset builder carries shared contracts, research, references, templates, co
 
 ## Shared resources
 
-- configs/skill-catalog.json — canonical registry of exactly 55 skills and dependencies.
+- configs/skill-catalog.json — canonical registry of exactly 41 skills and dependencies.
 - configs/skill-packs.json — ready-made subsets.
 - scripts/build_skill_subset.py — focused bundle generator.
 - templates/README.md — specialist and project template index.
 - research/ — game-design research, Roblox platform references and skill evidence matrix.
 - core/ — orchestration, execution, memory and quality gates.
-- docs/BLOXBOT-INTEGRATION.md — installing and checking the 51-skill system in BloxBot.
+- docs/BLOXBOT-INTEGRATION.md — installing and checking the 41-skill system in BloxBot.
 - scripts/, examples/ and tests/ — helpers, examples and validation.
 
 ## BloxBot and Studio activation
@@ -105,7 +105,7 @@ A Git checkout does not automatically activate skills. Configure BloxBot skill r
 
 ### Separate PR #8 integration
 
-The additive BloxBot desktop integration is kept outside the canonical 51-skill registry under `integrations/bloxbot-desktop/`. It contains an integration skill, repository map, diagnostics and additive installer scripts. It is not counted as a Roblox specialist skill and does not replace the canonical 51-skill catalog.
+The additive BloxBot desktop integration is kept outside the canonical 41-skill registry under `integrations/bloxbot-desktop/`. It contains an integration skill, repository map, diagnostics and additive installer scripts. It is not counted as a Roblox specialist skill and does not replace the canonical 41-skill catalog.
 
 ## Zero-budget and safety defaults
 

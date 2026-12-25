@@ -122,15 +122,5 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **When to load:** When a place needs deliberate mood and readability.
 ## Architecture
 
-### Lighting ownership
-- Define lighting and post-processing ownership per zone; avoid global changes without approval.
-- Configure StreamingEnabled, StreamOutRadius, and LOD for target devices.
 ### Lighting review matrix
 - Review color contrast, camera exposure, and readability across lighting changes.
-
-## Test matrix
-
-| Test | Setup | Expected |
-|---|---|---|
-| Lighting review | Global Lighting modified | Gameplay readability and contrast preserved |
-| Streaming | Client joins, streams in zones | Terrain loads, no floating instances |

@@ -16,7 +16,7 @@ Use [`docs/QUICKSTART.md`](docs/QUICKSTART.md) for installation, validation and 
 - Project terms and contribution steps: [LICENSING.md](LICENSING.md), [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md).
 - Reproducible sample task: [docs/DEMO-SESSION.md](docs/DEMO-SESSION.md).
 - Skill behavior evaluation protocol: [docs/EVAL-PROTOCOL.md](docs/EVAL-PROTOCOL.md) (manual model/client runs are not claimed by CI).
-- Controlled with-skills vs without-skills benchmark and evidence status: [docs/BENCHMARK-RESULTS.md](docs/BENCHMARK-RESULTS.md). No improvement claim is made until both arms are run and artifacts reviewed.
+- Controlled with-skills vs without-skills benchmark: [results and status](docs/BENCHMARK-RESULTS.md) plus [exact task prompts and acceptance criteria](docs/BENCHMARK-TASKS.md). No improvement claim is made until both arms are run and artifacts reviewed.
 - Shared-rule ownership and duplicate audit: [docs/SHARED-SKILL-CONTRACTS.md](docs/SHARED-SKILL-CONTRACTS.md); run `python scripts/audit_skill_duplication.py` (diagnostic only; never auto-deletes).
 
 ## Skills included

@@ -4,6 +4,7 @@ Templates are optional working tools, not prerequisites or substitutes for imple
 
 ## Creator memory and preferences
 - CREATOR-PREFERENCES.md — confirmed creative/workflow preferences, evidence, confidence and update rules.
+- SKILL-EVAL-RECORD.md — one immutable evidence record per controlled benchmark task and arm.
 
 ## Project and feature
 - PROJECT-BRIEF.md, CORE-LOOP.md, FEATURE-IMPLEMENTATION-PLAN.md, CHANGE-REPORT.md

@@ -85,7 +85,7 @@ Write a timeline, impact scope, root cause evidence, mitigation, recovery, unres
 
 ## How we work
 
-Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
+Follow the [shared execution contract](../AGENT_EXECUTION_CONTRACT.md); keep implementation steps and acceptance criteria specific to this specialist.
 
 ## Subskill: Crash Response
 **Focus:** Triage, reproduce and roll back place crashes quickly.

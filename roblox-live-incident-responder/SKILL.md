@@ -112,15 +112,5 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **When to load:** When live exploitation or abuse is detected.
 ## Architecture
 
-### Incident response runbook
-- Record attacker capability, precondition, request, expected rejection, server state before/after.
-- Reject, observe, corroborate, escalate under owner policy.
 ### Recovery acceptance checks
 - Restore service after rollback; verify no data loss or duplication.
-
-## Test matrix
-
-| Test | Setup | Expected |
-|---|---|---|
-| Crash response | Fault reproduced | Incident logged, mitigation applied |
-| Exploit incident | Malicious request sent | Request rejected, attacker limited |

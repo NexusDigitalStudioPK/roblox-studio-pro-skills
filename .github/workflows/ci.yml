@@ -23,6 +23,14 @@ jobs:
         run: stylua --check .
       - name: Validate skill catalog and packs
         run: python scripts/validate_skills.py
+      - name: Audit repeated skill headings and exact duplicate sections
+        run: python scripts/audit_skill_duplication.py --json > skill-duplication-audit.json
+      - name: Upload duplicate audit report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: skill-duplication-audit
+          path: skill-duplication-audit.json
+          if-no-files-found: error
       - name: Validate routing evaluations
         run: python scripts/validate_evals.py
       - name: Validate Markdown links

@@ -7,7 +7,7 @@ description: >
 # Asset Pipeline Engineer
 
 ## Mission
-Own this specialist discipline for Roblox projects. Produce an inspectable result that fits the actual experience, follows the $0 / 0 Robux default and can be verified in the intended Studio place. This focused skill does not replace orchestration or the actual Studio builder.
+Scope is defined by this skill's frontmatter description; project orchestration belongs to roblox-game-builder.
 
 ## When to load
 Large batches of meshes, textures, animations or audio need repeatable asset QA. Load with ../roblox-game-builder/SKILL.md for orchestration and ../roblox-game-builder/SKILL.md for live Studio inspection and edits. Do not load every specialist when this domain is not involved.
@@ -59,10 +59,9 @@ Shipped assets have provenance; import is repeatable; device cost is reviewed; s
 Use ../templates/ASSET-IMPORT-CHECKLIST.md when a task needs a formal artifact or handoff. Templates are optional aids, never a prerequisite or substitute for implementation.
 
 ## Research and platform baseline
-Start with ../research/README.md, then consult ../research/ROBLOX-PLATFORM-KNOWLEDGE.md and ../research/SKILL-RESEARCH-MATRIX.md. Re-open dynamic Creator Hub references before using APIs, limits or policies that may have changed. Apply general research as a game-specific hypothesis and define how to test it.
-
+Use [shared research](../research/README.md) and the [specialist matrix](../research/SKILL-RESEARCH-MATRIX.md); recheck changing Creator Hub APIs before use.
 ## Output contract
-Deliver a scoped implementation or clearly identified blocker, plus paths, configuration, test evidence, operational risks and next safe action. Prefer reversible patches over broad redesign.
+Use the shared deliverable and evidence rules in [AGENT_EXECUTION_CONTRACT.md](../AGENT_EXECUTION_CONTRACT.md); attach domain-specific artifacts.
 
 ## Practical implementation playbook
 
@@ -98,7 +97,7 @@ Use measured device and scene budgets supplied by the project. Track mesh/textur
 
 ## How we work
 
-Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
+Follow the [shared execution contract](../AGENT_EXECUTION_CONTRACT.md); keep implementation steps and acceptance criteria specific to this specialist.
 
 ## Subskill: Asset Import Workflow
 **Focus:** Consistent FBX/glTF import, naming, scale and LOD pipeline into Studio.
@@ -125,15 +124,5 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **When to load:** When manual asset handling is slow or error-prone.
 ## Architecture
 
-### Asset import workflow
-- Record stable internal IDs, source hashes, and creator/rights evidence for each asset.
-- Normalize exports into a separate versioned folder; keep original sources immutable.
 ### Pipeline automation
 - Automate repetitive import and conversion steps with bounded, inspectable scripts.
-
-## Test matrix
-
-| Test | Setup | Expected |
-|---|---|---|
-| Asset import | Source file with metadata | Imported with stable ID and provenance |
-| Immutable source | Original file untouched | Source remains read-only after import |

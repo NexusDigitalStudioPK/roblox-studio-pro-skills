@@ -37,6 +37,8 @@ def main() -> int:
         if not isinstance(expected, list) or not expected:
             errors.append(f"{case_id}: expected_skills must be a non-empty list")
         else:
+            if len(expected) != len(set(expected)):
+                errors.append(f"{case_id}: expected_skills contains duplicate skill IDs")
             missing = sorted(set(expected) - available)
             if missing:
                 errors.append(f"{case_id}: unknown skill(s): {', '.join(missing)}")

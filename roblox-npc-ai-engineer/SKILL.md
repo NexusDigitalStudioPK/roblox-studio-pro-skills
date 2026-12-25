@@ -124,7 +124,7 @@ Report the NPC role and exact rig/controller paths inspected; state and navigati
 
 ## How we work
 
-Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
+Follow the [shared execution contract](../AGENT_EXECUTION_CONTRACT.md); keep implementation steps and acceptance criteria specific to this specialist.
 
 ## Subskill: NPC State Machines
 **Focus:** Idle, patrol, chase, attack and flee states with clean transitions.

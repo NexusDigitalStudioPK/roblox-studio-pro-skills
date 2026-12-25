@@ -89,7 +89,7 @@ Before a Studio edit, read `../AGENT_EXECUTION_CONTRACT.md`. Inspect existing ev
 
 ## How we work
 
-Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
+Follow the [shared execution contract](../AGENT_EXECUTION_CONTRACT.md); keep implementation steps and acceptance criteria specific to this specialist.
 
 ## Subskill: Live Events
 **Focus:** Timed events, rewards and seasonal themes with server-owned state.
@@ -117,10 +117,3 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 ### Experience configs and staged event operations
 - Define staged event operations with controlled rollout and rollback.
 - Shared reward, progress, and analytics ownership across events.
-
-## Test matrix
-
-| Test | Setup | Expected |
-|---|---|---|
-| Live event | Event staged | Config applies, reward granted correctly |
-| Season management | Season transitions | Progress and rewards carried over |

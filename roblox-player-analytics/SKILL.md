@@ -120,7 +120,7 @@ Deeper operator material (runbook, attribution rules, audit phases) is in `refer
 
 ## How we work
 
-Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
+Follow the [shared execution contract](../AGENT_EXECUTION_CONTRACT.md); keep implementation steps and acceptance criteria specific to this specialist.
 
 ## Subskill: Funnel & Cohort
 **Focus:** Onboarding funnels and player cohorts segmented by behavior.
@@ -138,12 +138,7 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 
 ### Test matrix
 
-| Test | Setup | Expected |
-|---|---|---|
-| First spawn | New player joins | Tutorial starts, first win clear |
-| Tutorial flow | Player progresses | Mechanics introduced just-in-time |
-| Drop-off | Player leaves early | Point identified, fix recommended |
-| Next goal | After tutorial | Clear next step shown |
+For onboarding behavior acceptance criteria, use the [onboarding specialist test matrix](../roblox-onboarding-designer/SKILL.md). This skill owns event design, cohort analysis and causal interpretation.
 
 ## Subskill: Metric & Experiment Tracking
 **Focus:** Event definitions, experiment design and result interpretation.

@@ -107,13 +107,8 @@ Use the repository's central [research library](../research/README.md), [peer-re
 
 ## Execution contract
 
-Read root `AGENT_EXECUTION_CONTRACT.md` before any Studio mutation. Discover active
-tools, inspect the exact source, make scoped reversible edits with real write-capable
-tools, read back changes, test, save a checkpoint and report evidence. No live
-destructive migration, publishing or policy bypass without explicit approval.
+Before Studio mutations, follow [AGENT_EXECUTION_CONTRACT.md](../AGENT_EXECUTION_CONTRACT.md); keep debugging reproduction and diagnosis domain-specific.
 
 ## Server authority
 
-Server owns damage, currency, XP, inventory, ownership, progression, rewards, trades
-and purchase grants. Clients request intent and render presentation; they do not decide
-outcomes.
+Apply the shared [server/client security baseline](../core/SECURITY-CONTRACT.md); retain the domain-specific threat cases in this skill.

@@ -1,5 +1,7 @@
 # Skill behavior evaluation protocol
 
+Related: [benchmark results and scoring rubric](BENCHMARK-RESULTS.md), [per-run evidence template](../templates/SKILL-EVAL-RECORD.md).
+
 This repository's checked-in `tests/evals/skill-routing.json` contains routing prompts and expected constraints. `scripts/validate_evals.py` validates their structure and references; it does not run an AI model. A passing routing-file validator is not evidence that a client selected or followed a skill.
 
 ## Run one evaluation
@@ -40,7 +42,9 @@ The existing eval JSON is the source of truth for exact prompts. Good initial sa
 
 CI validates case JSON and expected skill identifiers and runs repository checks. The current project has no automated model-in-the-loop evaluator, no published run transcripts and no skill-trigger success rate. Add client/model runs only with reproducible evidence artifacts and clear permission boundaries.
 
-## Five-task before/after demo (required next evidence)
+## Five-task before/after demo (required evidence)
+
+The canonical scorecard, comparison controls and publication rules are maintained in `docs/BENCHMARK-RESULTS.md`. Use `templates/SKILL-EVAL-RECORD.md` once per task and arm.
 
 Goal: show whether an agent produces measurably better Roblox work with the skills than without them. Run each task twice in a fresh session with the same client/model/version and the same disposable Studio place: once with **no skill pack**, once with the **lean-essentials** pack. Status is NOT RUN until someone actually executes them and records evidence.
 

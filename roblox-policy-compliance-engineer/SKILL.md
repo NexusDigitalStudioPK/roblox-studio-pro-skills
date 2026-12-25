@@ -80,19 +80,6 @@ maturity questionnaire settings, paid item inventory, and asset provenance recor
 - Player-to-player text and user-generated content require filtering and moderation.
 - Use `TextChatService` with appropriate filtering for all visible player text.
 
-## Compliance workflow
-
-1. **Inventory:** List all paid items, random rewards, third-party assets, external
-   links, and data collection points.
-2. **Assess:** Check each item against Experience Guidelines, Community Rules, and
-   Platform Usage Policy.
-3. **Configure:** Set maturity questionnaire, PolicyService checks, odds disclosures,
-   and content filters accurately.
-4. **Document:** Record asset provenance, license terms, odds tables, and policy
-   decisions in a compliance record.
-5. **Review:** Have the experience owner or designated reviewer sign off before
-   publishing changes that affect compliance.
-
 ## Test matrix
 
 | Test | Setup | Expected |
@@ -130,13 +117,8 @@ Use the repository's central [research library](../research/README.md), [peer-re
 
 ## Execution contract
 
-Read root `AGENT_EXECUTION_CONTRACT.md` before any Studio mutation. Discover active
-tools, inspect the exact source, make scoped reversible edits with real write-capable
-tools, read back changes, test, save a checkpoint and report evidence. No live
-destructive migration, publishing or policy bypass without explicit approval.
+Before Studio mutations, follow [AGENT_EXECUTION_CONTRACT.md](../AGENT_EXECUTION_CONTRACT.md); keep policy review and compliance evidence domain-specific.
 
 ## Server authority
 
-Server owns damage, currency, XP, inventory, ownership, progression, rewards, trades
-and purchase grants. Clients request intent and render presentation; they do not decide
-outcomes.
+Apply the shared [server/client security baseline](../core/SECURITY-CONTRACT.md); retain the domain-specific threat cases in this skill.

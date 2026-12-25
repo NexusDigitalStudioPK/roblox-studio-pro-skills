@@ -91,7 +91,7 @@ This repository currently pins Luau CLI, StyLua, Selene and Rojo for static chec
 
 ## How we work
 
-Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
+Follow the [shared execution contract](../AGENT_EXECUTION_CONTRACT.md); keep implementation steps and acceptance criteria specific to this specialist.
 
 ## Subskill: Multiplayer Test Harness
 **Focus:** Tests that spawn multiple clients and verify server authority under latency.
@@ -118,15 +118,5 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **When to load:** When the codebase changes frequently and regressions must be caught early.
 ## Architecture
 
-### Test harness
-- Record ID, requirement, risk, environment, actor count, fixtures, setup, action, expected result.
-- Status must be PASS, FAIL, BLOCKED or NOT RUN; never infer PASS from absence of error.
 ### Regression suite
 - Maintain a deterministic set of regression cases re-run on every change.
-
-## Test matrix
-
-| Test | Setup | Expected |
-|---|---|---|
-| Reproducible fault | Exact bug-report steps | Fault occurs consistently or with documented conditions |
-| Stack trace | Console error with full trace | Faulting script, line and call chain identified |

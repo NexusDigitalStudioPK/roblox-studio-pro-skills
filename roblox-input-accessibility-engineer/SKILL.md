@@ -7,7 +7,7 @@ description: >
 # Input and Accessibility Engineer
 
 ## Mission
-Own this specialist discipline for Roblox projects. Produce an inspectable result that fits the actual experience, follows the $0 / 0 Robux default and can be verified in the intended Studio place. This focused skill does not replace orchestration or the actual Studio builder.
+Scope is defined by this skill's frontmatter description; project orchestration belongs to roblox-game-builder.
 
 ## When to load
 New actions, remapping, mobile/console support, accessibility complaints or default camera-control comfort. For a reusable custom gameplay camera controller, also load ../roblox-camera-systems-engineer/SKILL.md. Load with ../roblox-game-builder/SKILL.md for orchestration and ../roblox-game-builder/SKILL.md for live Studio inspection and edits. Do not load every specialist when this domain is not involved.
@@ -63,7 +63,7 @@ Use ../templates/INPUT-ACCESSIBILITY-CHECKLIST.md when a task needs a formal art
 Start with ../research/README.md, then consult ../research/ROBLOX-PLATFORM-KNOWLEDGE.md and ../research/SKILL-RESEARCH-MATRIX.md. Re-open dynamic Creator Hub references before using APIs, limits or policies that may have changed. New cross-device controls should prefer the current Input Action System; use UserInputService.PreferredInput to react to a player's active device. Do not assume legacy ContextActionService examples are the preferred path for new work. For custom camera architecture, route to ../roblox-camera-systems-engineer/SKILL.md. Apply general research as a game-specific hypothesis and define how to test it.
 
 ## Output contract
-Deliver a scoped implementation or clearly identified blocker, plus paths, configuration, test evidence, operational risks and next safe action. Prefer reversible patches over broad redesign.
+Use the shared deliverable and evidence rules in [AGENT_EXECUTION_CONTRACT.md](../AGENT_EXECUTION_CONTRACT.md); attach domain-specific artifacts.
 
 ## Input action and access procedure
 
@@ -93,7 +93,7 @@ Test actual devices when available: touch with thumb reach and occlusion, gamepa
 
 ## How we work
 
-Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
+Follow the [shared execution contract](../AGENT_EXECUTION_CONTRACT.md); keep implementation steps and acceptance criteria specific to this specialist.
 
 ## Subskill: Accessible Controls
 **Focus:** Toggle holds, input assists and options for players with different needs.

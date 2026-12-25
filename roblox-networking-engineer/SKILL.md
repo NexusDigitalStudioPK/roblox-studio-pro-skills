@@ -7,7 +7,7 @@ description: >
 # Networking and Replication Engineer
 
 ## Mission
-Own this specialist discipline for Roblox projects. Produce an inspectable result that fits the actual experience, follows the $0 / 0 Robux default and can be verified in the intended Studio place. This focused skill does not replace orchestration or the actual Studio builder.
+Scope is defined by this skill's frontmatter description; project orchestration belongs to roblox-game-builder.
 
 ## When to load
 RemoteEvents or RemoteFunctions, replication, movement, network ownership, client prediction or multiplayer state changes. Load with ../roblox-game-builder/SKILL.md for orchestration and ../roblox-game-builder/SKILL.md for live Studio inspection and edits. Do not load every specialist when this domain is not involved.
@@ -70,14 +70,13 @@ Every remote has a documented contract and server validation; invalid/replayed r
 Use ../templates/REMOTE-REPLICATION-DESIGN.md when a task needs a formal artifact or handoff. Templates are optional aids, never a prerequisite or substitute for implementation.
 
 ## Research and platform baseline
-Start with ../research/README.md, then consult ../research/ROBLOX-PLATFORM-KNOWLEDGE.md and ../research/SKILL-RESEARCH-MATRIX.md. Re-open dynamic Creator Hub references before using APIs, limits or policies that may have changed. Apply general research as a game-specific hypothesis and define how to test it.
-
+Use [shared research](../research/README.md) and the [specialist matrix](../research/SKILL-RESEARCH-MATRIX.md); recheck changing Creator Hub APIs before use.
 ## Output contract
-Deliver a scoped implementation or clearly identified blocker, plus paths, configuration, test evidence, operational risks and next safe action. Prefer reversible patches over broad redesign.
+Use the shared deliverable and evidence rules in [AGENT_EXECUTION_CONTRACT.md](../AGENT_EXECUTION_CONTRACT.md); attach domain-specific artifacts.
 
 ## How we work
 
-Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
+Follow the [shared execution contract](../AGENT_EXECUTION_CONTRACT.md); keep implementation steps and acceptance criteria specific to this specialist.
 
 ## Subskill: Remote Events
 **Focus:** Client-to-server requests with server validation and rate limits.

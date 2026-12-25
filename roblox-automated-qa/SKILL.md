@@ -118,15 +118,5 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **When to load:** When the codebase changes frequently and regressions must be caught early.
 ## Architecture
 
-### Test harness
-- Record ID, requirement, risk, environment, actor count, fixtures, setup, action, expected result.
-- Status must be PASS, FAIL, BLOCKED or NOT RUN; never infer PASS from absence of error.
 ### Regression suite
 - Maintain a deterministic set of regression cases re-run on every change.
-
-## Test matrix
-
-| Test | Setup | Expected |
-|---|---|---|
-| Reproducible fault | Exact bug-report steps | Fault occurs consistently or with documented conditions |
-| Stack trace | Console error with full trace | Faulting script, line and call chain identified |

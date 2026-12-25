@@ -67,7 +67,7 @@ class SkillDuplicationAuditTests(unittest.TestCase):
     def test_normalize_preserves_words_and_collapses_whitespace(self):
         self.assertEqual(
             AUDIT.normalize(" Keep   this wording\nhttps://example.com/a "),
-            "keep this wording URL",
+            "keep this wording url",
         )
 
 

@@ -111,6 +111,4 @@ Before Studio mutations, follow [AGENT_EXECUTION_CONTRACT.md](../AGENT_EXECUTION
 
 ## Server authority
 
-Server owns damage, currency, XP, inventory, ownership, progression, rewards, trades
-and purchase grants. Clients request intent and render presentation; they do not decide
-outcomes.
+Apply the shared [server/client security baseline](../core/SECURITY-CONTRACT.md); retain the domain-specific threat cases in this skill.

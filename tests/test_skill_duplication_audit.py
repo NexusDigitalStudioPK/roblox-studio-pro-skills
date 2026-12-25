@@ -18,14 +18,14 @@ class SkillDuplicationAuditTests(unittest.TestCase):
             path = Path(directory) / "SKILL.md"
             path.write_text(
                 "# Title\n\n## Architecture\nShared rule.\n### Example\nLocal example.\n"
-                "\`\`\`md\n## Fake heading\n\`\`\`\n",
+                "~~~md\n## Fake heading\n~~~\n",
                 encoding="utf-8",
             )
             self.assertEqual(
                 list(AUDIT.sections(path)),
                 [
                     ("architecture", "Shared rule."),
-                    ("example", "Local example.\n\`\`\`md\n## Fake heading\n\`\`\`"),
+                    ("example", "Local example.\n~~~md\n## Fake heading\n~~~"),
                 ],
             )
 

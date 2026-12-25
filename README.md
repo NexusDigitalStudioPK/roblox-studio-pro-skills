@@ -126,6 +126,7 @@ python scripts/release_check.py
 python -m unittest discover -s tests -v
 python scripts/validate_skills.py
 python scripts/validate_evals.py
+python scripts/audit_skill_duplication.py
 python scripts/check_links.py
 python scripts/audit_project.py
 python scripts/check_blender_scripts.py

@@ -6,17 +6,20 @@ Keep specialist files focused on domain decisions. Shared operating rules have o
 ## Canonical ownership
 | Concern | Canonical source | Specialist files should contain |
 |---|---|---|
+| Specialist mission/scope | Skill frontmatter description + specialist router | Domain-specific responsibility; no repeated generic mission boilerplate |
+| Deliverable shape, evidence labels and execution loop | AGENT_EXECUTION_CONTRACT.md | A short link plus domain-specific artifacts and acceptance criteria |
+| Research provenance, freshness and source interpretation | research/README.md + research/SKILL-RESEARCH-MATRIX.md | Domain-specific sources and interpretation only |
 | Studio discovery, edit lifecycle, save/publish approval, evidence and reporting | AGENT_EXECUTION_CONTRACT.md | A short link and domain-specific Studio steps |
 | Server/client trust and exploit boundaries | core/SECURITY-CONTRACT.md | Domain threat cases and system-specific invariants |
 | Test levels, regression, multiplayer and evidence labels | core/QA-CONTRACT.md | Domain-specific test cases and acceptance thresholds |
 | Performance measurement and device comparisons | core/PERFORMANCE-CONTRACT.md | Domain-specific budgets and profiling targets |
-| Research provenance and freshness | research/README.md | Sources and domain-specific interpretation |
+
 | Skill selection and dependency loading | SKILL_ROUTER.md + configs/skill-catalog.json | Narrow triggers and collaboration boundaries |
 
 Create any missing canonical file before migrating prose. Never add a broken link.
 
 ## What counts as duplication
-A repeated heading is a signal, not proof. Same headings with distinct domain content are acceptable. Defects include copied generic instructions, identical checklists with only names changed, conflicting shared rules, and specialists reproducing the full execution contract.
+A repeated heading is a signal, not proof. Same headings with distinct domain content are acceptable. The audit distinguishes repeated heading occurrences within one file, headings shared across files, exact same-file duplicate sections and exact cross-file boilerplate. Defects include copied generic instructions, identical checklists with only names changed, conflicting shared rules, and specialists reproducing the full execution contract.
 
 ## Safe migration procedure
 1. Run python scripts/audit_skill_duplication.py and preserve its report.

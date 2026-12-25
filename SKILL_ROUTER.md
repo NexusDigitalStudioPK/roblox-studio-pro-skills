@@ -33,6 +33,17 @@ sufficient specialist set. Do not load all 41 skills at once.
 - roblox-game-builder/SKILL.md — the single entry point: orchestration plus actual Studio inspection and edits.
 - roblox-automated-qa/SKILL.md — substantive implementation verification.
 
+## Specialist boundaries — avoid competing agents
+
+- `roblox-game-builder` owns project orchestration, target inspection, Studio writes, read-back, save/checkpoint and final evidence report. It does not replace domain implementation specialists.
+- `roblox-game-design-scoping` owns pre-build scope, core-loop definition, cut decisions and playtest questions. It should hand off once the scope is approved; it does not implement the game.
+- `roblox-gameplay-systems` owns runtime game rules and state transitions (rounds, territory, rewards and feature coordination). It does not own every specialized subsystem such as combat hit detection, matchmaking queues, persistence, vehicles or NPC navigation.
+- `roblox-game-polish` owns cross-game feel and presentation review. It identifies and prioritizes polish issues, then delegates concrete UI, lighting, VFX, audio, animation and performance edits to the corresponding specialist. It should not duplicate their implementation instructions.
+- `roblox-automated-qa` owns verification strategy and regression evidence, not feature implementation. The domain specialist defines domain-specific acceptance criteria; QA verifies them.
+- `roblox-luau-engineer` owns code structure, types and shared module design; `roblox-code-review-refactoring` owns review and minimal safe refactors. Do not load both unless the task needs both architecture work and a review.
+
+Load only the owner for the changed responsibility plus required baseline and dependencies. Add a second specialist only when its distinct responsibility is actually touched. Do not load a skill merely because its description sounds adjacent.
+
 ## All available skills
 
 ### World layout, terrain, lighting, characters and asset pipelines

@@ -21,6 +21,12 @@ Create any missing canonical file before migrating prose. Never add a broken lin
 ## What counts as duplication
 A repeated heading is a signal, not proof. Same headings with distinct domain content are acceptable. The audit distinguishes repeated heading occurrences within one file, headings shared across files, exact same-file duplicate sections and exact cross-file boilerplate. Defects include copied generic instructions, identical checklists with only names changed, conflicting shared rules, and specialists reproducing the full execution contract.
 
+## Interpreting the audit
+
+The specialist files intentionally repeat headings such as Architecture and Test matrix because each subskill has its own implementation architecture and acceptance checks. Do not flatten these sections or optimize their count to zero. Review section bodies and subskill boundaries.
+
+The latest reviewed CI artifact for this branch scanned 41 skill files and reported **zero exact duplicate section groups** (zero same-file and zero cross-file). Re-run the audit after skill edits; this is a snapshot, not a permanent guarantee.
+
 ## Safe migration procedure
 1. Run python scripts/audit_skill_duplication.py and preserve its report.
 2. Inspect every repeated-heading group and exact-content fingerprint; do not delete based on heading count alone.

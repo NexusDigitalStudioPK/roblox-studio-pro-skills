@@ -117,10 +117,3 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 ### Experience configs and staged event operations
 - Define staged event operations with controlled rollout and rollback.
 - Shared reward, progress, and analytics ownership across events.
-
-## Test matrix
-
-| Test | Setup | Expected |
-|---|---|---|
-| Live event | Event staged | Config applies, reward granted correctly |
-| Season management | Season transitions | Progress and rewards carried over |

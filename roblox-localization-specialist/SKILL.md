@@ -7,7 +7,7 @@ description: >
 # Localization Specialist
 
 ## Mission
-Own this specialist discipline for Roblox projects. Produce an inspectable result that fits the actual experience, follows the $0 / 0 Robux default and can be verified in the intended Studio place. This focused skill does not replace orchestration or the actual Studio builder.
+Scope is defined by this skill's frontmatter description; project orchestration belongs to roblox-game-builder.
 
 ## When to load
 Multiple target languages, localized store copy, text overflow or language-specific UX issues. Load with ../roblox-game-builder/SKILL.md for orchestration and ../roblox-game-builder/SKILL.md for live Studio inspection and edits. Do not load every specialist when this domain is not involved.
@@ -97,7 +97,7 @@ Use ../templates/LOCALIZATION-READINESS.md when a task needs a formal artifact o
 Start with ../research/README.md, then consult ../research/ROBLOX-PLATFORM-KNOWLEDGE.md and ../research/SKILL-RESEARCH-MATRIX.md. Re-open dynamic Creator Hub references before using APIs, limits or policies that may have changed. Apply general research as a game-specific hypothesis and define how to test it.
 
 ## Output contract
-Deliver a scoped implementation or clearly identified blocker, plus paths, configuration, test evidence, operational risks and next safe action. Prefer reversible patches over broad redesign.
+Use the shared deliverable and evidence rules in [AGENT_EXECUTION_CONTRACT.md](../AGENT_EXECUTION_CONTRACT.md); attach domain-specific artifacts.
 
 ## How we work
 

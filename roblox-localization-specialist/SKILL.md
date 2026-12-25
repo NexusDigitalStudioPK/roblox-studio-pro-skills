@@ -133,10 +133,3 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 - Automatic text capture and translation with context-aware phrasing.
 ### Locale adaptation
 - Adapt date, number, format; right-to-left layout checks for supported locales.
-
-## Test matrix
-
-| Test | Setup | Expected |
-|---|---|---|
-| Text translation | UI text localized | Context-aware phrasing applied |
-| RTL layout | Right-to-left language | Layout adapted, no clipping |

@@ -125,15 +125,5 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 **When to load:** When manual asset handling is slow or error-prone.
 ## Architecture
 
-### Asset import workflow
-- Record stable internal IDs, source hashes, and creator/rights evidence for each asset.
-- Normalize exports into a separate versioned folder; keep original sources immutable.
 ### Pipeline automation
 - Automate repetitive import and conversion steps with bounded, inspectable scripts.
-
-## Test matrix
-
-| Test | Setup | Expected |
-|---|---|---|
-| Asset import | Source file with metadata | Imported with stable ID and provenance |
-| Immutable source | Original file untouched | Source remains read-only after import |

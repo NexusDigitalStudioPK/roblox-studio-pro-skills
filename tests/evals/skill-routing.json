@@ -26,7 +26,6 @@
       "prompt": "Players are leaving before their first upgrade. Diagnose the onboarding funnel and recommend one measured improvement.",
       "expected_skills": [
         "roblox-player-analytics",
-        "roblox-player-analytics",
         "roblox-progression-builder"
       ],
       "must_include": [
@@ -119,7 +118,6 @@
       "id": "reference-image-creature",
       "prompt": "Turn this reference image into a Roblox-ready pet model using the Blender creature pipeline, then stage and verify it in Studio.",
       "expected_skills": [
-        "roblox-3d-modeling",
         "roblox-3d-modeling",
         "roblox-game-builder",
         "roblox-automated-qa"
@@ -253,7 +251,6 @@
       "prompt": "Test whether daily challenges improve day-seven retention; design experiment and guardrails.",
       "expected_skills": [
         "roblox-player-analytics",
-        "roblox-player-analytics",
         "roblox-onboarding-designer"
       ],
       "must_include": [
@@ -271,7 +268,6 @@
       "prompt": "Make ability controls work on keyboard, touch and gamepad and respect reduced motion.",
       "expected_skills": [
         "roblox-input-accessibility-engineer",
-        "roblox-ui",
         "roblox-ui",
         "roblox-automated-qa"
       ],
@@ -308,7 +304,6 @@
       "prompt": "Improve icon, thumbnails and description to match actual gameplay and define a creative test.",
       "expected_skills": [
         "roblox-discovery-packaging-specialist",
-        "roblox-player-analytics",
         "roblox-player-analytics"
       ],
       "must_include": [
@@ -327,7 +322,6 @@
       "expected_skills": [
         "roblox-world-architect",
         "roblox-environment-lighting-artist",
-        "roblox-world-architect",
         "roblox-performance-engineer",
         "roblox-game-builder"
       ],
@@ -347,7 +341,6 @@
       "expected_skills": [
         "roblox-asset-pipeline-engineer",
         "roblox-3d-modeling",
-        "roblox-3d-modeling",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -364,7 +357,6 @@
       "id": "vfx-review-loop",
       "prompt": "My hit VFX looks like random particles. Review, critique, patch and compare another render.",
       "expected_skills": [
-        "roblox-custom-vfx",
         "roblox-custom-vfx",
         "roblox-performance-engineer"
       ],
@@ -467,7 +459,6 @@
         "roblox-game-builder",
         "roblox-procedural-content-engineer",
         "roblox-world-architect",
-        "roblox-world-architect",
         "roblox-asset-pipeline-engineer",
         "roblox-performance-engineer",
         "roblox-security-engineer",
@@ -493,7 +484,6 @@
         "roblox-camera-systems-engineer",
         "roblox-input-accessibility-engineer",
         "roblox-ui",
-        "roblox-camera-systems-engineer",
         "roblox-performance-engineer",
         "roblox-automated-qa"
       ],
@@ -585,7 +575,6 @@
       "id": "route-pro-developer",
       "prompt": "Implement or repair a task routed to Unified Pro Developer: Broad or multi-domain tasks.",
       "expected_skills": [
-        "roblox-game-builder",
         "roblox-game-builder"
       ],
       "must_include": [
@@ -602,7 +591,6 @@
       "id": "route-game-builder",
       "prompt": "Implement or repair a task routed to Game Builder: Any actual Studio implementation.",
       "expected_skills": [
-        "roblox-game-builder",
         "roblox-game-builder"
       ],
       "must_include": [
@@ -619,7 +607,6 @@
       "id": "route-ai-game-development",
       "prompt": "Implement or repair a task routed to AI Game Development: New game or vertical slice.",
       "expected_skills": [
-        "roblox-game-builder",
         "roblox-game-builder",
         "roblox-automated-qa"
       ],

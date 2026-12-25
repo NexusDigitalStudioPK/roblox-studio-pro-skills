@@ -87,8 +87,7 @@ Membership is authoritative; consent works; permissions cover actions; disconnec
 Use ../templates/SOCIAL-FEATURE-SPEC.md when a task needs a formal artifact or handoff. Templates are optional aids, never a prerequisite or substitute for implementation.
 
 ## Research and platform baseline
-Start with ../research/README.md, then consult ../research/ROBLOX-PLATFORM-KNOWLEDGE.md and ../research/SKILL-RESEARCH-MATRIX.md. Re-open dynamic Creator Hub references before using APIs, limits or policies that may have changed. Apply general research as a game-specific hypothesis and define how to test it.
-
+Use [shared research](../research/README.md) and the [specialist matrix](../research/SKILL-RESEARCH-MATRIX.md); recheck changing Creator Hub APIs before use.
 ## Output contract
 Use the shared deliverable and evidence rules in [AGENT_EXECUTION_CONTRACT.md](../AGENT_EXECUTION_CONTRACT.md); attach domain-specific artifacts.
 

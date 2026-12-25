@@ -128,10 +128,3 @@ Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXE
 - Server derives player from remote callback; validate every argument.
 ### Match formation and fairness
 - Fair team splits based on skill/rating; teleport and reserved-server lifecycle.
-
-## Test matrix
-
-| Test | Setup | Expected |
-|---|---|---|
-| Queue match | Players in queue | Matched into reserved server |
-| Team balance | Players with different ratings | Fair team split |

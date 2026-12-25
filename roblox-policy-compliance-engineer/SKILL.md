@@ -80,19 +80,6 @@ maturity questionnaire settings, paid item inventory, and asset provenance recor
 - Player-to-player text and user-generated content require filtering and moderation.
 - Use `TextChatService` with appropriate filtering for all visible player text.
 
-## Compliance workflow
-
-1. **Inventory:** List all paid items, random rewards, third-party assets, external
-   links, and data collection points.
-2. **Assess:** Check each item against Experience Guidelines, Community Rules, and
-   Platform Usage Policy.
-3. **Configure:** Set maturity questionnaire, PolicyService checks, odds disclosures,
-   and content filters accurately.
-4. **Document:** Record asset provenance, license terms, odds tables, and policy
-   decisions in a compliance record.
-5. **Review:** Have the experience owner or designated reviewer sign off before
-   publishing changes that affect compliance.
-
 ## Test matrix
 
 | Test | Setup | Expected |

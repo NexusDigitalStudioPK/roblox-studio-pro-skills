@@ -13,6 +13,8 @@ For every task, run two fresh sessions:
 Keep prompt, starting place/version, device, tool permissions, time limit and rubric identical. Randomize run order when practical. Blind the evaluator to the arm during scoring where practical.
 
 ## Five required tasks
+
+Use the exact prompts, disposable fixture requirements and criterion-level acceptance checks in [BENCHMARK-TASKS.md](BENCHMARK-TASKS.md).
 | ID | Task | Primary outcome |
 |---|---|---|
 | combat-ability | Add a server-validated dash ability with cooldown and visual telegraph | Server authority, behavior and playtest |

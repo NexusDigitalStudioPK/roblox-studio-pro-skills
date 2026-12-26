@@ -143,11 +143,13 @@
     {
       "id": "art-and-asset-pipeline",
       "name": "Art and Asset Pipeline",
-      "description": "Models, character assets, Blender workflows, imports and provenance.",
+      "description": "Character art, modeling, technical art, Blender workflows, materials, imports and provenance.",
       "skills": [
         "roblox-3d-modeling",
         "roblox-asset-pipeline-engineer",
-        "roblox-animation-rig"
+        "roblox-animation-rig",
+        "roblox-character-art-artist",
+        "roblox-technical-art-generalist"
       ]
     },
     {
@@ -228,8 +230,8 @@
     },
     {
       "id": "full-studio-team",
-      "name": "Full Studio Team (All 41)",
-      "description": "All skills for broad audits; not the default runtime load.",
+      "name": "Full Studio Team (All 43)",
+      "description": "All 43 skills for broad audits; not the default runtime load.",
       "skills": [
         "roblox-3d-modeling",
         "roblox-animation-rig",
@@ -271,7 +273,9 @@
         "roblox-social-systems-engineer",
         "roblox-ui",
         "roblox-vehicle-systems-engineer",
-        "roblox-world-architect"
+        "roblox-world-architect",
+        "roblox-character-art-artist",
+        "roblox-technical-art-generalist"
       ]
     },
     {

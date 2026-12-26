@@ -1,4 +1,4 @@
-# Skill Router — Roblox Studio Pro (41-skill edition)
+# Skill Router — Roblox Studio Pro (43-skill edition)
 
 Use roblox-game-builder as the entry point for broad tasks. For focused work, load the core baseline plus the smallest sufficient specialist set. Read research/README.md for the shared research foundation. The canonical registry and packs are in configs/skill-catalog.json and configs/skill-packs.json.
 
@@ -13,6 +13,8 @@ Use roblox-game-builder as the entry point for broad tasks. For focused work, lo
 | Reviewing or refactoring existing code | `roblox-code-review-refactoring` | `roblox-automated-qa`, `roblox-security-engineer` |
 | Remotes, damage, currency, purchases, data | `roblox-security-engineer` | `roblox-networking-engineer`, `roblox-data-persistence-engineer` |
 | Multiplayer / replication / lag | `roblox-networking-engineer` | `roblox-security-engineer`, `roblox-performance-engineer` |
+| Character anatomy, sculpting, armor, wardrobe or creature art | `roblox-character-art-artist` | `roblox-3d-modeling`, `roblox-animation-rig`, `roblox-asset-pipeline-engineer` |
+| Cross-domain technical art, procedural geometry, materials, foliage, lighting or shader feasibility | `roblox-technical-art-generalist` | `roblox-3d-modeling`, `roblox-environment-lighting-artist`, `roblox-performance-engineer` |
 | Terrain / map / world layout | `roblox-world-architect` | `roblox-performance-engineer` |
 | UI / menus / HUD | `roblox-ui` | `roblox-input-accessibility-engineer`, `roblox-localization-specialist` |
 | VFX / particles / beams | `roblox-custom-vfx` | `roblox-performance-engineer` |
@@ -26,7 +28,7 @@ Use roblox-game-builder as the entry point for broad tasks. For focused work, lo
 | LiveOps / events / release | `roblox-liveops-manager` | `roblox-build-release-engineer`, `roblox-live-incident-responder` |
 
 When in doubt, start with `roblox-game-builder` and let it route to the smallest
-sufficient specialist set. Do not load all 41 skills at once.
+sufficient specialist set. Do not load all 43 skills at once.
 
 ## Core baseline
 
@@ -36,6 +38,9 @@ sufficient specialist set. Do not load all 41 skills at once.
 ## All available skills
 
 ### World layout, terrain, lighting, characters and asset pipelines
+
+| [roblox-character-art-artist](roblox-character-art-artist/SKILL.md) | Character anatomy, sculpting, armor, wardrobe and creature production. |
+| [roblox-technical-art-generalist](roblox-technical-art-generalist/SKILL.md) | Cross-domain technical art, materials, procedural geometry and rendering feasibility. |
 
 | Skill | When to load |
 |---|---|

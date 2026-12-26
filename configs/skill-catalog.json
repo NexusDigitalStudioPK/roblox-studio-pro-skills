@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "target_skill_count": 41,
+  "target_skill_count": 43,
   "core_skills": [
     "roblox-game-builder",
     "roblox-automated-qa"
@@ -491,6 +491,33 @@
       "description": "Maps, routes, arenas, landmarks and spatial onboarding",
       "trigger": "World layout and maps.",
       "depends_on": [],
+      "template_paths": []
+    },
+    {
+      "slug": "roblox-character-art-artist",
+      "title": "Character Art Artist",
+      "category": "world-art",
+      "description": "Anatomy, sculpting, armor, wardrobe, heads and rig-aware character production",
+      "trigger": "Character, creature, muscular sculpt, armor, head, wardrobe or character asset pipeline.",
+      "depends_on": [
+        "roblox-3d-modeling",
+        "roblox-animation-rig",
+        "roblox-asset-pipeline-engineer"
+      ],
+      "template_paths": []
+    },
+    {
+      "slug": "roblox-technical-art-generalist",
+      "title": "Technical Art Generalist",
+      "category": "world-art",
+      "description": "Procedural geometry, materials, lighting, foliage, rendering trade-offs and visual pipelines",
+      "trigger": "Cross-domain technical art, shaders/materials, procedural modeling, foliage, lighting or visual optimization.",
+      "depends_on": [
+        "roblox-3d-modeling",
+        "roblox-environment-lighting-artist",
+        "roblox-asset-pipeline-engineer",
+        "roblox-performance-engineer"
+      ],
       "template_paths": []
     }
   ]

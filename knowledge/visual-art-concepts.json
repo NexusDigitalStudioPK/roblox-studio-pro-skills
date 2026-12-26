@@ -1,0 +1,811 @@
+{
+  "schema_version": 1,
+  "status": "initial-curated-set",
+  "description": "Canonical visual-art concepts; aliases are not separate entries. Expand with cited evidence and alias-collision validation.",
+  "concepts": [
+    [
+      "silhouette-design",
+      "Character art",
+      "Recognizable outer contour and negative-space structure",
+      [
+        "shape readability"
+      ]
+    ],
+    [
+      "primary-forms",
+      "Character art",
+      "Largest masses establishing silhouette and anatomy",
+      [
+        "primary shapes"
+      ]
+    ],
+    [
+      "secondary-forms",
+      "Character art",
+      "Medium-scale forms clarifying anatomy and design",
+      [
+        "secondary shapes"
+      ]
+    ],
+    [
+      "tertiary-detail",
+      "Character art",
+      "Small surface details supporting material and style",
+      [
+        "microdetail"
+      ]
+    ],
+    [
+      "anatomical-landmarks",
+      "Character art",
+      "Landmarks aligning proportions and deformation zones",
+      [
+        "anatomy landmarks"
+      ]
+    ],
+    [
+      "muscle-mass-blockout",
+      "Character art",
+      "Large anatomical muscle groups established as coherent volumes",
+      [
+        "muscle blockout"
+      ]
+    ],
+    [
+      "sculpt-layering",
+      "Sculpting",
+      "Progressive refinement from broad forms to fine detail",
+      [
+        "multiscale sculpting"
+      ]
+    ],
+    [
+      "voxel-remeshing",
+      "Sculpting",
+      "Rebuilds surface topology using a voxel representation",
+      [
+        "voxel remesh"
+      ]
+    ],
+    [
+      "dynamic-topology",
+      "Sculpting",
+      "Changes mesh density locally during sculpting",
+      [
+        "dyntopo"
+      ]
+    ],
+    [
+      "multiresolution-sculpting",
+      "Sculpting",
+      "Stores multiple subdivision levels for iterative detail",
+      [
+        "multires sculpt"
+      ]
+    ],
+    [
+      "clay-buildup",
+      "Sculpting",
+      "Brush workflow for progressively adding volume",
+      []
+    ],
+    [
+      "crease-sculpting",
+      "Sculpting",
+      "Defines folds, separations and sharp transitions",
+      [
+        "crease brush"
+      ]
+    ],
+    [
+      "retopology",
+      "Topology",
+      "Rebuilds a mesh with deliberate topology for animation and efficiency",
+      [
+        "retopo"
+      ]
+    ],
+    [
+      "edge-flow",
+      "Topology",
+      "Direction and continuity of mesh edges around forms",
+      [
+        "topology flow"
+      ]
+    ],
+    [
+      "quad-dominant-topology",
+      "Topology",
+      "Topology primarily composed of four-sided polygons",
+      [
+        "quad topology"
+      ]
+    ],
+    [
+      "non-manifold-geometry",
+      "Topology",
+      "Edges/faces that do not form a valid manifold surface",
+      [
+        "nonmanifold mesh"
+      ]
+    ],
+    [
+      "normal-consistency",
+      "Topology",
+      "Consistent face orientation and vertex normals",
+      [
+        "normal orientation"
+      ]
+    ],
+    [
+      "hard-surface-modeling",
+      "Modeling",
+      "Construction of rigid mechanical or manufactured forms",
+      [
+        "hard surface"
+      ]
+    ],
+    [
+      "bevel-modeling",
+      "Modeling",
+      "Adds controlled edge transitions to catch highlights",
+      [
+        "edge bevel"
+      ]
+    ],
+    [
+      "boolean-modeling",
+      "Modeling",
+      "Uses intersections, subtraction or union to construct forms",
+      [
+        "boolean workflow"
+      ]
+    ],
+    [
+      "subdivision-modeling",
+      "Modeling",
+      "Uses subdivision surfaces to smooth a control cage",
+      [
+        "subsurf"
+      ]
+    ],
+    [
+      "curve-modeling",
+      "Modeling",
+      "Uses curves and profiles to create swept forms",
+      [
+        "sweep modeling"
+      ]
+    ],
+    [
+      "modular-modeling",
+      "Modeling",
+      "Builds assets from reusable components with shared dimensions",
+      [
+        "modular kit"
+      ]
+    ],
+    [
+      "procedural-modeling",
+      "Procedural art",
+      "Generates geometry from parameters and repeatable rules",
+      [
+        "parametric modeling"
+      ]
+    ],
+    [
+      "geometry-nodes",
+      "Procedural art",
+      "Blender node graph system for procedural geometry and attributes",
+      []
+    ],
+    [
+      "noise-displacement",
+      "Procedural art",
+      "Offsets surface points using a noise field",
+      [
+        "procedural displacement"
+      ]
+    ],
+    [
+      "instancing",
+      "Procedural art",
+      "Reuses geometry/assets across repeated placements",
+      [
+        "object instancing"
+      ]
+    ],
+    [
+      "foliage-cards",
+      "Environment art",
+      "Flat or crossed textured planes representing vegetation",
+      [
+        "billboard foliage"
+      ]
+    ],
+    [
+      "foliage-clusters",
+      "Environment art",
+      "Grouped vegetation meshes/cards arranged as reusable units",
+      [
+        "vegetation clusters"
+      ]
+    ],
+    [
+      "slope-mask",
+      "Environment art",
+      "Placement mask based on terrain slope",
+      [
+        "slope distribution"
+      ]
+    ],
+    [
+      "height-mask",
+      "Environment art",
+      "Placement mask based on terrain elevation",
+      [
+        "elevation mask"
+      ]
+    ],
+    [
+      "deterministic-seeding",
+      "Procedural art",
+      "Seeded generation that reproduces the same result",
+      [
+        "seeded generation"
+      ]
+    ],
+    [
+      "uv-unwrapping",
+      "Texturing",
+      "Maps mesh surface coordinates into 2D texture space",
+      [
+        "UV mapping"
+      ]
+    ],
+    [
+      "texel-density",
+      "Texturing",
+      "Texture pixel allocation relative to surface area",
+      [
+        "pixel density"
+      ]
+    ],
+    [
+      "texture-padding",
+      "Texturing",
+      "Gutter pixels around UV islands to reduce mip bleed",
+      [
+        "island padding"
+      ]
+    ],
+    [
+      "normal-map-baking",
+      "Texturing",
+      "Transfers surface normal detail from high to low mesh",
+      [
+        "normal baking"
+      ]
+    ],
+    [
+      "ambient-occlusion-map",
+      "Texturing",
+      "Baked approximation of local occlusion",
+      [
+        "AO map"
+      ]
+    ],
+    [
+      "base-color-map",
+      "Materials",
+      "Texture describing diffuse surface color",
+      [
+        "albedo map"
+      ]
+    ],
+    [
+      "metallic-roughness",
+      "Materials",
+      "PBR parameters for conductor response and micro-surface roughness",
+      [
+        "metalness roughness"
+      ]
+    ],
+    [
+      "emissive-map",
+      "Materials",
+      "Texture data marking surfaces as visually self-emitting",
+      [
+        "emission texture"
+      ]
+    ],
+    [
+      "opacity-map",
+      "Materials",
+      "Texture controlling surface transparency",
+      [
+        "alpha map"
+      ]
+    ],
+    [
+      "surfaceappearance",
+      "Roblox materials",
+      "Roblox object mapping supported PBR texture inputs",
+      [
+        "SurfaceAppearance"
+      ]
+    ],
+    [
+      "tangent-space",
+      "Materials",
+      "Local coordinate basis used for normal mapping",
+      [
+        "tangent basis"
+      ]
+    ],
+    [
+      "color-space",
+      "Materials",
+      "Encoding and interpretation of texture color values",
+      [
+        "sRGB linear"
+      ]
+    ],
+    [
+      "key-light",
+      "Lighting",
+      "Primary directional light defining form and mood",
+      [
+        "main light"
+      ]
+    ],
+    [
+      "fill-light",
+      "Lighting",
+      "Secondary illumination reducing shadow contrast",
+      [
+        "bounce light"
+      ]
+    ],
+    [
+      "rim-light",
+      "Lighting",
+      "Back/edge illumination separating subject from background",
+      [
+        "edge light"
+      ]
+    ],
+    [
+      "shadow-mapping",
+      "Rendering",
+      "Depth comparison in light space to determine shadows",
+      [
+        "shadow maps"
+      ]
+    ],
+    [
+      "shadow-bias",
+      "Rendering",
+      "Depth offset used to reduce self-shadow artifacts",
+      [
+        "depth bias"
+      ]
+    ],
+    [
+      "ambient-occlusion",
+      "Rendering",
+      "Approximation of occlusion in nearby surface creases",
+      [
+        "AO"
+      ]
+    ],
+    [
+      "atmospheric-perspective",
+      "Lighting",
+      "Distant objects lose contrast and saturation through atmosphere",
+      [
+        "aerial perspective"
+      ]
+    ],
+    [
+      "volumetric-lighting",
+      "Rendering",
+      "Lighting appearance from scattering through a participating medium",
+      [
+        "god rays"
+      ]
+    ],
+    [
+      "bloom",
+      "Post processing",
+      "Glow around bright image regions",
+      [
+        "glow"
+      ]
+    ],
+    [
+      "color-grading",
+      "Post processing",
+      "Transforms image color and contrast for a coherent look",
+      [
+        "color correction"
+      ]
+    ],
+    [
+      "tone-mapping",
+      "Rendering",
+      "Maps scene luminance range to display range",
+      [
+        "tonemapping"
+      ]
+    ],
+    [
+      "water-surface-design",
+      "Environment art",
+      "Combines water color, depth, motion, shoreline and reflections",
+      [
+        "stylized water"
+      ]
+    ],
+    [
+      "shoreline-foam",
+      "Environment art",
+      "Bright transitional detail where water meets land",
+      [
+        "water edge foam"
+      ]
+    ],
+    [
+      "particle-emitter",
+      "VFX",
+      "Emits sprites or meshes over time with configurable motion",
+      [
+        "ParticleEmitter"
+      ]
+    ],
+    [
+      "beam-effect",
+      "VFX",
+      "Connects attachments with a textured ribbon-like visual",
+      [
+        "Beam"
+      ]
+    ],
+    [
+      "trail-effect",
+      "VFX",
+      "Renders a ribbon following moving attachments",
+      [
+        "Trail"
+      ]
+    ],
+    [
+      "flipbook-animation",
+      "VFX",
+      "Plays sequential frames from a texture atlas",
+      [
+        "sprite sheet animation"
+      ]
+    ],
+    [
+      "overdraw",
+      "Performance",
+      "Repeated pixel shading from overlapping transparent surfaces",
+      [
+        "transparency overdraw"
+      ]
+    ],
+    [
+      "draw-call-budget",
+      "Performance",
+      "Cost associated with submitting renderable batches",
+      [
+        "render submission"
+      ]
+    ],
+    [
+      "level-of-detail",
+      "Performance",
+      "Uses simpler representations at distance",
+      [
+        "LOD"
+      ]
+    ],
+    [
+      "mesh-decimation",
+      "Performance",
+      "Reduces mesh polygon density while preserving important shape",
+      [
+        "polygon reduction"
+      ]
+    ],
+    [
+      "texture-mipmapping",
+      "Performance",
+      "Uses prefiltered smaller texture levels at distance",
+      [
+        "mip maps"
+      ]
+    ],
+    [
+      "collision-proxy",
+      "Pipeline",
+      "Simplified geometry used for physical interaction",
+      [
+        "collision mesh"
+      ]
+    ],
+    [
+      "pivot-alignment",
+      "Pipeline",
+      "Defines consistent origin and rotation reference for placement",
+      [
+        "origin alignment"
+      ]
+    ],
+    [
+      "attachment-contract",
+      "Roblox pipeline",
+      "Named attachment locations used by accessories and systems",
+      [
+        "attachment points"
+      ]
+    ],
+    [
+      "skinning",
+      "Rigging",
+      "Assigns mesh vertices to bones/joints for deformation",
+      [
+        "weight skinning"
+      ]
+    ],
+    [
+      "weight-painting",
+      "Rigging",
+      "Edits influence weights controlling mesh deformation",
+      [
+        "skin weights"
+      ]
+    ],
+    [
+      "deformation-testing",
+      "Rigging",
+      "Evaluates mesh behavior through required animated poses",
+      [
+        "pose validation"
+      ]
+    ],
+    [
+      "retargeting",
+      "Animation",
+      "Maps motion from one skeleton to another",
+      [
+        "motion retarget"
+      ]
+    ],
+    [
+      "pose-library",
+      "Animation",
+      "Reusable named poses for testing or animation",
+      [
+        "pose set"
+      ]
+    ],
+    [
+      "look-development",
+      "Art direction",
+      "Establishes visual style through representative materials and lighting",
+      [
+        "lookdev"
+      ]
+    ],
+    [
+      "reference-turnaround",
+      "Character art",
+      "Front/side/back views constraining a 3D design",
+      [
+        "model sheet"
+      ]
+    ],
+    [
+      "armor-layering",
+      "Character art",
+      "Organizes armor components with overlap and articulation clearance",
+      [
+        "modular armor"
+      ]
+    ],
+    [
+      "articulation-gap",
+      "Character art",
+      "Clearance between armor/rigid parts at moving joints",
+      [
+        "joint clearance"
+      ]
+    ],
+    [
+      "facial-topology",
+      "Character art",
+      "Edge flow supporting mouth, eyes and facial deformation",
+      [
+        "face loops"
+      ]
+    ],
+    [
+      "creature-rig-planning",
+      "Character art",
+      "Defines skeleton and deformation needs before creature modeling",
+      [
+        "creature skeleton plan"
+      ]
+    ],
+    [
+      "asset-provenance",
+      "Pipeline",
+      "Records source, author, license and modification history",
+      [
+        "asset lineage"
+      ]
+    ],
+    [
+      "non-destructive-workflow",
+      "Pipeline",
+      "Preserves editable source operations",
+      [
+        "reversible modeling"
+      ]
+    ],
+    [
+      "staging-import",
+      "Roblox pipeline",
+      "Tests assets in isolation before production replacement",
+      [
+        "test import"
+      ]
+    ],
+    [
+      "visual-regression",
+      "QA",
+      "Compares output images against an approved baseline",
+      [
+        "image diff"
+      ]
+    ],
+    [
+      "camera-distance-test",
+      "QA",
+      "Checks visual detail at intended gameplay viewing distances",
+      [
+        "screen-space review"
+      ]
+    ],
+    [
+      "device-tier-test",
+      "QA",
+      "Evaluates visual/performance behavior across target device classes",
+      [
+        "low-end device check"
+      ]
+    ],
+    [
+      "material-slot-budget",
+      "Performance",
+      "Controls material assignments/submeshes per asset",
+      [
+        "material count"
+      ]
+    ],
+    [
+      "texture-memory-budget",
+      "Performance",
+      "Constrains texture dimensions and resident memory",
+      [
+        "texture budget"
+      ]
+    ],
+    [
+      "particle-lifetime-budget",
+      "Performance",
+      "Controls effect duration and concurrent particle population",
+      [
+        "particle budget"
+      ]
+    ],
+    [
+      "effect-pooling",
+      "Performance",
+      "Reuses effect instances to reduce repeated allocation",
+      [
+        "particle pooling"
+      ]
+    ],
+    [
+      "distance-culling",
+      "Performance",
+      "Disables or simplifies distant visual content",
+      [
+        "range culling"
+      ]
+    ],
+    [
+      "procedural-biome-mask",
+      "Environment art",
+      "Combines terrain attributes into biome placement rules",
+      [
+        "biome mask"
+      ]
+    ],
+    [
+      "terrain-voxel-resolution",
+      "Roblox terrain",
+      "Controls spatial granularity of terrain operations",
+      [
+        "voxel resolution"
+      ]
+    ],
+    [
+      "emissive-light-separation",
+      "Lighting",
+      "Separates glowing surface appearance from actual illumination",
+      [
+        "glow versus light"
+      ]
+    ],
+    [
+      "shader-feasibility-audit",
+      "Technical art",
+      "Determines whether a desired effect can be implemented in target engine",
+      [
+        "shader capability check"
+      ]
+    ],
+    [
+      "baked-displacement",
+      "Technical art",
+      "Stores displacement detail in mesh geometry or texture before runtime",
+      [
+        "precomputed displacement"
+      ]
+    ],
+    [
+      "procedural-scatter",
+      "Environment art",
+      "Places assets using masks, constraints and seeded distributions",
+      [
+        "scatter system"
+      ]
+    ],
+    [
+      "normal-map-artifact",
+      "Texturing",
+      "Shading defect caused by bake, UV, tangent or normal mismatch",
+      [
+        "normal seam"
+      ]
+    ],
+    [
+      "mip-bleeding",
+      "Texturing",
+      "Color contamination between UV islands at lower mip levels",
+      [
+        "texture bleed"
+      ]
+    ],
+    [
+      "transparency-sorting",
+      "Rendering",
+      "Ordering issue among transparent surfaces",
+      [
+        "alpha sorting"
+      ]
+    ],
+    [
+      "render-distance-hierarchy",
+      "Art direction",
+      "Organizes detail by distance and visual importance",
+      [
+        "detail falloff"
+      ]
+    ]
+  ]
+}

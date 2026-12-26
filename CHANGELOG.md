@@ -121,3 +121,12 @@ This release changes the skill repository. It does not edit a live Roblox experi
 - Connected Progression Builder and LiveOps to existing Quest, Inventory, Economy, Persistence, Monetization and Security ownership instead of parallel reward handlers.
 - LiveOps now documents staged Experience Configs, safe fallback defaults, conditional rule order, rollout/kill-switch behavior and preservation of existing claim history.
 - Added specialist quality gates and domain-specific regression phrases for inventory, quests, progression and LiveOps.
+
+
+### Reel-inspired character art and technical-art expansion (2026-12-26)
+- Added two broad generalist disciplines: Character Art Artist and Technical Art Generalist; neither is a one-technique micro-skill.
+- Added an initial curated canonical visual-art concept index covering anatomy, sculpting, topology, procedural modeling, materials, lighting, rendering, foliage, VFX, performance and asset pipeline concepts.
+- Added technical translation notes for both supplied Reels, including Roblox engine boundaries for displacement, shadow mapping, water shaders and volumetric-light appearance.
+- Added the public Yoru Skills repository as a research lead; no source code or assets were copied. Its README's stated test limitations remain caveats.
+- Registered both skills in catalog, art-and-asset-pipeline pack, full-studio-team pack, README and router.
+- Repository documentation/registry changes do not prove character import, Blender execution or live Studio compatibility.

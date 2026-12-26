@@ -1,6 +1,6 @@
-# Roblox Studio Pro — 41-Skill Unified Developer Brain
+# Roblox Studio Pro — 43-Skill Unified Developer Brain
 
-A single repository for an AI-assisted Roblox development team. It combines 41 focused skills, shared execution rules, research, production templates, helper scripts, examples, CI and tests. Start with roblox-game-builder; the builder owns actual Studio changes and QA verifies substantive work.
+A single repository for an AI-assisted Roblox development team. It combines 43 focused skills, shared execution rules, research, production templates, helper scripts, examples, CI and tests. Start with roblox-game-builder; the builder owns actual Studio changes and QA verifies substantive work.
 
 ## Start with the Quickstart
 
@@ -21,6 +21,8 @@ Use [`docs/QUICKSTART.md`](docs/QUICKSTART.md) for installation, validation and 
 
 | Skill ID | Manifest | Focus |
 |---|---|---|
+| `roblox-character-art-artist` | [Open skill](roblox-character-art-artist/SKILL.md) | Anatomy, sculpting, armor, wardrobe and rig-aware character production |
+| `roblox-technical-art-generalist` | [Open skill](roblox-technical-art-generalist/SKILL.md) | Procedural geometry, materials, lighting, foliage and visual optimization |
 | `roblox-3d-modeling` | [Open skill](roblox-3d-modeling/SKILL.md) | Props, weapons, buildings, vehicles, pets and meshes |
 | `roblox-animation-rig` | [Open skill](roblox-animation-rig/SKILL.md) | Rigs, animation, retargeting and cutscenes |
 | `roblox-asset-pipeline-engineer` | [Open skill](roblox-asset-pipeline-engineer/SKILL.md) | Asset provenance, import settings, naming, collision and versioned packaging |
@@ -90,7 +92,7 @@ The subset builder carries shared contracts, research, references, templates, co
 
 ## Shared resources
 
-- configs/skill-catalog.json — canonical registry of exactly 41 skills and dependencies.
+- configs/skill-catalog.json — canonical registry of exactly 43 skills and dependencies.
 - configs/skill-packs.json — ready-made subsets.
 - scripts/build_skill_subset.py — focused bundle generator.
 - templates/README.md — specialist and project template index.

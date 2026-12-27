@@ -112,7 +112,7 @@ class LeanPackTests(unittest.TestCase):
         self.assertIn("pcall", saving)
         self.assertIn("Debris:AddItem", vfx)
         self.assertIn("ContextActionService:BindAction", ui)
-        self.assertIn("Animator:LoadAnimation", animation)
+        self.assertIn("LoadAnimation(animation)", animation)
 
     def test_repository_safety_and_state_claims_are_preserved(self) -> None:
         state = (ROOT / "PROJECT_STATE.md").read_text(encoding="utf-8")

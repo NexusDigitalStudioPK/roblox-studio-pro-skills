@@ -51,3 +51,5 @@ A user asks to build, add, fix, modify, polish, or audit a Roblox experience; or
 ## References
 - `references/vertical-slice.md` — minimal playable implementation and acceptance pattern.
 - Shared rules: `../AGENT_EXECUTION_CONTRACT.md`.
+- Analytics and discovery handoff: `../roblox-player-analytics/SKILL.md`.
+- 3D modeling and Blender handoff: `../roblox-3d-modeling/SKILL.md`.

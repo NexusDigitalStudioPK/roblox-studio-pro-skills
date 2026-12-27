@@ -159,6 +159,17 @@ class LeanPackTests(unittest.TestCase):
         self.assertTrue((ROOT / "scripts/UIWindowManager.luau").is_file())
 
 
+
+    def test_every_legacy_skill_has_a_merge_destination_and_reel_alias_is_retired(self) -> None:
+        merge_map = (ROOT / "docs/LEGACY-SKILL-MERGE-MAP.md").read_text(encoding="utf-8")
+        legacy_slugs = re.findall(r"^\| `((?:roblox-)[a-z0-9-]+)` \|", merge_map, re.MULTILINE)
+        self.assertEqual(41, len(legacy_slugs))
+        self.assertEqual(41, len(set(legacy_slugs)))
+        legacy_polish = (ROOT / "roblox-game-polish/SKILL.md").read_text(encoding="utf-8").lower()
+        self.assertIn("legacy compatibility alias", legacy_polish)
+        self.assertNotIn("instagram.com/reel", legacy_polish)
+        self.assertNotIn("source reel", legacy_polish)
+
     def test_validators_and_duplicate_audit_execute(self) -> None:
         for script in ("validate_skills.py", "validate_evals.py", "audit_skill_content.py"):
             with self.subTest(script=script):

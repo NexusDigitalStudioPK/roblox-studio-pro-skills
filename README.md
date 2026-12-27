@@ -66,6 +66,7 @@ The full-studio-team pack contains all 12 active skills and is intended for broa
 ## Shared resources
 
 - configs/skill-catalog.json — canonical registry of 12 active disciplines; legacy manifests are not routed or installed.
+- docs/LEGACY-SKILL-MERGE-MAP.md — disposition of all 41 source skills into the active 12.
 - configs/skill-packs.json — ready-made subsets.
 - scripts/build_skill_subset.py — focused bundle generator.
 - templates/README.md — specialist and project template index.

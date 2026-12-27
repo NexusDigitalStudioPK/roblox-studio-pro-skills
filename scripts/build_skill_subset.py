@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_PATH = ROOT / "configs" / "skill-catalog.json"
 PACKS_PATH = ROOT / "configs" / "skill-packs.json"
-SHARED_DIRS = ("configs", "core", "examples", "references", "research", "scripts", "templates")
+SHARED_DIRS = ("configs", "core", "examples", "research", "scripts", "templates")
 ROOT_FILES = ("AGENTS.md", "AGENT_EXECUTION_CONTRACT.md", "CHANGELOG.md", "PROJECT_STATE.md", "SECURITY.md", "TASK_QUEUE.md")
 
 

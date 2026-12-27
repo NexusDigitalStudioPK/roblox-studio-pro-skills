@@ -26,7 +26,7 @@ Reviewing game title/icon/thumbnails/description, onboarding funnels, retention,
 
 ## Roblox-specific constraints
 - Custom events should record completed server-confirmed actions, not button impressions or client claims.
-- Studio test events do not populate published Creator Analytics dashboards; use local test doubles/logs for development.
+- Studio test events do not populate published Creator Analytics dashboards; use local logs or test doubles for development.
 - Analytics limits and metric definitions change; re-check the current Creator Hub docs before instrumenting.
 - A small or biased sample is inconclusive. Do not claim causality from a before/after chart.
 - Never promise a Home recommendation, click-through lift, retention improvement or 100 concurrent users.
@@ -37,6 +37,9 @@ Reviewing game title/icon/thumbnails/description, onboarding funnels, retention,
 - Experiment assignment and actual exposure are distinguished.
 - Creative tests have a hypothesis and a documented result, not just aesthetic preference.
 - Recommendations link to evidence and name uncertainty.
+
+## Implementation handoff
+When a finding requires a code or UI change, hand the exact hypothesis, event names, player path and acceptance criteria to `../roblox-game-builder/SKILL.md`; do not implement by rewriting metrics alone.
 
 ## References
 - `references/analytics-instrumentation.md` — event schema and experiment guardrails.

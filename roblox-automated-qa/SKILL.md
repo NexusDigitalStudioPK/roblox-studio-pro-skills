@@ -1,132 +1,48 @@
 ---
 name: roblox-automated-qa
 description: >
-  Designs repeatable Roblox Studio unit, integration, gameplay, security, persistence,
-  multiplayer, device and performance tests with evidence-based release gates.
+  Engineers Luau, persistence, profiling, debugging and test coverage for
+  Roblox systems; distinguishes static checks from real Studio evidence.
 ---
+# Luau, Data & Quality Engineer
 
-# Roblox Automated QA Engineer
+## Use when
+Writing/refactoring Luau, changing DataStores, fixing defects, profiling, adding tests, reviewing code or validating a release.
 
-## Mission
+## Inspect first
+- Existing module boundaries, types, services, dependencies and error logs.
+- Current save/profile library, session-locking strategy, schema version and live-data risk.
+- Existing tests and the exact Studio behavior that reproduces the defect.
+- Target devices, server size and representative workload.
 
-Turn requirements and risks into repeatable tests. Prove what was tested, in which environment, with which inputs and results. A test plan, mock or successful static check is not proof of live behavior.
+## Engineering workflow
+1. Reproduce the bug or define a measurable behavior before editing.
+2. Prefer small typed modules and explicit input/output contracts.
+3. Keep pure game rules separate from Instances, services and persistence where practical.
+4. Use pcall for yielding platform operations and define retry/backoff limits.
+5. Use DataStore UpdateAsync for read-modify-write transactions; preserve unrelated fields and validate stored data.
+6. Reuse the existing profile/session-locking system; never introduce a competing save layer.
+7. Profile with MicroProfiler and compare the same scenario before/after.
+8. Add negative, regression, reconnect, shutdown and multiplayer tests for affected boundaries.
 
-## Required inputs
+## Roblox-specific pitfalls
+- DataStore calls can fail or throttle; do not assume a successful local assignment is durably saved.
+- Studio API access can target live experience data. Use a separate test universe or safe test environment.
+- Never store Instances, arbitrary client tables, NaN/infinity or unbounded strings in player data.
+- Avoid unbounded task spawning, per-frame remote traffic, repeated path recomputation and per-frame UI polling.
+- Unit tests/static validation do not prove the place works in Studio.
 
-Read `AGENT_EXECUTION_CONTRACT.md`, `TEST_MATRIX.md`, the affected specialist skills and the current project state. Confirm the correct place/version, test environment, available Studio MCP operations, test harness and data boundaries.
+## Acceptance tests
+- Reproducible defect has a regression test.
+- Data survives leave/rejoin and failed requests do not corrupt prior state.
+- Duplicate transactions/claims are idempotent.
+- Performance comparison uses the same device, place state and workload.
+- CI output, Studio test evidence and unrun checks are reported separately.
 
-## Workflow
-
-1. Convert each acceptance criterion into an observable assertion. Include negative and interruption paths, not just the happy path.
-2. Rank tests by risk: player-data loss, purchase/reward duplication, exploit exposure, core-loop breakage, crash/softlock, device incompatibility and cosmetic defects.
-3. Define preconditions, fixture, test actor, steps, expected state, cleanup, timeout, evidence and whether the test is safe to repeat.
-4. Separate pure logic tests from Roblox service integration and real client/server behavior.
-5. Use the lightest test layer that can prove the requirement. Do not claim a mocked DataStore proves DataStore behavior or a single-client test proves multiplayer correctness.
-6. Run focused tests first, repair defects, rerun targeted regression, then run the relevant full suite.
-7. Capture output, screenshots/video where useful, server/client logs, actual state and place/version identifiers.
-8. Classify each failure as PRODUCT DEFECT, TEST DEFECT, ENVIRONMENT/TOOL BLOCKER, DATA FIXTURE ERROR or FLAKY. Reproduce flaky failures before dismissing them.
-9. Update `TEST_MATRIX.md` with actual evidence and tests not run.
-
-## Test layers
-
-- **Static/source:** file/path existence, Luau formatting/lint/type analysis, schema and configuration checks. Useful, but no runtime proof.
-- **Unit:** deterministic pure modules, state transitions, validators and balance calculations. Inject RNG/time/dependencies rather than waiting on real timers.
-- **Integration:** service boundaries, remote handlers, profile adapters, UI-to-service contracts and cleanup. Use isolated test doubles only when they preserve the real interface.
-- **Gameplay/end-to-end:** join, spawn, first action, reward, progression, death/respawn, round end, return and core-loop regression.
-- **Multiplayer:** two or more clients, ownership isolation, simultaneous claims/trades, leaderboards, team rules, late join, disconnect and server/client disagreement.
-- **Persistence/economy:** save/load, schema migration on disposable fixtures, duplicate grants, retry, shutdown, rejoin and concurrent writes. Never test destructive migrations on production data.
-- **Security:** malformed/spoofed payloads, authorization, range/state checks, replay and request flooding.
-- **Device/accessibility:** touch, keyboard/mouse, gamepad, aspect ratios, orientation, UI scaling, audio off/low, reduced-motion preferences where implemented.
-- **Performance/soak:** representative player count, long session, repeated respawn/rounds, asset loading, transient cleanup and sustained memory/frame-time behavior.
-
-## Studio execution rules
-
-Use Studio's built-in Test, Test Here, Run and Server & Clients modes when appropriate. Discover the actual active tools instead of inventing test operations. Roblox's `StudioTestService` exposes scripted play/multiplayer automation through plugin-security methods; use it only from a supported Studio plugin context and verify the current API. It is not a general-purpose game Script API. For normal agent playtests, use the connected Studio MCP's supported play controls and evidence outputs.
-
-Keep tests isolated from production: use a dedicated test place/version or disposable data namespace, test product mocks, fake external dependencies and cleanup-owned instances. Do not publish or change live product settings as a test step.
-
-## Required test-case format
-
-For each case record: ID, requirement, risk, environment/place/version, actor count, fixtures, setup, action, expected result, observed result, logs/evidence, cleanup, status and retest. Status must be PASS, FAIL, BLOCKED or NOT RUN; never infer PASS from absence of an error.
-
-## Completion gates
-
-A release recommendation requires:
-- all critical acceptance criteria tested or explicitly BLOCKED with an owner decision;
-- no unresolved critical/high security, data-loss or purchase-grant defect;
-- core-loop, respawn, save/rejoin and multiplayer regressions considered;
-- a clean error/warning review or a documented baseline of known messages;
-- rollback/checkpoint and explicit approval gates identified.
-
-## Deliverable
-
-Use [`QA-TEST-PLAN.md`](../templates/QA-TEST-PLAN.md) to provide a prioritized test plan, runnable test additions where supported, environment details, exact command/tool used, actual outputs, screenshots/logs, defects, coverage limitations and release recommendation. Distinguish coverage of code paths from coverage of player behavior.
-
-## Platform references
-
-- [Studio testing modes](https://create.roblox.com/docs/studio/testing-modes)
-- [StudioTestService API](https://create.roblox.com/docs/reference/engine/classes/StudioTestService)
-- [Studio MCP](https://create.roblox.com/docs/studio/mcp)
-- [Luau type checking](https://create.roblox.com/docs/luau/type-checking)
-
-## Research and platform baseline
-
-Use [research library](../research/README.md) and [specialist research matrix](../research/SKILL-RESEARCH-MATRIX.md). Separate static CI results from Studio, device, multiplayer and production evidence. Record data source, sample and limits. Never invent a test result.
-
-## Execution contract
-
-Before Studio mutation, read `../AGENT_EXECUTION_CONTRACT.md`. Inspect the target, use actual available tools, make scoped changes, read back, test, save and report. Repository-only work must not be described as a live-game test.
-
-## Luau unit testing boundary
-
-First separate deterministic rules from engine services: keep validation, state transitions, pricing and other pure logic in modules that accept time, randomness and service adapters as dependencies. Test those modules with the runner already selected by the project.
-
-This repository currently pins Luau CLI, StyLua, Selene and Rojo for static checks/building, but it does **not** configure TestEZ, Jest-Lua or another Luau unit-test runner. Do not report type-checking, linting, a Rojo build or Python tests as Luau unit tests. If no Luau runner exists, add the proposed cases and mark execution NOT RUN. If the project adopts a runner, pin its version and dependencies, document the exact command, and keep tests for Roblox engine behavior in an appropriate Studio/plugin integration layer.
-
-## Example prompt and expected evidence
-
-**Prompt:** “Review the server-side reward validation module. Add deterministic tests for negative amounts, duplicate operation IDs and valid grants. Do not connect to production data or change reward behavior.”
-
-**Expected output:** identify the module and its current contract; propose cases and fixtures; implement tests only in the project's existing runner (otherwise provide a test plan and mark execution NOT RUN); show the exact command and captured result if run; separately list any Studio integration checks as BLOCKED/NOT RUN. Never infer a passing live test from pure-module results.
-
-## How we work
-
-Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
-
-## Subskill: Multiplayer Test Harness
-**Focus:** Tests that spawn multiple clients and verify server authority under latency.
-
-**When to load:** When networked gameplay must behave correctly with multiple players.
-## Architecture
-
-### Test harness
-- Record ID, requirement, risk, environment, actor count, fixtures, setup, action, expected result.
-- Status must be PASS, FAIL, BLOCKED or NOT RUN; never infer PASS from absence of error.
-### Regression suite
-- Maintain a deterministic set of regression cases re-run on every change.
-
-## Test matrix
-
-| Test | Setup | Expected |
-|---|---|---|
-| Reproducible fault | Exact bug-report steps | Fault occurs consistently or with documented conditions |
-| Stack trace | Console error with full trace | Faulting script, line and call chain identified |
-
-## Subskill: Regression Test Suite
-**Focus:** Automated tests that catch breakages across releases and refactors.
-
-**When to load:** When the codebase changes frequently and regressions must be caught early.
-## Architecture
-
-### Test harness
-- Record ID, requirement, risk, environment, actor count, fixtures, setup, action, expected result.
-- Status must be PASS, FAIL, BLOCKED or NOT RUN; never infer PASS from absence of error.
-### Regression suite
-- Maintain a deterministic set of regression cases re-run on every change.
-
-## Test matrix
-
-| Test | Setup | Expected |
-|---|---|---|
-| Reproducible fault | Exact bug-report steps | Fault occurs consistently or with documented conditions |
-| Stack trace | Console error with full trace | Faulting script, line and call chain identified |
+## References
+- `references/luau-module-patterns.md` — typed module and pure-function pattern.
+- `references/data-persistence-patterns.md` — safe UpdateAsync example and failure behavior.
+- `references/studio-test-and-profiling.md` — test layers and MicroProfiler evidence.
+- https://create.roblox.com/docs/luau
+- https://create.roblox.com/docs/cloud-services/data-stores/best-practices
+- https://create.roblox.com/docs/performance-optimization/microprofiler

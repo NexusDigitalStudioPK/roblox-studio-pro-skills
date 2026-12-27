@@ -3,6 +3,9 @@ from __future__ import annotations
 import csv
 import json
 import re
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -154,6 +157,48 @@ class LeanPackTests(unittest.TestCase):
         self.assertIn("Jolt", research)
         self.assertIn("not a drop-in Roblox Luau runtime", networking)
         self.assertTrue((ROOT / "scripts/UIWindowManager.luau").is_file())
+
+
+    def test_validators_and_duplicate_audit_execute(self) -> None:
+        for script in ("validate_skills.py", "validate_evals.py", "audit_skill_content.py"):
+            with self.subTest(script=script):
+                result = subprocess.run(
+                    [sys.executable, str(ROOT / "scripts" / script)],
+                    cwd=ROOT,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+
+    def test_installer_and_subset_builder_copy_only_active_linked_references(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp) / "installed"
+            install = subprocess.run(
+                [sys.executable, str(ROOT / "scripts/install_skill_pack.py"), "--target", str(target)],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(0, install.returncode, install.stdout + install.stderr)
+            installed = sorted(path.name for path in target.glob("roblox-*") if (path / "SKILL.md").is_file())
+            self.assertEqual(sorted(ACTIVE), installed)
+            self.assertTrue((target / "roblox-gameplay-systems/references/combat-remote-contract.md").is_file())
+            self.assertFalse((target / "roblox-gameplay-systems/references/old-unlinked-reference.md").exists())
+
+            subset = Path(temp) / "subset"
+            build = subprocess.run(
+                [sys.executable, str(ROOT / "scripts/build_skill_subset.py"),
+                 "--pack", "combat-and-multiplayer", "--output", str(subset)],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(0, build.returncode, build.stdout + build.stderr)
+            self.assertTrue((subset / "roblox-gameplay-systems/references/combat-remote-contract.md").is_file())
+            self.assertFalse((subset / "roblox-gameplay-systems/references/old-unlinked-reference.md").exists())
 
 
 if __name__ == "__main__":

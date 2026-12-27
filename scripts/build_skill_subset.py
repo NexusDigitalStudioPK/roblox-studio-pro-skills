@@ -192,7 +192,7 @@ def build_subset(root, selected, destination, catalog, packs, pack_id=None, make
         "- Skills included: " + str(len(selected)),
         "- Core baseline: Pro Developer, Game Builder, Automated QA",
         "",
-        "Shared research, references, templates, scripts and filtered configs are included.",
+        "Shared research, templates, scripts and filtered configs are included; per-skill references are copied only when explicitly linked.",
         "",
         "## Skills",
         "",

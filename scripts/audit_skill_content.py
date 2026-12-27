@@ -25,6 +25,15 @@ def active_documents():
             if not path.is_relative_to(manifest.parent.resolve()) or not path.is_file():
                 raise FileNotFoundError(f"{slug}: broken or unsafe reference {relative}")
             documents[path] = path.read_text(encoding="utf-8")
+
+    # Resolve every local Markdown path in active manifests and their loaded references.
+    for source_path, source in documents.items():
+        for relative in re.findall(r"`((?:\.\./)*[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*\.md)`", source):
+            target = (source_path.parent / relative).resolve()
+            if not target.is_relative_to(ROOT.resolve()) or not target.is_file():
+                raise FileNotFoundError(
+                    f"{source_path.relative_to(ROOT)}: broken local Markdown link {relative}"
+                )
     return documents
 
 

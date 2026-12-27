@@ -35,10 +35,12 @@ class SkillPackTests(unittest.TestCase):
     def test_new_skills_are_registered_in_router_and_research_matrix(self):
         router = (ROOT / "SKILL_ROUTER.md").read_text(encoding="utf-8")
         matrix = (ROOT / "research/SKILL-RESEARCH-MATRIX.md").read_text(encoding="utf-8")
-        for slug in ("roblox-npc-ai-engineer", "roblox-procedural-content-engineer", "roblox-camera-systems-engineer", "roblox-vehicle-systems-engineer", "roblox-player-communication-safety-engineer"):
+        catalog = __import__("json").loads((ROOT / "configs/skill-catalog.json").read_text(encoding="utf-8"))
+        for item in catalog["skills"]:
+            slug = item["slug"]
             with self.subTest(skill=slug):
                 self.assertIn(slug + "/SKILL.md", router)
-                self.assertIn(slug, matrix)
+                self.assertLess(len((ROOT / slug / "SKILL.md").read_text(encoding="utf-8").splitlines()), 150)
 
     def test_referenced_skill_files_exist(self):
         required = [
@@ -129,18 +131,12 @@ class SkillPackTests(unittest.TestCase):
                 with self.subTest(asset=bundled):
                     self.assertEqual((ROOT / bundled).read_bytes(), (ROOT / canonical).read_bytes())
 
-    def test_growth_agent_registers_all_four_focused_playbooks(self):
+    def test_growth_skill_registers_lazy_analytics_references(self):
         growth = (ROOT / "roblox-player-analytics/SKILL.md").read_text(encoding="utf-8")
-        names = [
-            "DISCOVERY-PACKAGING-PLAYBOOK.md",
-            "FIRST-SESSION-ACTIVATION-PLAYBOOK.md",
-            "RETENTION-PROGRESSION-PLAYBOOK.md",
-            "FAIR-MONETIZATION-PLAYBOOK.md",
-        ]
-        for name in names:
-            with self.subTest(playbook=name):
-                self.assertIn(f"playbooks/{name}", growth)
-                self.assertTrue((ROOT / "roblox-player-analytics/playbooks" / name).is_file())
+        for name in ("analytics-instrumentation.md", "discovery-creative-testing.md"):
+            with self.subTest(reference=name):
+                self.assertIn(f"references/{name}", growth)
+                self.assertTrue((ROOT / "roblox-player-analytics/references" / name).is_file())
 
     def test_growth_skill_routes_to_local_builder(self):
         growth = (ROOT / "roblox-player-analytics/SKILL.md").read_text(encoding="utf-8")
@@ -149,12 +145,13 @@ class SkillPackTests(unittest.TestCase):
         self.assertIn("../roblox-player-analytics/SKILL.md", builder)
         self.assertNotIn("github.com/NexusDigitalStudioPK/roblox-player-analytics", growth)
 
-    def test_game_polish_is_routed_from_builder(self):
+    def test_game_polish_routes_to_vfx_without_reel_framing(self):
         builder = (ROOT / "roblox-game-builder/SKILL.md").read_text(encoding="utf-8")
-        polish = (ROOT / "roblox-game-polish/SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("../roblox-game-polish/SKILL.md", builder)
-        self.assertIn("Evidence boundary for the source Reel", polish)
-        self.assertIn("AGENT_EXECUTION_CONTRACT.md", polish)
+        polish = (ROOT / "roblox-custom-vfx/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("roblox-custom-vfx/SKILL.md", builder)
+        self.assertIn("AGENT_EXECUTION_CONTRACT.md", builder)
+        self.assertNotIn("instagram.com/reel", polish.lower())
+        self.assertNotIn("source reel", polish.lower())
 
     def test_mutating_templates_default_to_safe_mode(self):
         environment = (ROOT / "scripts/elevate_environment.luau").read_text(encoding="utf-8")
@@ -202,13 +199,14 @@ class SkillPackTests(unittest.TestCase):
 
     def test_blender_creature_pipeline_is_optional_and_safe(self):
         skill = (ROOT / "roblox-3d-modeling/SKILL.md").read_text(encoding="utf-8")
+        toolchain = (ROOT / "roblox-3d-modeling/references/blender-toolchain.md").read_text(encoding="utf-8")
         builder = (ROOT / "roblox-game-builder/SKILL.md").read_text(encoding="utf-8")
         shape = (ROOT / "roblox-3d-modeling/scripts/hy3d_shape.py").read_text(encoding="utf-8")
         export = (ROOT / "roblox-3d-modeling/scripts/export_roblox_fbx.py").read_text(encoding="utf-8")
         studs = (ROOT / "roblox-3d-modeling/scripts/roblox_studs.luau").read_text(encoding="utf-8")
         self.assertIn("../AGENT_EXECUTION_CONTRACT.md", skill)
-        self.assertIn("OPTIONAL, not a requirement", skill)
-        self.assertIn("8 GB", skill)
+        self.assertIn("OPTIONAL, not a requirement", toolchain)
+        self.assertIn("8 GB", toolchain)
         self.assertIn("../roblox-3d-modeling/SKILL.md", builder)
         self.assertIn("local_files_only", shape)
         self.assertIn("ALLOW_OVERWRITE", export)

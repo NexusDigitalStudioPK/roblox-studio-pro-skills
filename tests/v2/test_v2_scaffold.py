@@ -185,7 +185,7 @@ class LeanPackTests(unittest.TestCase):
             installed = sorted(path.name for path in target.glob("roblox-*") if (path / "SKILL.md").is_file())
             self.assertEqual(sorted(ACTIVE), installed)
             self.assertTrue((target / "roblox-gameplay-systems/references/combat-remote-contract.md").is_file())
-            self.assertFalse((target / "roblox-gameplay-systems/references/old-unlinked-reference.md").exists())
+            self.assertFalse((target / "roblox-player-analytics/playbooks/DISCOVERY-PACKAGING-PLAYBOOK.md").exists())
 
             subset = Path(temp) / "subset"
             build = subprocess.run(
@@ -198,7 +198,7 @@ class LeanPackTests(unittest.TestCase):
             )
             self.assertEqual(0, build.returncode, build.stdout + build.stderr)
             self.assertTrue((subset / "roblox-gameplay-systems/references/combat-remote-contract.md").is_file())
-            self.assertFalse((subset / "roblox-gameplay-systems/references/old-unlinked-reference.md").exists())
+            self.assertFalse((subset / "roblox-3d-modeling/scripts/hy3d_shape.py").exists())
 
 
 if __name__ == "__main__":

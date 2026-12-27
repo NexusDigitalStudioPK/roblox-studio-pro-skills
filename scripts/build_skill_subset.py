@@ -117,9 +117,25 @@ def build_subset(root, selected, destination, catalog, packs, pack_id=None, make
 
     for slug in selected:
         source = root / slug
-        if not (source / "SKILL.md").is_file():
-            raise FileNotFoundError("Missing skill manifest: " + str(source / "SKILL.md"))
-        shutil.copytree(source, destination / slug)
+        manifest = source / "SKILL.md"
+        if not manifest.is_file():
+            raise FileNotFoundError("Missing skill manifest: " + str(manifest))
+        skill_destination = destination / slug
+        skill_destination.mkdir(parents=True)
+        content = manifest.read_text(encoding="utf-8")
+        shutil.copy2(manifest, skill_destination / "SKILL.md")
+        reference_paths = sorted(set(__import__("re").findall(
+            r"`((?:references|playbooks)/[A-Za-z0-9_./-]+)`", content
+        )))
+        for relative in reference_paths:
+            reference = (source / relative).resolve()
+            if not reference.is_relative_to(source.resolve()):
+                raise ValueError("Unsafe skill reference: " + slug + "/" + relative)
+            if not reference.is_file():
+                raise FileNotFoundError("Broken skill reference: " + slug + "/" + relative)
+            target = skill_destination / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(reference, target)
 
     for folder in SHARED_DIRS:
         source = root / folder

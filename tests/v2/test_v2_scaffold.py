@@ -131,9 +131,23 @@ class LeanPackTests(unittest.TestCase):
 
     def test_template_index_and_csv_schemas_remain_valid(self) -> None:
         index = (ROOT / "templates/README.md").read_text(encoding="utf-8")
-        for path in (ROOT / "templates").iterdir():
-            if path.is_file() and path.name != "README.md":
-                self.assertIn(path.name, index)
+        names = [
+            "SECURITY-THREAT-MODEL.md", "QA-TEST-PLAN.md", "PERFORMANCE-BASELINE.md",
+            "ANALYTICS-METRIC-DICTIONARY.csv", "MONETIZATION-REVIEW.md",
+            "WORLD-DESIGN-REVIEW.md", "LIVEOPS-RUNBOOK.md",
+            "AUDIO-CINEMATIC-CUE-SHEET.csv", "INVENTORY-ITEM-SCHEMA.md",
+            "QUEST-STATE-MACHINE.md", "PROGRESSION-DESIGN.md",
+            "NPC-AI-BEHAVIOR-SPEC.md", "PROCEDURAL-CONTENT-GENERATION-SPEC.md",
+            "CAMERA-CONTROLLER-SPEC.md", "VEHICLE-SYSTEM-DESIGN.md",
+            "PLAYER-COMMUNICATION-SAFETY-REVIEW.md", "UI-MOTION-SPEC.md",
+            "SPRITESHEET-TECH-SPEC.md", "ENVIRONMENT-LIGHTING-BRIEF.md",
+            "SFX-MIX-PLAN.md", "ECONOMY-SIMULATION-WORKSHEET.md",
+            "BUILD-RELEASE-CHECKLIST.md",
+        ]
+        for name in names:
+            with self.subTest(template=name):
+                self.assertIn(name, index)
+                self.assertGreater((ROOT / "templates" / name).stat().st_size, 100)
         for name in ("ANALYTICS-METRIC-DICTIONARY.csv", "AUDIO-CINEMATIC-CUE-SHEET.csv"):
             with self.subTest(template=name):
                 with (ROOT / "templates" / name).open(encoding="utf-8", newline="") as handle:

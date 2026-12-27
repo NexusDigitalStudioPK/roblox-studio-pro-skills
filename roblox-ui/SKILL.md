@@ -1,188 +1,46 @@
 ---
 name: roblox-ui
 description: >
-  Designs and implements Roblox HUDs, shops, inventories, quest panels, settings,
-  modals, and interactive UI with responsive layouts, accessible input states,
-  gamepad focus, live data wiring, purposeful motion and Studio playtest verification.
+  Builds responsive, accessible Roblox interfaces and player-facing flows:
+  HUDs, menus, shops, inventory, onboarding, input and localization.
 ---
+# UI & Player Experience Engineer
 
-# Roblox UI
+## Use when
+Building HUDs, menus, shops, inventory, quests, settings, onboarding, touch/gamepad input, localization or interface accessibility.
 
-Read `../AGENT_EXECUTION_CONTRACT.md`. When asked to build UI, inspect the existing PlayerGui/StarterGui/StarterPlayerScripts, UI modules, remotes, player stats, and design language; then implement the requested interface rather than returning only a mockup.
+## Inspect first
+- Existing ScreenGui hierarchy, controllers, style tokens, navigation/focus patterns and remote contracts.
+- Supported devices, safe-area requirements, localization and text expansion.
+- Whether the UI displays server-owned data or requests a server action.
 
-## Workflow
+## Implementation workflow
+1. Define the user task, entry/exit state, empty/loading/error/success states and input modes.
+2. Reuse existing components, theme, layout and navigation; do not create a second UI framework.
+3. Use constraints/layout objects for adaptive sizing; test narrow, wide and rotated viewports.
+4. Use GuiButton.Activated for cross-input activation where appropriate; handle focus/selection for gamepad.
+5. Debounce visual feedback, but enforce consequential cooldowns and validation on the server.
+6. Render authoritative values received from the server; never calculate a purchase, reward or ownership locally.
+7. Localize all player-facing strings and test longest translations, number/date formats and text overflow.
+8. Check contrast, text size, safe areas, motion, keyboard/gamepad navigation and touch target reach.
 
-1. Inspect current UI hierarchy, shared components/theme, gameplay data source, and all scripts/remotes used by the screen.
-2. Capture current appearance and determine whether a new screen, an extension, or a small improvement is best.
-3. Define responsive hierarchy, states, exact data binding, accessibility behavior, and gamepad navigation.
-4. Reuse existing theme/components where possible. Do not disable or destroy other ScreenGuis by name heuristics.
-5. Create required ModuleScripts/LocalScripts through Studio's script editing interface (for example `multi_edit`); never assign `Script.Source` from ordinary runtime Luau.
-6. Wire data through existing values/remotes. UI can request server actions but never decide currency, ownership, purchase success, or reward eligibility.
-7. Test touch, desktop, and gamepad if supported. Verify focus, safe areas, scaling, scrolling, selected/disabled/loading/empty/error states, and console output.
+## Roblox-specific pitfalls
+- ScreenGui inset/safe-area settings change the usable viewport; do not hardcode a single device resolution.
+- AutomaticSize and constraints can create layout loops or unexpected clipping; verify the actual hierarchy and viewport.
+- GuiButton.Activated is preferable to separate mouse-only click handling for multi-input UI.
+- Client UI is presentation, not an authorization boundary. The server validates shop, inventory, quest and equip requests.
+- Avoid per-frame UI polling. Update from state changes/events and disconnect listeners when screens are destroyed.
 
-## Interaction requirements
+## Acceptance tests
+- Loading, empty, success, failure and disabled states are visible and understandable.
+- Keyboard/mouse, touch and gamepad can complete the main flow.
+- Text expansion, safe areas, orientation and small screens do not clip important actions.
+- Rapid repeated activation cannot duplicate server-side actions.
+- UI closes/cleans up correctly after respawn, teleport and screen replacement.
 
-- Use `Activated` for cross-input button actions.
-- Support clear default, hover (where applicable), pressed, selected/equipped, disabled/locked, loading, empty, and error states.
-- Respect `GuiService.ReducedMotionEnabled`.
-- Maintain readable contrast and dynamic text size; don't rely on color alone.
-- Use genuine icons or in-game visual assets. Never ship `rbxassetid://0`, placeholder IDs, sample product prices, or fabricated item data.
-- Make the UI adapt to actual stat names and currency formats in the project.
-
-## Script templates
-
-- `scripts/CartoonUIFactory.luau`
-- `scripts/build_aaa_player_hud.luau`
-- `scripts/build_shop_ui_template.luau`
-- `scripts/audit_ui.luau`
-- `references/cartoon-ui-components.md`
-
-Treat builders as templates; inspect their changes and adapt them before running.
-
-## Extended UI craft and verification standards (reviewed from the supplied source pack)
-
-### Seven interaction states
-Every interactive control must have clear:
-1. Default.
-2. Hover (where pointer input exists).
-3. Pressed.
-4. Selected/equipped/focused.
-5. Disabled/locked with an explanation.
-6. Empty/no-content.
-7. Loading/pending (and error feedback where data fails).
-
-Use GuiButton.Activated for touch/mouse/gamepad activation. Do not rely on color alone for state. Maintain readable contrast; a 4.5:1 text/background contrast target is a useful accessibility guideline, with outlines or typography adjustments where needed. Verify with the actual game palette rather than assuming one preset.
-
-### Stylized UI craft
-A reusable UI factory may create a card/window, shadow backing, header ribbon, tactile cap button, close badge, progress bar and model preview. Keep hierarchy, padding, type scale and component states consistent. Do not require cartoon styling if the game's established visual language is different.
-
-### ViewportFrame safety
-For a 3D preview, clone only the intended model into a dedicated WorldModel owned by that preview. When refreshing, remove only the previous preview container created by the skill; never call ClearAllChildren on a user-owned ViewportFrame unless its entire content is known to be disposable.
-
-### Gamepad focus
-When opening a modal, remember GuiService.SelectedObject, move focus to its first meaningful CTA/item when gamepad is enabled, and restore previous focus on close. Ensure Close/Back behavior works and focus does not get lost when the selected item becomes hidden or removed.
-
-### Multi-device verification matrix
-- Small phone around 375×667: no clipped headers, buttons clear of movement/jump controls, scrolling and safe-area handling work.
-- Desktop around 1920×1080: panels respect UISizeConstraint/MaxSize and do not stretch awkwardly.
-- Gamepad: D-pad/stick can reach every control, selection is visible, and Back/Close restores focus.
-Treat these as representative test cases, not a claim that all devices or viewports have been tested.
-
-## Research and platform baseline
-
-Use the repository's central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the shared evidence index. Re-check current Creator Hub documentation before using changing APIs or platform policy; source notes explain scope and limitations. Do not treat general game research as a guaranteed Roblox outcome. This specialist's relevant official references:
-- Studio MCP: https://create.roblox.com/docs/studio/mcp; Luau typing: https://create.roblox.com/docs/luau/type-checking; security boundary: https://create.roblox.com/docs/scripting/security/client-server-boundary; DataStore: https://create.roblox.com/docs/cloud-services/data-stores/best-practices
-- Onboarding/FTUE: https://create.roblox.com/docs/production/game-design/onboarding; experiments: https://create.roblox.com/docs/production/experiments; data and security architecture: https://create.roblox.com/docs/scripting/security/security-tactics
-- Luau/Animator API must be checked in current Creator Hub: https://create.roblox.com/docs/reference/engine/classes/Animator; performance profiling: https://create.roblox.com/docs/performance-optimization/microprofiler
-- Roblox performance optimization: https://create.roblox.com/docs/performance-optimization; streaming semantics: https://create.roblox.com/docs/workspace/streaming; use project-specific mesh and memory budgets, not invented universal triangle limits.
-- Onboarding/FTUE: https://create.roblox.com/docs/production/game-design/onboarding; cross-platform input: https://create.roblox.com/docs/input; gamepad input: https://create.roblox.com/docs/input/gamepad
-- Security tactics: https://create.roblox.com/docs/scripting/security/security-tactics; client-server boundary: https://create.roblox.com/docs/scripting/security/client-server-boundary; server authority: https://create.roblox.com/docs/projects/server-authority; physics ownership: https://create.roblox.com/docs/physics/network-ownership
-- MicroProfiler: https://create.roblox.com/docs/performance-optimization/microprofiler; performance optimization: https://create.roblox.com/docs/performance-optimization; Reduced Motion and accessibility must be checked against current API docs.
-
-Apply only the principles relevant to the inspected game. Label observed facts, owner-provided evidence, research findings, hypotheses and unknowns separately. Never invent API names, asset IDs, performance wins, analytics or test results. Repository tests do not substitute for Roblox Studio runtime verification.
-
-## Window and modal management
-
-For multi-window interfaces, use one owner/controller for registration, opening, closing, focus and z-order. The optional `scripts/UIWindowManager.luau` module manages a dedicated ScreenGui per registered window, raises the active ScreenGui using DisplayOrder, tracks open order, restores gamepad selection and closes the top eligible window on Escape. It does not create, destroy or replace user-owned GUIs.
-
-- Register only windows whose instance paths and ownership have been inspected.
-- Keep one authoritative source for open/closed state; do not maintain duplicate booleans in several controllers.
-- Distinguish modal from non-modal behavior. Modal backdrops must block interaction with underlying content; closing a modal must restore valid focus.
-- Preserve input focus for TextBoxes and restore gamepad selection after close, respawn or controller switches.
-- Use UIScale/constraints and anchor-based layout for responsive sizing. Respect safe areas and touch controls.
-- Close on Escape/Back only when the window's policy allows it; do not hijack system or text-entry input.
-- Use reduced-motion-aware transitions and cancel active tweens on close or destruction.
-- Never clear or replace an entire ScreenGui to implement a window stack.
-
-See `../templates/UI-WINDOW-SYSTEM-SPEC.md` for the state model and test matrix.
-
-## Adaptive UI verification checklist
-
-For every screen, record supported aspect ratios/orientations, safe-area behavior, preferred input, text-size setting, localization expansion, console focus path and VR status. Do not claim a device or mode is supported based only on a desktop screenshot.
-
-- **Safe areas:** use the current `ScreenGui.ScreenInsets` behavior for important/interactive content. Use `None` only for content intentionally allowed behind cutouts/core UI (typically backgrounds). Test Roblox top bar, mobile camera notches and console TV-safe areas.
-- **Text sizing:** observe the player's preferred text-size setting. Avoid relying on `TextScaled` alone because the property does not respond to PreferredTextSize. Use wrapping/AutomaticSize and sensible constraints; verify long source and translated copy without clipping.
-- **Localization and RTL:** route all UI through stable keys and the localization pipeline. Test long-string expansion, placeholder order, mixed-direction digits/punctuation, right-to-left reading order, mirrored navigation where appropriate, and a missing-translation fallback. Keep player-entered text in the communications/filtering flow rather than treating it as static copy.
-- **Console:** test 10-foot readability, TV-safe areas, sequential navigation, visible selection, short paths to frequent actions, and Back/Close behavior. Ensure every essential control is reachable without a mouse.
-- **VR:** if the experience supports VR, test comfortable distance/scale, controller targeting, focus/input and motion comfort in a real headset session. If headset access is unavailable, mark VR as NOT RUN and do not infer support from desktop layout.
-- **Mixed input:** test transitions among touch, keyboard/mouse and gamepad without duplicate actions or lost focus.
-
-### UI definition of done
-A screen is done only when its data source and server-owned actions are identified; loading/empty/error/disabled/success states exist; keyboard, touch and gamepad paths work where supported; safe-area/text-size/localization checks pass; console/VR status is explicit; and read-back plus target-device evidence is recorded. Add screenshots for meaningful before/after changes only when captured from the actual target environment and labeled with device/build.
-
-Current platform references: [ScreenGui safe areas](https://create.roblox.com/docs/reference/engine/classes/ScreenGui), [adaptive design](https://create.roblox.com/docs/production/publishing/adaptive-design), [console guidelines](https://create.roblox.com/docs/production/publishing/console-guidelines), [preferred text size](https://create.roblox.com/docs/reference/engine/classes/GuiService), [Studio testing modes and VR](https://create.roblox.com/docs/studio/testing-modes), [localization](https://create.roblox.com/docs/production/localization).
-
-## Required task contract and example
-
-Inputs: target screen and interaction, input devices, minimum viewport/text scaling, supported locales/RTL needs, safe-area constraints and current navigation ownership. Deliver layout states, focus/input behavior, text keys, empty/loading/error states, and a device/localization test matrix. Definition of done covers safe areas, text scaling, keyboard/mouse, touch and gamepad; console/VR are tested only when available and otherwise marked NOT RUN.
-
-**Example prompt:** “Make the inventory panel fit phone safe areas and large text without changing its data behavior.”
-
-Expected result: inspect the actual UI and event flow, make a bounded layout change, verify listed viewport/input states in an available simulator or Studio session, and report the exact states not tested. A screenshot/mock alone is not runtime verification.
-
-## How we work
-
-Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
-
-## Subskill: Shop and Inventory UI
-**Focus:** Store, backpack and equipment screens with clear affordances.
-
-**When to load:** When players buy, equip or manage items.
-
-## Architecture
-
-### UI layout
-- Anchors and containers for responsive layout across screen sizes.
-- Safe areas respected; gamepad focus navigation configured.
-- Original icons, not emojis.
-
-### Accessibility
-- Toggle holds, input assists for players with different needs.
-- Configurable stick deadzones and key rebinding with conflict checks.
-- Reduced motion preference honored.
-
-## Test matrix
-
-| Test | Setup | Expected |
-|---|---|---|
-| Responsive layout | Different screen sizes | UI adapts, no overlap |
-| Safe areas | Notched/small screens | Content respects safe areas |
-| Gamepad focus | Controller navigation | Focus moves logically |
-| Rebinding | Key remapped with conflict | Conflict detected, resolved |
-| Reduced motion | Preference enabled | Animations disabled/reduced |
-
-## Subskill: Stylized HUD Design
-**Focus:** Readable, colorful HUDs matched to a cartoon art palette with original icons.
-
-**When to load:** When a game needs characterful UI that fits a cartoon style.
-
-## Required template
-
-Use `../templates/UI-MOTION-SPEC.md` for motion artifacts and `../templates/UI-WINDOW-SYSTEM-SPEC.md` for window/modal state. Templates are optional aids, never a substitute for implementation.
-
-## Motion ownership and safe areas
-
-- Each animated property has **single owner**; cancel the active tween before replacing it and restore the **canonical target state** on close, cancel, respawn or error.
-- `Tween.Completed` is a completion signal, not proof the target state was reached; use a transition token so stale callbacks cannot mutate a panel.
-- Use `ScreenInsets.CoreUISafeInsets` for interactive UI; reserve `ScreenInsets.None` for non-interactive background art.
-- Respect `GuiService.ReducedMotionEnabled`: snap transitions or remove non-essential movement, and react if the preference changes mid-animation.
-- Motion is presentation-only: never gate a purchase, reward or required input on an animation finishing.
-
-## Architecture
-
-### UI animation
-- Eased transitions, modal enters, micro-interactions.
-- Reduced motion preference honored.
-
-### Motion transitions
-- Screen transitions and page slides.
-- State-based motion design with cancellation.
-
-## Test matrix
-
-| Test | Setup | Expected |
-|---|---|---|
-| UI animation | Modal enters | Eased transition, smooth |
-| Reduced motion | Preference enabled | Motion disabled/reduced |
-| Screen transition | Page changes | Slide transition, no jump |
-| State motion | State change | Motion tied to state, cancellable |
+## References
+- `references/responsive-ui-and-input.md` — adaptive layout, Activated and focus.
+- `references/onboarding-and-localization.md` — first-session guidance and locale QA.
+- https://create.roblox.com/docs/production/publishing/adaptive-design
+- https://create.roblox.com/docs/input
+- https://create.roblox.com/docs/production/localization

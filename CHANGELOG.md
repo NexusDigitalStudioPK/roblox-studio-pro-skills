@@ -4,6 +4,16 @@ All notable skill-pack changes are recorded here. Game changes belong here only 
 
 ## [Unreleased]
 
+### Lean 12-skill refactor (Phase 2 in progress)
+- Consolidated the active catalog and packs from 41 specialist entries to 12 broad implementation disciplines; updated the router and quickstart.
+- Rewrote all 12 active manifests to stay below 150 lines and point to the shared execution contract. Added focused, lazy-loaded Roblox implementation references with Luau examples for combat validation, pathfinding, input, animation, VFX and persistence.
+- Added a catalog-driven installer and changed subset generation to copy only each selected manifest and its linked references instead of entire legacy skill folders.
+- Replaced the nested 82-item micro-subskill registry with an empty registry; detailed workflows are now file references loaded only when needed.
+- Added a five-task controlled benchmark specification. All Studio comparisons remain NOT RUN; no model-vs-no-model effectiveness claim is made.
+- Legacy 41-skill source files remain in the repository for traceability and have not been deleted. The active catalog, installer and generated subset select only the 12 consolidated manifests.
+- Repository tests and CI have not yet been rerun for this branch; do not treat these edits as validated until the workflow completes.
+
+
 ### Improved
 - Added client-specific subset install guidance, Studio troubleshooting and a model-behavior eval protocol; expanded task contracts/examples for gameplay, builder, performance, monetization, persistence and UI, with section gates. Documented the pinned Rojo/StyLua/Selene/Luau checks and clarified that Wally, Rokit, luau-lsp and a Luau unit-test runner are not configured here.
 - Added safe specialist scaffolding and documented the research, review, registry, routing and test steps required before a new skill is ready.

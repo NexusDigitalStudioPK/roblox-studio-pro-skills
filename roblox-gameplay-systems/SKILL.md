@@ -7,6 +7,7 @@ description: >
 # Gameplay & Combat Engineer
 
 ## Use when
+Read `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation; shared execution, safety and approval rules live there.
 Implementing combat, abilities, hit detection, NPC behavior, vehicles, round/territory rules, objectives, inventory actions or gameplay state machines.
 
 ## Inspect before coding

@@ -7,6 +7,7 @@ description: >
 # Luau, Data & Quality Engineer
 
 ## Use when
+Read `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation; shared execution, safety and approval rules live there.
 Writing/refactoring Luau, changing DataStores, fixing defects, profiling, adding tests, reviewing code or validating a release.
 
 ## Inspect first

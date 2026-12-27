@@ -43,5 +43,6 @@ Creating or importing characters, creatures, weapons, props, buildings, vehicles
 ## References
 - `references/character-and-creature-production.md` — sculpt, topology, rig and deformation workflow.
 - `references/mesh-import-and-materials.md` — export, MeshPart, SurfaceAppearance and collision.
+- `references/blender-toolchain.md` — optional local Blender tools, low-resource constraints and overwrite safety.
 - https://create.roblox.com/docs/art/modeling
 - https://create.roblox.com/docs/art/modeling/texture-specifications

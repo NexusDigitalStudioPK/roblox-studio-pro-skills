@@ -18,7 +18,7 @@ The installer reads `configs/skill-catalog.json`. It copies the 12 active manife
 ./install.sh "$HOME/.config/opencode/skills" --force
 ```
 
-Python 3 is required. The installer does not delete the target directory; `--force` replaces only the selected skill directories and shared files it installs.
+Python 3 is required. The installer does not delete the target directory; `--force` replaces only the selected skill directories and shared files it installs. Unknown/pre-existing skill folders are preserved and reported for manual review rather than deleted.
 
 ## Validate
 

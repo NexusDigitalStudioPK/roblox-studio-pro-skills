@@ -58,6 +58,8 @@ These checks validate repository structure, links, duplicate sections and tests.
 | Luau, saving, debugging, profiling, QA | `roblox-automated-qa/SKILL.md` |
 | Exploits, player text, policy, incidents | `roblox-security-engineer/SKILL.md` |
 
-See [LEGACY-SKILL-MERGE-MAP.md](LEGACY-SKILL-MERGE-MAP.md) for the disposition of every source skill.\n\n## Behavioral benchmark
+See [LEGACY-SKILL-MERGE-MAP.md](LEGACY-SKILL-MERGE-MAP.md) for the disposition of every source skill.
+
+## Behavioral benchmark
 
 See [LEAN-PACK-EVALUATION.md](LEAN-PACK-EVALUATION.md). The five controlled UI, combat, saving, VFX and bug-fix comparisons remain NOT RUN until executed with the same model and starting place.

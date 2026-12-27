@@ -7,6 +7,7 @@ description: >
 # Progression, Economy & LiveOps Engineer
 
 ## Use when
+Read `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation; shared execution, safety and approval rules live there.
 Designing first-session activation, core loops, quests, currencies, upgrades, rebirths, achievements, passes, developer products, seasons or timed events.
 
 ## Inspect first

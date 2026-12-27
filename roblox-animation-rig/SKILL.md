@@ -7,6 +7,7 @@ description: >
 # Animation, Camera & Cinematics Engineer
 
 ## Use when
+Read `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation; shared execution, safety and approval rules live there.
 Creating or repairing rigs, animation clips, retargeting, emotes, camera modes, cutscenes, animation events, spatial audio or cinematic timing.
 
 ## Inspect first

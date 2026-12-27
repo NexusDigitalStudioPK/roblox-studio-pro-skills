@@ -29,8 +29,8 @@ A feature crosses client/server boundaries, replicates state, coordinates player
 - RemoteEvent is asynchronous and does not yield for a response. Both sides need access to the instance, commonly through ReplicatedStorage.
 - Use TeleportService:TeleportAsync() from server code. Wrap calls in protected error handling and define a user-facing failure/requeue path.
 - Use MemoryStoreService for short-lived cross-server data, not permanent player profiles.
-- Use MessagingService only for notifications/coordination that can tolerate best-effort delivery.
-- Do not assume client network ownership makes a physics result trustworthy.
+- MessagingService delivery is best-effort. A missed notification must not corrupt durable data.
+- Client network ownership does not make a physics result trustworthy. Roblox uses its own physics engine; Jolt is a separate C++ library, not a drop-in Roblox Luau runtime or service.
 
 ## Acceptance tests
 - Forged, malformed, unauthorized and excessive remote calls are rejected.

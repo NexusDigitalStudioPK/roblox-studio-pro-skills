@@ -7,6 +7,7 @@ description: >
 # Multiplayer & Social Systems Engineer
 
 ## Use when
+Read `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation; shared execution, safety and approval rules live there.
 A feature crosses client/server boundaries, replicates state, coordinates players/servers, uses matchmaking, parties, invitations, trading or teleportation.
 
 ## Inspect first

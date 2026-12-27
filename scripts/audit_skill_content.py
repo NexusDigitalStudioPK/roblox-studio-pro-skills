@@ -42,10 +42,10 @@ def sections(source: str):
             yield "section " + match.group(0).strip(), body
 
     # Also catch repeated long paragraphs/list/code blocks inside otherwise different sections.
-    for block in re.split(r"\\n\\s*\\n", source):
+    for index, block in enumerate(re.split(r"\n\s*\n", source), start=1):
         block = block.strip()
         if len(block.splitlines()) >= 3 and len(normalized(block)) >= MIN_SECTION_CHARS:
-            yield "block", block
+            yield f"block {index}", block
 
 
 def main() -> int:
@@ -55,11 +55,11 @@ def main() -> int:
         print(f"ERROR: {exc}")
         return 1
 
-    seen: dict[str, list[str]] = defaultdict(list)
+    seen: dict[tuple[str, str], list[str]] = defaultdict(list)
     for path, source in documents.items():
         for heading, body in sections(source):
-            key = normalized(body)
-            if len(key) >= MIN_SECTION_CHARS:
+            key = (heading.split(" ", 1)[0], normalized(body))
+            if len(key[1]) >= MIN_SECTION_CHARS:
                 seen[key].append(f"{path.relative_to(ROOT)} :: {heading}")
 
     duplicates = [locations for locations in seen.values() if len(locations) > 1]

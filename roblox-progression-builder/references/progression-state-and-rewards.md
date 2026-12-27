@@ -12,4 +12,4 @@ Rules:
 - Timed resets use a documented UTC boundary and tolerate rejoin/server restart.
 - UI displays server state and is never the authority for eligibility.
 
-Before adding fields, inspect the current profile library and migration path. See `../roblox-automated-qa/references/data-persistence-patterns.md` for the storage boundary.
+Before adding fields, inspect the current profile library and migration path. See `../../roblox-automated-qa/references/data-persistence-patterns.md` for the storage boundary.

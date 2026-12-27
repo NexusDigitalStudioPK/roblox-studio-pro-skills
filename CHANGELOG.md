@@ -10,7 +10,7 @@ All notable skill-pack changes are recorded here. Game changes belong here only 
 - Added a catalog-driven installer and changed subset generation to copy only each selected manifest and its linked references instead of entire legacy skill folders.
 - Replaced the nested 82-item micro-subskill registry with an empty registry; detailed workflows are now file references loaded only when needed.
 - Added a five-task controlled benchmark specification. All Studio comparisons remain NOT RUN; no model-vs-no-model effectiveness claim is made.
-- Legacy 41-skill source files remain in the repository for traceability and have not been deleted. The active catalog, installer and generated subset select only the 12 consolidated manifests.
+- Preserved all 41 original manifests under `references/legacy-skill-manifests/` and replaced inactive root manifests with short aliases; installers/subsets exclude the archive and select only the 12 active skills.
 - Repository tests and CI have not yet been rerun for this branch; do not treat these edits as validated until the workflow completes.
 
 

@@ -7,6 +7,7 @@ description: >
 # VFX & Game Polish Engineer
 
 ## Use when
+Read `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation; shared execution, safety and approval rules live there.
 Creating or reviewing particles, trails, beams, impact effects, auras, environmental effects, sound stacks, visual polish or effect performance.
 
 ## Inspect first

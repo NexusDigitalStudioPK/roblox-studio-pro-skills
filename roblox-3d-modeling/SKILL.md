@@ -7,6 +7,7 @@ description: >
 # 3D Asset & Pipeline Engineer
 
 ## Use when
+Read `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation; shared execution, safety and approval rules live there.
 Creating or importing characters, creatures, weapons, props, buildings, vehicles, foliage, meshes, UVs, materials or rig-ready assets.
 
 ## Inspect and define

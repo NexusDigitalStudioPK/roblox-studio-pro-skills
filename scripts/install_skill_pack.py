@@ -84,10 +84,17 @@ def main() -> int:
         if source.is_file():
             shared_count += int(copy_file(source, target / relative, args.force))
 
+    stale = sorted(
+        path.name for path in target.glob("roblox-*")
+        if path.is_dir() and path.name not in set(slugs) and (path / "SKILL.md").is_file()
+    )
     print(
         f"Installed {installed} active skill(s), {reference_count} lazy reference(s); "
         f"skipped {skipped}; copied {shared_count} shared file(s) to {target}"
     )
+    if stale:
+        print("WARNING: pre-existing non-catalog skill folders were left untouched: " + ", ".join(stale))
+        print("Remove those folders manually only after reviewing their contents.")
     return 0
 
 

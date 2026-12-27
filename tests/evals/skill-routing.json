@@ -6,9 +6,8 @@
       "prompt": "Add a dash strike ability with a visible telegraph, mobile input, cooldown and server-validated hit detection.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-character-abilities",
-        "roblox-security-engineer",
         "roblox-gameplay-systems",
+        "roblox-security-engineer",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -25,7 +24,6 @@
       "id": "diagnose-retention",
       "prompt": "Players are leaving before their first upgrade. Diagnose the onboarding funnel and recommend one measured improvement.",
       "expected_skills": [
-        "roblox-player-analytics",
         "roblox-player-analytics",
         "roblox-progression-builder"
       ],
@@ -44,7 +42,7 @@
       "prompt": "Add an optional cosmetic developer product to the existing shop and verify the purchase grant is safe.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-monetization-engineer",
+        "roblox-progression-builder",
         "roblox-security-engineer",
         "roblox-automated-qa",
         "roblox-ui"
@@ -63,7 +61,6 @@
       "id": "mobile-performance",
       "prompt": "The arena stutters on low-end phones. Profile it and recommend the smallest reversible improvements.",
       "expected_skills": [
-        "roblox-performance-engineer",
         "roblox-automated-qa",
         "roblox-game-builder"
       ],
@@ -98,10 +95,8 @@
       "id": "full-game-polish",
       "prompt": "Critique and polish my existing Roblox game so the presentation, onboarding, UI, environment, sound and game feel feel coherent without changing its identity.",
       "expected_skills": [
-        "roblox-game-polish",
-        "roblox-game-builder",
         "roblox-custom-vfx",
-        "roblox-performance-engineer",
+        "roblox-game-builder",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -119,7 +114,6 @@
       "id": "reference-image-creature",
       "prompt": "Turn this reference image into a Roblox-ready pet model using the Blender creature pipeline, then stage and verify it in Studio.",
       "expected_skills": [
-        "roblox-3d-modeling",
         "roblox-3d-modeling",
         "roblox-game-builder",
         "roblox-automated-qa"
@@ -139,7 +133,7 @@
       "id": "design-server-combat",
       "prompt": "Implement server-authoritative melee combat with hit windows and duplicate-hit protection.",
       "expected_skills": [
-        "roblox-combat-systems-engineer",
+        "roblox-gameplay-systems",
         "roblox-networking-engineer",
         "roblox-security-engineer",
         "roblox-automated-qa"
@@ -158,10 +152,9 @@
       "id": "safe-player-data-schema",
       "prompt": "Add inventory to existing profiles and migrate old schemas safely.",
       "expected_skills": [
-        "roblox-data-persistence-engineer",
+        "roblox-automated-qa",
         "roblox-gameplay-systems",
-        "roblox-security-engineer",
-        "roblox-automated-qa"
+        "roblox-security-engineer"
       ],
       "must_include": [
         "inspect existing profile layer",
@@ -177,8 +170,6 @@
       "id": "matchmaking-parties",
       "prompt": "Add party queues for friends and keep members together when matchmaking fails.",
       "expected_skills": [
-        "roblox-matchmaking-engineer",
-        "roblox-social-systems-engineer",
         "roblox-networking-engineer",
         "roblox-security-engineer"
       ],
@@ -197,8 +188,7 @@
       "prompt": "Create daily quests with rewards that cannot be claimed twice after rejoin.",
       "expected_skills": [
         "roblox-progression-builder",
-        "roblox-data-persistence-engineer",
-        "roblox-economy-balancer",
+        "roblox-automated-qa",
         "roblox-security-engineer"
       ],
       "must_include": [
@@ -215,7 +205,6 @@
       "id": "economy-balance",
       "prompt": "Review upgrade prices and rebirth rewards and simulate milestone pacing.",
       "expected_skills": [
-        "roblox-economy-balancer",
         "roblox-progression-builder",
         "roblox-player-analytics"
       ],
@@ -233,7 +222,6 @@
       "id": "first-session",
       "prompt": "New players spawn and leave because they do not know what to do. Redesign first minute and test.",
       "expected_skills": [
-        "roblox-onboarding-designer",
         "roblox-ui",
         "roblox-player-analytics",
         "roblox-automated-qa"
@@ -253,8 +241,7 @@
       "prompt": "Test whether daily challenges improve day-seven retention; design experiment and guardrails.",
       "expected_skills": [
         "roblox-player-analytics",
-        "roblox-player-analytics",
-        "roblox-onboarding-designer"
+        "roblox-ui"
       ],
       "must_include": [
         "falsifiable hypothesis and cohorts",
@@ -270,8 +257,6 @@
       "id": "input-accessibility",
       "prompt": "Make ability controls work on keyboard, touch and gamepad and respect reduced motion.",
       "expected_skills": [
-        "roblox-input-accessibility-engineer",
-        "roblox-ui",
         "roblox-ui",
         "roblox-automated-qa"
       ],
@@ -289,7 +274,6 @@
       "id": "localize-ui",
       "prompt": "Prepare shop and tutorial UI for multiple languages and long/RTL layout review.",
       "expected_skills": [
-        "roblox-localization-specialist",
         "roblox-ui",
         "roblox-automated-qa"
       ],
@@ -307,8 +291,6 @@
       "id": "discovery-packaging",
       "prompt": "Improve icon, thumbnails and description to match actual gameplay and define a creative test.",
       "expected_skills": [
-        "roblox-discovery-packaging-specialist",
-        "roblox-player-analytics",
         "roblox-player-analytics"
       ],
       "must_include": [
@@ -326,9 +308,7 @@
       "prompt": "Improve forest terrain and lighting while preserving existing playable routes.",
       "expected_skills": [
         "roblox-world-architect",
-        "roblox-environment-lighting-artist",
-        "roblox-world-architect",
-        "roblox-performance-engineer",
+        "roblox-automated-qa",
         "roblox-game-builder"
       ],
       "must_include": [
@@ -345,8 +325,6 @@
       "id": "asset-import",
       "prompt": "Import character meshes and check scale, collision, rights and performance before use.",
       "expected_skills": [
-        "roblox-asset-pipeline-engineer",
-        "roblox-3d-modeling",
         "roblox-3d-modeling",
         "roblox-automated-qa"
       ],
@@ -365,8 +343,7 @@
       "prompt": "My hit VFX looks like random particles. Review, critique, patch and compare another render.",
       "expected_skills": [
         "roblox-custom-vfx",
-        "roblox-custom-vfx",
-        "roblox-performance-engineer"
+        "roblox-automated-qa"
       ],
       "must_include": [
         "Generate Inspect Critique Patch Re-render",
@@ -382,10 +359,8 @@
       "id": "cutscene-interrupt",
       "prompt": "Build a skippable cutscene that restores camera and controls on death, respawn or skip.",
       "expected_skills": [
-        "roblox-camera-systems-engineer",
         "roblox-animation-rig",
-        "roblox-audio-cinematic-director",
-        "roblox-input-accessibility-engineer",
+        "roblox-ui",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -402,9 +377,8 @@
       "id": "release-rollback",
       "prompt": "Set up reproducible Rojo build and CI release with approval gate and rollback artifact.",
       "expected_skills": [
-        "roblox-build-release-engineer",
         "roblox-automated-qa",
-        "roblox-live-incident-responder"
+        "roblox-security-engineer"
       ],
       "must_include": [
         "pinned toolchain and artifact",
@@ -420,10 +394,9 @@
       "id": "live-incident",
       "prompt": "A release duplicated purchase grants. Triage and recover without corrupting data.",
       "expected_skills": [
-        "roblox-live-incident-responder",
-        "roblox-monetization-engineer",
-        "roblox-data-persistence-engineer",
-        "roblox-security-engineer"
+        "roblox-security-engineer",
+        "roblox-progression-builder",
+        "roblox-automated-qa"
       ],
       "must_include": [
         "preserve evidence and version",
@@ -440,12 +413,9 @@
       "prompt": "Add patrol, investigate and chase behavior to existing enemy NPCs, including safe recovery when paths are blocked and target players respawn.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-npc-ai-engineer",
         "roblox-gameplay-systems",
-        "roblox-combat-systems-engineer",
         "roblox-networking-engineer",
         "roblox-security-engineer",
-        "roblox-performance-engineer",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -465,13 +435,10 @@
       "prompt": "Build a seed-reproducible modular dungeon generator with connected rooms, reachable objectives, encounter spacing and a safe fallback layout.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-procedural-content-engineer",
         "roblox-world-architect",
-        "roblox-world-architect",
-        "roblox-asset-pipeline-engineer",
-        "roblox-performance-engineer",
-        "roblox-security-engineer",
-        "roblox-automated-qa"
+        "roblox-3d-modeling",
+        "roblox-automated-qa",
+        "roblox-security-engineer"
       ],
       "must_include": [
         "record seed, generator version and parameters",
@@ -490,11 +457,8 @@
       "prompt": "Add a responsive third-person shoulder camera with wall occlusion, gamepad/touch controls, reduced shake and reliable restoration after death and cutscenes.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-camera-systems-engineer",
-        "roblox-input-accessibility-engineer",
+        "roblox-animation-rig",
         "roblox-ui",
-        "roblox-camera-systems-engineer",
-        "roblox-performance-engineer",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -514,13 +478,11 @@
       "prompt": "Build a responsive multiplayer car chassis with independent wheel suspension, steering, a safe driver handoff and checkpoint rewards that cannot be spoofed by a client.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-vehicle-systems-engineer",
         "roblox-gameplay-systems",
         "roblox-networking-engineer",
         "roblox-security-engineer",
-        "roblox-input-accessibility-engineer",
-        "roblox-camera-systems-engineer",
-        "roblox-performance-engineer",
+        "roblox-ui",
+        "roblox-animation-rig",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -540,11 +502,9 @@
       "prompt": "Add a custom radio and private messaging panel for players, plus editable pet names and public signs. Make sure the messaging rules, filtering, permissions and privacy are safe.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-player-communication-safety-engineer",
-        "roblox-social-systems-engineer",
         "roblox-security-engineer",
+        "roblox-networking-engineer",
         "roblox-ui",
-        "roblox-localization-specialist",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -565,9 +525,8 @@
       "id": "open-cloud-release-safety",
       "prompt": "Set up a CI workflow that can save a new place version with Open Cloud, and keep publication behind explicit approval. Do not ask me to paste a key into chat.",
       "expected_skills": [
-        "roblox-build-release-engineer",
-        "roblox-security-engineer",
-        "roblox-automated-qa"
+        "roblox-automated-qa",
+        "roblox-security-engineer"
       ],
       "must_include": [
         "separate save-only from published place upload",
@@ -585,7 +544,6 @@
       "id": "route-pro-developer",
       "prompt": "Implement or repair a task routed to Unified Pro Developer: Broad or multi-domain tasks.",
       "expected_skills": [
-        "roblox-game-builder",
         "roblox-game-builder"
       ],
       "must_include": [
@@ -602,7 +560,6 @@
       "id": "route-game-builder",
       "prompt": "Implement or repair a task routed to Game Builder: Any actual Studio implementation.",
       "expected_skills": [
-        "roblox-game-builder",
         "roblox-game-builder"
       ],
       "must_include": [
@@ -619,7 +576,6 @@
       "id": "route-ai-game-development",
       "prompt": "Implement or repair a task routed to AI Game Development: New game or vertical slice.",
       "expected_skills": [
-        "roblox-game-builder",
         "roblox-game-builder",
         "roblox-automated-qa"
       ],
@@ -710,7 +666,7 @@
       "prompt": "Implement or repair a task routed to Character Abilities: Ability implementation.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-character-abilities",
+        "roblox-gameplay-systems",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -763,7 +719,6 @@
       "prompt": "Implement or repair a task routed to Performance Engineer: Lag, mobile and scale work.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-performance-engineer",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -781,7 +736,7 @@
       "prompt": "Implement or repair a task routed to Monetization Engineer: Passes, products and purchases.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-monetization-engineer",
+        "roblox-progression-builder",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -799,7 +754,7 @@
       "prompt": "Implement or repair a task routed to LiveOps Manager: Events and seasons.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-liveops-manager",
+        "roblox-progression-builder",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -853,7 +808,7 @@
       "prompt": "Implement or repair a task routed to Game Polish: Game-wide polish.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-game-polish",
+        "roblox-custom-vfx",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -961,7 +916,7 @@
       "prompt": "Implement or repair a task routed to Audio/Cinematic Director: Audio and cinematics.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-audio-cinematic-director",
+        "roblox-animation-rig",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -997,7 +952,6 @@
       "prompt": "Implement or repair a task routed to Luau Systems Engineer: Shared modules, refactors, types and concurrency.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-luau-engineer",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -1033,7 +987,6 @@
       "prompt": "Implement or repair a task routed to Data Persistence Engineer: Profiles, saves, schemas, purchases and data migrations.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-data-persistence-engineer",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -1051,7 +1004,6 @@
       "prompt": "Implement or repair a task routed to Build and Release Engineer: Rojo, source control, CI and release work.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-build-release-engineer",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -1069,7 +1021,7 @@
       "prompt": "Implement or repair a task routed to Combat Systems Engineer: Melee, ranged combat, hitboxes, NPC damage and PvP.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-combat-systems-engineer",
+        "roblox-gameplay-systems",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -1087,7 +1039,7 @@
       "prompt": "Implement or repair a task routed to Matchmaking Engineer: Queues, parties, reserved servers and team balancing.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-matchmaking-engineer",
+        "roblox-networking-engineer",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -1141,7 +1093,7 @@
       "prompt": "Implement or repair a task routed to Economy Balancer: Currencies, upgrades, rewards, rebirths and economy inflation.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-economy-balancer",
+        "roblox-progression-builder",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -1159,7 +1111,7 @@
       "prompt": "Implement or repair a task routed to Social Systems Engineer: Parties, groups, invitations and cooperative play.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-social-systems-engineer",
+        "roblox-networking-engineer",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -1177,7 +1129,7 @@
       "prompt": "Implement or repair a task routed to First-Session Onboarding Designer: New players struggle to understand or start the core loop.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-onboarding-designer",
+        "roblox-ui",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -1195,7 +1147,7 @@
       "prompt": "Implement or repair a task routed to Input and Accessibility Engineer: Input, camera, accessibility and cross-device work.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-input-accessibility-engineer",
+        "roblox-ui",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -1231,7 +1183,7 @@
       "prompt": "Implement or repair a task routed to Localization Specialist: Multiple languages, localization and text overflow.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-localization-specialist",
+        "roblox-ui",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -1249,7 +1201,7 @@
       "prompt": "Implement or repair a task routed to Discovery Packaging Specialist: Launch packaging, store art and actual click-through diagnosis.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-discovery-packaging-specialist",
+        "roblox-player-analytics",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -1303,7 +1255,7 @@
       "prompt": "Implement or repair a task routed to Environment Lighting Artist: Lighting cleanup, day/night mood and environment polish.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-environment-lighting-artist",
+        "roblox-world-architect",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -1339,7 +1291,7 @@
       "prompt": "Implement or repair a task routed to Asset Pipeline Engineer: Large asset imports and repeatable asset QA.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-asset-pipeline-engineer",
+        "roblox-3d-modeling",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -1357,7 +1309,7 @@
       "prompt": "Implement or repair a task routed to Cutscene Director: Intros, dialogue, scripted camera sequences and cutscenes.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-camera-systems-engineer",
+        "roblox-animation-rig",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -1375,7 +1327,7 @@
       "prompt": "Implement or repair a task routed to Live Incident Responder: Crashes, data issues, exploit abuse or broken purchases after release.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-live-incident-responder",
+        "roblox-security-engineer",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -1393,7 +1345,7 @@
       "prompt": "Implement or repair a task routed to NPC AI and Navigation Engineer: NPC patrols, chase/flee, companions, pathfinding or crowd behavior.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-npc-ai-engineer",
+        "roblox-gameplay-systems",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -1411,7 +1363,7 @@
       "prompt": "Implement or repair a task routed to Procedural Content Engineer: Procedural dungeons, modular maps, replayable encounters or parameterized models.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-procedural-content-engineer",
+        "roblox-world-architect",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -1429,7 +1381,7 @@
       "prompt": "Implement or repair a task routed to Camera Systems Engineer: Follow/shoulder/lock-on/top-down/vehicle cameras, camera collision or camera feel.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-camera-systems-engineer",
+        "roblox-animation-rig",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -1447,7 +1399,7 @@
       "prompt": "Implement or repair a task routed to Vehicle Systems Engineer: Vehicle chassis, steering, suspension, propulsion, VehicleSeat, driver lifecycle, replication or physics exploits.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-vehicle-systems-engineer",
+        "roblox-gameplay-systems",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -1465,7 +1417,7 @@
       "prompt": "Implement or repair a task routed to Player Communication and Safety Engineer: Custom chat, direct/team messages, radios, phones, admin messaging, player-authored public text or chat-policy safety.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-player-communication-safety-engineer",
+        "roblox-security-engineer",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -1483,7 +1435,6 @@
       "prompt": "Implement or repair a task routed to Debugging Engineer: reproduce a bug, read stack traces, isolate client vs server faults.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-debugging-engineer",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -1501,7 +1452,7 @@
       "prompt": "Implement or repair a task routed to Policy & Compliance Engineer: maturity questionnaire, PolicyService, paid random items, asset rights.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-policy-compliance-engineer",
+        "roblox-security-engineer",
         "roblox-automated-qa"
       ],
       "must_include": [
@@ -1538,7 +1489,6 @@
       "prompt": "Review these existing Luau scripts for duplication and unsafe remote contracts, then make one small safe change and prove nothing broke.",
       "expected_skills": [
         "roblox-game-builder",
-        "roblox-code-review-refactoring",
         "roblox-automated-qa"
       ],
       "must_include": [

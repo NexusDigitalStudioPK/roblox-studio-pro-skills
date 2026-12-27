@@ -7,6 +7,7 @@ description: >
 # Discovery & Analytics Engineer
 
 ## Use when
+Read `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation; shared execution, safety and approval rules live there.
 Reviewing game title/icon/thumbnails/description, onboarding funnels, retention, conversion, player feedback, experiments or product metrics.
 
 ## Evidence first

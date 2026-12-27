@@ -39,7 +39,13 @@ def sections(source: str):
         end = matches[index + 1].start() if index + 1 < len(matches) else len(source)
         body = source[match.end():end].strip()
         if len(body) >= MIN_SECTION_CHARS:
-            yield match.group(0).strip(), body
+            yield "section " + match.group(0).strip(), body
+
+    # Also catch repeated long paragraphs/list/code blocks inside otherwise different sections.
+    for block in re.split(r"\\n\\s*\\n", source):
+        block = block.strip()
+        if len(block.splitlines()) >= 3 and len(normalized(block)) >= MIN_SECTION_CHARS:
+            yield "block", block
 
 
 def main() -> int:

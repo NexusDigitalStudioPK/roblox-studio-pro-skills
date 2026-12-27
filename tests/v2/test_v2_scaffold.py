@@ -205,6 +205,9 @@ class LeanPackTests(unittest.TestCase):
     def test_installer_and_subset_builder_copy_only_active_linked_references(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp) / "installed"
+            legacy = target / "roblox-user-custom"
+            legacy.mkdir(parents=True)
+            (legacy / "SKILL.md").write_text("user-owned folder", encoding="utf-8")
             install = subprocess.run(
                 [sys.executable, str(ROOT / "scripts/install_skill_pack.py"), "--target", str(target)],
                 cwd=ROOT,
@@ -214,7 +217,9 @@ class LeanPackTests(unittest.TestCase):
             )
             self.assertEqual(0, install.returncode, install.stdout + install.stderr)
             installed = sorted(path.name for path in target.glob("roblox-*") if (path / "SKILL.md").is_file())
-            self.assertEqual(sorted(ACTIVE), installed)
+            self.assertEqual(sorted(ACTIVE), sorted(slug for slug in installed if slug in ACTIVE))
+            self.assertTrue((legacy / "SKILL.md").is_file())
+            self.assertIn("pre-existing non-catalog skill folders were left untouched", install.stdout)
             self.assertTrue((target / "roblox-gameplay-systems/references/combat-remote-contract.md").is_file())
             self.assertFalse((target / "roblox-player-analytics/playbooks/DISCOVERY-PACKAGING-PLAYBOOK.md").exists())
             self.assertFalse((target / "references/legacy-skill-manifests").exists())

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "default_pack": "core-implementation",
   "baseline_skills": [
     "roblox-game-builder",
@@ -7,346 +7,90 @@
   ],
   "packs": [
     {
-      "id": "lean-essentials",
-      "name": "Lean Essentials (15 skills)",
-      "description": "The smallest useful team: entry, QA, design scoping, code review, security, persistence, gameplay, UI, world, 3D, VFX, audio, progression, analytics and debugging.",
-      "skills": [
-        "roblox-automated-qa",
-        "roblox-game-design-scoping",
-        "roblox-code-review-refactoring",
-        "roblox-security-engineer",
-        "roblox-data-persistence-engineer",
-        "roblox-gameplay-systems",
-        "roblox-ui",
-        "roblox-world-architect",
-        "roblox-3d-modeling",
-        "roblox-custom-vfx",
-        "roblox-audio-cinematic-director",
-        "roblox-progression-builder",
-        "roblox-player-analytics",
-        "roblox-debugging-engineer"
-      ]
-    },
-    {
       "id": "core-implementation",
       "name": "Core Implementation",
-      "description": "Minimal builder set for scoped edits.",
+      "description": "Lean default for scoped implementation and verification.",
       "skills": [
-        "roblox-luau-engineer",
-        "roblox-security-engineer"
+        "roblox-game-builder",
+        "roblox-automated-qa"
       ]
     },
     {
-      "id": "new-game-from-zero",
-      "name": "New Game From Zero",
-      "description": "Create a playable first vertical slice with gameplay, onboarding, UI and QA.",
+      "id": "new-game",
+      "name": "New Game Vertical Slice",
+      "description": "Design and implement a first playable slice across gameplay, world, UI and progression.",
       "skills": [
+        "roblox-game-builder",
         "roblox-gameplay-systems",
-        "roblox-luau-engineer",
         "roblox-world-architect",
-        "roblox-progression-builder",
-        "roblox-onboarding-designer",
         "roblox-ui",
-        "roblox-security-engineer",
-        "roblox-game-design-scoping",
-        "roblox-code-review-refactoring"
+        "roblox-progression-builder",
+        "roblox-automated-qa"
       ]
     },
     {
-      "id": "gameplay-feature",
-      "name": "Gameplay Feature",
-      "description": "Implement a scoped feature with networking, state and tests.",
+      "id": "combat-and-multiplayer",
+      "name": "Combat & Multiplayer",
+      "description": "Server-authoritative combat with networking, security and QA.",
       "skills": [
+        "roblox-game-builder",
         "roblox-gameplay-systems",
-        "roblox-luau-engineer",
-        "roblox-networking-engineer",
-        "roblox-debugging-engineer",
-        "roblox-code-review-refactoring"
-      ]
-    },
-    {
-      "id": "combat-and-abilities",
-      "name": "Combat and Abilities",
-      "description": "Server-driven combat, abilities, animation and readable effects.",
-      "skills": [
-        "roblox-combat-systems-engineer",
-        "roblox-character-abilities",
         "roblox-networking-engineer",
         "roblox-security-engineer",
-        "roblox-animation-rig",
-        "roblox-custom-vfx"
+        "roblox-automated-qa"
       ]
     },
     {
-      "id": "multiplayer-and-matchmaking",
-      "name": "Multiplayer and Matchmaking",
-      "description": "Parties, queues, replication and multiplayer failure handling.",
-      "skills": [
-        "roblox-networking-engineer",
-        "roblox-matchmaking-engineer",
-        "roblox-social-systems-engineer",
-        "roblox-security-engineer"
-      ]
-    },
-    {
-      "id": "data-inventory-quests",
-      "name": "Data, Inventory and Quests",
-      "description": "Profile-backed ownership, quest progress and reward flows.",
-      "skills": [
-        "roblox-data-persistence-engineer",
-        "roblox-gameplay-systems",
-        "roblox-progression-builder",
-        "roblox-security-engineer"
-      ]
-    },
-    {
-      "id": "progression-and-economy",
-      "name": "Progression and Economy",
-      "description": "Onboarding, upgrades, rewards, currency flows and fair monetization.",
-      "skills": [
-        "roblox-progression-builder",
-        "roblox-onboarding-designer",
-        "roblox-economy-balancer",
-        "roblox-monetization-engineer",
-        "roblox-player-analytics"
-      ]
-    },
-    {
-      "id": "onboarding-and-retention",
-      "name": "Onboarding and Retention",
-      "description": "First-session friction, progression activation and controlled experiments.",
-      "skills": [
-        "roblox-onboarding-designer",
-        "roblox-player-analytics",
-        "roblox-ui"
-      ]
-    },
-    {
-      "id": "world-and-level-design",
-      "name": "World and Level Design",
-      "description": "Blockout, routes, terrain, lighting and playability.",
-      "skills": [
-        "roblox-world-architect",
-        "roblox-environment-lighting-artist"
-      ]
-    },
-    {
-      "id": "ui-and-accessibility",
-      "name": "UI and Accessibility",
-      "description": "Responsive UI, motion, input switching, localization and QA.",
-      "skills": [
-        "roblox-ui",
-        "roblox-input-accessibility-engineer",
-        "roblox-localization-specialist"
-      ]
-    },
-    {
-      "id": "art-and-asset-pipeline",
-      "name": "Art and Asset Pipeline",
-      "description": "Models, character assets, Blender workflows, imports and provenance.",
+      "id": "art-and-presentation",
+      "name": "Art & Presentation",
+      "description": "3D assets, animation, VFX, world integration and performance checks.",
       "skills": [
         "roblox-3d-modeling",
-        "roblox-asset-pipeline-engineer",
-        "roblox-animation-rig"
-      ]
-    },
-    {
-      "id": "vfx-sprites-audio",
-      "name": "VFX, Sprites and Audio",
-      "description": "Generate, inspect, critique and refine effects and audio.",
-      "skills": [
-        "roblox-custom-vfx",
-        "roblox-audio-cinematic-director",
-        "roblox-performance-engineer"
-      ]
-    },
-    {
-      "id": "cinematic-experience",
-      "name": "Cinematics and Presentation",
-      "description": "Cutscenes, animation, cues, camera restoration and accessible playback.",
-      "skills": [
-        "roblox-camera-systems-engineer",
+        "roblox-world-architect",
         "roblox-animation-rig",
-        "roblox-audio-cinematic-director",
-        "roblox-input-accessibility-engineer"
+        "roblox-custom-vfx",
+        "roblox-automated-qa"
       ]
     },
     {
-      "id": "monetization-and-liveops",
-      "name": "Monetization and LiveOps",
-      "description": "Secure purchases, event schedules, claims, policy and rollback.",
+      "id": "progression-and-growth",
+      "name": "Progression & Growth",
+      "description": "Quests, economy, purchases, analytics and measured experiments.",
       "skills": [
-        "roblox-monetization-engineer",
-        "roblox-liveops-manager",
-        "roblox-economy-balancer",
-        "roblox-data-persistence-engineer",
-        "roblox-security-engineer"
-      ]
-    },
-    {
-      "id": "performance-audit",
-      "name": "Performance Audit",
-      "description": "Comparable baselines, client/server profiling and map/effect budgets.",
-      "skills": [
-        "roblox-performance-engineer",
-        "roblox-world-architect"
-      ]
-    },
-    {
-      "id": "security-audit",
-      "name": "Security Audit",
-      "description": "Threat models, remote abuse, purchase/data integrity and negative tests.",
-      "skills": [
-        "roblox-security-engineer",
-        "roblox-networking-engineer",
-        "roblox-data-persistence-engineer",
-        "roblox-gameplay-systems",
-        "roblox-monetization-engineer"
-      ]
-    },
-    {
-      "id": "release-and-incident",
-      "name": "Release and Incident Response",
-      "description": "Reproducible builds, staged release, rollback and incident recovery.",
-      "skills": [
-        "roblox-build-release-engineer",
-        "roblox-live-incident-responder",
-        "roblox-security-engineer",
-        "roblox-performance-engineer"
-      ]
-    },
-    {
-      "id": "discovery-and-growth",
-      "name": "Discovery and Growth",
-      "description": "Game promise, creative packaging, onboarding and evidence-led experiments.",
-      "skills": [
-        "roblox-discovery-packaging-specialist",
+        "roblox-progression-builder",
         "roblox-player-analytics",
-        "roblox-onboarding-designer",
-        "roblox-policy-compliance-engineer"
+        "roblox-security-engineer",
+        "roblox-automated-qa"
+      ]
+    },
+    {
+      "id": "multiplayer-systems",
+      "name": "Multiplayer Systems",
+      "description": "Queues, parties, replication, cross-server state and safe recovery.",
+      "skills": [
+        "roblox-networking-engineer",
+        "roblox-gameplay-systems",
+        "roblox-security-engineer",
+        "roblox-automated-qa"
       ]
     },
     {
       "id": "full-studio-team",
-      "name": "Full Studio Team (All 41)",
-      "description": "All skills for broad audits; not the default runtime load.",
+      "name": "Full Studio Team (12)",
+      "description": "All consolidated skills. Load selectively; not the default runtime set.",
       "skills": [
+        "roblox-game-builder",
+        "roblox-gameplay-systems",
+        "roblox-networking-engineer",
+        "roblox-world-architect",
         "roblox-3d-modeling",
         "roblox-animation-rig",
-        "roblox-asset-pipeline-engineer",
-        "roblox-audio-cinematic-director",
-        "roblox-automated-qa",
-        "roblox-build-release-engineer",
-        "roblox-camera-systems-engineer",
-        "roblox-character-abilities",
-        "roblox-code-review-refactoring",
-        "roblox-combat-systems-engineer",
         "roblox-custom-vfx",
-        "roblox-data-persistence-engineer",
-        "roblox-debugging-engineer",
-        "roblox-discovery-packaging-specialist",
-        "roblox-economy-balancer",
-        "roblox-environment-lighting-artist",
-        "roblox-game-builder",
-        "roblox-game-design-scoping",
-        "roblox-game-polish",
-        "roblox-gameplay-systems",
-        "roblox-input-accessibility-engineer",
-        "roblox-live-incident-responder",
-        "roblox-liveops-manager",
-        "roblox-localization-specialist",
-        "roblox-luau-engineer",
-        "roblox-matchmaking-engineer",
-        "roblox-monetization-engineer",
-        "roblox-networking-engineer",
-        "roblox-npc-ai-engineer",
-        "roblox-onboarding-designer",
-        "roblox-performance-engineer",
-        "roblox-player-analytics",
-        "roblox-player-communication-safety-engineer",
-        "roblox-policy-compliance-engineer",
-        "roblox-procedural-content-engineer",
+        "roblox-ui",
         "roblox-progression-builder",
-        "roblox-security-engineer",
-        "roblox-social-systems-engineer",
-        "roblox-ui",
-        "roblox-vehicle-systems-engineer",
-        "roblox-world-architect"
-      ]
-    },
-    {
-      "id": "physics-and-3d-world",
-      "name": "Physics and 3D World",
-      "description": "Roblox-native rigid-body physics, network ownership, procedural terrain, 3D assets and measured performance.",
-      "skills": [
-        "roblox-networking-engineer",
-        "roblox-gameplay-systems",
-        "roblox-world-architect",
-        "roblox-3d-modeling",
-        "roblox-asset-pipeline-engineer",
-        "roblox-performance-engineer",
+        "roblox-player-analytics",
+        "roblox-automated-qa",
         "roblox-security-engineer"
-      ]
-    },
-    {
-      "id": "npc-ai-and-navigation",
-      "name": "NPC AI and Navigation",
-      "description": "NPC perception, behavior state machines, pathfinding, server authority and scalable validation.",
-      "skills": [
-        "roblox-npc-ai-engineer",
-        "roblox-gameplay-systems",
-        "roblox-combat-systems-engineer",
-        "roblox-networking-engineer",
-        "roblox-security-engineer",
-        "roblox-performance-engineer"
-      ]
-    },
-    {
-      "id": "procedural-content-production",
-      "name": "Procedural Content Production",
-      "description": "Deterministic, constraint-checked generation for rooms, levels, encounters and parameterized models.",
-      "skills": [
-        "roblox-procedural-content-engineer",
-        "roblox-world-architect",
-        "roblox-asset-pipeline-engineer",
-        "roblox-performance-engineer"
-      ]
-    },
-    {
-      "id": "camera-and-controls",
-      "name": "Camera and Controls",
-      "description": "Gameplay camera systems, accessible input, camera comfort, cutscene integration and QA.",
-      "skills": [
-        "roblox-camera-systems-engineer",
-        "roblox-input-accessibility-engineer",
-        "roblox-ui",
-        "roblox-performance-engineer"
-      ]
-    },
-    {
-      "id": "vehicles-and-physics",
-      "name": "Vehicles and Physics",
-      "description": "Vehicle assemblies, mechanical constraints, handling, cross-device controls, physics ownership and secure multiplayer validation.",
-      "skills": [
-        "roblox-vehicle-systems-engineer",
-        "roblox-gameplay-systems",
-        "roblox-networking-engineer",
-        "roblox-security-engineer",
-        "roblox-input-accessibility-engineer",
-        "roblox-camera-systems-engineer",
-        "roblox-performance-engineer"
-      ]
-    },
-    {
-      "id": "player-communication-safety",
-      "name": "Player Communication Safety",
-      "description": "TextChatService-first messaging, non-chat UGC filtering, privacy-aware channels, role permissions and safety QA.",
-      "skills": [
-        "roblox-player-communication-safety-engineer",
-        "roblox-social-systems-engineer",
-        "roblox-security-engineer",
-        "roblox-ui",
-        "roblox-localization-specialist"
       ]
     }
   ]

@@ -7,6 +7,7 @@ description: >
 # World & Procedural Environment Engineer
 
 ## Use when
+Read `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation; shared execution, safety and approval rules live there.
 Building or repairing terrain, maps, arenas, routes, spawn layouts, procedural spaces, foliage placement, environmental lighting or world performance.
 
 ## Inspect first

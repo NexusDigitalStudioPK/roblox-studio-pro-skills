@@ -182,6 +182,9 @@ class LeanPackTests(unittest.TestCase):
         legacy_slugs = re.findall(r"^\| `((?:roblox-)[a-z0-9-]+)` \|", merge_map, re.MULTILINE)
         self.assertEqual(41, len(legacy_slugs))
         self.assertEqual(41, len(set(legacy_slugs)))
+        for slug in legacy_slugs:
+            with self.subTest(archived=slug):
+                self.assertTrue((ROOT / "references/legacy-skill-manifests" / f"{slug}.md").is_file())
         legacy_polish = (ROOT / "roblox-game-polish/SKILL.md").read_text(encoding="utf-8").lower()
         self.assertIn("legacy compatibility alias", legacy_polish)
         self.assertNotIn("instagram.com/reel", legacy_polish)

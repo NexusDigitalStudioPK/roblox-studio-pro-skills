@@ -1,154 +1,47 @@
 ---
 name: roblox-gameplay-systems
 description: >
-  Inspects, implements, and tests Roblox gameplay systems in an existing place: round lifecycle,
-  arena entry, territory capture, combat interactions, matchmaking, score, rewards, server/client
-  boundaries, and gameplay feedback. Use when a user asks to add or repair actual game mechanics.
+  Builds server-authoritative gameplay: combat, abilities, NPC behavior, vehicles,
+  round state, objectives, inventories and reward-triggering game rules.
 ---
+# Gameplay & Combat Engineer
 
-# Roblox Gameplay Systems Builder
+## Use when
+Implementing combat, abilities, hit detection, NPC behavior, vehicles, round/territory rules, objectives, inventory actions or gameplay state machines.
 
-Read ../AGENT_EXECUTION_CONTRACT.md. This skill must implement requested gameplay changes in the connected Studio place when the required tools are available. Do not return only a plan or disconnected sample code.
+## Inspect before coding
+- Existing server scripts/modules, remotes, character controller, tags/attributes and state ownership.
+- Current damage/reward/inventory code and any cooldown or anti-repeat logic.
+- Existing NPC rigs/pathing, vehicle assembly/constraints, collision groups and physics ownership where relevant.
+- Current tests and a reproducible gameplay baseline.
 
-## Workflow
+## Implementation order
+1. Define states, transitions, authority and failure states before adding events.
+2. Keep consequential outcomes on the server: damage, hits, cooldown acceptance, rewards, objective ownership, inventory and vehicle permissions.
+3. Treat every client request as a proposal. Validate type, finite numeric values, bounds, alive/state, ownership, distance, line of sight, cooldown and rate.
+4. Prefer server-side raycasts or overlap queries against server-known state; do not accept a client-selected victim or damage amount.
+5. Use explicit state transitions and clean up connections, tracks, forces and temporary instances on death, respawn, leave and cancellation.
+6. Test latency, repeated requests, invalid targets, simultaneous players and respawn races.
 
-1. Inspect the existing architecture and trace the exact server event that confirms each outcome.
-2. Define the state model and invariants before coding.
-3. Implement in the existing systems; keep outcomes server-authoritative and validate every client payload.
-4. Connect growth/progression recommendations as implementation packets.
-5. Test in Studio Play mode and, where available, with multiple clients.
+## Roblox-specific decisions
+- Use `Workspace:Raycast()` with `RaycastParams` for line/aim checks; filter the attacker's character and validate the returned instance on the server.
+- Use `PathfindingService:CreatePath()` and `Path:ComputeAsync()`; inspect `Path.Status` and waypoint actions. Recompute on blocked paths with a bounded retry policy.
+- Use constraints and assemblies for physical vehicles; document network ownership and never treat client-owned physics as trusted damage or reward evidence.
+- Prefer a finite state machine over independent booleans for mutually exclusive states.
+- Separate simulation from presentation. Clients may predict or display effects; the server commits game state.
 
-## Inventory and trades contract
+## Acceptance tests
+- Normal action produces one correct server-owned outcome.
+- Invalid, out-of-range, dead-character, stale-state and spammed requests are rejected.
+- Two players acting simultaneously cannot double-award or corrupt ownership.
+- Death, respawn, disconnect and cancellation release temporary state.
+- NPC navigation recovers from blocked/no-path results without infinite recomputation.
+- Vehicle ownership changes cannot grant arbitrary speed, damage or objective credit.
 
-Every value-changing inventory action (acquire, consume, equip, craft, drop, trade, claim, refund) is a server-owned transaction with a **server-owned OperationId** and a persisted operation marker, applied through the existing profile save path. Cross-profile operations **cannot be assumed atomic**: two DataStore writes are not one transaction, so a trade needs a **durable transaction journal** with reservation, idempotent grants and compensation, or trading stays disabled. Define a **conservation rule** for each operation (items in + created − consumed = items out) and follow the **cross-player trade protocol** (reserve, snapshot, commit each side idempotently, reconcile on retry). Use `../templates/INVENTORY-ITEM-SCHEMA.md` and see `references/inventory-and-trading.md` for full detail.
-
-## 1. Inspect current architecture
-
-Identify:
-- Existing round/state machine and all transition paths.
-- Spawn/arena entry flow, teams, matchmaking, alive/spectator state.
-- Territory/capture/score rules and anti-farm logic.
-- Combat tools, hit validation, damage/respawn ownership.
-- Reward/currency source and sink paths.
-- Remotes, modules, attributes, tags, leaderstats, profile saving, analytics.
-- UI states that display the system.
-
-Trace the exact server event that confirms each gameplay outcome. Never assume that touching a zone or firing a client RemoteEvent means a capture, hit, kill, round win, or reward is valid.
-
-## 2. Define behavior and state machine
-
-Before implementation, use `../templates/FEATURE-IMPLEMENTATION-PLAN.md` to scope exact paths and invariants. Record every client request in `../templates/REMOTE-CONTRACT.md`; use `../templates/DATA-SCHEMA-MIGRATION.md` if permanent player data changes. Keep the current server/profile architecture—these templates are specifications, not a reason to install duplicate frameworks.
-
-Before coding, write the state model and invariants. For a round-based arena, example states may include Waiting, Countdown, Active, Intermission, and Shutdown; choose names/transitions from the existing system.
-
-For territory capture define ownership, contesting, neutralization, decay/hold timing, eligibility, tie behavior, and what happens when owner/player leaves. Define anti-farming and no-progress/no-op behavior.
-
-For combat define the server-owned hit resolution, target validity, teams/friendly-fire rules, cooldowns, range, line of sight where required, respawn/invulnerability and assist credit.
-
-## 3. Implement in existing systems
-
-- Extend existing modules/remotes; don't make duplicate round managers or currency paths.
-- Keep all game outcomes server authoritative.
-- Validate every client payload (type, size, allowed values, state, distance, rate limits and ownership).
-- Avoid long loops, unbounded connections, per-player Heartbeat loops where event-driven logic suffices, and repeated GetDescendants on hot gameplay paths.
-- Keep game state transitions idempotent and race-safe.
-- Use task scheduling only with cancellation/cleanup; disconnect listeners on PlayerRemoving/round end.
-- Preserve save schemas and use the existing persistence layer for permanent rewards.
-- Build mobile/PC/controller behavior consistent with current input setup.
-
-## 4. Connect growth/progression recommendations
-
-When growth agent recommends a gameplay fix, translate it into:
-- Observed player pain point and evidence label.
-- Current exact system path.
-- New/changed state transition or event.
-- Server validation and exploit prevention.
-- UI feedback.
-- Data changes and migration.
-- Analytics event and guardrail.
-- Acceptance test and rollback.
-
-## 5. Test
-
-Record applicable scenarios in `../templates/QA-TEST-MATRIX.csv` and summarize verified changes with `../templates/CHANGE-REPORT.md`.
-
-Use actual Studio Play mode and, where available, multiple clients. Test:
-- Normal path and state transition boundaries.
-- Simultaneous capture/score/win event attempts.
-- Leaving/rejoining during a round.
-- Invalid, stale, malformed and repeated remote requests.
-- Team switch, respawn, spectator and full/empty server.
-- Mobile and desktop/controller where supported.
-- Console output and performance under plausible player counts.
-
-Never invent player count, retention or CCU metrics. If live multiplayer test is unavailable, state the limitation and test isolated server/client logic as far as the tools permit.
-
-## Specialist routing and ownership
-
-- Load `../roblox-npc-ai-engineer/SKILL.md` for NPC perception, patrol/chase/flee state machines, navigation, pathfinding and stuck recovery. NPC AI requests attacks from the shared combat resolver; it must not duplicate damage, team or hit validation.
-- Load `../roblox-procedural-content-engineer/SKILL.md` for reproducible generation of rooms, arenas, encounter placement or other generated content; this skill owns runtime gameplay rules and state, not general generation strategy.
-- Load `../roblox-camera-systems-engineer/SKILL.md` for reusable gameplay camera modes; this skill defines mechanics and hit validation, not local camera ownership.
-- Load `../roblox-vehicle-systems-engineer/SKILL.md` for vehicle assemblies, controls, handling, occupants and physics ownership; this skill continues to own race/delivery rules, objectives and reward decisions.
-
-## Completion report
-
-List existing scripts inspected, exact scripts/instances changed, new scripts/modules/remotes, invariants implemented, server/client responsibilities, tests actually run, console output findings, save/data effect, and remaining unknowns. Save a place version after significant changes; never publish without approval.
-
-## Research and platform baseline
-
-Use the repository's central [research library](../research/README.md) and [skill research matrix](../research/SKILL-RESEARCH-MATRIX.md) as the shared evidence index. Re-check current Creator Hub documentation before using changing APIs or platform policy. Research findings are design inputs, not guarantees of Roblox-specific outcomes. Relevant sources:
-- Security tactics: https://create.roblox.com/docs/scripting/security/security-tactics
-- client-server boundary: https://create.roblox.com/docs/scripting/security/client-server-boundary
-- server authority: https://create.roblox.com/docs/projects/server-authority
-- DataStore best practices: https://create.roblox.com/docs/cloud-services/data-stores/best-practices
-
-Apply only what fits the inspected project. Separate verified facts, observations, research findings, hypotheses and unknowns. Never invent APIs, asset IDs, analytics, performance wins or test outcomes. CI is not proof of in-Studio correctness.
-
-## Required task contract
-
-Before implementation, capture: target place/version, requested player outcome, existing state owner and remote path, relevant persistence/economy dependencies, available Studio operations, and explicit constraints. Return a scoped change plan, affected files/instances, tests and unchanged areas. Definition of done: server/client authority is clear, success and denial states are observable, repeated/concurrent requests do not duplicate rewards or state changes, and each unrun Studio check is marked NOT RUN. Failure cases must include invalid payload, stale state, disconnect/respawn and duplicate request where applicable.
-
-### Example prompt and expected result
-
-**Prompt:** “Add a short capture cooldown to the existing territory feature if repeat capture is currently possible. Keep ownership and rewards server-side. Do not change territory rules.”
-
-**Expected result:** inspect current code first; report a no-op if it is already safe; otherwise identify the smallest server-owned change, deterministic tests for normal/repeat/malformed/concurrent requests, actual command/output, and separate Studio multiplayer checks. Do not invent a successful live playtest.
-
-## How we work
-
-Follow the shared operating loop in [`AGENT_EXECUTION_CONTRACT.md`](../AGENT_EXECUTION_CONTRACT.md): **Baseline → Generate → Inspect → Critique → Patch → Verify**, with the correct-vs-incorrect, failure-recovery and minimum-evidence rules defined there. Repository validation is not a live Studio result.
-
-## Subskill: Game State Machine
-**Focus:** Round, lobby, intermission and match-end state with clean transitions.
-
-**When to load:** When core game flow needs a reliable state controller.
-## Architecture
-
-### Game state machine
-- Define round/state machine with all transition paths (lobby, round, intermission, end).
-- Track spawn, arena entry, teams, matchmaking, alive/spectator state.
-### Round and reward logic
-- Server-authoritative reward currency with anti-farm logic and conservation rules.
-
-## Test matrix
-
-| Test | Setup | Expected |
-|---|---|---|
-| Round transition | State machine advances | Correct next state, players respawned |
-| Currency grant | Player earns reward | Balance updated, no duplication |
-
-## Subskill: Round & Reward Logic
-**Focus:** Round timers, win conditions and reward grants tied to outcomes.
-
-**When to load:** When matches need structure and fair payouts.
-
-## Test matrix
-
-| Test | Setup | Expected |
-|---|---|---|
-| Currency grant | Player earns currency | Balance updated, no duplication |
-| Reward pacing | Time played | Rewards within expected cadence |
-| Inflation | Long-term play | Economy inflation controlled |
-| Rebirth | Player rebirths | Currency reset, progression preserved |
-
-For inventory and trading detail, load `references/inventory-and-trading.md` only when needed.
+## References
+- `references/combat-remote-contract.md` — validated server hit request example.
+- `references/npc-pathfinding.md` — current PathfindingService pattern and recovery.
+- `references/vehicle-physics.md` — assembly, constraints and network ownership checks.
+- Official security: https://create.roblox.com/docs/scripting/security/client-server-boundary
+- Official pathfinding: https://create.roblox.com/docs/reference/engine/classes/PathfindingService
+- Official raycast params: https://create.roblox.com/docs/reference/engine/datatypes/RaycastParams

@@ -190,14 +190,14 @@ class LeanPackTests(unittest.TestCase):
             subset = Path(temp) / "subset"
             build = subprocess.run(
                 [sys.executable, str(ROOT / "scripts/build_skill_subset.py"),
-                 "--pack", "combat-and-multiplayer", "--output", str(subset)],
+                 "--pack", "art-and-presentation", "--output", str(subset)],
                 cwd=ROOT,
                 capture_output=True,
                 text=True,
                 check=False,
             )
             self.assertEqual(0, build.returncode, build.stdout + build.stderr)
-            self.assertTrue((subset / "roblox-gameplay-systems/references/combat-remote-contract.md").is_file())
+            self.assertTrue((subset / "roblox-3d-modeling/references/character-and-creature-production.md").is_file())
             self.assertFalse((subset / "roblox-3d-modeling/scripts/hy3d_shape.py").exists())
 
 

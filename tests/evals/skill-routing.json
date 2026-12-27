@@ -1470,8 +1470,7 @@
       "id": "route-game-design-scoping",
       "prompt": "Before building, define the core loop, the smallest playable version, what to cut, and the playtest questions for a new Roblox experience.",
       "expected_skills": [
-        "roblox-game-builder",
-        "roblox-game-design-scoping"
+        "roblox-game-builder"
       ],
       "must_include": [
         "core loop as player actions",

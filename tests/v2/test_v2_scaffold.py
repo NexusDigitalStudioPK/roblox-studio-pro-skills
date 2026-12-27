@@ -42,6 +42,9 @@ class LeanPackTests(unittest.TestCase):
                 self.assertIn("../AGENT_EXECUTION_CONTRACT.md", source)
                 self.assertIn("## Use when", source)
                 self.assertIn("## References", source)
+        for legacy_manifest in ROOT.glob("roblox-*/SKILL.md"):
+            with self.subTest(legacy_manifest=legacy_manifest):
+                self.assertLess(len(legacy_manifest.read_text(encoding="utf-8").splitlines()), 150)
 
     def test_active_skill_references_resolve_and_reel_framing_is_absent(self) -> None:
         for slug in ACTIVE:
@@ -197,6 +200,7 @@ class LeanPackTests(unittest.TestCase):
             self.assertEqual(sorted(ACTIVE), installed)
             self.assertTrue((target / "roblox-gameplay-systems/references/combat-remote-contract.md").is_file())
             self.assertFalse((target / "roblox-player-analytics/playbooks/DISCOVERY-PACKAGING-PLAYBOOK.md").exists())
+            self.assertFalse((target / "references/legacy-skill-manifests").exists())
 
             subset = Path(temp) / "subset"
             build = subprocess.run(
@@ -210,6 +214,7 @@ class LeanPackTests(unittest.TestCase):
             self.assertEqual(0, build.returncode, build.stdout + build.stderr)
             self.assertTrue((subset / "roblox-3d-modeling/references/character-and-creature-production.md").is_file())
             self.assertFalse((subset / "roblox-3d-modeling/scripts/hy3d_shape.py").exists())
+            self.assertFalse((subset / "references/legacy-skill-manifests").exists())
 
 
 if __name__ == "__main__":

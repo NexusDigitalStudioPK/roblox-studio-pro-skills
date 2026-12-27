@@ -7,6 +7,7 @@ description: >
 # UI & Player Experience Engineer
 
 ## Use when
+Read `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation; shared execution, safety and approval rules live there.
 Building HUDs, menus, shops, inventory, quests, settings, onboarding, touch/gamepad input, localization or interface accessibility.
 
 ## Inspect first

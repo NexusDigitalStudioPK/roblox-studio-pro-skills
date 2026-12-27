@@ -57,4 +57,4 @@ This map records the disposition of every skill manifest in the pre-refactor 41-
 
 ## Verification boundary
 
-The merge map documents ownership, not a claim that every historical paragraph has been ported word-for-word. The old source manifests remain in Git history and as inactive repository files for review. The 12 active skills and linked references are the maintained, installable surface. The five-task behavior benchmark remains NOT RUN until Studio and controlled model runs are executed.
+The merge map documents ownership, not a claim that every historical paragraph has been ported word-for-word. All 41 original manifests are preserved under `references/legacy-skill-manifests/`; inactive root paths are short aliases. The 12 active skills and linked references are the maintained, installable surface. The five-task behavior benchmark remains NOT RUN until Studio and controlled model runs are executed.

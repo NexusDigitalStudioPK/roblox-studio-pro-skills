@@ -36,7 +36,7 @@ The active pack has 12 broad skills. Load only the owner for the current task an
 | `roblox-automated-qa` | [Open skill](roblox-automated-qa/SKILL.md) — Luau, persistence, debugging, profiling and QA |
 | `roblox-security-engineer` | [Open skill](roblox-security-engineer/SKILL.md) — Server authority, safety and compliance |
 
-Legacy 41-skill source manifests are retained for audit/history and are not included in generated subsets or active routing.
+The full 41 original manifests are preserved under `references/legacy-skill-manifests/`; short root aliases are not included in generated subsets or active routing.
 
 ## One integrated system
 

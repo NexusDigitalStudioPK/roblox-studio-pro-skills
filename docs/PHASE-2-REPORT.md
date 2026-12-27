@@ -50,4 +50,4 @@ The repository contains specific API documentation links and implementation exam
 
 ## Branch hygiene note
 
-GitHub file-write operations created granular commits on this branch. The branch currently contains 176 commits relative to main. No squash/rewrite or PR publication was performed because publication was not approved.
+GitHub file-write operations created granular commits on this branch. The branch contains a high number of granular file-write commits relative to main; inspect the GitHub compare view for the current count. No squash/rewrite or PR publication was performed because publication was not approved.

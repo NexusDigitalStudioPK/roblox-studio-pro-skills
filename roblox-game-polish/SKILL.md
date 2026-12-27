@@ -1,17 +1,11 @@
 ---
 name: roblox-game-polish
 description: >
-  Legacy compatibility alias. This manifest is not in the active catalog;
-  use roblox-custom-vfx, roblox-world-architect and roblox-ui as appropriate.
+  Legacy compatibility alias. Not active in the 12-skill catalog; use the presentation,
+  world and UI disciplines as appropriate.
 ---
-# Legacy game-polish alias
+# Legacy skill alias
 
-This manifest is retained for path compatibility only. It is not an active skill and is not installed by the catalog-driven installer or generated subsets.
+This original source manifest is archived at `../references/legacy-skill-manifests/roblox-game-polish.md` for historical review. It is not installed or routed.
 
-Route whole-experience presentation work through `../roblox-game-builder/SKILL.md`. Load only the relevant active discipline:
-- `../roblox-custom-vfx/SKILL.md` for VFX, SFX, feedback timing and presentation polish.
-- `../roblox-world-architect/SKILL.md` for environment, lighting, map readability and spatial quality.
-- `../roblox-ui/SKILL.md` for HUD, menus, accessibility and player-facing flows.
-- `../roblox-automated-qa/SKILL.md` for measurable validation and regression checks.
-
-No Instagram/Reel-derived framing or duplicate execution rules belong here. Shared safety, approval and evidence requirements live only in `../AGENT_EXECUTION_CONTRACT.md`.
+Use `../roblox-custom-vfx/SKILL.md` for VFX/presentation, `../roblox-world-architect/SKILL.md` for environment polish, and `../roblox-ui/SKILL.md` for interface work. Shared execution, safety and approval rules live in `../AGENT_EXECUTION_CONTRACT.md`.

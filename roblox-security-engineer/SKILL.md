@@ -7,6 +7,7 @@ description: >
 # Trust, Safety & Compliance Engineer
 
 ## Use when
+Read `../AGENT_EXECUTION_CONTRACT.md` before any Studio mutation; shared execution, safety and approval rules live there.
 Reviewing remotes, damage/rewards/purchases, player-authored text, chat, privacy, moderation, asset rights, policy settings, exploit reports or production incidents.
 
 ## Threat-model first

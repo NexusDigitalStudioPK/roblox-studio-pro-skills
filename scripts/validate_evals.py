@@ -22,7 +22,12 @@ def main() -> int:
         print("ERROR: expected at least five evaluation cases")
         return 1
 
-    available = {path.parent.name for path in ROOT.glob("roblox-*/SKILL.md")}
+    try:
+        catalog = json.loads((ROOT / "configs" / "skill-catalog.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"ERROR: cannot read active skill catalog: {exc}")
+        return 1
+    available = {item["slug"] for item in catalog.get("skills", [])}
     seen: set[str] = set()
     errors: list[str] = []
     for case in cases:

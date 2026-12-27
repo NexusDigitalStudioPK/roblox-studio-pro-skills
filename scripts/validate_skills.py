@@ -92,6 +92,17 @@ def validate() -> list[str]:
             errors.append(f"{slug}: Reel-specific framing remains in active manifest")
 
     known = set(slugs)
+
+    # Every root SKILL.md is either one of the 12 active manifests or a short legacy alias.
+    for path in ROOT.glob("roblox-*/SKILL.md"):
+        source = path.read_text(encoding="utf-8")
+        slug = path.parent.name
+        if len(source.splitlines()) > int(standards.get("max_skill_lines", 149)):
+            errors.append(f"{slug}: root SKILL.md exceeds 149-line limit")
+        if slug not in known:
+            archive = ROOT / "references" / "legacy-skill-manifests" / f"{slug}.md"
+            if "Legacy skill alias" not in source or not archive.is_file():
+                errors.append(f"{slug}: inactive manifest must be a short alias with an archived source")
     if set(packs.get("baseline_skills", [])) != set(catalog.get("core_skills", [])):
         errors.append("pack baseline differs from catalog core skills")
     pack_list = packs.get("packs", [])
